@@ -36,4 +36,12 @@ $(document).ready(function () {
             return 'You have unsaved changes which will not be saved.';
         }
     });
+
+    // Autofill today's date
+    $('input[name^="times-"]').on('click', function(event) {
+        var date = new Date();
+        event.target.value = date.toISOString().split('T')[0]
+    })
+    // TODO: On endDate click, instead of todays date, then autofill startdate?
+    // TODO: On extra days startDate click, maybe something else than todays date? 
 });
