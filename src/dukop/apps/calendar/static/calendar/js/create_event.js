@@ -43,5 +43,16 @@ $(document).ready(function () {
         if( !event.target.value ) {
             event.target.value = date.toISOString().split('T')[0]
         }
+
+        // Autofill '00' as minutes, when hour is chosen
+        hourElementName = event.target.name.split('_')[0]+"_1_hour"
+        $('select[name='+hourElementName+']').on('change', function(event) {
+            minuteElementName = hourElementName.split('_')[0]+"_1_minute"
+            // ... only if no minute-choice has been made already
+            if(!$('select[name="'+minuteElementName+'"]').val()){
+                minuteElementChild = $('select[name="'+minuteElementName+'"] > option')    
+                minuteElementChild[1].setAttribute('selected','')
+            }
+        })
     })
 });
