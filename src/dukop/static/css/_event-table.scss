@@ -35,21 +35,19 @@
 
 }
 
+.table__recurrence__time,
 .table__recurrence__title {
-  padding: 10px;
-  font-style: italic;
-  font-weight: 900;
-}
-
-.table__recurrence__next,
-.table__recurrence__time {
   flex-basis: 180px;
   padding: 10px;
   border-right: 1px solid #ddd;
 }
-.table__recurrence__next {
-  text-align: right;
+
+.table__recurrence__title {
+  flex-basis: 250px;
+  font-style: italic;
+  font-weight: 900;
 }
+
 .table__recurrence__time {
   white-space: nowrap;
   flex-shrink: 2;
