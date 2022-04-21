@@ -8,10 +8,6 @@
 
 {% block content %}
 
-{% addtoblock "js" %}
-<script type="text/javascript" src="{% static 'users/js/login.js' %}"></script>
-{% endaddtoblock %}
-
 <h1>{% trans "Final login step" %}</h1>
 
 {% if DUKOP_TOKEN_ALLOW_REDIRECT %}

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from django.urls.base import reverse
 from django.utils.translation import gettext_lazy as _
@@ -18,6 +19,18 @@ class NewsStory(models.Model):
     modified = models.DateTimeField(auto_now=True)
     published = models.BooleanField(default=False)
     url = models.URLField(blank=True, null=True)
+
+    language_code = models.CharField(
+        choices=settings.LANGUAGES, default="da", max_length=5
+    )
+
+    display_as_banner = models.BooleanField(
+        verbose_name=_("Display as banner"),
+        help_text=_(
+            "Displays the headline as a dismissable banner at the top of all pages."
+        ),
+        default=False,
+    )
 
     @property
     def url_read_more(self):

@@ -76,6 +76,21 @@
         </div>
     </header>
 
+{% get_news_banner as news_as_banner %}
+
+{% for story in news_as_banner %}
+
+  <div class="card card--static card-messages card-news-banners">
+    <div class="alert alert-info alert-dismissible" role="alert">
+      <a href="{% url "news:dismiss_banner" pk=story.id %}?next={{ request.path|urlencode }}" class="close">
+        <span aria-hidden="true">&times;</span>
+      </a>
+      {{ story.headline }} <a href="{% url "news:story" pk=story.id %}">{% trans "Read more" %} &gt;</a>
+    </div>
+  </div>
+
+{% endfor %}
+
 {% if messages %}
 
     {% for message in messages %}
