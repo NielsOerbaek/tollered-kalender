@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-21 22:36+0200\n"
+"POT-Creation-Date: 2022-04-21 23:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -439,10 +439,8 @@ msgstr "Opret begivenhed"
 #: src/dukop/apps/calendar/templates/calendar/event/create.html:10
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:10
 #: src/dukop/apps/users/templates/users/update.html:19
-#, fuzzy
-#| msgid "The form contained errors, please review below..."
 msgid "There were errors. Please check below."
-msgstr "Der var fejl i formularen, tjek venligst nedenstående..."
+msgstr "Der var fejl, se længere nede."
 
 #: src/dukop/apps/calendar/templates/calendar/event/create.html:15
 msgid "Creating your first event?"
@@ -611,51 +609,39 @@ msgid ""
 msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:4
-#, fuzzy
-#| msgid "Create event"
 msgid "Update event"
-msgstr "Opret begivenhed"
+msgstr "Opdatér begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:13
 msgid "Update:"
-msgstr ""
+msgstr "Opdater:"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:16
 msgid "On this page, you can update everything about your event."
-msgstr ""
+msgstr "På denne side kan du opdatere alt om din begivenhed."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:17
 msgid "If you need to cancel the entire event, navigate to "
-msgstr ""
+msgstr "Hvis du vil aflyse hele begivenheden, så gå til "
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:18
-#, fuzzy
-#| msgid "Create event"
 msgid "Cancel Event"
-msgstr "Opret begivenhed"
+msgstr "Aflys begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:4
-#, fuzzy
-#| msgid "image"
 msgid "Update images"
-msgstr "billede"
+msgstr "Opdatér billede"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:10
-#, fuzzy
-#| msgid ""
-#| "There were errors. Please check below. If you submited images, you have "
-#| "to re-select them."
 msgid ""
 "There were errors. Please check below. If you submitted images, you have to "
 "re-select them."
 msgstr ""
-"Der var en fejl. Tjek nedenfor. Du skal muligvis genvælge dine billeder"
+"Der var fejl. Tjek nedenfor. Hvis du uploadede billeder, skal du vælge dem igen."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:13
-#, fuzzy
-#| msgid "Images"
 msgid "Images for:"
-msgstr "Billeder"
+msgstr "Billeder for:"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:15
 msgid ""
@@ -670,10 +656,8 @@ msgid "Cover image"
 msgstr "Forside billede"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:49
-#, fuzzy
-#| msgid "image"
 msgid "Extra images"
-msgstr "billede"
+msgstr "Ekstra billeder"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:73
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:148
@@ -681,7 +665,7 @@ msgstr "billede"
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:297
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:67
 msgid "Add one more..."
-msgstr ""
+msgstr "Tilføj en mere..."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:78
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:153
@@ -689,31 +673,24 @@ msgstr ""
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:302
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:72
 msgid "Have one less..."
-msgstr ""
+msgstr "En mindre..."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:99
-#, fuzzy
-#| msgid ""
-#| "The collective behind Duk Op does not create events itself, and disclaims "
-#| "responsibility for copyright matters. Use an image you have rights to use "
-#| "- so we don't have to bother with silly copyright trolls."
 msgid ""
 "The collective behind Duk Op does not create events itself, and disclaims "
 "responsibility for copyright matters. Use images you have rights to use - so "
 "we don't have to bother with silly copyright trolls."
 msgstr ""
-"Kollektivet bag Duk Op opretter ikke selv events og vi fraskriver os ansvar "
+"Kollektivet bag Duk Op opretter ikke selv events, og vi fraskriver os ansvar "
 "for copyright forhold. Du skal bruge billeder, som du har rettighederne til."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:105
-#, fuzzy
-#| msgid "Create event"
 msgid "Save and view event"
-msgstr "Opret begivenhed"
+msgstr "Gem og vis begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/feeds/future.html:5
 msgid "When:"
-msgstr "Når:"
+msgstr "Hvornår:"
 
 #: src/dukop/apps/calendar/templates/calendar/feeds/instructions.html:4
 #: src/dukop/apps/calendar/templates/calendar/feeds/instructions.html:8
@@ -788,23 +765,17 @@ msgstr "Links"
 
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:23
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:51
-#, fuzzy
-#| msgid "Event links"
 msgid "No links"
-msgstr "Begivenheden link"
+msgstr "Ingen links"
 
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:34
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:66
-#, fuzzy
-#| msgid "Create event"
 msgid "Upcoming events"
-msgstr "Opret begivenhed"
+msgstr "Kommende begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:27
-#, fuzzy
-#| msgid "Create event"
 msgid "Share this event"
-msgstr "Opret begivenhed"
+msgstr "Del denne begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:28
 msgid ""
@@ -819,73 +790,67 @@ msgstr "Importér til kalender (download .ics-fil)"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:30
 msgid "Copy sharing direct URL"
-msgstr ""
+msgstr "Kopiér direkte delbar URL"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:33
 msgid "Copy url to clipboard"
-msgstr "Kopiér URL"
+msgstr "Kopiér URL til udklipsholder"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:36
 msgid "More information"
-msgstr ""
+msgstr "Mere information"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:65
-#, fuzzy
-#| msgid "recurrence"
 msgid "Recurring"
-msgstr "gentagelse"
+msgstr "Gentagende"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:84
 msgid "cancelled"
-msgstr ""
+msgstr "aflyst"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:94
-#, fuzzy
-#| msgid "short description"
 msgid "The event has no description"
-msgstr "kort beskrivelse"
+msgstr "Begivenheden har ingen beskrivelse"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:101
 msgid "Upcoming dates"
-msgstr ""
+msgstr "Kommende datoer"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:109
 msgid "No upcoming times"
-msgstr ""
+msgstr "Ingen kommende tidspunkter"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:119
 msgid "This event is happening online."
-msgstr ""
+msgstr "Begivenheden foregår online"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:127
 msgid "Unknown address"
-msgstr ""
+msgstr "Ukendt adresse"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:128
 msgid "City not specified"
-msgstr ""
+msgstr "Bynavn ikke angivet"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:132
 msgid "To Be Announced: The location's location will be announced later."
-msgstr ""
+msgstr "TBA (To Be Announced): Lokationen kommer senere."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:139
 msgid "Location not specified."
-msgstr ""
+msgstr "Lokation ikke angivet."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:143
 msgid "This is an online event."
-msgstr ""
+msgstr "Dette er en online begivenhed."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:153
-#, fuzzy
-#| msgid "Event links"
 msgid "Event actions"
-msgstr "Begivenheden link"
+msgstr "Handlinger"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:16
 msgid "Host"
-msgstr ""
+msgstr "Vært"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:18
 msgid ""
@@ -895,35 +860,29 @@ msgid ""
 msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:25
-#, fuzzy
-#| msgid "Existing venue"
 msgid "Existing group"
-msgstr "Eksisterende lokation"
+msgstr "Eksisterende gruppe"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:64
-#, fuzzy
-#| msgid "Existing venue"
 msgid "Existing location"
 msgstr "Eksisterende lokation"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:72
 #, python-format
 msgid "You can edit %(location)s"
-msgstr ""
+msgstr "Du kan redigere %(location)s"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:72
-#, fuzzy
-#| msgid "Sphere"
 msgid "here »"
-msgstr "Sfære"
+msgstr "her »"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:82
 msgid "New location"
-msgstr ""
+msgstr "Ny lokation"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:98
 msgid "TBA (To Be Announced)"
-msgstr ""
+msgstr "TBA (To Be Announced)"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:101
 msgid ""
@@ -981,7 +940,7 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:177
 msgid "No"
-msgstr ""
+msgstr "Nej"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:181
 msgid "Existing recurrences will be deleted permanently."
@@ -989,7 +948,7 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:189
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:235
 msgid "Repetitions"
@@ -1095,84 +1054,66 @@ msgid "Active locations"
 msgstr "Eksisterende lokation"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:168
-msgid "All events next 30 days"
+msgid "<strong>All</strong> unique events"
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:198
+#: src/dukop/apps/calendar/templates/calendar/index.html:200
 msgid "Browse more events..."
 msgstr "Vis flere begivenheder..."
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:6
 #: src/dukop/templates/base.html:63
-#, fuzzy
-#| msgid "Save location"
 msgid "My locations"
-msgstr "Gem lokation"
+msgstr "Mine lokationer"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:12
 msgid "Locations that you manage"
-msgstr ""
+msgstr "Lokationer som du administrerer"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:16
-#, fuzzy
-#| msgid ""
-#| "Below is the list of events that you have created or which a group you're "
-#| "in has created."
 msgid ""
 "Below is the list of locations that you have created or which a group you're "
 "in has created."
 msgstr ""
-"Nedenfor kan du finde en liste af de begivenheder, du har oprettet, eller "
+"Nedenfor kan du finde en liste af de lokationer, du har oprettet, eller "
 "som en gruppe, du er en del af, har oprettet"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:24
-#, fuzzy
-#| msgid "Event links"
 msgid "Event count"
-msgstr "Begivenheden link"
+msgstr "Antal begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:25
-#, fuzzy
-#| msgid "Next week"
 msgid "Next event"
-msgstr "Næste uge"
+msgstr "Næste begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:40
-#, fuzzy
-#| msgid "Create event"
 msgid "No active events"
-msgstr "Opret begivenhed"
+msgstr "Ingen aktive begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/location/dashboard.html:51
-#, fuzzy
-#| msgid "No events found"
 msgid "No locations found"
-msgstr "Ingen begivenheder funder"
+msgstr "Ingen lokationer fundet"
 
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:14
 msgid "Edit"
-msgstr ""
+msgstr "Opdater"
 
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:23
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:40
 msgid "Opening hours"
-msgstr ""
+msgstr "Åbningstider"
 
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:62
 msgid "Address missing"
-msgstr ""
+msgstr "Adresse mangler"
 
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:4
-#, fuzzy
-#| msgid "Save location"
 msgid "Update location"
-msgstr "Gem lokation"
+msgstr "Opdater lokation"
 
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:96
-#, fuzzy
-#| msgid "Create event"
 msgid "Upcoming feature:"
-msgstr "Opret begivenhed"
+msgstr "Kommende feature:"
 
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:96
 msgid ""
@@ -1261,11 +1202,19 @@ msgstr ""
 msgid "Replace image"
 msgstr "Erstat billede"
 
-#: src/dukop/apps/news/models.py:33
+#: src/dukop/apps/news/models.py:28
+msgid "Display as banner"
+msgstr ""
+
+#: src/dukop/apps/news/models.py:30
+msgid "Displays the headline as a dismissable banner at the top of all pages."
+msgstr ""
+
+#: src/dukop/apps/news/models.py:46
 msgid "News story"
 msgstr "Nyhed"
 
-#: src/dukop/apps/news/models.py:34
+#: src/dukop/apps/news/models.py:47
 msgid "News stories"
 msgstr "Nyheder"
 
@@ -1766,7 +1715,7 @@ msgstr "Log ind igen"
 #: src/dukop/apps/users/templates/users/login.html:5
 #: src/dukop/apps/users/templates/users/login.html:67
 #: src/dukop/apps/users/templates/users/login_password.html:16
-#: src/dukop/apps/users/templates/users/login_token.html:34
+#: src/dukop/apps/users/templates/users/login_token.html:30
 #: src/dukop/apps/users/templates/users/password_reset_complete.html:11
 #: src/dukop/templates/base.html:69
 msgid "Log in"
@@ -1840,11 +1789,11 @@ msgid "Login with password"
 msgstr "Login med kodeord"
 
 #: src/dukop/apps/users/templates/users/login_token.html:7
-#: src/dukop/apps/users/templates/users/login_token.html:15
+#: src/dukop/apps/users/templates/users/login_token.html:11
 msgid "Final login step"
 msgstr "Næsten logget ind..."
 
-#: src/dukop/apps/users/templates/users/login_token.html:19
+#: src/dukop/apps/users/templates/users/login_token.html:15
 #, fuzzy
 #| msgid ""
 #| "If your email is registered, you will have received a one-time login by "
@@ -1858,7 +1807,7 @@ msgstr ""
 "næste minutter. Klik på linket sendt til %(email_token)s og indtast engangs-"
 "koden."
 
-#: src/dukop/apps/users/templates/users/login_token.html:41
+#: src/dukop/apps/users/templates/users/login_token.html:37
 msgid "Get a new 1-time code"
 msgstr "Få en ny engangs-kode"
 
@@ -2202,11 +2151,15 @@ msgstr "Mine begivenheder"
 msgid "Log out"
 msgstr "Log ud"
 
-#: src/dukop/templates/base.html:116
+#: src/dukop/templates/base.html:88 src/dukop/templates/base.html:134
+msgid "Read more"
+msgstr "Læs mere"
+
+#: src/dukop/templates/base.html:131
 msgid "About us"
 msgstr "Om os"
 
-#: src/dukop/templates/base.html:117
+#: src/dukop/templates/base.html:132
 #, fuzzy
 #| msgid ""
 #| "Duk Op is your guide to what happens in and around Copenhagen, whether "
@@ -2223,19 +2176,15 @@ msgstr ""
 "demonstrationer, koncerter, fester, møder, folkekøkken, havedage, workshops, "
 "kunst udstillinger, filmvisinger, debatter og meget mere."
 
-#: src/dukop/templates/base.html:119
-msgid "Read more"
-msgstr "Læs mere"
-
-#: src/dukop/templates/base.html:120
+#: src/dukop/templates/base.html:135
 msgid "Contact us"
 msgstr "Kontakt os"
 
-#: src/dukop/templates/base.html:122
+#: src/dukop/templates/base.html:137
 msgid "Activate sphere"
 msgstr "Aktivér sfære"
 
-#: src/dukop/templates/base.html:123
+#: src/dukop/templates/base.html:138
 msgid ""
 "Events can take place in different spheres that may or may not overlap. Duk "
 "Op is available in the following spheres. By changing the active sphere, "
@@ -2244,11 +2193,11 @@ msgstr ""
 "Duk Op er tilgængeligt i følgende udgaver eller 'sfærer'. Ved at skifte og "
 "aktivere en anden sfærer, får du en anden udgave af sitet:"
 
-#: src/dukop/templates/base.html:132
+#: src/dukop/templates/base.html:147
 msgid "Calendar subscription"
 msgstr "Kalender abonnement"
 
-#: src/dukop/templates/base.html:134
+#: src/dukop/templates/base.html:149
 msgid ""
 "You can subscribe to Duk Op in for instance Google, iCal, Thunderbird and "
 "more. Copy this URL into your calendar's Import function (iCAL/ICS format)"
@@ -2256,15 +2205,15 @@ msgstr ""
 "Du kan abonnere på Duk Op i f.eks. Google, iCal, Thunderbird mm. Kopiér "
 "følgende URL ind i din kalenders import-funktion (iCAL/ICS format)"
 
-#: src/dukop/templates/base.html:138
+#: src/dukop/templates/base.html:153
 msgid "More feed subscription options"
 msgstr ""
 
-#: src/dukop/templates/base.html:140
+#: src/dukop/templates/base.html:155
 msgid "Latest news"
 msgstr "Seneste nyt"
 
-#: src/dukop/templates/base.html:155
+#: src/dukop/templates/base.html:170
 msgid "No news is good news?"
 msgstr "Ingen nyheder"
 

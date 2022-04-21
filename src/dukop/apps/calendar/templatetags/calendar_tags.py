@@ -76,12 +76,13 @@ def get_event_times(  # noqa: max-complexity=12
         else:
             lookups.append(Q(event__images=None))
 
-    return (
+    final_qs = (
         models.EventTime.objects.active()
         .filter(*lookups)
         .select_related("event")
         .prefetch_related("event__images", "event__links")
     ).distinct()[:max_count]
+    return list(final_qs)
 
 
 @register.simple_tag
