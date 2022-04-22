@@ -1,6 +1,8 @@
-{% load i18n sekizai_tags static %}
+ load i18n sekizai_tags static %}
 {% load calendar_tags sorl_thumbnail %}
 {% load l10n %}
+
+{% with event_time|default:event.times.future.first as next_occurrence %}
 
   <div class="card__layout {% if not event_truncate %} card__layout--full {% endif %} {% if event.is_cancelled %}card__cancelled{% endif %}">
     <div class="card__media{% if event_truncate %} card__media__truncate{% endif %}">
@@ -46,19 +48,17 @@
     <div class="card__text{% if event_truncate %} card__text__truncate{% endif %}">
         <div class="card__header">
           <div class="card__date">
-            {% with event_time|default:event.times.future.first as next_occurrence %}
-                {% if next_occurrence.start %}
-                    {{ next_occurrence.start|dukop_interval_linebreak:next_occurrence.end }}
-                {% else %}
-                    {% with event.times.last as last_occurrence %}
-                        {% if last_occurrence.start %}
-                            {{ last_occurrence.start|dukop_interval_linebreak:last_occurrence.end }}
-                        {% else %}
-                            <em class="muted">{% trans "No scheduled times" %}</em>
-                        {% endif %}
-                    {% endwith %}
-                {% endif %}
-            {% endwith %}
+            {% if next_occurrence.start %}
+                {{ next_occurrence.start|dukop_interval_linebreak:next_occurrence.end }}
+            {% else %}
+                {% with event.times.last as last_occurrence %}
+                    {% if last_occurrence.start %}
+                        {{ last_occurrence.start|dukop_interval_linebreak:last_occurrence.end }}
+                    {% else %}
+                        <em class="muted">{% trans "No scheduled times" %}</em>
+                    {% endif %}
+                {% endwith %}
+            {% endif %}
             <br>
             {% if event.recurrences %}
             {% for recurrence in event.recurrences.all %}
@@ -97,7 +97,7 @@
 
 
             {% with event.times.future as future_times %}
-            {% if event.recurrences.all or future_times.count != 1 %}
+            {% if future_times.count > 1 or future_times.0.start != next_occurrence.start %}
             <h2>{% trans "Upcoming dates" %}</h2>
 
             <ul>
@@ -157,3 +157,5 @@
     </div>
 
   </div>
+
+{% endwith %}
