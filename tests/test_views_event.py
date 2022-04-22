@@ -84,10 +84,16 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
     response = client.post(reverse("calendar:event_create"), data=data)
-    print(response.content)
+
     assert response.status_code == 302
 
-    assert models.Event.objects.all().latest("id").name == event_name
+    event = models.Event.objects.all().latest("id")
+
+    assert event.name == event_name
+
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": event.id}))
+
+    assert response.status_code == 200
 
 
 @pytest.mark.django_db(transaction=True)
