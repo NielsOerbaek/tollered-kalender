@@ -54,12 +54,12 @@
 
     <h2>{% trans "Location" %}</h2>
     <p>
-    {% if location.venue_name and location.street %}
-    <strong>{{ location.venue_name }}</strong><br>
-    {{ location.street }}<br>
-    {{ location.zip_code }} {{ location.city }}
+    {% if location.street %}
+      <strong>{{ location.name }}</strong><br>
+      {{ location.street }}<br>
+      {{ location.zip_code }} {{ location.city }}
     {% else %}
-    <em>{% trans "Address missing" %}</em>
+     <em>{% trans "Address missing" %}</em>
     {% endif %}
     </p>
 
