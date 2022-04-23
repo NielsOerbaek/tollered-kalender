@@ -32,6 +32,9 @@
 .card__text__truncate {
     max-height: 250px;
     overflow: hidden;
+    @include mobile {
+        max-height: none;
+    }
 }
 
 .card.js-active .card__toggle {
@@ -61,6 +64,9 @@
 .card__text__truncate {
   max-height: 240px;
   overflow: hidden;
+  @include mobile {
+      max-height: none;
+  }
 }
 
 .card__sharing {

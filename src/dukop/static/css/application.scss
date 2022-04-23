@@ -175,9 +175,9 @@ a.sphere-link-chosen {
 }
 
 .page-container {
-  padding: 0 40px;
-  @include tablet {
-    padding: 0 1.1vw;
+  padding: 0 1.1vw;
+  @include mobile {
+    padding: 0 10px;
   }
 }
 
