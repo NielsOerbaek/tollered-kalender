@@ -86,7 +86,7 @@
         </h1>
 
         {% if not event_truncate %}
-            {% if event.owner_user and event.display_owner_user %}
+            {% if event.owner_user and event.display_owner_user and event.owner_user.nick %}
             <p><em>{% trans "by" context "owner of event" %} {{ event.owner_user.get_display_name }}</em></p>
             {% endif %}
             {% with selected_time.description|default:event.description as description %}
