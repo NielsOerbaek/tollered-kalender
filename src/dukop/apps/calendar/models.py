@@ -372,6 +372,11 @@ class Event(models.Model):
         related_name="owned_events",
     )
 
+    display_owner_user = models.BooleanField(
+        default=False,
+        verbose_name=_("Displays username of owner"),
+    )
+
     edit_secret = models.CharField(
         max_length=255,
         verbose_name=_("edit secret"),
@@ -413,9 +418,18 @@ class Event(models.Model):
     def get_display_host(self):
         if self.host:
             return self.host.name
-        if self.owner_user:
+        if self.owner_user and self.display_owner_user:
             return self.owner_user.get_display_name()
         return _("Unspecified host")
+
+    def get_display_venue(self):
+        if self.venue_name:
+            return self.venue_name
+        if self.location:
+            return self.location.name
+        if self.location_tba:
+            return _("TBA (To Be Announced)")
+        return _("Unspecified location")
 
     def get_short_description(self):
         """

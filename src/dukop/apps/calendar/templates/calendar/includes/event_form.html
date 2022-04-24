@@ -22,6 +22,18 @@
 <div class="collapsible-bar collapsible-bar-show-input">
   <input type="radio" value="{{ form.host_choice.field.choices.0.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_0"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.0.0 %} checked="true"{% endif %}>
   <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_0">
+      {% trans "Display my user as host" %}
+  </label>
+  {% if not user.nick %}
+  <div class="collapsible-content">
+  <p>{% trans "You have not set a nick name on your profile, you should do that if you want someone to see who created the event." %} <a href="{% url "users:update" %}" target="_blank">{% trans "Update profile" %} »</a></p>
+  </div>
+  {% endif %}
+</div>
+
+<div class="collapsible-bar collapsible-bar-show-input">
+  <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_1"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_1">
       {% trans "Existing group" %}
   </label>
   <div class="collapsible-content">
@@ -32,8 +44,8 @@
 </div>
 
 <div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_1"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_1">
+  <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_2">
       {% trans "New group" %}
   </label>
   <div class="collapsible-content">
@@ -44,9 +56,9 @@
 </div>
 
 <div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_2">
-      {% trans "Unspecified" %}
+  <input type="radio" value="{{ form.host_choice.field.choices.3.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.3.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_3">
+      {% trans "Unspecified or anonymous" %}
   </label>
 </div>
 
