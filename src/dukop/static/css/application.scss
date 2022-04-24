@@ -149,23 +149,20 @@ a.sphere-link-chosen {
 }
 
 .footer {
-  margin-top: 40px;
-  @include tablet {
-    .footer__about {
-      margin-right: 20px;
-    }
-    .footer__news {
-      margin-left: 20px;
-    }
+    margin-top: 40px;
     .footer__content {
       display: flex;
       padding: 0px;
+      gap: 20px;
     }
     .footer__content > div {
       flex: 1;
     }
-  }
-
+    @include mobile {
+        .footer__content {
+            display: block;
+        }
+    }
 }
 
 .feed-link-input {

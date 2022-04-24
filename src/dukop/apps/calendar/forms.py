@@ -156,7 +156,7 @@ class EventForm(forms.ModelForm):
 
 class CreateEventForm(EventForm):
 
-    HOST_EXISTING, HOST_NEW, HOST_NONE = range(3)
+    HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -172,6 +172,7 @@ class CreateEventForm(EventForm):
 
     host_choice = forms.TypedChoiceField(
         choices=[
+            (HOST_USER, "user"),
             (HOST_EXISTING, "existing"),
             (HOST_NEW, "new"),
             (HOST_NONE, "unspecified"),
@@ -227,6 +228,8 @@ class CreateEventForm(EventForm):
 
         host_choice = self.cleaned_data["host_choice"]
 
+        if host_choice == self.HOST_USER:
+            instance.display_owner_user = True
         if host_choice == self.HOST_NEW:
             host = Group.objects.create(name=self.cleaned_data["new_host"])
             host.members.add(self.user)

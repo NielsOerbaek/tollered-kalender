@@ -69,11 +69,11 @@
           </div>
           <div class="card__place card__link">
             {% if event.location %}
-                <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.location }}</a>
+                <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
             {% elif event.host %}
                 <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host }}</a>
-            {% elif event.venue_name %}
-                {{ event.venue_name }}
+            {% elif event.get_display_venue %}
+                {{ event.get_display_venue }}
             {% endif %}
           </div>
         </div>
@@ -86,7 +86,9 @@
         </h1>
 
         {% if not event_truncate %}
-
+            {% if event.owner_user and event.display_owner_user and event.owner_user.nick %}
+            <p><em>{% trans "by" context "owner of event" %} {{ event.owner_user.get_display_name }}</em></p>
+            {% endif %}
             {% with selected_time.description|default:event.description as description %}
               {% if description %}
                   {{ description|linebreaks }}
