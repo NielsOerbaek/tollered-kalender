@@ -16,7 +16,7 @@
 
 {% cache 300 calendar_index latest_event_modified SPHERE current_hour %}
 
-{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True or_featured=True as event_times %}
+{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}
 
 <div class="page-container">
   <h1 class="title title-center no-margin-top">

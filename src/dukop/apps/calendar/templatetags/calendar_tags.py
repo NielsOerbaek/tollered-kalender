@@ -21,7 +21,7 @@ def get_event_times(  # noqa: max-complexity=12
     to_date=None,
     days=None,
     max_count=100,
-    or_featured=False,
+    featured_first=False,
     featured=None,
     published=True,
     has_image=None,
@@ -51,12 +51,8 @@ def get_event_times(  # noqa: max-complexity=12
     if from_date:
         lookups.append((Q(start__gte=from_date) & Q(end=None)) | Q(end__gte=from_date))
 
-    if or_featured:
-        if to_date:
-            lookups.append(Q(start__lte=to_date) | Q(event__featured=True))
-    else:
-        if to_date:
-            lookups.append(Q(start__lte=to_date))
+    if to_date:
+        lookups.append(Q(start__lte=to_date))
 
     if featured is not None:
         lookups.append(Q(event__featured=bool(featured)))
@@ -76,11 +72,17 @@ def get_event_times(  # noqa: max-complexity=12
         else:
             lookups.append(Q(event__images=None))
 
+    if featured_first:
+        order_by = ["event__featured", "start", "end"]
+    else:
+        order_by = ["start", "end"]
+
     final_qs = (
         models.EventTime.objects.active()
         .filter(*lookups)
         .select_related("event")
         .prefetch_related("event__images", "event__links")
+        .order_by(*order_by)
     ).distinct()[:max_count]
     return list(final_qs)
 
