@@ -73,7 +73,7 @@ def get_event_times(  # noqa: max-complexity=12
             lookups.append(Q(event__images=None))
 
     if featured_first:
-        order_by = ["event__featured", "start", "end"]
+        order_by = ["-event__featured", "start", "end"]
     else:
         order_by = ["start", "end"]
 
