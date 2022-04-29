@@ -363,6 +363,7 @@ class Event(models.Model):
         on_delete=models.SET_NULL,
         related_name="owned_events",
     )
+    # This will become a ManyToManyField
     owner_group = models.ForeignKey(
         "users.Group",
         verbose_name=_("owner (group)"),
@@ -454,6 +455,13 @@ class Event(models.Model):
             return True
         return False
 
+    def get_absolute_url(self):
+        if self.slug:
+            return reverse(
+                "calendar:event_detail", kwargs={"slug": self.slug, "pk": self.id}
+            )
+        return reverse("calendar:event_detail", kwargs={"pk": self.id})
+
 
 class EventTime(models.Model):
     """
@@ -525,6 +533,12 @@ class EventTime(models.Model):
             else:
                 representation += " - {}".format(display_datetime(self.end))
         return representation
+
+    def get_absolute_url(self):
+        return reverse(
+            "calendar:event_detail",
+            kwargs={"slug": self.event.slug, "pk": self.event.id, "time_pk": self.id},
+        )
 
 
 class EventUpdate(models.Model):
