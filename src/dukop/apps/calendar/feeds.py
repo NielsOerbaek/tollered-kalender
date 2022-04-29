@@ -148,7 +148,9 @@ class RssFeed(Feed):
         images = []
 
         for image in item.event.images.all()[:1]:
-            thumbnail = image.thumb(width=800, height=800, crop=None)
+            thumbnail = image.thumb(
+                width=800, height=800, crop=None, image_format="JPEG"
+            )
             images.append(
                 feedgenerator.Enclosure(
                     self.get_image_url(thumbnail.url),

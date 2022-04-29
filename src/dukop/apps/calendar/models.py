@@ -7,8 +7,10 @@ from builtins import staticmethod
 from datetime import datetime
 from functools import lru_cache
 
+from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.cache import cache
+from django.core.files.temp import NamedTemporaryFile
 from django.db import models
 from django.db import transaction
 from django.db.models import Q
@@ -582,22 +584,48 @@ class EventImage(models.Model):
     class Meta:
         ordering = ("priority",)
 
-    def thumb(self, width=100, height=75, crop="center"):
+    def thumb(self, width=100, height=75, crop="center", image_format=None):
         img = Image.open(self.image.file)
         fill_color = "#ffffff"
         kwargs = {}
         if crop:
             kwargs["crop"] = crop
         if img.mode in ("RGBA", "LA"):
-            background = Image.new(img.mode[:-1], img.size, fill_color)
-            background.paste(img, img.split()[-1])
-            img = background
-            thumbnail = get_thumbnail(
-                img, "{}x{}".format(width, height), quality=90, format="JPEG", **kwargs
-            )
+            # If we have forced a specific format, then we will also force the
+            # background color to be set
+            if image_format:
+                extension = (
+                    self.image.file.split(".")[-1] if "." in self.image.file else "png"
+                )
+                background = Image.new(img.mode[:-1], img.size, fill_color)
+                background.paste(img, (0, 0), img)
+                storage_prefix = "/".join((settings.MEDIA_ROOT, "cache", "tmp"))
+                if not os.path.exists(storage_prefix):
+                    os.makedirs(storage_prefix)
+                temp_img = NamedTemporaryFile(
+                    mode="wb+", suffix="." + extension, dir=storage_prefix
+                )
+                background.save(temp_img)
+                thumbnail = get_thumbnail(
+                    "cache/tmp/" + temp_img.name.split("/")[-1],
+                    "{}x{}".format(width, height),
+                    quality=90,
+                    format="JPEG",
+                    **kwargs
+                )
+            # If we did not force the format, we will silently convert to PNG
+            # output
+            else:
+                thumbnail = get_thumbnail(
+                    self.image,
+                    "{}x{}".format(width, height),
+                    quality=90,
+                    format="PNG",
+                    **kwargs
+                )
         else:
             thumbnail = get_thumbnail(
-                img, "{}x{}".format(width, height), quality=90, **kwargs
+                self.image, "{}x{}".format(width, height), quality=90, **kwargs
             )
         return thumbnail
 
