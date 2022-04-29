@@ -21,6 +21,7 @@ from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar.utils import display_datetime
 from dukop.apps.calendar.utils import display_time
 from dukop.apps.calendar.utils import timedelta_fixed_time
+from PIL import Image
 from sorl.thumbnail import get_thumbnail
 
 from . import utils
@@ -581,24 +582,24 @@ class EventImage(models.Model):
     class Meta:
         ordering = ("priority",)
 
-    def thumb(self, width=100, height=75):
-        try:
-            return get_thumbnail(
-                self.image.file,
-                "{}x{}".format(width, height),
-                crop="center",
-                quality=90,
+    def thumb(self, width=100, height=75, crop="center"):
+        img = Image.open(self.image.file)
+        fill_color = "#ffffff"
+        kwargs = {}
+        if crop:
+            kwargs["crop"] = crop
+        if img.mode in ("RGBA", "LA"):
+            background = Image.new(img.mode[:-1], img.size, fill_color)
+            background.paste(img, img.split()[-1])
+            img = background
+            thumbnail = get_thumbnail(
+                img, "{}x{}".format(width, height), quality=90, format="JPEG", **kwargs
             )
-        except OSError as e:
-            if "RGBA" in str(e):
-                return get_thumbnail(
-                    self.image.file,
-                    "{}x{}".format(width, height),
-                    crop="center",
-                    format="PNG",
-                )
-            else:
-                raise
+        else:
+            thumbnail = get_thumbnail(
+                img, "{}x{}".format(width, height), quality=90, **kwargs
+            )
+        return thumbnail
 
 
 class EventLink(models.Model):
