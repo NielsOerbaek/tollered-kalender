@@ -72,8 +72,10 @@ def get_event_times(  # noqa: max-complexity=12
         else:
             lookups.append(Q(event__images=None))
 
+    reorder_at_the_end = False
     if featured_first:
         order_by = ["-event__featured", "start", "end"]
+        reorder_at_the_end = True
     else:
         order_by = ["start", "end"]
 
@@ -84,7 +86,15 @@ def get_event_times(  # noqa: max-complexity=12
         .prefetch_related("event__images", "event__links")
         .order_by(*order_by)
     ).distinct()[:max_count]
-    return list(final_qs)
+    # We need the result as a list, as it will be iterated many times in different
+    # locations - and it needs to be re-sorted
+    final_list = list(final_qs)
+
+    if reorder_at_the_end:
+        # Sorts the list in-place
+        final_list.sort(key=lambda x: (x.start, x.end))
+
+    return final_list
 
 
 @register.simple_tag
