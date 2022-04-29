@@ -363,6 +363,7 @@ class Event(models.Model):
         on_delete=models.SET_NULL,
         related_name="owned_events",
     )
+    # This will become a ManyToManyField
     owner_group = models.ForeignKey(
         "users.Group",
         verbose_name=_("owner (group)"),
