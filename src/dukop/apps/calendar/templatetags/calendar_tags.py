@@ -40,12 +40,13 @@ def get_event_times(  # noqa: max-complexity=12
 
     if from_date == "today_from_08":
         from_date = utils.get_now().replace(minute=0, hour=8, second=0)
+        to_date = (from_date + timedelta(days=1)).replace(hour=0)
     elif from_date == "future":
         from_date = utils.get_now()
     else:
         from_date = utils.get_now().replace(minute=0, hour=0, second=0)
 
-    if days:
+    if days and not to_date:
         to_date = from_date + timedelta(days=days)
 
     if from_date:
