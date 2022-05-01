@@ -10,6 +10,10 @@
   max-width: 900px;
   transition: transform .5s;
 
+  h1:first-child {
+      margin-top: 0;
+  }
+
 }
 
 .card.js-active {
