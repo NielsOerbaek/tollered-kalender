@@ -173,4 +173,14 @@ class LocationForm(forms.ModelForm):
 
     class Meta:
         model = models.Location
-        fields = ("name", "description", "street", "city", "zip_code")
+        fields = ("name", "description", "owner_email", "street", "city", "zip_code")
+
+
+class GroupForm(forms.ModelForm):
+    class Meta:
+        model = models.Group
+        fields = (
+            "name",
+            "description",
+            "owner_email",
+        )

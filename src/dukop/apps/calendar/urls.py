@@ -35,9 +35,14 @@ urlpatterns = [
         name="location_update",
     ),
     path(
-        "location/dashboard/",
-        views.LocationDashboardView.as_view(),
-        name="location_dashboard",
+        "group/update/<int:pk>/",
+        views.GroupUpdateView.as_view(),
+        name="group_update",
+    ),
+    path(
+        "group/dashboard/",
+        views.GroupDashboardView.as_view(),
+        name="group_dashboard",
     ),
     path("events/", views.EventListView.as_view(), name="event_list"),
     path(
