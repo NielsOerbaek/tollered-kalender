@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static dukop_utils %}
+
+{% block dukop_title %}{% trans "Update location" %} - {{ location.name }}{% endblock %}
+
+{% block content %}
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+<div class="create-event">
+
+  <h1 class="card__title">{{ location.name }}</h1>
+
+  <form method="POST" action="" class="dukop-table-form">
+    {% csrf_token %}
+
+    <table>
+
+      {% include "includes/forms/formfield_tr.html" with field=form.name %}
+      {% include "includes/forms/formfield_tr.html" with field=form.description %}
+      {% include "includes/forms/formfield_tr.html" with field=form.owner_email %}
+
+    </table>
+
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-8">
+            <input type="submit" value="{% trans "Save changes" %}">
+            <p><strong>{% trans "Upcoming feature:" %}</strong> {% trans "In the future, you will be able to add other members with access to manage and add events to a location." %}</p>
+        </div>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

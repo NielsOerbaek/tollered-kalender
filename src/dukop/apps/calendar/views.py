@@ -19,6 +19,7 @@ from django.views.generic.edit import CreateView
 from django.views.generic.edit import UpdateView
 from django.views.generic.list import ListView
 from dukop.apps.calendar.utils import get_now
+from dukop.apps.users.forms import GroupForm
 from dukop.apps.users.forms import LocationForm
 from dukop.apps.users.models import Group
 from dukop.apps.users.models import Location
@@ -661,7 +662,7 @@ class GroupDetailView(DetailView):
         return Group.objects.filter(deactivated=False)
 
 
-class LocationDashboardView(ListView):
+class GroupDashboardView(ListView):
     """
     This lists all Event objects -- BUT! Notice that the listing is happening
     via the EventTime relation. We are only ever interested in listing events
@@ -669,16 +670,21 @@ class LocationDashboardView(ListView):
     of the list is to be chronological.
     """
 
-    template_name = "calendar/location/dashboard.html"
-    model = Location
-    context_object_name = "locations"
+    template_name = "calendar/group/dashboard.html"
+    model = Group
+    context_object_name = "groups"
 
     @method_decorator(login_required)
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deactivated=False)
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deactivated=False)
+            .prefetch_related("location")
+        )
         if not self.request.user.is_superuser:
             qs = qs.filter(members=self.request.user)
         return qs
@@ -691,6 +697,41 @@ class LocationDetailView(DetailView):
 
     def get_queryset(self):
         return Location.objects.filter(deactivated=False)
+
+
+class GroupUpdateView(UpdateView):
+
+    template_name = "calendar/group/update.html"
+    context_object_name = "group"
+    model = Group
+    form_class = GroupForm
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self):
+        qs = super().get_queryset().filter(deactivated=False)
+        if not self.request.user.is_superuser:
+            qs = qs.filter(members=self.request.user)
+        return qs
+
+    def form_valid(self, form):
+        group = form.save()
+        messages.success(
+            self.request,
+            _("Group '{name}' was updated.").format(name=group.name),
+        )
+        return redirect("calendar:group_dashboard")
+
+    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
+    def post(self, request, *args, **kwargs):
+        """
+        Handle POST requests: instantiate a form instance with the passed
+        POST variables and then check if it's valid.
+        """
+        return super().post(request, *args, **kwargs)
 
 
 class LocationUpdateView(UpdateView):
@@ -724,7 +765,7 @@ class LocationUpdateView(UpdateView):
             if obj.pk:
                 obj.delete()
 
-        return redirect("calendar:location_dashboard")
+        return redirect("calendar:group_dashboard")
 
     def get(self, request, *args, **kwargs):
         """Handle GET requests: instantiate a blank version of the form."""

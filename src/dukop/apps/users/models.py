@@ -40,6 +40,27 @@ class UserManager(BaseUserManager):
         return user
 
 
+class GroupQuerySet(models.QuerySet):
+    def locations(self):
+        """Returns queryset of active events"""
+        return self.exclude(location=None)
+
+    def groups_only(self):
+        """Returns queryset of active events"""
+        return self.filter(location=None)
+
+
+class GroupManager(models.Manager):
+    def get_queryset(self):
+        return GroupQuerySet(self.model, using=self._db)
+
+    def locations(self):
+        return self.get_queryset().locations()
+
+    def groups_only(self):
+        return self.get_queryset().groups_only()
+
+
 class User(PermissionsMixin, AbstractBaseUser):
 
     EMAIL_FIELD = "email"
@@ -172,6 +193,8 @@ class Group(models.Model):
 
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
+
+    objects = GroupManager()
 
     class Meta:
         verbose_name = _("Group")
