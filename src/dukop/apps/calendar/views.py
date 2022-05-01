@@ -343,11 +343,13 @@ class EventUpdateView(EventProcessFormMixin, UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = DetailView.get_queryset(self).filter(deleted=False)
+        qs = super().get_queryset().filter(deleted=False)
         if not self.request.user.is_superuser:
             qs = qs.filter(
                 Q(owner_user=self.request.user)
                 | Q(owner_group__members=self.request.user)
+                | Q(location__members=self.request.user)
+                | Q(host__members=self.request.user)
             ).distinct()
         return qs
 
@@ -639,7 +641,10 @@ class EventDashboardView(ListView):
     def get_queryset(self):
         qs = super().get_queryset().filter(deleted=False)
         qs = qs.filter(
-            Q(owner_user=self.request.user) | Q(owner_group__members=self.request.user)
+            Q(owner_user=self.request.user)
+            | Q(owner_group__members=self.request.user)
+            | Q(location__members=self.request.user)
+            | Q(host__members=self.request.user)
         ).distinct()
         return qs
 
