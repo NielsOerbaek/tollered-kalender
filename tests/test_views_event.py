@@ -80,6 +80,7 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
     data["name"] = event_name
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
     data["spheres"] = models.Sphere.objects.get(slug="cph").id
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
@@ -128,6 +129,7 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
     data["name"] = event_name
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
     data["recurrence_choice"] = True
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
@@ -172,6 +174,7 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
 
     data["name"] = event_name
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
