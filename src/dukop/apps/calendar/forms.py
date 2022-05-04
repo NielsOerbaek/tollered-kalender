@@ -86,6 +86,14 @@ class EventForm(forms.ModelForm):
         initial=False,
     )
 
+    def clean(self):
+        cleaned_data = super().clean()
+        venue_name = self.cleaned_data.get("venue_name", None)
+        location_choice = self.cleaned_data.get("location_choice", None)
+        if location_choice == self.LOCATION_NEW and not venue_name:
+            self.add_error("venue_name", _("You should supply a name of the location"))
+        return cleaned_data
+
     class Meta:
         model = models.Event
         fields = (
