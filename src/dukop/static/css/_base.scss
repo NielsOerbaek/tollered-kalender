@@ -52,6 +52,19 @@ p, ul, ol, pre {
 ol, ul {
     margin: 0 0 0.7em 0;
 }
+
+ol.footnotes li {
+    counter-increment: OrderedList;
+    list-style: none;
+}
+
+ol.footnotes li:before {
+    content: "[" counter(OrderedList) "] ";
+
+    position: absolute;
+    left: 55px;
+}
+
 form {
     margin: 0 0 0.7em 0;
 }
