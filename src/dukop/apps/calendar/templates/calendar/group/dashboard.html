@@ -55,7 +55,6 @@
     <thead>
       <tr>
         <th>{% trans "Name" %}</th>
-        <th>{% trans "Event count" %}</th>
         <th>{% trans "Next event" %}</th>
         <th></th>
       </tr>
@@ -64,10 +63,9 @@
     <tbody>
       {% for group in groups.groups_only %}
       <tr>
-        <td><a href="{% url "calendar:group_detail" pk=group.id %}">{{ group.name }}</a></td>
-        <td>{{ group.events_here.all.count|default:0 }}</td>
+        <td><a href="{% url "calendar:group_detail" pk=group.id %}">{{ group.name }}</a><br>({{ group.events.all.count }} {% trans "events" %})</td>
         <td>
-          {% with group.events_here.all.future.first as next_event%}
+          {% with group.events.all.future.first as next_event%}
             {% if next_event %}
               <a href="{% url "calendar:event_detail" pk=next_event.id %}">{{ next_event.name }}</a>
             {% else %}
@@ -105,7 +103,6 @@
     <thead>
       <tr>
         <th>{% trans "Name" %}</th>
-        <th>{% trans "Event count" %}</th>
         <th>{% trans "Next event" %}</th>
         <th></th>
       </tr>
@@ -114,10 +111,12 @@
     <tbody>
       {% for location in groups.locations %}
       <tr>
-        <td><a href="{% url "calendar:location_detail" pk=location.id %}">{{ location.name }}</a></td>
-        <td>{{ location.events_here.all.count|default:0 }}</td>
         <td>
-          {% with location.events_here.all.future.first as next_event%}
+          <a href="{% url "calendar:location_detail" pk=location.id %}">{{ location.name }}</a><br>
+          ({{ location.events.all.count }} {% trans "events" %})
+        </td>
+        <td>
+          {% with location.location.events_here.all.future.first as next_event%}
             {% if next_event %}
               <a href="{% url "calendar:event_detail" pk=next_event.id %}">{{ next_event.name }}</a>
             {% else %}
