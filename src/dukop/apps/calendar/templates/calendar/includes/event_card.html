@@ -5,6 +5,9 @@
 {% with event_time|default:event.times.future.first as next_occurrence %}
 
   <div class="card__layout {% if not event_truncate %} card__layout--full {% endif %} {% if event.is_cancelled %}card__cancelled{% endif %}">
+    {% if event_truncate %}
+    <div class="read-more"><a href="{% url "calendar:event_detail" pk=event.pk time_pk=next_occurrence.pk %}" class="button" title="{% trans "Click to read more" %}">...</a></div>
+      {% endif %}
     <div class="card__media{% if event_truncate %} card__media__truncate{% endif %}">
         {% if event_truncate %}
         {% with event.images.first as feature_image %}
