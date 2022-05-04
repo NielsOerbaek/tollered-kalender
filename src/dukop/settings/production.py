@@ -2,7 +2,8 @@ from .base import *  # noqa
 
 MANAGERS = ADMINS = [("Main admin team", "lol@dukop.dk")]
 
-DEFAULT_FROM_EMAIL = "dukop@riseup.net"
+DEFAULT_FROM_EMAIL = "noreply@dukop.dk"
+SERVER_EMAIL = "noreply@dukop.dk"
 
 # For email, you wanna put something like this in production env's
 # settings.local:
