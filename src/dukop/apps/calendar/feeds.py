@@ -64,7 +64,7 @@ class EventFeed(ICalFeed):
         return item.start.astimezone(pytz.timezone("UTC"))
 
     def item_end_datetime(self, item):
-        return item.end.astimezone(pytz.timezone("UTC"))
+        return item.end.astimezone(pytz.timezone("UTC")) if item.end else None
 
     def item_location(self, item):
         location = item.event.venue_name or ""
