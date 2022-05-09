@@ -23,7 +23,6 @@ def get_event_times(  # noqa: max-complexity=12
     max_count=100,
     featured_first=False,
     featured=None,
-    published=True,
     has_image=None,
     sphere=None,
     host=None,
@@ -31,7 +30,7 @@ def get_event_times(  # noqa: max-complexity=12
     hide_recurring=False,
 ):
 
-    lookups = [Q(event__published=published)]
+    lookups = []
 
     if sphere:
         lookups.append(

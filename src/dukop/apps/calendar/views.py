@@ -36,13 +36,12 @@ class IndexView(TemplateView):
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         c["event_recurrences"] = (
-            models.EventRecurrence.objects.filter(
+            models.EventRecurrence.objects.active()
+            .future()
+            .filter(
                 Q(event__spheres=self.request.sphere)
                 | Q(event__spheres__metaspheres=self.request.sphere),
-                event__published=True,
-                times__start__gte=get_now(),
                 times__start__lte=get_now() + timedelta(days=30),
-                end__gte=get_now(),
             )
             .values(
                 "event__name",
