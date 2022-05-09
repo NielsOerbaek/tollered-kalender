@@ -143,6 +143,46 @@ class EventTimeManager(models.Manager):
         return self.get_queryset().active()
 
 
+class EventRecurrenceQuerySet(models.QuerySet):
+    def future(self, truncate_time_today=True):
+        """
+        Selects all events that start in the future or haven't yet finished
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(Q(times__start__gte=now) | Q(end__gte=now))
+
+    def past(self, truncate_time_today=True):
+        """
+        Selects all irrelevant events, i.e. events that have ended
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(Q(times__start__lt=now) & (Q(end__lt=now) | Q(end=None)))
+
+    def active(self):
+        """Returns EventTime queryset of active events"""
+        return self.filter(event__published=True, event__deleted=False)
+
+
+class EventRecurrenceManager(models.Manager):
+    def get_queryset(self):
+        return EventRecurrenceQuerySet(self.model, using=self._db)
+
+    def future(self, truncate_time_today=True):
+        return self.get_queryset().future(truncate_time_today=truncate_time_today)
+
+    def past(self, truncate_time_today=True):
+        return self.get_queryset().past(truncate_time_today=truncate_time_today)
+
+    def active(self):
+        return self.get_queryset().active()
+
+
 class Sphere(models.Model):
     """
     Spheres are local versions of a site containing sets of events. Over time,
@@ -831,6 +871,8 @@ class EventRecurrence(Recurrence):
 
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
+
+    objects = EventRecurrenceManager()
 
     @method_decorator(transaction.atomic)
     def sync(self, maximum=180, create_old_times=False):
