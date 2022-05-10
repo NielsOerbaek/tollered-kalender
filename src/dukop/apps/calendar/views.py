@@ -42,6 +42,8 @@ class IndexView(TemplateView):
                 Q(event__spheres=self.request.sphere)
                 | Q(event__spheres__metaspheres=self.request.sphere),
                 times__start__lte=get_now() + timedelta(days=30),
+                times__start__gte=get_now(),  # Not sure why this is necessary,
+                # future() does the same
             )
             .values(
                 "event__name",
