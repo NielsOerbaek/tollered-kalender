@@ -152,7 +152,7 @@ class EventRecurrenceQuerySet(models.QuerySet):
             now = utils.get_now().replace(minute=0, hour=0, second=0)
         else:
             now = utils.get_now()
-        return self.filter(Q(times__start__gte=now), Q(end__lt=now) | Q(end=None))
+        return self.filter(Q(times__start__gte=now), Q(end__gt=now) | Q(end=None))
 
     def past(self, truncate_time_today=True):
         """
