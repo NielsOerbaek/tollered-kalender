@@ -30,7 +30,9 @@ class BaseEmail(EmailMessage):
         c["request"] = self.request
         c["domain"] = site.domain
         c["site_name"] = site.name
-        c["protocol"] = "https" if self.request and self.request.is_secure() else "http"
+        c["protocol"] = (
+            "http" if self.request and not self.request.is_secure() else "https"
+        )
         return c
 
     def get_body(self):
