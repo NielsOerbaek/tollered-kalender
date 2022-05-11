@@ -41,4 +41,15 @@ class LocationAdmin(admin.ModelAdmin):
 
 @admin.register(models.User)
 class UserAdmin(admin.ModelAdmin):
-    pass
+    search_fields = (
+        "email",
+        "nick",
+    )
+    list_display = (
+        "get_display_name",
+        "email",
+    )
+    list_filter = (
+        "is_staff",
+        "is_superuser",
+    )

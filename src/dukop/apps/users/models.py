@@ -108,6 +108,9 @@ class User(PermissionsMixin, AbstractBaseUser):
     def get_display_name(self) -> str:
         return self.nick if self.nick else str(_("Unnamed user"))
 
+    get_display_name.short_description = _("Nick")
+    get_display_name.admin_order_field = "nick"
+
     def set_token(self):
         """
         A caution: A user can be inactive or banned, do not expect that calling
