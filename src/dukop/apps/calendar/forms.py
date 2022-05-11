@@ -291,7 +291,8 @@ class EventTimeForm(forms.ModelForm):
 
     def clean_start(self):
         start = self.cleaned_data.get("start")
-        if self.has_changed() and start < get_now():
+        # Existing objects can be edited to happen in the past
+        if self.has_changed() and not self.instance.pk and start < get_now():
             raise forms.ValidationError(gettext("Start cannot be in the past."))
         return start
 

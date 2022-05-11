@@ -116,19 +116,29 @@ class EventDetailView(DetailView):
     def get_queryset(self):
         qs = super().get_queryset().filter(deleted=False)
 
-        if not self.request.user or not self.request.user.is_staff:
-            q_visible_to_all = Q(published=True) & Q(
-                times__start__gte=timezone.now()
-                - timedelta(days=self.max_days_lookback)
+        # Once times__end is not nullable, we can solely refer to the end time
+        q_visible_to_all = Q(published=True) & Q(
+            Q(times__start__gte=timezone.now() - timedelta(days=self.max_days_lookback))
+            | Q(times__end__gte=timezone.now() - timedelta(days=self.max_days_lookback))
+        )
+
+        if (
+            self.request.user
+            and self.request.user.is_authenticated
+            and not self.request.user.is_staff
+        ):
+            qs = qs.filter(
+                q_visible_to_all
+                | Q(owner_user=self.request.user)
+                | Q(owner_group__members=self.request.user)
             )
-            if self.request.user.is_authenticated:
-                qs = qs.filter(
-                    q_visible_to_all
-                    | Q(owner_user=self.request.user)
-                    | Q(owner_group__members=self.request.user)
-                )
-            else:
-                qs = qs.filter(q_visible_to_all)
+        elif self.request.user and self.request.user.is_staff:
+            # Okay that's a bit explicit.. but for staff members, we
+            # currently allow all events to be displayed, however they should be
+            # filted by sphere admins at some point.
+            qs = qs
+        else:
+            qs = qs.filter(q_visible_to_all)
 
         # distinct() is necessary, otherwise get() will fail with
         # MultipleObjectsReturned
@@ -595,7 +605,8 @@ class EventListView(ListView):
 
         if not self.request.user or not self.request.user.is_staff:
             q_visible_to_all = Q(event__published=True) & Q(
-                start__gte=timezone.now() - timedelta(days=self.max_days_lookback)
+                Q(start__gte=timezone.now() - timedelta(days=self.max_days_lookback))
+                | Q(end__gte=timezone.now() - timedelta(days=self.max_days_lookback))
             )
             if self.request.user.is_authenticated:
                 qs = qs.filter(
