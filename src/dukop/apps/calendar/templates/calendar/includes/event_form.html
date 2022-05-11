@@ -274,6 +274,9 @@
   {% include "includes/forms/formfield_tr.html" with field=event_time.end special_tr_field_class="event_form_datetime" %}
   {% include "includes/forms/formfield_tr.html" with field=event_time.description %}
   {% include "includes/forms/formfield_tr.html" with field=event_time.is_cancelled %}
+  {% if not event_time.instance.recurrence_auto and event_time.instance.pk %}
+      {% include "includes/forms/formfield_tr.html" with field=event_time.DELETE %}
+  {% endif %}
 </table>
 </div>
 </div>

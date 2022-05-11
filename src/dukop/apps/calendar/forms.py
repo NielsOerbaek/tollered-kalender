@@ -468,7 +468,7 @@ EventRecurrenceTimesFormSet = inlineformset_factory(
     models.EventTime,
     EventRecurrenceTimesForm,
     extra=0,
-    can_delete=False,
+    can_delete=True,
 )
 
 OpeningHoursFormSet = inlineformset_factory(
