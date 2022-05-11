@@ -18,6 +18,7 @@ from django.template.defaultfilters import truncatewords
 from django.urls.base import reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.utils.formats import date_format
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar.utils import display_datetime
@@ -712,6 +713,16 @@ class Recurrence(models.Model):
         ("last_week_of_month", _("Last week of month")),
     ]
 
+    RECURRENCE_TYPES_WITH_WEEKDAY_NAME = [
+        ("every_week", _("every {weekday}")),
+        ("biweekly_even", _("{weekday}, even weeks")),
+        ("biweekly_odd", _("{weekday}, odd weeks")),
+        ("first_week_of_month", _("first {weekday} of month")),
+        ("second_week_of_month", _("second {weekday} of month")),
+        ("third_week_of_month", _("third {weekday} of month")),
+        ("last_week_of_month", _("last {weekday} of month")),
+    ]
+
     # Notice how these recurrences intersect. The really hard part occurs when
     # an recurrence changes it recurrence. You can't say if an existing "every_week"
     # recurrence is supposed to be the same as a new set of "last_week_of_month".
@@ -736,7 +747,23 @@ class Recurrence(models.Model):
                 return type_id
 
     @classmethod
-    def recurrence_name_static(cls, obj):
+    def recurrence_name_static(cls, obj, weekday_name=None):  # noqa: max-complexity=12
+        """
+        Returns a verbose representation of the recurrence, possibly using a
+        label with the name of the weekday.
+        """
+        if weekday_name:
+            if isinstance(obj, dict):
+                # A dictionary
+                for type_id, name in cls.RECURRENCE_TYPES_WITH_WEEKDAY_NAME:
+                    if obj.get(type_id, False):
+                        return name.format(weekday=weekday_name)
+            # A normal model instance w/ attributes
+            for type_id, name in cls.RECURRENCE_TYPES_WITH_WEEKDAY_NAME:
+                if getattr(obj, type_id, False):
+                    return name.format(weekday=weekday_name)
+
+        # No weekday, just return the generic representation
         if isinstance(obj, dict):
             # A dictionary
             for type_id, name in cls.RECURRENCE_TYPES:
@@ -873,6 +900,12 @@ class EventRecurrence(Recurrence):
     modified = models.DateTimeField(auto_now=True)
 
     objects = EventRecurrenceManager()
+
+    @property
+    def recurrence_name(self):
+        if self.event_time_anchor:
+            weekday_name = date_format(self.event_time_anchor.start, "l")
+        return self.recurrence_name_static(self, weekday_name=weekday_name)
 
     @method_decorator(transaction.atomic)
     def sync(self, maximum=180, create_old_times=False):
