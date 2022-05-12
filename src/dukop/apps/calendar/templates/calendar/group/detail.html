@@ -14,7 +14,7 @@
 
     <h2>{% trans "Links" %}</h2>
 
-    {% for link in links %}
+    {% for link in group.links.all %}
     <p>
       <a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a>
     </p>
@@ -64,6 +64,12 @@
   <p><em>{% trans "Nothing to see in this period." %}</em></p>
 
 {% endfor %}
+
+  {% if group|group_can_edit:request.user %}
+    <h2>{% trans "Group actions" %}</h2>
+    {% include "calendar/includes/group_owner_buttons.html" %}
+  {% endif %}
+
 
 </div>
 

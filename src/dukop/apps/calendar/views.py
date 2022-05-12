@@ -20,6 +20,7 @@ from django.views.generic.edit import UpdateView
 from django.views.generic.list import ListView
 from dukop.apps.calendar.utils import get_now
 from dukop.apps.users.forms import GroupForm
+from dukop.apps.users.forms import GroupLinkFormSet
 from dukop.apps.users.forms import LocationForm
 from dukop.apps.users.models import Group
 from dukop.apps.users.models import Location
@@ -774,7 +775,29 @@ class GroupUpdateView(UpdateView):
 
     @method_decorator(login_required)
     def dispatch(self, request, *args, **kwargs):
+        self.object = self.get_object(self.get_queryset())
         return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request, *args, **kwargs):
+        self.links_form = GroupLinkFormSet(instance=self.object, prefix="links_form")
+        return super().get(request, *args, **kwargs)
+
+    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
+    def post(self, request, *args, **kwargs):
+        form = self.get_form()
+        self.links_form = GroupLinkFormSet(
+            data=request.POST, instance=self.object, prefix="links_form"
+        )
+        if form.is_valid() and self.links_form.is_valid():
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["links"] = self.links_form
+        return c
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deactivated=False)
@@ -784,20 +807,12 @@ class GroupUpdateView(UpdateView):
 
     def form_valid(self, form):
         group = form.save()
+        self.links_form.save()
         messages.success(
             self.request,
             _("Group '{name}' was updated.").format(name=group.name),
         )
         return redirect("calendar:group_dashboard")
-
-    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
-    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
-    def post(self, request, *args, **kwargs):
-        """
-        Handle POST requests: instantiate a form instance with the passed
-        POST variables and then check if it's valid.
-        """
-        return super().post(request, *args, **kwargs)
 
 
 class LocationUpdateView(UpdateView):
