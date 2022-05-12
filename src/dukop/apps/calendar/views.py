@@ -290,6 +290,7 @@ class EventProcessFormMixin:
                 # 2. If the anchor event time has changed and the form contains
                 # an existing instance, then we want to sync it
                 if recurrence_form.has_changed() and recurrence_form.is_valid():
+                    recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
                     recurrence.event_time_anchor = event.times.all().first()
@@ -299,7 +300,6 @@ class EventProcessFormMixin:
                     recurrence = recurrence_form.instance
 
                 if recurrence_has_changed:
-                    print("Syncing everything because necessary")
                     # Ensure that everything in the past is kept and marked
                     # as no longer automatically updated
                     recurrence.times.all().past().update(recurrence_auto=False)
@@ -331,7 +331,6 @@ class EventProcessFormMixin:
                 times.recurrence_auto = False
                 times.save()
         for form_to_delete in self.recurrences_times_form.deleted_forms:
-            print("DELETING {}".format(form_to_delete.instance))
             form_to_delete.instance.delete()
 
         return self.get_success_url()
