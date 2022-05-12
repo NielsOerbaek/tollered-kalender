@@ -551,8 +551,8 @@ class EventPublishView(UpdateView):
         return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
-        form.save()
-        if form.cleaned_data["published"]:
+        event = form.save()
+        if event.published:
             messages.success(
                 self.request,
                 _("Event '{event_name}' was published.").format(

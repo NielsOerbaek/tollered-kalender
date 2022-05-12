@@ -258,6 +258,19 @@ class EventCancelForm(forms.ModelForm):
 
 
 class EventPublishForm(forms.ModelForm):
+
+    change_published = forms.CharField(required=False)
+    change_unpublished = forms.CharField(required=False)
+
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        if self.cleaned_data["change_published"]:
+            event.published = True
+        elif self.cleaned_data["change_unpublished"]:
+            event.published = False
+        event.save()
+        return event
+
     class Meta:
         model = models.Event
         fields = ("published",)
