@@ -949,6 +949,7 @@ class EventRecurrence(Recurrence):
         # Delete everything that existed before but is not part of this generated series
         for et in existing_times.values():
             if et not in updated_times:
+                print("Deleting blah")
                 et.delete()
 
     def event_time_generator(  # noqa: max-complexity: 16

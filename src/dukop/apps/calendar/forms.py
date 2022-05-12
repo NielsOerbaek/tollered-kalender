@@ -461,14 +461,14 @@ EventLinkFormSet = inlineformset_factory(
     models.Event, models.EventLink, EventLinkForm, extra=5, max_num=5
 )
 EventRecurrenceFormSet = inlineformset_factory(
-    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=2, max_num=2
+    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
 )
 EventRecurrenceTimesFormSet = inlineformset_factory(
     models.Event,
     models.EventTime,
     EventRecurrenceTimesForm,
     extra=0,
-    can_delete=False,
+    can_delete=True,
 )
 
 OpeningHoursFormSet = inlineformset_factory(
