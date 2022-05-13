@@ -202,6 +202,11 @@ def event_can_edit(event, user):
 
 
 @register.filter
+def group_can_edit(group, user):
+    return group.can_edit(user)
+
+
+@register.filter
 def location_can_edit(location, user):
     return location.members.filter(id=user.id).exists()
 

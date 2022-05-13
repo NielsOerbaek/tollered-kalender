@@ -5,6 +5,7 @@ from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.tokens import default_token_generator
+from django.forms.models import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from . import models
@@ -184,3 +185,14 @@ class GroupForm(forms.ModelForm):
             "description",
             "owner_email",
         )
+
+
+class GroupLinkForm(forms.ModelForm):
+    class Meta:
+        model = models.GroupLink
+        fields = ("link",)
+
+
+GroupLinkFormSet = inlineformset_factory(
+    models.Group, models.GroupLink, GroupLinkForm, extra=5, max_num=5
+)

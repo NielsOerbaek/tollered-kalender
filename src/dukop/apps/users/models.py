@@ -207,6 +207,9 @@ class Group(models.Model):
         """Use a useful string representation."""
         return self.name
 
+    def can_edit(self, user):
+        return user in self.members.all() or user.is_superuser
+
 
 class Location(Group):
     """

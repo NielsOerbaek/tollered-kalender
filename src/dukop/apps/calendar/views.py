@@ -20,6 +20,7 @@ from django.views.generic.edit import UpdateView
 from django.views.generic.list import ListView
 from dukop.apps.calendar.utils import get_now
 from dukop.apps.users.forms import GroupForm
+from dukop.apps.users.forms import GroupLinkFormSet
 from dukop.apps.users.forms import LocationForm
 from dukop.apps.users.models import Group
 from dukop.apps.users.models import Location
@@ -765,16 +766,30 @@ class LocationDetailView(DetailView):
         return Location.objects.filter(deactivated=False)
 
 
-class GroupUpdateView(UpdateView):
+class GroupUpdateMixin:
+    """Used for updating both groups and locations"""
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        self.object = self.get_object(self.get_queryset())
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request, *args, **kwargs):
+        self.links_form = GroupLinkFormSet(instance=self.object, prefix="links_form")
+        return super().get(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["links"] = self.links_form
+        return c
+
+
+class GroupUpdateView(GroupUpdateMixin, UpdateView):
 
     template_name = "calendar/group/update.html"
     context_object_name = "group"
     model = Group
     form_class = GroupForm
-
-    @method_decorator(login_required)
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deactivated=False)
@@ -782,35 +797,34 @@ class GroupUpdateView(UpdateView):
             qs = qs.filter(members=self.request.user)
         return qs
 
+    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
+    def post(self, request, *args, **kwargs):
+        form = self.get_form()
+        self.links_form = GroupLinkFormSet(
+            data=request.POST, instance=self.object, prefix="links_form"
+        )
+        if form.is_valid() and self.links_form.is_valid():
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
     def form_valid(self, form):
         group = form.save()
+        self.links_form.save()
         messages.success(
             self.request,
             _("Group '{name}' was updated.").format(name=group.name),
         )
         return redirect("calendar:group_dashboard")
 
-    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
-    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
-    def post(self, request, *args, **kwargs):
-        """
-        Handle POST requests: instantiate a form instance with the passed
-        POST variables and then check if it's valid.
-        """
-        return super().post(request, *args, **kwargs)
 
-
-class LocationUpdateView(UpdateView):
+class LocationUpdateView(GroupUpdateMixin, UpdateView):
 
     template_name = "calendar/location/update.html"
     context_object_name = "location"
     model = Location
     form_class = LocationForm
-
-    @method_decorator(login_required)
-    def dispatch(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deactivated=False)
@@ -820,17 +834,17 @@ class LocationUpdateView(UpdateView):
 
     def form_valid(self, form):
         location = form.save()
+        self.links_form.save(commit=True)
+        self.opening_hours_form.save(commit=True)
+        for obj in getattr(self.opening_hours_form, "deleted_objects", []):
+            if obj.pk:
+                obj.delete()
         messages.success(
             self.request,
             _("Location '{location_name}' was updated.").format(
                 location_name=location.name
             ),
         )
-        self.opening_hours_form.save(commit=True)
-        for obj in getattr(self.opening_hours_form, "deleted_objects", []):
-            if obj.pk:
-                obj.delete()
-
         return redirect("calendar:group_dashboard")
 
     def get(self, request, *args, **kwargs):
@@ -838,22 +852,25 @@ class LocationUpdateView(UpdateView):
         self.opening_hours_form = forms.OpeningHoursFormSet(
             prefix="opening_hours", instance=self.object
         )
-        return self.render_to_response(self.get_context_data())
+        return super().get(request, *args, **kwargs)
 
     @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
     @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
     def post(self, request, *args, **kwargs):
-        """
-        Handle POST requests: instantiate a form instance with the passed
-        POST variables and then check if it's valid.
-        """
         form = self.get_form()
+        self.links_form = GroupLinkFormSet(
+            data=request.POST, instance=self.object, prefix="links_form"
+        )
         self.opening_hours_form = forms.OpeningHoursFormSet(
             prefix="opening_hours",
             data=request.POST,
             instance=self.object,
         )
-        if form.is_valid() and self.opening_hours_form.is_valid():
+        if (
+            form.is_valid()
+            and self.links_form.is_valid()
+            and self.opening_hours_form.is_valid()
+        ):
             return self.form_valid(form)
         else:
             return self.form_invalid(form)
@@ -861,5 +878,4 @@ class LocationUpdateView(UpdateView):
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         c["opening_hours"] = self.opening_hours_form
-        c["forms_had_errors"] = getattr(self, "forms_had_errors", False)
         return c

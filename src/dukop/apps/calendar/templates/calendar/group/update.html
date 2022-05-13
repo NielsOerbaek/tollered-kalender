@@ -12,7 +12,7 @@
 
 <div class="create-event">
 
-  <h1 class="card__title">{{ location.name }}</h1>
+  <h1 class="card__title">{{ group.name }}</h1>
 
   <form method="POST" action="" class="dukop-table-form">
     {% csrf_token %}
@@ -25,13 +25,56 @@
 
     </table>
 
-    <div class="row">
-        <div class="col-md-4"></div>
-        <div class="col-md-8">
-            <input type="submit" value="{% trans "Save changes" %}">
-            <p><strong>{% trans "Upcoming feature:" %}</strong> {% trans "In the future, you will be able to add other members with access to manage and add events to a location." %}</p>
-        </div>
+    <h2>{% trans "Links" %}</h2>
+    <p>
+      {% trans "You can add links (URLs) to other pages, if for instance you have a website or a signup page." %}
+    </p>
+    {{ links.management_form }}
+    {% if links.non_form_errors %}
+      {{ links.non_form_errors }}
+    {% endif %}
+
+    <div>
+    {% for link in links %}
+    <div class="formset--element {% if not link.errors and not forloop.first %}hide{% endif %}">
+    {{ link.id }}
+    <table>
+
+      {% include "includes/forms/formfield_tr.html" with field=link.link %}
+      {% if link.instance.pk %}
+        {% include "includes/forms/formfield_tr.html" with field=link.DELETE %}
+      {% endif %}
+
+    </table>
+
+    <div class="formset-add-remove-buttons">
+        {% if not forloop.last %}
+        <button type="button" class="formset-add-link">
+          {% trans "Add one more..." %}
+        </button>
+        {% endif %}
+        {% if not forloop.first %}
+        <button type="button" class="formset-remove-link">
+          {% trans "Have one less..." %}
+        </button>
+        {% endif %}
     </div>
+    </div>
+    {% endfor %}
+
+    </div>
+
+
+  <hr>
+  <table>
+    <tr>
+      <th><br></th>
+      <td>
+          <button type="submit" class="button-big">{% trans "Save changes" %} »</button>
+          <p><strong>{% trans "Upcoming feature:" %}</strong> {% trans "In the future, you will be able to add other members with access to manage and add events to a location." %}</p>
+      </td>
+    </tr>
+  </table>
 
   </form>
 
