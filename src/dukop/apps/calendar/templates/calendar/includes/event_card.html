@@ -3,6 +3,7 @@
 {% load l10n %}
 
 {% with event_time|default:event.times.future.first as next_occurrence %}
+{% with selected_time|default:next_occurrence as display_time %}
 
   <div class="card__layout {% if not event_truncate %} card__layout--full {% endif %} {% if event.is_cancelled %}card__cancelled{% endif %}">
     {% if event_truncate %}
@@ -51,8 +52,8 @@
     <div class="card__text{% if event_truncate %} card__text__truncate{% endif %}">
         <div class="card__header">
           <div class="card__date">
-            {% if next_occurrence.start %}
-                {{ next_occurrence.start|dukop_interval_linebreak:next_occurrence.end }}
+            {% if display_time.start %}
+                {{ display_time.start|dukop_interval_linebreak:display_time.end }}
             {% else %}
                 {% with event.times.last as last_occurrence %}
                     {% if last_occurrence.start %}
@@ -163,4 +164,5 @@
 
   </div>
 
+{% endwith %}
 {% endwith %}

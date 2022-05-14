@@ -905,6 +905,8 @@ class EventRecurrence(Recurrence):
     def recurrence_name(self):
         if self.event_time_anchor:
             weekday_name = date_format(self.event_time_anchor.start, "l")
+        else:
+            weekday_name = "no weekdays"
         return self.recurrence_name_static(self, weekday_name=weekday_name)
 
     @method_decorator(transaction.atomic)

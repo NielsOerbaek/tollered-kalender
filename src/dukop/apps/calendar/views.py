@@ -159,7 +159,11 @@ class EventDetailView(DetailView):
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         if self.kwargs.get("time_pk", None):
-            c["selected_time"] = models.EventTime.objects.get(pk=self.kwargs["time_pk"])
+            c["selected_time"] = get_object_or_404(
+                models.EventTime.objects.future(),
+                pk=self.kwargs["time_pk"],
+                event=self.object,
+            )
         return c
 
 
@@ -281,7 +285,7 @@ class EventProcessFormMixin:
                     and not recurrence_form.instance.event_time_anchor
                 ):
                     recurrence_form.instance.event_time_anchor = (
-                        event.times.all().first()
+                        event.times.all().filter(recurrence=None).first()
                     )
                     recurrence_form.instance.save()
 
@@ -294,7 +298,6 @@ class EventProcessFormMixin:
                     recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
-                    recurrence.event_time_anchor = event.times.all().first()
                     recurrence.save()
                 elif event_times_have_changed and recurrence_form.instance.pk:
                     recurrence_has_changed = True
