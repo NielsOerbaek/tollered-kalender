@@ -53,7 +53,7 @@
 
       <div>
       {% for image in images|slice:"1:" %}
-      <div class="formset--element {% if not image.errors and not forloop.first %}hide{% endif %}">
+      <div class="formset--element {% if not image.errors and not forloop.first and not image.instance.pk %}hide{% endif %}">
       {{ image.id }}
       <table>
         {% include "includes/forms/formfield_tr.html" with field=image.image %}
@@ -75,7 +75,7 @@
               {% endif %}
               {% if not forloop.first %}
               <button type="button" class="formset-remove-link">
-                {% trans "Have one less..." %}
+                {% trans "Show one less..." %}
               </button>
               {% endif %}
             </td>

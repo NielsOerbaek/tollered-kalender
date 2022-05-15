@@ -36,7 +36,7 @@
 
     <div>
     {% for link in links %}
-    <div class="formset--element {% if not link.errors and not forloop.first %}hide{% endif %}">
+    <div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
     {{ link.id }}
     <table>
 

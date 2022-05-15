@@ -45,7 +45,7 @@
 
     <div>
     {% for link in links %}
-    <div class="formset--element {% if not link.errors and not forloop.first %}hide{% endif %}">
+    <div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
     {{ link.id }}
     <table>
 
@@ -64,7 +64,7 @@
         {% endif %}
         {% if not forloop.first %}
         <button type="button" class="formset-remove-link">
-          {% trans "Have one less..." %}
+          {% trans "Show one less..." %}
         </button>
         {% endif %}
     </div>
@@ -85,7 +85,7 @@
 
       <div>
       {% for opening_hour in opening_hours %}
-      <div class="formset--element {% if not opening_hour.errors and not forloop.first %}hide{% endif %}">
+      <div class="formset--element {% if not opening_hour.errors and not forloop.first and not opening_hour.instance.pk %}hide{% endif %}">
       {{ opening_hour.id }}
       <table>
         {% include "includes/forms/formfield_tr.html" with field=opening_hour.weekday %}
@@ -110,7 +110,7 @@
               {% endif %}
               {% if not forloop.first %}
               <button type="button" class="formset-remove-link">
-                {% trans "Have one less..." %}
+                {% trans "Show one less..." %}
               </button>
               {% endif %}
             </td>
