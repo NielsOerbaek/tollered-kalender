@@ -142,7 +142,7 @@
 
 <div>
 {% for time in times %}
-<div class="formset--element {% if not time.errors and not forloop.first %}hide{% endif %}">
+<div class="formset--element {% if not time.errors and not forloop.first and not time.instance.pk %}hide{% endif %}">
 {{ time.id }}
     <table>
 
@@ -163,7 +163,7 @@
         {% endif %}
         {% if not forloop.first %}
         <button type="button" class="formset-remove-link">
-          {% trans "Have one less..." %}
+          {% trans "Show one less..." %}
         </button>
         {% endif %}
     </div>
@@ -211,7 +211,7 @@
 
     <div>
     {% for recurrence in recurrences %}
-    <div class="formset--element {% if not recurrence.errors and not forloop.first %}hide{% endif %}">
+    <div class="formset--element {% if not recurrence.errors and not forloop.first and not recurrence.instance.pk %}hide{% endif %}">
     {{ recurrence.id }}
     <table>
       {% include "includes/forms/formfield_tr.html" with field=recurrence.interval_type %}
@@ -229,7 +229,7 @@
         {% endif %}
         {% if not forloop.first %}
         <button type="button" class="formset-remove-link">
-          {% trans "Have one less..." %}
+          {% trans "Show one less..." %}
         </button>
         {% endif %}
     </div>
@@ -296,7 +296,7 @@
 
 <div>
 {% for link in links %}
-<div class="formset--element {% if not link.errors and not forloop.first %}hide{% endif %}">
+<div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
 {{ link.id }}
 <table>
 
@@ -315,7 +315,7 @@
     {% endif %}
     {% if not forloop.first %}
     <button type="button" class="formset-remove-link">
-      {% trans "Have one less..." %}
+      {% trans "Show one less..." %}
     </button>
     {% endif %}
 </div>
