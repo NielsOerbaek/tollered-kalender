@@ -967,7 +967,9 @@ class EventRecurrence(Recurrence):
         # method, thus ensuring its validity for this recurrence.
         if start.date() <= self.event_time_anchor.start.date():
             yield self.update_or_add_to_recurrence(
-                existing_times, event_time=self.event_time_anchor
+                existing_times,
+                event_time=self.event_time_anchor,
+                is_auto_created=False,
             )
 
         # The end of the recurrence, either as given by an explicit user-defined
@@ -1040,6 +1042,7 @@ class EventRecurrence(Recurrence):
         event_time_start=None,
         event_time_end=None,
         event_time=None,
+        is_auto_created=True,
     ):
         """
         Updates an existing event_time in series, but if none exists, we
@@ -1054,7 +1057,7 @@ class EventRecurrence(Recurrence):
                 event_time.start = event_time_start
                 event_time.end = event_time_end
         event_time.recurrence = self
-        event_time.recurrence_auto = True
+        event_time.recurrence_auto = is_auto_created
         return event_time
 
 

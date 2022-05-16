@@ -280,23 +280,29 @@ class EventProcessFormMixin:
 
         if form.cleaned_data["recurrence_choice"]:
             for recurrence_form in self.recurrences_form:
-                # This fixes cases where the event_time_anchor has been deleted
-                # and replaced by something else
-                if (
-                    recurrence_form.instance
-                    and not recurrence_form.instance.event_time_anchor
-                ):
-                    recurrence_form.instance.event_time_anchor = (
-                        event.times.all().filter(recurrence=None).first()
+
+                if not recurrence_form.is_valid():
+                    # At this point, we are actually a bit confused if this
+                    # form is not valid...
+                    print(
+                        "Form not valid so continuing - this should not normally happen."
                     )
-                    recurrence_form.instance.save()
+                    continue
+
+                # We need to validate forms before we can delete them, so
+                # unfortunately, invalid objects have to be deleted in a
+                # different way
+                if self.recurrences_form._should_delete_form(recurrence_form):
+                    recurrence_form.instance.times.past().update(recurrence=None)
+                    recurrence_form.instance.delete()
+                    continue
 
                 recurrence_has_changed = False
                 # 1. If the recurrence has changed, then we want to sync events
                 # again.
                 # 2. If the anchor event time has changed and the form contains
                 # an existing instance, then we want to sync it
-                if recurrence_form.has_changed() and recurrence_form.is_valid():
+                if recurrence_form.has_changed():
                     recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
@@ -313,11 +319,6 @@ class EventProcessFormMixin:
                         recurrence_auto=True
                     ).exclude(id=recurrence.event_time_anchor.id).delete()
                     recurrence.sync()
-            for form_to_delete in self.recurrences_form.deleted_forms:
-                # All past times shall be removed from the recurrence set such
-                # that the deletion does not cascade
-                form_to_delete.instance.times.past().update(recurrence=None)
-                form_to_delete.instance.delete()
         else:
             # We have chosen to not repeat the event, so we will delete all
             # automatically created recurrence times.
