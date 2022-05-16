@@ -473,9 +473,19 @@ EventImageFormSet = inlineformset_factory(
 EventLinkFormSet = inlineformset_factory(
     models.Event, models.EventLink, EventLinkForm, extra=5, max_num=5
 )
+
+# This formset is for creating recurrences in events that are created for the
+# first time (Event does not have EventTime relations)
 EventRecurrenceFormSet = inlineformset_factory(
     models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
 )
+
+# This is for updating EventRecurrence objects when Event object already exists
+# and EventTime can be chosen for event_time_anchor
+EventRecurrenceFormSet = inlineformset_factory(
+    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
+)
+
 EventRecurrenceTimesFormSet = inlineformset_factory(
     models.Event,
     models.EventTime,
