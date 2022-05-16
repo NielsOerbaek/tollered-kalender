@@ -177,7 +177,9 @@ class EventProcessFormMixin:
             ),
         )
         self.links_form = forms.EventLinkFormSet(instance=self.object)
-        self.recurrences_form = forms.EventRecurrenceFormSet(instance=self.object)
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
+            instance=self.object
+        )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
             instance=self.object,
             queryset=models.EventTime.objects.exclude(recurrence=None)
@@ -194,7 +196,7 @@ class EventProcessFormMixin:
         self.links_form = forms.EventLinkFormSet(
             data=request.POST, instance=self.object
         )
-        self.recurrences_form = forms.EventRecurrenceFormSet(
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
             data=request.POST, instance=self.object
         )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
@@ -366,6 +368,9 @@ class EventProcessFormMixin:
     def get_times_form_class(self):
         return forms.EventTimeFormSet
 
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceFormSet
+
 
 class EventCreateView(EventProcessFormMixin, CreateView):
 
@@ -419,6 +424,9 @@ class EventUpdateView(EventProcessFormMixin, UpdateView):
 
     def get_times_form_class(self):
         return forms.EventTimeUpdateFormSet
+
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceUpdateFormSet
 
 
 class EventImagesUpdateView(UpdateView):

@@ -216,6 +216,9 @@
     <table>
       {% include "includes/forms/formfield_tr.html" with field=recurrence.interval_type %}
       {% include "includes/forms/formfield_tr.html" with field=recurrence.end special_tr_field_class="event_form_datetime" %}
+      {% if recurrence.event_time_anchor %}
+      {% include "includes/forms/formfield_tr.html" with field=recurrence.event_time_anchor %}
+      {% endif %}
       {% if recurrence.instance.pk %}
         {% include "includes/forms/formfield_tr.html" with field=recurrence.DELETE %}
       {% endif %}

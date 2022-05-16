@@ -385,6 +385,14 @@ class EventRecurrenceForm(forms.ModelForm):
         fields = ("end",)
 
 
+class EventRecurrenceUpdateForm(EventRecurrenceForm):
+
+    event_time_anchor = forms.ModelChoiceField(models.EventTime.objects.none())
+
+    class Meta(EventRecurrenceForm.Meta):
+        fields = ("end", "event_time_anchor")
+
+
 class EventRecurrenceTimesForm(forms.ModelForm):
 
     start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
@@ -482,8 +490,8 @@ EventRecurrenceFormSet = inlineformset_factory(
 
 # This is for updating EventRecurrence objects when Event object already exists
 # and EventTime can be chosen for event_time_anchor
-EventRecurrenceFormSet = inlineformset_factory(
-    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
+EventRecurrenceUpdateFormSet = inlineformset_factory(
+    models.Event, models.EventRecurrence, EventRecurrenceUpdateForm, extra=1
 )
 
 EventRecurrenceTimesFormSet = inlineformset_factory(
