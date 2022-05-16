@@ -147,13 +147,13 @@ def random_image(use_local=False):
         return r.content
     return random.choice(IMAGES)
 
+
 def create_event(offset=0):
     start = (timezone.now() + timedelta(days=offset)).replace(
         hour=0, minute=0, second=0
     )
     end = (
-        timezone.now()
-        + timedelta(days=offset + random.choice([0, 0, 0, 0, 0, 1]))
+        timezone.now() + timedelta(days=offset + random.choice([0, 0, 0, 0, 0, 1]))
     ).replace(hour=0, minute=0, second=0)
 
     start += timedelta(hours=random.choice(range(0, 24)))
@@ -166,9 +166,7 @@ def create_event(offset=0):
 
     event = models.Event.objects.create(
         published=True,
-        featured=random.choice(
-            [False, False, False, False, False, True]
-        ),
+        featured=random.choice([False, False, False, False, False, True]),
         name=random_event_name(),
         description=LOREM_IPSUM,
         short_description=LOREM_IPSUM[:100],
@@ -190,7 +188,7 @@ def create_event(offset=0):
         event_image = models.EventImage(event=event)
         event_image.image.save("jpeg", ContentFile(image_data))
         event_image.save()
-        
+
     return event, event_time
 
 
