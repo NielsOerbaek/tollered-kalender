@@ -632,6 +632,9 @@ class EventImage(models.Model):
         if crop:
             kwargs["crop"] = crop
         if img.mode in ("RGBA", "LA"):
+            # Necessary because of "Bad Transparency Mask"
+            if img.mode == "LA":
+                img = img.convert("RGBA")
             # If we have forced a specific format, then we will also force the
             # background color to be set
             if image_format:
