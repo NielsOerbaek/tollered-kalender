@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-28 22:42+0200\n"
+"POT-Creation-Date: 2022-05-29 01:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -435,25 +435,21 @@ msgstr "{weekday}, ulige uger"
 
 #: src/dukop/apps/calendar/models.py:723
 #, python-brace-format
-#| msgid "First week of month"
 msgid "first {weekday} of month"
 msgstr "første {weekday} i måneden"
 
 #: src/dukop/apps/calendar/models.py:724
 #, python-brace-format
-#| msgid "Second week of month"
 msgid "second {weekday} of month"
 msgstr "anden {weekday} i måneden"
 
 #: src/dukop/apps/calendar/models.py:725
 #, python-brace-format
-#| msgid "Third week of month"
 msgid "third {weekday} of month"
 msgstr "tredje {weekday} i måneden"
 
 #: src/dukop/apps/calendar/models.py:726
 #, python-brace-format
-#| msgid "Last week of month"
 msgid "last {weekday} of month"
 msgstr "sidste {weekday} i måneden"
 
@@ -1248,49 +1244,45 @@ msgstr "Start"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:39
 msgid "No events found in this period."
-msgstr ""
+msgstr "Ingen begivenheder i denne periode"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:48
 msgid "<strong>Recurring</strong> events"
-msgstr ""
+msgstr "<strong>Gentagende</strong> begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:60
-#: src/dukop/apps/calendar/utils.py:51
+#: src/dukop/apps/calendar/utils.py:23 src/dukop/apps/calendar/utils.py:47
+#: src/dukop/apps/calendar/utils.py:52 src/dukop/apps/calendar/utils.py:58
 msgid "l N j"
 msgstr "l \\d. j. N"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:69
-msgctxt "time"
-msgid "at"
-msgstr "kl."
-
-#: src/dukop/apps/calendar/templates/calendar/index.html:78
+#: src/dukop/apps/calendar/templates/calendar/index.html:81
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende begivenheder for denne periode."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:89
+#: src/dukop/apps/calendar/templates/calendar/index.html:92
 msgid "Happening"
 msgstr "Sker"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:89
+#: src/dukop/apps/calendar/templates/calendar/index.html:92
 msgid "today"
 msgstr "i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:101
+#: src/dukop/apps/calendar/templates/calendar/index.html:104
 msgid ""
 "Nothing planned today, this is your chance to do something! Gather your "
 "people!"
 msgstr "Det sker ikke ikke en skid i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:156
+#: src/dukop/apps/calendar/templates/calendar/index.html:159
 msgid "<strong>All</strong> unique events"
-msgstr ""
+msgstr "<strong>Alle</strong> unikke begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:188
+#: src/dukop/apps/calendar/templates/calendar/index.html:191
 msgid "Browse more events..."
 msgstr "Vis flere begivenheder..."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:197
+#: src/dukop/apps/calendar/templates/calendar/index.html:200
 msgid "Active locations"
 msgstr "Aktive steder"
 
@@ -1317,12 +1309,12 @@ msgstr "{date} kl. {time}"
 msgid "{start_date} at {start_time}"
 msgstr "{start_date} kl. {start_time}"
 
-#: src/dukop/apps/calendar/utils.py:50
+#: src/dukop/apps/calendar/utils.py:51
 #, python-brace-format
 msgid "{start_date} at {start_time} - {end_time}"
 msgstr "{start_date} kl. {start_time} - {end_time}"
 
-#: src/dukop/apps/calendar/utils.py:56
+#: src/dukop/apps/calendar/utils.py:57
 #, python-brace-format
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr "{start_date} kl. {start_time}{br} til {end_date} kl. {end_time}"
@@ -1337,12 +1329,12 @@ msgstr ""
 #: src/dukop/apps/calendar/views.py:405
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
-msgstr ""
+msgstr "Begivenheden '{event_name}' blev opdateret"
 
 #: src/dukop/apps/calendar/views.py:481
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
-msgstr ""
+msgstr "Billeder for '{event_name}' blev opdateret"
 
 #: src/dukop/apps/calendar/views.py:489
 #, python-brace-format
@@ -2680,6 +2672,10 @@ msgstr "Seneste nyt"
 #: src/dukop/templates/base.html:170
 msgid "No news is good news?"
 msgstr "Ingen nyheder"
+
+#~ msgctxt "time"
+#~ msgid "at"
+#~ msgstr "kl."
 
 #~ msgid "Publish:"
 #~ msgstr "Publicér"

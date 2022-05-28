@@ -44,18 +44,18 @@ def display_interval(start, end=None, line_break=False):
     """
     if not end:
         return _("{start_date} at {start_time}").format(
-            start_date=date_format(start, format=_("l N j")),
+            start_date=date_format(start, format=_("l N j"), use_l10n=True),
             start_time=display_time(start),
         )
     elif end.date() == start.date():
         return _("{start_date} at {start_time} - {end_time}").format(
-            start_date=date_format(start, format=_("l N j")),
+            start_date=date_format(start, format=_("l N j"), use_l10n=True),
             start_time=display_time(start),
             end_time=display_time(end),
         )
     else:
         return _("{start_date} at {start_time}{br} to {end_date} at {end_time}").format(
-            start_date=date_format(start, format=_("l N j")),
+            start_date=date_format(start, format=_("l N j"), use_l10n=True),
             end_date=date_format(end),
             start_time=display_time(start),
             end_time=display_time(end),
