@@ -20,7 +20,7 @@ def get_now():
 
 
 def display_date(dtm):
-    return date_format(dtm)
+    return date_format(dtm, format=_("l N j"))
 
 
 def display_time(dtm):
