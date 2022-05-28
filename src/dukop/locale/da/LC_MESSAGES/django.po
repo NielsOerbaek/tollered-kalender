@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-04 19:17+0200\n"
+"POT-Creation-Date: 2022-05-28 22:42+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/dukop/apps/calendar/admin.py:57 src/dukop/apps/calendar/models.py:281
+#: src/dukop/apps/calendar/admin.py:57 src/dukop/apps/calendar/models.py:322
 msgid "short description"
 msgstr "kort beskrivelse"
 
@@ -62,10 +62,10 @@ msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 
 #: src/dukop/apps/calendar/forms.py:59
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:27
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:121
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:124
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:15
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:55
-#: src/dukop/apps/users/models.py:218
+#: src/dukop/apps/users/models.py:224
 msgid "Location"
 msgstr "Sted"
 
@@ -116,23 +116,23 @@ msgstr ""
 "af en event-tekst. Du kan kun vælge en \"ejer\" hvis du er medlem af en "
 "gruppe."
 
-#: src/dukop/apps/calendar/forms.py:276
+#: src/dukop/apps/calendar/forms.py:289
 msgid "Confirm to permanently remove this event"
 msgstr "Bekræft permanent sletning af denne event."
 
-#: src/dukop/apps/calendar/forms.py:295
+#: src/dukop/apps/calendar/forms.py:309
 msgid "Start cannot be in the past."
 msgstr "Starten kan ikke være i fortiden"
 
-#: src/dukop/apps/calendar/forms.py:302 src/dukop/apps/calendar/forms.py:395
+#: src/dukop/apps/calendar/forms.py:316 src/dukop/apps/calendar/forms.py:409
 msgid "End time has to be after start time."
 msgstr "Slut tid skal være efter start tiden."
 
-#: src/dukop/apps/calendar/forms.py:332
+#: src/dukop/apps/calendar/forms.py:346
 msgid "Image file"
 msgstr "Billedfil"
 
-#: src/dukop/apps/calendar/forms.py:334
+#: src/dukop/apps/calendar/forms.py:348
 msgid ""
 "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels "
 "wide). "
@@ -140,11 +140,11 @@ msgstr ""
 "Tilladte formater: JPEG; PNG; GIF. Upload gerne i høj opløsning (>1000 "
 "pixels bred). "
 
-#: src/dukop/apps/calendar/forms.py:380
+#: src/dukop/apps/calendar/forms.py:394
 msgid "Unique description"
 msgstr "Unik beskrivelse"
 
-#: src/dukop/apps/calendar/forms.py:384
+#: src/dukop/apps/calendar/forms.py:398
 msgid ""
 "Enter a unique description to be displayed in place of the general event "
 "description..."
@@ -180,39 +180,39 @@ msgstr "Lørdag"
 msgid "Sunday"
 msgstr "Søndag"
 
-#: src/dukop/apps/calendar/models.py:157 src/dukop/apps/calendar/models.py:295
+#: src/dukop/apps/calendar/models.py:198 src/dukop/apps/calendar/models.py:336
 msgid "slug"
 msgstr "slug"
 
-#: src/dukop/apps/calendar/models.py:158
+#: src/dukop/apps/calendar/models.py:199
 msgid "The part of a URL that is displayed in dukop.dk/sphere/<slug>/"
 msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/<slug>/"
 
-#: src/dukop/apps/calendar/models.py:170
+#: src/dukop/apps/calendar/models.py:211
 msgid "Related spheres"
 msgstr "Relaterede sfærer"
 
-#: src/dukop/apps/calendar/models.py:173
+#: src/dukop/apps/calendar/models.py:214
 msgid ""
 "Other spheres intersecting or contained within this sphere. This can only "
 "have one level of 'nested' spheres - you can only choose spheres that aren't "
 "also containing other spheres."
 msgstr ""
 
-#: src/dukop/apps/calendar/models.py:182
+#: src/dukop/apps/calendar/models.py:223
 msgid "Sphere"
 msgstr "Sfære"
 
-#: src/dukop/apps/calendar/models.py:183
+#: src/dukop/apps/calendar/models.py:224
 msgid "Spheres"
 msgstr "Sfærer"
 
-#: src/dukop/apps/calendar/models.py:277 src/dukop/apps/calendar/models.py:984
-#: src/dukop/apps/users/models.py:153
+#: src/dukop/apps/calendar/models.py:318 src/dukop/apps/calendar/models.py:1065
+#: src/dukop/apps/users/models.py:156
 msgid "name"
 msgstr "navn"
 
-#: src/dukop/apps/calendar/models.py:283
+#: src/dukop/apps/calendar/models.py:324
 msgid ""
 "A special short version of the event description, leave blank to auto-"
 "generate."
@@ -220,128 +220,128 @@ msgstr ""
 "En kort version af event beskrivelsen. Lad den være blank for at den bliver "
 "autogenereret."
 
-#: src/dukop/apps/calendar/models.py:288 src/dukop/apps/calendar/models.py:521
-#: src/dukop/apps/calendar/models.py:557 src/dukop/apps/users/models.py:169
+#: src/dukop/apps/calendar/models.py:329 src/dukop/apps/calendar/models.py:562
+#: src/dukop/apps/calendar/models.py:598 src/dukop/apps/users/models.py:172
 msgid "description"
 msgstr "beskrivelse"
 
-#: src/dukop/apps/calendar/models.py:289
+#: src/dukop/apps/calendar/models.py:330
 msgid "Enter details, which will be displayed on the event's own page."
 msgstr "Skriv detaljer som vil blive vist på begivenhedens egen side."
 
-#: src/dukop/apps/calendar/models.py:296
+#: src/dukop/apps/calendar/models.py:337
 msgid "The part of a URL that is displayed in dukop.dk/event/<slug>/"
 msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/<slug>/"
 
-#: src/dukop/apps/calendar/models.py:306
+#: src/dukop/apps/calendar/models.py:347
 msgid ""
 "A group may host an event and be displayed as the author of the event text."
 msgstr ""
 "En gruppe kan eje en begivenhed og blive vist som forfattere til en event "
 "tekst."
 
-#: src/dukop/apps/calendar/models.py:316
+#: src/dukop/apps/calendar/models.py:357
 msgid "The location (venue) of the event."
 msgstr "Sted for begivenheden"
 
-#: src/dukop/apps/calendar/models.py:325
+#: src/dukop/apps/calendar/models.py:366
 msgid "Online event"
 msgstr "Online begivenhed"
 
-#: src/dukop/apps/calendar/models.py:326
+#: src/dukop/apps/calendar/models.py:367
 msgid "Use the Description field to tell users how to join or sign up."
 msgstr "Brug beskrivelses feltet til at beskrive hvordan man deltager."
 
-#: src/dukop/apps/calendar/models.py:328
+#: src/dukop/apps/calendar/models.py:369
 msgid "TBA"
 msgstr "TBA"
 
-#: src/dukop/apps/calendar/models.py:334
+#: src/dukop/apps/calendar/models.py:375
 msgid "venue name"
 msgstr "venue navn"
 
-#: src/dukop/apps/calendar/models.py:340 src/dukop/apps/users/models.py:177
+#: src/dukop/apps/calendar/models.py:381 src/dukop/apps/users/models.py:180
 msgid "street"
 msgstr "gade"
 
-#: src/dukop/apps/calendar/models.py:346 src/dukop/apps/users/models.py:183
+#: src/dukop/apps/calendar/models.py:387 src/dukop/apps/users/models.py:186
 msgid "city"
 msgstr "by"
 
-#: src/dukop/apps/calendar/models.py:351 src/dukop/apps/users/models.py:188
+#: src/dukop/apps/calendar/models.py:392 src/dukop/apps/users/models.py:191
 msgid "zip code"
 msgstr "post nr"
 
-#: src/dukop/apps/calendar/models.py:363
+#: src/dukop/apps/calendar/models.py:404
 msgid "owner (user)"
 msgstr "ejer (bruger)"
 
-#: src/dukop/apps/calendar/models.py:372
+#: src/dukop/apps/calendar/models.py:413
 msgid "owner (group)"
 msgstr "ejer (gruppe)"
 
-#: src/dukop/apps/calendar/models.py:381
+#: src/dukop/apps/calendar/models.py:422
 msgid "Displays username of owner"
 msgstr "Vis brugernavn for vært"
 
-#: src/dukop/apps/calendar/models.py:386
+#: src/dukop/apps/calendar/models.py:427
 msgid "edit secret"
 msgstr "rediger hemmelighed"
 
-#: src/dukop/apps/calendar/models.py:394
+#: src/dukop/apps/calendar/models.py:435
 msgid "view secret"
 msgstr "se hemmelighed"
 
-#: src/dukop/apps/calendar/models.py:403
+#: src/dukop/apps/calendar/models.py:444
 msgid "Event"
 msgstr "Begivenhed"
 
-#: src/dukop/apps/calendar/models.py:427
+#: src/dukop/apps/calendar/models.py:468
 msgid "Unspecified host"
 msgstr "Uspecificeret vært"
 
-#: src/dukop/apps/calendar/models.py:435
+#: src/dukop/apps/calendar/models.py:476
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:56
 msgid "TBA (To Be Announced)"
 msgstr "TBA (To Be Announced)"
 
-#: src/dukop/apps/calendar/models.py:436
+#: src/dukop/apps/calendar/models.py:477
 msgid "Unspecified location"
 msgstr "Uspecificeret sted"
 
-#: src/dukop/apps/calendar/models.py:452
+#: src/dukop/apps/calendar/models.py:493
 msgid "Unspecified"
 msgstr "Uspecificeret"
 
-#: src/dukop/apps/calendar/models.py:476
+#: src/dukop/apps/calendar/models.py:517
 msgid "start"
 msgstr "start"
 
-#: src/dukop/apps/calendar/models.py:479
+#: src/dukop/apps/calendar/models.py:520
 msgid "end"
 msgstr "slutning"
 
-#: src/dukop/apps/calendar/models.py:485
+#: src/dukop/apps/calendar/models.py:526
 msgid "comment"
 msgstr "kommentar"
 
-#: src/dukop/apps/calendar/models.py:486
+#: src/dukop/apps/calendar/models.py:527
 msgid "Leave blank and nothing will be shown to readers"
 msgstr "lad den være blank og intet vil bliv vist"
 
-#: src/dukop/apps/calendar/models.py:499
+#: src/dukop/apps/calendar/models.py:540
 msgid "recurrence"
 msgstr "gentagelse"
 
-#: src/dukop/apps/calendar/models.py:500
+#: src/dukop/apps/calendar/models.py:541
 msgid "Belonging to a recurring recurrence"
 msgstr "Hører til en gentagelse"
 
-#: src/dukop/apps/calendar/models.py:508
+#: src/dukop/apps/calendar/models.py:549
 msgid "automatic recurrence"
 msgstr "automatisk gentagelse"
 
-#: src/dukop/apps/calendar/models.py:510
+#: src/dukop/apps/calendar/models.py:551
 msgid ""
 "If true, this recurrence is currently maintained automatically and has not "
 "been rescheduled. If the recurrence is edited, it may be changed "
@@ -351,7 +351,7 @@ msgstr ""
 "blevet manuelt ændret. Hvis gentagelsen er ændret, vil dette tidspunkt+dao "
 "ændres automatisk"
 
-#: src/dukop/apps/calendar/models.py:523
+#: src/dukop/apps/calendar/models.py:564
 msgid ""
 "Leave blank to use the general event's description. If filled in, will be "
 "displayed together when a user navigates to this specific occurrence of the "
@@ -361,19 +361,19 @@ msgstr ""
 "beskrivelse. Hvis dette felt udfyldes, bliver beskrivelsen vist, når læseren "
 "navigerer til denne forekomst."
 
-#: src/dukop/apps/calendar/models.py:528
+#: src/dukop/apps/calendar/models.py:569
 msgid "Event time"
 msgstr "Begivenhedens tidspunkt"
 
-#: src/dukop/apps/calendar/models.py:564
+#: src/dukop/apps/calendar/models.py:605
 msgid "Event update"
 msgstr "Opdatering fra begivenhed"
 
-#: src/dukop/apps/calendar/models.py:572
+#: src/dukop/apps/calendar/models.py:613
 msgid "image"
 msgstr "billede"
 
-#: src/dukop/apps/calendar/models.py:574
+#: src/dukop/apps/calendar/models.py:615
 msgid ""
 "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels "
 "wide)."
@@ -381,46 +381,85 @@ msgstr ""
 "Tilladte formater: JPEG; PNG; GIF. Upload gerne i høj opløsning.(>1000 "
 "pixels bred). "
 
-#: src/dukop/apps/calendar/models.py:579 src/dukop/apps/calendar/models.py:648
-#: src/dukop/apps/users/models.py:226
+#: src/dukop/apps/calendar/models.py:620 src/dukop/apps/calendar/models.py:692
+#: src/dukop/apps/users/models.py:232
 msgid "0=first, 1=second etc."
 msgstr "0=først, 1=anden etc."
 
-#: src/dukop/apps/calendar/models.py:645
+#: src/dukop/apps/calendar/models.py:689
 msgid "Must begin with 'https://' or 'http://'"
 msgstr "Skal indeholde 'https://' eller 'http:// "
 
-#: src/dukop/apps/calendar/models.py:666
+#: src/dukop/apps/calendar/models.py:710
 msgid "Weekly"
 msgstr "Hver uge"
 
-#: src/dukop/apps/calendar/models.py:667
+#: src/dukop/apps/calendar/models.py:711
 msgid "Even weeks"
 msgstr "Lige uger"
 
-#: src/dukop/apps/calendar/models.py:668
+#: src/dukop/apps/calendar/models.py:712
 msgid "Odd weeks"
 msgstr "Ulige uger"
 
-#: src/dukop/apps/calendar/models.py:669
+#: src/dukop/apps/calendar/models.py:713
 msgid "First week of month"
 msgstr "Første uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:670
+#: src/dukop/apps/calendar/models.py:714
 msgid "Second week of month"
 msgstr "Anden uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:671
+#: src/dukop/apps/calendar/models.py:715
 msgid "Third week of month"
 msgstr "Tredje uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:672
+#: src/dukop/apps/calendar/models.py:716
 msgid "Last week of month"
 msgstr "Sidste uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:829
+#: src/dukop/apps/calendar/models.py:720
+#, python-brace-format
+msgid "every {weekday}"
+msgstr ""
+
+#: src/dukop/apps/calendar/models.py:721
+#, python-brace-format
+msgid "{weekday}, even weeks"
+msgstr "{weekday}, lige uger"
+
+#: src/dukop/apps/calendar/models.py:722
+#, python-brace-format
+msgid "{weekday}, odd weeks"
+msgstr "{weekday}, ulige uger"
+
+#: src/dukop/apps/calendar/models.py:723
+#, python-brace-format
+#| msgid "First week of month"
+msgid "first {weekday} of month"
+msgstr "første {weekday} i måneden"
+
+#: src/dukop/apps/calendar/models.py:724
+#, python-brace-format
+#| msgid "Second week of month"
+msgid "second {weekday} of month"
+msgstr "anden {weekday} i måneden"
+
+#: src/dukop/apps/calendar/models.py:725
+#, python-brace-format
+#| msgid "Third week of month"
+msgid "third {weekday} of month"
+msgstr "tredje {weekday} i måneden"
+
+#: src/dukop/apps/calendar/models.py:726
+#, python-brace-format
+#| msgid "Last week of month"
+msgid "last {weekday} of month"
+msgstr "sidste {weekday} i måneden"
+
+#: src/dukop/apps/calendar/models.py:899
 msgid "End of series"
-msgstr "Slutningen af serien"
+msgstr "Slutning på serien"
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:4
 #: src/dukop/apps/calendar/templates/calendar/event/delete.html:17
@@ -442,10 +481,9 @@ msgstr ""
 "slette det eller afpublicér det."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:26
-#: src/dukop/apps/calendar/templates/calendar/event/publish.html:26
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:31
-#: src/dukop/apps/calendar/templates/calendar/group/update.html:31
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:95
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:73
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:133
 msgid "Save changes"
 msgstr "Gem ændringer"
 
@@ -506,7 +544,7 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:23
 #: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:57
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:107
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:105
 msgid "Name"
 msgstr "Navn"
 
@@ -531,7 +569,7 @@ msgid "more"
 msgstr "mere"
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:57
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:61
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:62
 msgid "No scheduled times"
 msgstr "Ikke planlagte tider"
 
@@ -618,10 +656,6 @@ msgstr "Intet at vise i denne periode"
 msgid "Publish event"
 msgstr "Publicér begivenhed"
 
-#: src/dukop/apps/calendar/templates/calendar/event/publish.html:10
-msgid "Publish:"
-msgstr "Publicér"
-
 #: src/dukop/apps/calendar/templates/calendar/event/publish.html:13
 msgid ""
 "You can publish and unpublish an event. You can keep the event unpublished "
@@ -629,6 +663,35 @@ msgid ""
 msgstr ""
 "Du kan publicere og afpublicere en begivenhed. Du kan beholde begivenheden "
 "som afpubliceret mens du udarbejder indhold og så publicere den bagefter."
+
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:20
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:23
+#, fuzzy
+#| msgid "This event is happening online."
+msgid "This event is currently"
+msgstr "Begivenheden foregår online"
+
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:20
+#, fuzzy
+#| msgid "Published"
+msgid "published"
+msgstr "Offentliggjort"
+
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:21
+#: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:9
+msgid "Unpublish"
+msgstr "Afpublicér"
+
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:23
+#, fuzzy
+#| msgid "Published"
+msgid "unpublished"
+msgstr "Offentliggjort"
+
+#: src/dukop/apps/calendar/templates/calendar/event/publish.html:24
+#: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:11
+msgid "Publish"
+msgstr "Publicér"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:4
 msgid "Update event"
@@ -683,19 +746,24 @@ msgid "Extra images"
 msgstr "Ekstra billeder"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:73
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:53
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:161
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:227
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:310
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:67
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:313
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:62
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:108
 msgid "Add one more..."
 msgstr "Tilføj en mere..."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:78
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:166
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:232
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:315
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:72
-msgid "Have one less..."
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:318
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:67
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:113
+#, fuzzy
+#| msgid "Have one less..."
+msgid "Show one less..."
 msgstr "En mindre..."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:99
@@ -838,42 +906,48 @@ msgid "Below is the list of groups that you are part of."
 msgstr "Nedenfor er en liste af grupper, som du er en del af."
 
 #: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:58
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:108
-msgid "Event count"
-msgstr "Antal begivenheder"
-
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:59
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:109
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:106
 msgid "Next event"
 msgstr "Næste begivenhed"
 
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:74
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:124
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:66
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:116
+#, fuzzy
+#| msgid "Event"
+msgid "events"
+msgstr "Begivenhed"
+
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:72
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:123
 msgid "No active events"
 msgstr "Ingen aktive begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:79
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:129
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:77
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:128
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:3
+#: src/dukop/apps/calendar/templates/calendar/includes/group_owner_buttons.html:3
+#: src/dukop/apps/calendar/templates/calendar/includes/location_owner_buttons.html:3
 msgid "Update"
 msgstr "Opdatér"
 
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:85
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:135
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:83
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:134
 msgid "No groups found"
 msgstr "Ingen grupper fundet"
 
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:96
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:94
 msgid "Locations"
 msgstr "Steder"
 
-#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:100
+#: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:98
 msgid "Below is the list of locations that you are part of."
 msgstr "Nedenfor kan du finde en liste af de steder, du er en del af."
 
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:15
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:285
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:28
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:288
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:43
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:37
 msgid "Links"
 msgstr "Links"
 
@@ -887,18 +961,37 @@ msgstr "Ingen links"
 msgid "Upcoming events"
 msgstr "Kommende begivenheder"
 
+#: src/dukop/apps/calendar/templates/calendar/group/detail.html:69
+#: src/dukop/apps/calendar/templates/calendar/location/detail.html:102
+#, fuzzy
+#| msgid "Groups & locations"
+msgid "Group actions"
+msgstr "Grupper og steder"
+
 #: src/dukop/apps/calendar/templates/calendar/group/update.html:4
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:4
 msgid "Update location"
 msgstr "Opdater sted"
 
-#: src/dukop/apps/calendar/templates/calendar/group/update.html:32
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:96
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:30
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:290
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:39
+msgid ""
+"You can add links (URLs) to other pages, if for instance you have a website "
+"or a signup page."
+msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:58
+msgid "Have one less..."
+msgstr "En mindre..."
+
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:74
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:134
 msgid "Upcoming feature:"
 msgstr "Kommende feature:"
 
-#: src/dukop/apps/calendar/templates/calendar/group/update.html:32
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:96
+#: src/dukop/apps/calendar/templates/calendar/group/update.html:74
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:134
 msgid ""
 "In the future, you will be able to add other members with access to manage "
 "and add events to a location."
@@ -906,88 +999,89 @@ msgstr ""
 "I fremtiden vil du kunne tilføje nye medlemmer og give dem adgang til at "
 "tilføje begivenheder til et sted."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:9
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:10
 #: src/dukop/apps/calendar/templates/calendar/index.html:33
 msgid "Click to read more"
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:32
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:33
 msgid "Share this event"
 msgstr "Del denne begivenhed"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:33
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:34
 msgid ""
 "Download the .ICS file and open it in a calendar. Alternatively, attach it "
 "to an email and people will automatically see the event when they receive "
 "the email and be able to add it to their calendar."
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:33
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:34
 msgid "Import to calendar (download .ics file)"
 msgstr "Importér til kalender (download .ics-fil)"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:35
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:36
 msgid "Copy sharing direct URL"
 msgstr "Kopiér direkte delbar URL"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:38
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:39
 msgid "Copy url to clipboard"
 msgstr "Kopiér URL til udklipsholder"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:41
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:42
 msgid "More information"
 msgstr "Mere information"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:68
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:69
 msgid "Recurring"
 msgstr "Gentagende"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:87
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:88
 msgid "cancelled"
 msgstr "aflyst"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:93
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:94
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:96
 msgctxt "owner of event"
 msgid "by"
 msgstr "af"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:99
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:102
 msgid "The event has no description"
 msgstr "Begivenheden har ingen beskrivelse"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:106
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:109
 msgid "Upcoming dates"
 msgstr "Kommende datoer"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:114
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:117
 msgid "No upcoming times"
 msgstr "Ingen kommende tidspunkter"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:124
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:127
 msgid "This event is happening online."
 msgstr "Begivenheden foregår online"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:132
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:135
 msgid "Unknown address"
 msgstr "Ukendt adresse"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:133
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:136
 msgid "City not specified"
 msgstr "Bynavn ikke angivet"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:137
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:140
 msgid "To Be Announced: The location's location will be announced later."
 msgstr "TBA (To Be Announced): Stedet kommer senere."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:144
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:147
 msgid "Location not specified."
 msgstr "Sted ikke angivet."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:148
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:151
 msgid "This is an online event."
 msgstr "Dette er en online begivenhed."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:158
+#: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:161
 msgid "Event actions"
 msgstr "Handlinger"
 
@@ -1116,12 +1210,6 @@ msgid ""
 "automatically-handled series."
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:287
-msgid ""
-"You can add links (URLs) to other pages, if for instance you have a website "
-"or a signup page."
-msgstr ""
-
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:4
 msgid "Images"
 msgstr "Billeder"
@@ -1133,14 +1221,6 @@ msgstr "Aflys"
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:6
 msgid "Delete"
 msgstr "Slet"
-
-#: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:9
-msgid "Unpublish"
-msgstr "Afpublicér"
-
-#: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:11
-msgid "Publish"
-msgstr "Publicér"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/list_pagination.html:7
 msgid "Previous week"
@@ -1173,6 +1253,16 @@ msgstr ""
 #: src/dukop/apps/calendar/templates/calendar/index.html:48
 msgid "<strong>Recurring</strong> events"
 msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:60
+#: src/dukop/apps/calendar/utils.py:51
+msgid "l N j"
+msgstr "l \\d. j. N"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:69
+msgctxt "time"
+msgid "at"
+msgstr "kl."
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:78
 msgid "No recurring events found in this period."
@@ -1209,7 +1299,7 @@ msgid "Edit"
 msgstr "Opdater"
 
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:23
-#: src/dukop/apps/calendar/templates/calendar/location/update.html:40
+#: src/dukop/apps/calendar/templates/calendar/location/update.html:81
 msgid "Opening hours"
 msgstr "Åbningstider"
 
@@ -1237,64 +1327,64 @@ msgstr "{start_date} kl. {start_time} - {end_time}"
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr "{start_date} kl. {start_time}{br} til {end_date} kl. {end_time}"
 
-#: src/dukop/apps/calendar/views.py:316
+#: src/dukop/apps/calendar/views.py:380
 #, python-brace-format
 msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
 "add images."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:341
+#: src/dukop/apps/calendar/views.py:405
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:417
+#: src/dukop/apps/calendar/views.py:481
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:425
+#: src/dukop/apps/calendar/views.py:489
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:454
+#: src/dukop/apps/calendar/views.py:518
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:461
+#: src/dukop/apps/calendar/views.py:525
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:498
+#: src/dukop/apps/calendar/views.py:562
 #, python-brace-format
 msgid "Event '{event_name}' was published."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:505
+#: src/dukop/apps/calendar/views.py:569
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:542
+#: src/dukop/apps/calendar/views.py:606
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:550
+#: src/dukop/apps/calendar/views.py:614
 #, python-brace-format
 msgid "Event '{event_name}' was kept, you did not confirm to delete it."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:728
+#: src/dukop/apps/calendar/views.py:820
 #, python-brace-format
 msgid "Group '{name}' was updated."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:764
+#: src/dukop/apps/calendar/views.py:847
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
 msgstr ""
@@ -1404,7 +1494,7 @@ msgid ""
 "     <li><a href=\"#contact\">Contact</a></li>\n"
 "     <li><a href=\"#copyrighttrolls\">Copyright and copyright trolls</a></"
 "li>\n"
-"     <li><a href=\"#policy\">Our security policy</a></li>\n"
+"     <li><a href=\"#policy\">Security and privacy policy</a></li>\n"
 "     <li><a href=\"#why\">Why should I think about internet security?</a></"
 "li>\n"
 "     <li><a href=\"#protect\">How should I protect myself when on Duk Op?</"
@@ -1549,6 +1639,132 @@ msgid ""
 msgstr ""
 
 #: src/dukop/apps/news/templates/news/about.html:66
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "\n"
+#| "<h1>Duk Op and Online Security</h1>\n"
+#| "\n"
+#| " <p>\n"
+#| "  Duk Op takes your internet privacy seriously, and does its best to "
+#| "avoid gathering unnecessary information about its users. On this page you "
+#| "can read more about our policy, about the different user types we have on "
+#| "the website, about why you should protect yourself when surfing the "
+#| "internet, and also find a simple way to protect your privacy when "
+#| "online.\n"
+#| "  </p>\n"
+#| "\n"
+#| " <h2 id=\"policy\">Our policy</h2>\n"
+#| " <p>\n"
+#| "  The aim of our privacy policy is to protect our users from unwanted "
+#| "surveillance of their online activities.\n"
+#| "  User privacy is one of our foremost concerns and we have developed "
+#| "dukop.dk with this in mind.\n"
+#| "  </p>\n"
+#| " <p>\n"
+#| " Like almost all websites, we log visits and activity on the website in "
+#| "order to debug errors and identify attackers.\n"
+#| " However, we delete all logs that are more than two days old and we do "
+#| "not make any effort to connect IP addresses to specific users or their "
+#| "activity.\n"
+#| " This means that we cannot in practice connect users to IP addresses "
+#| "after these two days, nor do we wish to.\n"
+#| " Please note however, that if you need to conceal your IP address while "
+#| "on Duk Op, we recommend the use of TOR, as <a href=\"#protect\">described "
+#| "below</a>.\n"
+#| " </p>\n"
+#| " <p>\n"
+#| "  For the same reason we have actively chosen not to link our Duk Op "
+#| "login to Facebook or Google, which are companies that you cannot trust, "
+#| "when it concerns your data and your privacy.\n"
+#| " </p>\n"
+#| " <p>We do however save the email addresses of our registered users in our "
+#| "database. This is necessary for us to send email confirmations and to "
+#| "allow us to reset users' passwords for them.\n"
+#| " We may also use user's email address to contact users if there are "
+#| "problems with the events they have created. Users' passwords are stored "
+#| "in an encrypted format in our database (bcrypt). This means that even "
+#| "though we control our database, we still cannot read your password; we "
+#| "can only confirm that you have entered the correct password when you log "
+#| "in.</p>\n"
+#| " <p>Duk Op is only available over a secure web connection. This means "
+#| "that the data you exchange with the application will always be encrypted "
+#| "to prevent interception by people eavesdropping on your connection.</p>\n"
+#| "\n"
+#| " <h2 id=\"why\">Why should I think about internet security?</h2>\n"
+#| " <p>\n"
+#| "  Despite the fact that we do not register your IP address when you visit "
+#| "dukop.dk, as a rule of thumb you cannot trust that your internet provider "
+#| "or other actors do not keep an eye on what you do online. For this reason "
+#| "you need to be very careful if you want to protect yourself and your "
+#| "private life, for instance when you invite other people to participate in "
+#| "political activities. Perhaps you are sitting there and thinking that the "
+#| "activities you are advertising for on Duk Op are legal and innocent, and "
+#| "that you do not need to worry about internet security. Well, you might be "
+#| "right, but there are at least two good reasons to protect yourself when "
+#| "you use Duk Op (and all the rest of the internet, too!).\n"
+#| " </p>\n"
+#| " <p>\n"
+#| "  The first good reason is that it is all about habits: the more we get "
+#| "used to protect ourselves in normal and \"innocent\" situations on the "
+#| "internet, the less we will need to change our ways of doing when we "
+#| "actually do need to be anonymous. So it may very well be that you don't "
+#| "think that the lecture on Swedish birds you are holding in two weeks is "
+#| "anything dangerous, but by acting securely and by protecting you today, "
+#| "you get used to it, and do not panic or make mistakes when you need to "
+#| "invite to pirate party or a blockade in two months.\n"
+#| " </p>\n"
+#| " <p>\n"
+#| "  The second good reason is solidarity: the more people hides their "
+#| "traces from the internet, the less suspicious it looks, when others, that "
+#| "might need it more than us, do it too. So, by using the intenet securely, "
+#| "you are doing a favour to both yourself and your comrades!\n"
+#| "  </p>\n"
+#| "\n"
+#| " <h2 id=\"project\">How should I protect myself when on Duk Op?</h2>\n"
+#| " <p>\n"
+#| " If you have come this far, you have hopefully been convinced of the need "
+#| "of doing a small effort to protect your data and hide your traces on the "
+#| "internet. The most normal situation, and probably also what you are "
+#| "interested in here on Duk Op, is to avoid that your name, email or IP "
+#| "address gets connected to a specific place, group of activists or type of "
+#| "activity. Fortunately there is a good and easy-to-use tool that can help "
+#| "you with it! Its name is TOR (The Onion Router), and can be downloaded "
+#| "here: <a href=\"https://www.torproject.org\">www.torproject.org</a>\n"
+#| " </p>\n"
+#| " <p>\n"
+#| "  TOR is very simple to use: you unpack its compressed file, install it "
+#| "(Ubuntu and Linux users: no install needed), and click on the icon. TOR "
+#| "then launches a version of Mozilla Firefox, which is set up so that you "
+#| "can surf anonymously on the internet. This means that no one can see "
+#| "which websites you are visiting and, here on Duk Op, that no one can see "
+#| "that it is you, that is creating a certain event. You can read more about "
+#| "TOR on their homepage, but we can give you a couple of ideas on how you "
+#| "can use TOR on Duk Op.\n"
+#| " </p>\n"
+#| " <p>You can use TOR on Duk Op</p>\n"
+#| " <p>Start creating a new email account while usin TOR, which you can use "
+#| "to create a user on Duk Op. By creating a new email address and by NEVER "
+#| "logging into it without using TOR, no one can see who the person that "
+#| "sits behind the email address is. After you have created an email "
+#| "address, you can use it to create a new Duk Op user. Afterwards, when you "
+#| "log in to Duk Op via the TOR browser, you can make use of all the "
+#| "features that registered users have access to, without compromising your "
+#| "internet security.\n"
+#| " </p>\n"
+#| " <p>Remember to read TOR's <a href=\"https://www.torproject.org/download/"
+#| "download-easy.html.en#warning\">warning page</a>.</p>\n"
+#| " <h2 id=\"read\">Further reading material about online security</h2>\n"
+#| " <ul class=\"list\">\n"
+#| "     <li>You can find guides and get an overview on Riseup <a href="
+#| "\"https://help.riseup.net/en/security/resources\">Security Resources</a></"
+#| "li>\n"
+#| "     <li><a href=\"https://prism-break.org/en/\">Prism Break</a> is a new "
+#| "page that has gathered an overview of the newest and best security "
+#| "programs.</li>\n"
+#| "     <li><a href=\"https://emailselfdefense.fsf.org/en/\">Pedagogic guide "
+#| "to E-mail encryption</a>.</li>\n"
+#| " </ul>\n"
 msgid ""
 "\n"
 "\n"
@@ -1562,21 +1778,59 @@ msgid ""
 "and also find a simple way to protect your privacy when online.\n"
 "  </p>\n"
 "\n"
-" <h2 id=\"policy\">Our policy</h2>\n"
+" <h2 id=\"policy\">Security and privacy policy</h2>\n"
 " <p>\n"
-"  The aim of our privacy policy is to protect our users from unwanted "
-"surveillance of their online activities.\n"
-"  User privacy is one of our foremost concerns and we have developed dukop."
-"dk with this in mind.\n"
+"  The aim of our Security and Privacy Policy is to protect our users from "
+"unwanted surveillance of their online activities. User privacy is one of our "
+"foremost concerns and we have developed dukop.dk with this in mind.\n"
 "  </p>\n"
+" <p>We run this service with minimal data collection. By using the site, you "
+"should be able to guess what data is collected simply from what data you "
+"enter into our forms - we seek the truest form of \"legitimate interest\". "
+"We do not track your activity automatically. We do NOT care about your "
+"individual identity or to profile what you in particular look at on the "
+"website. In contrast to analytics and tracking, we believe in qualitative "
+"feedback, submitted voluntarily by you, the users.</p>\n"
+" <p>We strive for an online calendar with a minimal environment footprint "
+"which conincides with minimizing transaction and storage of data, not least "
+"tracking of user behavior.</p>\n"
+" <p>Here is the short version. We collect:</p>\n"
+" <ol class=\"footnotes\">\n"
+"  <li>from everyone: The client IP address visible to us, possibly and "
+"likely identifying the device which you are accessing the internet with - "
+"this is inevitably collected by others, too. We log this like everyone else "
+"with a webserver would do, but we also purge (delete) those logs again.</"
+"li>\n"
+"  <li>from registered users: Information that you enter about events, unless "
+"you delete the event. Events stop being visible to others 30 days after "
+"expiring or immediately upon deletion.</li>\n"
+"  <li>from registered users: Your email address, latest login time and nick "
+"name (if supplied)</li>\n"
+"  <li>from registered users: Data about reusable locations and groups "
+"(indefinitely or until deletion is requested), including other user accounts "
+"invited to manage those locations and groups.</li>\n"
+"  <li>from registered users: Locations and groups that you have chosen to "
+"follow or be a member of (once this functionality exists)</li>\n"
+" </ol>\n"
+" <p>We have this data for the purposes of:</p>\n"
+" <ul>\n"
+"  <li>Publishing event data, which registered users have login access to "
+"maintain [2] [3] [4]</li>\n"
+"  <li>Creating individual calendars based on a location or group maintained "
+"by registered users [2] [3] [4]</li>\n"
+"  <li>Protecting the site from abuse [1]</li>\n"
+"  <li>Aggregating anonymized metrics of the site's usage [1]</li>\n"
+"  <li>Sending notifications about events that you have created (once this "
+"functionality exists) [3]</li>\n"
+"  <li>Sending updates about locations or groups that you follow (once this "
+"functionality exists) [3] [5]</li>\n"
+"  <li><strong>We will never share non-public data with third-party "
+"organizations</strong></li>\n"
+" </ul>\n"
 " <p>\n"
 " Like almost all websites, we log visits and activity on the website in "
-"order to debug errors and identify attackers.\n"
-" However, we delete all logs that are more than two days old and we do not "
-"make any effort to connect IP addresses to specific users or their "
-"activity.\n"
-" This means that we cannot in practice connect users to IP addresses after "
-"these two days, nor do we wish to.\n"
+"order to debug errors and identify attackers. We do not keep indefinite "
+"logs, but we do log recent activity.\n"
 " Please note however, that if you need to conceal your IP address while on "
 "Duk Op, we recommend the use of TOR, as <a href=\"#protect\">described "
 "below</a>.\n"
@@ -1589,22 +1843,23 @@ msgid ""
 " <p>We do however save the email addresses of our registered users in our "
 "database. This is necessary for us to send email confirmations and to allow "
 "us to reset users' passwords for them.\n"
-" We may also use user's email address to contact users if there are problems "
-"with the events they have created. Users' passwords are stored in an "
-"encrypted format in our database (bcrypt). This means that even though we "
-"control our database, we still cannot read your password; we can only "
-"confirm that you have entered the correct password when you log in.</p>\n"
+" </p>\n"
+" <p>We may also use user's email address to contact users if there are "
+"problems with the events they have created. Users who have chosen a password "
+"will have the password stored in an encrypted format in our database. This "
+"means that even though we control our database, we still cannot read your "
+"password; we can only confirm that you have entered the correct password "
+"when you log in. But you should never reuse passwords!</p>\n"
 " <p>Duk Op is only available over a secure web connection. This means that "
 "the data you exchange with the application will always be encrypted to "
 "prevent interception by people eavesdropping on your connection.</p>\n"
 "\n"
 " <h2 id=\"why\">Why should I think about internet security?</h2>\n"
 " <p>\n"
-"  Despite the fact that we do not register your IP address when you visit "
-"dukop.dk, as a rule of thumb you cannot trust that your internet provider or "
-"other actors do not keep an eye on what you do online. For this reason you "
-"need to be very careful if you want to protect yourself and your private "
-"life, for instance when you invite other people to participate in political "
+"  As a rule of thumb, you cannot trust that your internet provider or other "
+"actors do not keep an eye on what you do online. For this reason you need to "
+"be very careful if you want to protect yourself and your private life, for "
+"instance when you invite other people to participate in political "
 "activities. Perhaps you are sitting there and thinking that the activities "
 "you are advertising for on Duk Op are legal and innocent, and that you do "
 "not need to worry about internet security. Well, you might be right, but "
@@ -1630,14 +1885,11 @@ msgid ""
 "\n"
 " <h2 id=\"project\">How should I protect myself when on Duk Op?</h2>\n"
 " <p>\n"
-" If you have come this far, you have hopefully been convinced of the need of "
-"doing a small effort to protect your data and hide your traces on the "
-"internet. The most normal situation, and probably also what you are "
-"interested in here on Duk Op, is to avoid that your name, email or IP "
-"address gets connected to a specific place, group of activists or type of "
-"activity. Fortunately there is a good and easy-to-use tool that can help you "
-"with it! Its name is TOR (The Onion Router), and can be downloaded here: <a "
-"href=\"https://www.torproject.org\">www.torproject.org</a>\n"
+"  You may want to avoid that your name, email or IP address is connected to "
+"a specific place, group of activists or type of activity. Fortunately there "
+"is a good and easy-to-use tool that can help you with it! Its name is TOR "
+"(The Onion Router), and can be downloaded here: <a href=\"https://www."
+"torproject.org\">www.torproject.org</a>\n"
 " </p>\n"
 " <p>\n"
 "  TOR is very simple to use: you unpack its compressed file, install it "
@@ -1649,8 +1901,7 @@ msgid ""
 "homepage, but we can give you a couple of ideas on how you can use TOR on "
 "Duk Op.\n"
 " </p>\n"
-" <p>You can use TOR on Duk Op</p>\n"
-" <p>Start creating a new email account while usin TOR, which you can use to "
+" <p>Start creating a new email account while using TOR, which you can use to "
 "create a user on Duk Op. By creating a new email address and by NEVER "
 "logging into it without using TOR, no one can see who the person that sits "
 "behind the email address is. After you have created an email address, you "
@@ -1660,7 +1911,8 @@ msgid ""
 " </p>\n"
 " <p>Remember to read TOR's <a href=\"https://www.torproject.org/download/"
 "download-easy.html.en#warning\">warning page</a>.</p>\n"
-" <h2 id=\"read\">Further reading material about online security</h2>\n"
+" <h2 id=\"read\">Further reading material about online security and privacy</"
+"h2>\n"
 " <ul class=\"list\">\n"
 "     <li>You can find guides and get an overview on Riseup <a href=\"https://"
 "help.riseup.net/en/security/resources\">Security Resources</a></li>\n"
@@ -1719,92 +1971,131 @@ msgstr ""
 "the data you exchange with the application will always be encrypted to "
 "prevent interception by people eavesdropping on your connection.</p>\n"
 "\n"
-"<h2 id=\"why\">Hvorfor skal jeg tænke på internetsikkerhed?</h2>"
-"<p>På trods at vi ikke registrerer din IP adresse når du besøger hjemmesiden, kan du som regel ikke stole på, at din internetudbyder eller andre aktører ikke følger med i hvad du laver på nettet. Derfor skal du være ekstra opmærksom på at beskytte dig og dit privatliv, når du fx inviterer andre mennekser til at deltage i politiske aktiviteter. Måske sidder du og tænker, at de aktiviteter, du opreklamerer her på Duk Op, er helt uskyldige, og at du ikke har brug for at bekymre dig om internetsikkerhed. Det kan du måske have ret i, men der er minimum to gode grunde til at beskytte dig, når du bruger Duk Op (og alle andre hjemmesider, også!).</p>"
-"<p>Den første grund handler om vaner: jo mere vi vænner os til at beskytte os i almindelige og &#8220;uskyldige&#8221; situationer på nettet, jo mindre vi bliver nødt til at ændre vores opførelsen når vi ren faktisk har brug for at være anonyme. Så kan det sagtens være at du ikke synes at det foredrag om svenske fuglearter du holder om to uger er noget farligt, men ved at agere på en sikker måde og beskytte dig i dag, kommer du ind i en god vane, og går ikke i panik eller begår fejl, når du skal invitere til en pirat fest eller en blokade om to måneder.</p>"
-"<p>Den anden gode grund handler om solidaritet: jo flere skjuler deres spor på nettet, jo mindre mistænkeligt ser det ud, når andre, der har mere brug for det end os, gør det. Derfor gør du både dig selv og dine kammerater en tjeneste, ved at passe på din sikkerhed på nettet!</p>"
-"\n"
-"<h2 id=\"protect\">Hvordan kan jeg beskytte mig selv på Dukop?</h2>"
-"Hvis du har nået hertil, så er du forhåbentligt overbevist om, at du skal gøre en lille indsats for at beskytte dine data og dække dine spor på nettet."
-"Den mest almindelig situation, og det du sandsynligvis også er interesseret i her på Duk Op, er at undgå at dit navn, e-mail eller IP adresse bliver linket til et bestemt sted, aktivistisk gruppe eller slags aktivitet. Heldigvis findes der et godt og nemt-at-bruge værktøj, der kan hjælpe med det! Det hedder TOR (The Onion Router), og den kan downloades her: <a href=\"https://www.torproject.org\">www.torproject.org</a></p>"
-"<p>TOR er meget nemt at bruge: du pakker den ud af sin komprimeret fil, installerer den (Ubuntu og Linux users: no install needed), og clicker på filen. TOR åbner så en kopi af Mozilla Firefox, som er sæt op så at du anonymt kan surfe på nettet. Det betyder så at ingen kan se, hvad for nogle hjemmesider du besøger &#8211; og, her på Duk Op, at ingen kan se at det er dig, der opretter en bestemt event. Du kan læse mere om TOR på deres hjemmeside, men vi kan give dig her et par ideer om, hvordan du kan bruge TOR på Duk Op.</p>"
-"<p>Du kan bruge TOR på Duk Op på to forskellige måder:</p>"
-"<ol>"
-"<li>Du kan bruge det når du opretter anonyme begiveneheder (stærkt anbefalet!). Kun på den måde kan du være sikker på, at der ikke er andre, der læser den kommunikation der foregår mellem din computer og vores server, når du opretter en begivenhed. Det betyder i praksis at du åbner TOR, skriver dukop.dk i adressefeltet på TOR-browseren, og opretter dine anonyme events derfra.</li>"
-"<li>Den anden måde er at bruge TOR til at oprette en ny mail account, som du bruger for at oprette en bruger på Duk Op. Ved at oprette en ny mail og ved at ALDRIG logge ind på den uden at bruge TOR, er der ikke nogen, der kan se, hvem den person der sidder bag den e-mail adresse er. Efter du har oprettet din ny mail adresse, kan du bruge den til at oprette en Duk Op bruger. Bagefter, ved at logge ind på Duk Op via TOR-browseren, kan du benytte dig af alle de funktioner, registrerede bruger har adgang til, uden at skulle gå i kompromi med din internetsikkerhed.</li>"
-"</ol>"
-"<p>Husk at læse Tors <a href=\"https://www.torproject.org/download/download-easy.html.en#warning\">advarselsside</a></p>"
-"<h2 id=\"read\">Læs videre om internetsikkerhed</h2>"
-"<ul>"
-"<li>Find guides og dan dig et overblik på Riseups <a href=\"https://help.riseup.net/en/security/resources\">Security Resources</a></li>"
-"<li><a href=\"https://prism-break.org/en/\">Dette</a> er en side der har samlet en oversigt over de nyeste og bedste sikkerhedsprogrammer.</li>"
-"<li>Pædagoisk guide til <a href=\"https://emailselfdefense.fsf.org/en/\">Email kryptering</a></li>"
-"</ul>\n"
-#: src/dukop/apps/users/email.py:41
+"<h2 id=\"why\">Hvorfor skal jeg tænke på internetsikkerhed?</h2><p>På trods "
+"at vi ikke registrerer din IP adresse når du besøger hjemmesiden, kan du som "
+"regel ikke stole på, at din internetudbyder eller andre aktører ikke følger "
+"med i hvad du laver på nettet. Derfor skal du være ekstra opmærksom på at "
+"beskytte dig og dit privatliv, når du fx inviterer andre mennekser til at "
+"deltage i politiske aktiviteter. Måske sidder du og tænker, at de "
+"aktiviteter, du opreklamerer her på Duk Op, er helt uskyldige, og at du ikke "
+"har brug for at bekymre dig om internetsikkerhed. Det kan du måske have ret "
+"i, men der er minimum to gode grunde til at beskytte dig, når du bruger Duk "
+"Op (og alle andre hjemmesider, også!).</p><p>Den første grund handler om "
+"vaner: jo mere vi vænner os til at beskytte os i almindelige og &#8220;"
+"uskyldige&#8221; situationer på nettet, jo mindre vi bliver nødt til at "
+"ændre vores opførelsen når vi ren faktisk har brug for at være anonyme. Så "
+"kan det sagtens være at du ikke synes at det foredrag om svenske fuglearter "
+"du holder om to uger er noget farligt, men ved at agere på en sikker måde og "
+"beskytte dig i dag, kommer du ind i en god vane, og går ikke i panik eller "
+"begår fejl, når du skal invitere til en pirat fest eller en blokade om to "
+"måneder.</p><p>Den anden gode grund handler om solidaritet: jo flere skjuler "
+"deres spor på nettet, jo mindre mistænkeligt ser det ud, når andre, der har "
+"mere brug for det end os, gør det. Derfor gør du både dig selv og dine "
+"kammerater en tjeneste, ved at passe på din sikkerhed på nettet!</p>\n"
+"<h2 id=\"protect\">Hvordan kan jeg beskytte mig selv på Dukop?</h2>Hvis du "
+"har nået hertil, så er du forhåbentligt overbevist om, at du skal gøre en "
+"lille indsats for at beskytte dine data og dække dine spor på nettet.Den "
+"mest almindelig situation, og det du sandsynligvis også er interesseret i "
+"her på Duk Op, er at undgå at dit navn, e-mail eller IP adresse bliver "
+"linket til et bestemt sted, aktivistisk gruppe eller slags aktivitet. "
+"Heldigvis findes der et godt og nemt-at-bruge værktøj, der kan hjælpe med "
+"det! Det hedder TOR (The Onion Router), og den kan downloades her: <a href="
+"\"https://www.torproject.org\">www.torproject.org</a></p><p>TOR er meget "
+"nemt at bruge: du pakker den ud af sin komprimeret fil, installerer den "
+"(Ubuntu og Linux users: no install needed), og clicker på filen. TOR åbner "
+"så en kopi af Mozilla Firefox, som er sæt op så at du anonymt kan surfe på "
+"nettet. Det betyder så at ingen kan se, hvad for nogle hjemmesider du "
+"besøger &#8211; og, her på Duk Op, at ingen kan se at det er dig, der "
+"opretter en bestemt event. Du kan læse mere om TOR på deres hjemmeside, men "
+"vi kan give dig her et par ideer om, hvordan du kan bruge TOR på Duk Op.</"
+"p><p>Du kan bruge TOR på Duk Op på to forskellige måder:</p><ol><li>Du kan "
+"bruge det når du opretter anonyme begiveneheder (stærkt anbefalet!). Kun på "
+"den måde kan du være sikker på, at der ikke er andre, der læser den "
+"kommunikation der foregår mellem din computer og vores server, når du "
+"opretter en begivenhed. Det betyder i praksis at du åbner TOR, skriver dukop."
+"dk i adressefeltet på TOR-browseren, og opretter dine anonyme events derfra."
+"</li><li>Den anden måde er at bruge TOR til at oprette en ny mail account, "
+"som du bruger for at oprette en bruger på Duk Op. Ved at oprette en ny mail "
+"og ved at ALDRIG logge ind på den uden at bruge TOR, er der ikke nogen, der "
+"kan se, hvem den person der sidder bag den e-mail adresse er. Efter du har "
+"oprettet din ny mail adresse, kan du bruge den til at oprette en Duk Op "
+"bruger. Bagefter, ved at logge ind på Duk Op via TOR-browseren, kan du "
+"benytte dig af alle de funktioner, registrerede bruger har adgang til, uden "
+"at skulle gå i kompromi med din internetsikkerhed.</li></ol><p>Husk at læse "
+"Tors <a href=\"https://www.torproject.org/download/download-easy.html."
+"en#warning\">advarselsside</a></p><h2 id=\"read\">Læs videre om "
+"internetsikkerhed</h2><ul><li>Find guides og dan dig et overblik på Riseups "
+"<a href=\"https://help.riseup.net/en/security/resources\">Security "
+"Resources</a></li><li><a href=\"https://prism-break.org/en/\">Dette</a> er "
+"en side der har samlet en oversigt over de nyeste og bedste "
+"sikkerhedsprogrammer.</li><li>Pædagoisk guide til <a href=\"https://"
+"emailselfdefense.fsf.org/en/\">Email kryptering</a></li></ul>\n"
+
+#: src/dukop/apps/users/email.py:43
 msgid "Email successfully sent to {}"
 msgstr "Email blev sendt til {}"
 
-#: src/dukop/apps/users/email.py:48
+#: src/dukop/apps/users/email.py:50
 msgid "Not sent, something wrong with the mail server."
 msgstr "Emailen blev ikke sendt, noget gik galt med mailserveren."
 
-#: src/dukop/apps/users/email.py:55
+#: src/dukop/apps/users/email.py:57
 msgid "Duk Op: New account"
 msgstr "Duk Op: Ny konto"
 
-#: src/dukop/apps/users/email.py:72
+#: src/dukop/apps/users/email.py:74
 msgid "Duk Op: 1-time login"
 msgstr "Duk Op: Engangs-login"
 
-#: src/dukop/apps/users/email.py:89
+#: src/dukop/apps/users/email.py:91
 msgid "Duk Op: New event"
 msgstr "Duk Op: Ny begivenhed"
 
-#: src/dukop/apps/users/forms.py:20 src/dukop/apps/users/forms.py:84
+#: src/dukop/apps/users/forms.py:21 src/dukop/apps/users/forms.py:85
 msgid "Email"
 msgstr "Email"
 
-#: src/dukop/apps/users/forms.py:36
+#: src/dukop/apps/users/forms.py:37
 msgid "1-time code"
 msgstr "Engangs-kode"
 
-#: src/dukop/apps/users/forms.py:38
+#: src/dukop/apps/users/forms.py:39
 #, fuzzy
 #| msgid "The code appears in the email you just received."
 msgid "The code appears in an email just sent. Type or copy-paste it here."
 msgstr "Koden fremgår af den email, du netop modtog."
 
-#: src/dukop/apps/users/forms.py:61
+#: src/dukop/apps/users/forms.py:62
 msgid "Are you a 'bot' or a 'human'?"
 msgstr "Er du en robot eller menneske?"
 
-#: src/dukop/apps/users/forms.py:61
+#: src/dukop/apps/users/forms.py:62
 msgid "human"
 msgstr "Menneske"
 
-#: src/dukop/apps/users/forms.py:63
+#: src/dukop/apps/users/forms.py:64
 msgid "What do you do when you are not awake? Starts with S, ends with P."
 msgstr "Hvad laver du når du ikke er vågen? Starter med S og slutter med R"
 
-#: src/dukop/apps/users/forms.py:64
+#: src/dukop/apps/users/forms.py:65
 msgid "sleep"
 msgstr "sover"
 
-#: src/dukop/apps/users/forms.py:68
+#: src/dukop/apps/users/forms.py:69
 msgid ""
 "Toilets. We all use them. After which we... [fl*sh]. Just write that word "
 "here."
 msgstr "Vi bruger alle toiletter. Hvad gør vi bagefter? [sk*ller] ud."
 
-#: src/dukop/apps/users/forms.py:70
+#: src/dukop/apps/users/forms.py:71
 msgid "flush"
 msgstr "skyller"
 
-#: src/dukop/apps/users/forms.py:86
+#: src/dukop/apps/users/forms.py:87
 msgid "Are you a bot?"
 msgstr "Er du en robot?"
 
-#: src/dukop/apps/users/forms.py:154
+#: src/dukop/apps/users/forms.py:155
 msgid ""
 "Update future events with new location details. If you change the name or "
 "address of the location, you should also choose to update future events. If "
@@ -1843,29 +2134,35 @@ msgstr "engang passphrase"
 msgid "Unnamed user"
 msgstr "Unavngivet bruger"
 
-#: src/dukop/apps/users/models.py:145
+#: src/dukop/apps/users/models.py:111
+#, fuzzy
+#| msgid "Nickname"
+msgid "Nick"
+msgstr "Kaldenavn"
+
+#: src/dukop/apps/users/models.py:148
 msgid "User"
 msgstr "Bruger"
 
-#: src/dukop/apps/users/models.py:146
+#: src/dukop/apps/users/models.py:149
 msgid "Users"
 msgstr "Brugere"
 
-#: src/dukop/apps/users/models.py:159
+#: src/dukop/apps/users/models.py:162
 msgid "Do not allow others to add events to this group"
 msgstr "Tillad ikke at andre kan tilføje begivenheder til denne gruppe"
 
-#: src/dukop/apps/users/models.py:164
+#: src/dukop/apps/users/models.py:167
 msgid "Do not show this group"
 msgstr "Vis ikke denne gruppe"
 
-#: src/dukop/apps/users/models.py:170
+#: src/dukop/apps/users/models.py:173
 msgid "Enter details, which will be displayed on the group's own page."
 msgstr ""
 "Skriv detaljer som vil blive vist på gruppens egen side. Du kan bruge "
 "formatering. "
 
-#: src/dukop/apps/users/models.py:200
+#: src/dukop/apps/users/models.py:203
 msgid "Group"
 msgstr "Gruppe"
 
@@ -2383,6 +2680,12 @@ msgstr "Seneste nyt"
 #: src/dukop/templates/base.html:170
 msgid "No news is good news?"
 msgstr "Ingen nyheder"
+
+#~ msgid "Publish:"
+#~ msgstr "Publicér"
+
+#~ msgid "Event count"
+#~ msgstr "Antal begivenheder"
 
 #~ msgid "Next:"
 #~ msgstr "Næste:"

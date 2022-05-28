@@ -57,7 +57,7 @@
 
       {% ifchanged recurrence.next|date %}
       <div class="table__recurrence__date table__header">
-        {{ recurrence.next|date }}
+        {{ recurrence.next|date:_("l N j") }}
       </div>
       {% endifchanged %}
 
@@ -66,7 +66,7 @@
           {{ recurrence.event__name }}
         </div>
         <div class="table__recurrence__time">
-          {{ recurrence|recurrence_interval }}, {{ recurrence.next|date:"l" }} {{ recurrence.next|time:"H:i" }}
+          {{ recurrence|recurrence_interval }} {% trans "at" context "time" %} {{ recurrence.next|time:"H:i" }}
         </div>
         <div class="table__recurrence__place">
           {{ recurrence.event__venue_name }}
