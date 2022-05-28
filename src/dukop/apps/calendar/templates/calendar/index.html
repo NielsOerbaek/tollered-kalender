@@ -57,16 +57,19 @@
 
       {% ifchanged recurrence.next|date %}
       <div class="table__recurrence__date table__header">
-        {{ recurrence.next|date }}
+        {{ recurrence.next|date:_("l N j") }}
       </div>
       {% endifchanged %}
 
       <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence">
+        <div class="table__recurrence__time">
+          {{ recurrence.next|time:"H:i" }}
+        </div>
         <div class="table__recurrence__title">
           {{ recurrence.event__name }}
         </div>
-        <div class="table__recurrence__time">
-          {{ recurrence|recurrence_interval }}, {{ recurrence.next|date:"l" }} {{ recurrence.next|time:"H:i" }}
+        <div class="table__recurrence__interval">
+          {{ recurrence|recurrence_interval }}
         </div>
         <div class="table__recurrence__place">
           {{ recurrence.event__venue_name }}

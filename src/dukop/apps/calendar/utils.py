@@ -48,7 +48,7 @@ def display_interval(start, end=None, line_break=False):
         )
     elif end.date() == start.date():
         return _("{start_date} at {start_time} - {end_time}").format(
-            start_date=date_format(start),
+            start_date=date_format(start, format=_("l N j")),
             start_time=display_time(start),
             end_time=display_time(end),
         )
