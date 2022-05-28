@@ -36,6 +36,7 @@
 }
 
 .table__recurrence__time,
+.table__recurrence__interval,
 .table__recurrence__title {
   flex-basis: 180px;
   padding: 10px;
@@ -43,15 +44,26 @@
 }
 
 .table__recurrence__title {
-  flex-basis: 250px;
+  flex-basis: 30%;
   font-style: italic;
   font-weight: 900;
 }
 
 .table__recurrence__time {
   white-space: nowrap;
+  flex-shrink: 0;
+  flex-grow: 0;
+  flex-basis: 80px;
+  text-align: right;
+  padding: 10px;
+}
+
+.table__recurrence__interval {
+  white-space: nowrap;
   flex-shrink: 2;
   flex-grow: 2;
+  padding: 10px;
+  flex-basis: 100px;
 }
 
 .table__recurrence__place {
