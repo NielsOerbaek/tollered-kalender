@@ -14,7 +14,7 @@
 
 {% now "H" as current_hour %}
 
-{% cache 300 calendar_index latest_event_modified SPHERE current_hour %}
+{% cache 300 calendar_index latest_event_modified SPHERE current_hour request.LANGUAGE_CODE %}
 
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}
 
