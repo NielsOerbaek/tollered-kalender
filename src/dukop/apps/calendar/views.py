@@ -226,7 +226,7 @@ class EventProcessFormMixin:
                 (not self.object)
                 or len(self.recurrences_times_form) == 0
                 or self.recurrences_times_form.is_valid()
-            )  # Something wrong here? It has been disabled
+            )
         ):
             return self.form_valid(form)
         else:
@@ -263,6 +263,7 @@ class EventProcessFormMixin:
 
         # Maintain this variable in case we should sync automatic recurrences
         event_times_have_changed = False
+        event_times_saved = []
         for time_form in self.times_form:
             if time_form.has_changed() and time_form.is_valid():
                 instance = time_form.save()
@@ -270,6 +271,7 @@ class EventProcessFormMixin:
                 # which does not updated Event.times.all().first() properly
                 instance.event.refresh_from_db()
                 event_times_have_changed = True
+                event_times_saved.append(instance)
 
         for link_form in self.links_form:
             if link_form.has_changed() and link_form.is_valid():
@@ -279,7 +281,8 @@ class EventProcessFormMixin:
             form_to_delete.instance.delete()
 
         if form.cleaned_data["recurrence_choice"]:
-            for recurrence_form in self.recurrences_form:
+
+            for cnt, recurrence_form in enumerate(self.recurrences_form):
 
                 if not recurrence_form.is_valid():
                     # At this point, we are actually a bit confused if this
@@ -306,18 +309,29 @@ class EventProcessFormMixin:
                     recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
+
+                    # If the form does not contain an event_time_anchor (which
+                    # the creation form doesn't), then use the corresponding
+                    # index of a saved event time.
+                    if "event_time_anchor" not in recurrence_form.cleaned_data:
+                        recurrence.event_time_anchor = event_times_saved[cnt]
+
                     recurrence.save()
                 elif event_times_have_changed and recurrence_form.instance.pk:
                     recurrence_has_changed = True
                     recurrence = recurrence_form.instance
 
                 if recurrence_has_changed:
+                    if recurrence.event_time_anchor:
+                        existing_anchor = recurrence.event_time_anchor.id
+                    else:
+                        existing_anchor = None
                     # Ensure that everything in the past is kept and marked
                     # as no longer automatically updated
                     recurrence.times.all().past().update(recurrence_auto=False)
                     recurrence.times.all().future().filter(
                         recurrence_auto=True
-                    ).exclude(id=recurrence.event_time_anchor.id).delete()
+                    ).exclude(id=existing_anchor).delete()
                     recurrence.sync()
         else:
             # We have chosen to not repeat the event, so we will delete all
