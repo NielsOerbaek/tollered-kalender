@@ -143,6 +143,9 @@
 <div>
 {% for time in times %}
 <div class="formset--element {% if not time.errors and not forloop.first and not time.instance.pk %}hide{% endif %}">
+{% if time.instance.recurrence_anchors.all.exists %}
+<p><strong><em>{% trans "This date and time is set to be repeated. If you change it, any automatically generated repetitions will also be changed accordingly." %}</em></strong></p>
+{% endif %}
 {{ time.id }}
     <table>
 
@@ -216,6 +219,9 @@
     <table>
       {% include "includes/forms/formfield_tr.html" with field=recurrence.interval_type %}
       {% include "includes/forms/formfield_tr.html" with field=recurrence.end special_tr_field_class="event_form_datetime" %}
+      {% if recurrence.event_time_anchor %}
+      {% include "includes/forms/formfield_tr.html" with field=recurrence.event_time_anchor %}
+      {% endif %}
       {% if recurrence.instance.pk %}
         {% include "includes/forms/formfield_tr.html" with field=recurrence.DELETE %}
       {% endif %}

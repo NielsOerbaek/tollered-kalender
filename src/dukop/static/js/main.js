@@ -32,9 +32,9 @@ for (var i = document.getElementsByClassName("timeline__event").length - 1; i >=
 
    // If the length seems to be wider than the width
    if (lengthOfText / widthOfElement > .9) {
-      let counter = 0; // Counting how much it runs      
+      let counter = 0; // Counting how much it runs
       let allowedNumber = 1 // Starting this check, to see how wide a 1 character label is
-   
+
       let stillMoreSpace = null;
       // Check, if there's more space (if we shortened it too much with the 1 characters from above)
       if (navigator.userAgent.toLowerCase().indexOf('firefox') > -1  && $(window).width() < 700) {
@@ -42,7 +42,7 @@ for (var i = document.getElementsByClassName("timeline__event").length - 1; i >=
       } else {
          stillMoreSpace = measureText(document.getElementsByClassName("timeline__event")[i].getAttribute('data-text').substring(0, allowedNumber), 16, "italic").width < widthOfElement
       }
-      
+
       while (stillMoreSpace) {
 
          // Checking again after last run updated the allowedNumber
@@ -54,7 +54,7 @@ for (var i = document.getElementsByClassName("timeline__event").length - 1; i >=
 
          // So if we're out of space, then let's settle on a good 'substring number' to shorten the label by
          if(!stillMoreSpace){
-            
+
             // console.log("Settled on "+allowedNumber+" for now")
             // console.log("I ran "+counter+" times")
 
@@ -101,7 +101,3 @@ function measureText(pText, pFontSize, pStyle) {
 
     return lResult;
 }
-
-
-
-

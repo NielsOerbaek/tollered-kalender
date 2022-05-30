@@ -1,4 +1,5 @@
 from django import forms
+from django.forms.models import BaseInlineFormSet
 from django.forms.models import inlineformset_factory
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -385,6 +386,26 @@ class EventRecurrenceForm(forms.ModelForm):
         fields = ("end",)
 
 
+class EventRecurrenceUpdateForm(EventRecurrenceForm):
+    def __init__(self, *args, **kwargs):
+        self.event = kwargs.pop("event")
+        super().__init__(*args, **kwargs)
+        self.fields["event_time_anchor"].queryset = models.EventTime.objects.filter(
+            event=self.event, recurrence_auto=False
+        )
+
+    event_time_anchor = forms.ModelChoiceField(
+        models.EventTime.objects.none(),
+        label=_("Starting day"),
+        help_text=_(
+            "Choose the occurrence that will be repeated. To select a newly created date and time, you need to save and re-visit this page."
+        ),
+    )
+
+    class Meta(EventRecurrenceForm.Meta):
+        fields = ("end", "event_time_anchor")
+
+
 class EventRecurrenceTimesForm(forms.ModelForm):
 
     start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
@@ -473,9 +494,31 @@ EventImageFormSet = inlineformset_factory(
 EventLinkFormSet = inlineformset_factory(
     models.Event, models.EventLink, EventLinkForm, extra=5, max_num=5
 )
+
+# This formset is for creating recurrences in events that are created for the
+# first time (Event does not have EventTime relations)
 EventRecurrenceFormSet = inlineformset_factory(
     models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
 )
+
+
+class EventRecurrenceUpdateFormSetBase(BaseInlineFormSet):
+    def get_form_kwargs(self, index):
+        kwargs = super().get_form_kwargs(index)
+        kwargs["event"] = self.instance
+        return kwargs
+
+
+# This is for updating EventRecurrence objects when Event object already exists
+# and EventTime can be chosen for event_time_anchor
+EventRecurrenceUpdateFormSet = inlineformset_factory(
+    models.Event,
+    models.EventRecurrence,
+    EventRecurrenceUpdateForm,
+    formset=EventRecurrenceUpdateFormSetBase,
+    extra=1,
+)
+
 EventRecurrenceTimesFormSet = inlineformset_factory(
     models.Event,
     models.EventTime,

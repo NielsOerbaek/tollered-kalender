@@ -177,7 +177,9 @@ class EventProcessFormMixin:
             ),
         )
         self.links_form = forms.EventLinkFormSet(instance=self.object)
-        self.recurrences_form = forms.EventRecurrenceFormSet(instance=self.object)
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
+            instance=self.object
+        )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
             instance=self.object,
             queryset=models.EventTime.objects.exclude(recurrence=None)
@@ -194,7 +196,7 @@ class EventProcessFormMixin:
         self.links_form = forms.EventLinkFormSet(
             data=request.POST, instance=self.object
         )
-        self.recurrences_form = forms.EventRecurrenceFormSet(
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
             data=request.POST, instance=self.object
         )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
@@ -224,7 +226,7 @@ class EventProcessFormMixin:
                 (not self.object)
                 or len(self.recurrences_times_form) == 0
                 or self.recurrences_times_form.is_valid()
-            )  # Something wrong here? It has been disabled
+            )
         ):
             return self.form_valid(form)
         else:
@@ -261,6 +263,7 @@ class EventProcessFormMixin:
 
         # Maintain this variable in case we should sync automatic recurrences
         event_times_have_changed = False
+        event_times_saved = []
         for time_form in self.times_form:
             if time_form.has_changed() and time_form.is_valid():
                 instance = time_form.save()
@@ -268,6 +271,7 @@ class EventProcessFormMixin:
                 # which does not updated Event.times.all().first() properly
                 instance.event.refresh_from_db()
                 event_times_have_changed = True
+                event_times_saved.append(instance)
 
         for link_form in self.links_form:
             if link_form.has_changed() and link_form.is_valid():
@@ -277,45 +281,58 @@ class EventProcessFormMixin:
             form_to_delete.instance.delete()
 
         if form.cleaned_data["recurrence_choice"]:
-            for recurrence_form in self.recurrences_form:
-                # This fixes cases where the event_time_anchor has been deleted
-                # and replaced by something else
-                if (
-                    recurrence_form.instance
-                    and not recurrence_form.instance.event_time_anchor
-                ):
-                    recurrence_form.instance.event_time_anchor = (
-                        event.times.all().filter(recurrence=None).first()
+
+            for cnt, recurrence_form in enumerate(self.recurrences_form):
+
+                if not recurrence_form.is_valid():
+                    # At this point, we are actually a bit confused if this
+                    # form is not valid...
+                    print(
+                        "Form not valid so continuing - this should not normally happen."
                     )
-                    recurrence_form.instance.save()
+                    continue
+
+                # We need to validate forms before we can delete them, so
+                # unfortunately, invalid objects have to be deleted in a
+                # different way
+                if self.recurrences_form._should_delete_form(recurrence_form):
+                    recurrence_form.instance.times.past().update(recurrence=None)
+                    recurrence_form.instance.delete()
+                    continue
 
                 recurrence_has_changed = False
                 # 1. If the recurrence has changed, then we want to sync events
                 # again.
                 # 2. If the anchor event time has changed and the form contains
                 # an existing instance, then we want to sync it
-                if recurrence_form.has_changed() and recurrence_form.is_valid():
+                if recurrence_form.has_changed():
                     recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
+
+                    # If the form does not contain an event_time_anchor (which
+                    # the creation form doesn't), then use the corresponding
+                    # index of a saved event time.
+                    if "event_time_anchor" not in recurrence_form.cleaned_data:
+                        recurrence.event_time_anchor = event_times_saved[cnt]
+
                     recurrence.save()
                 elif event_times_have_changed and recurrence_form.instance.pk:
                     recurrence_has_changed = True
                     recurrence = recurrence_form.instance
 
                 if recurrence_has_changed:
+                    if recurrence.event_time_anchor:
+                        existing_anchor = recurrence.event_time_anchor.id
+                    else:
+                        existing_anchor = None
                     # Ensure that everything in the past is kept and marked
                     # as no longer automatically updated
                     recurrence.times.all().past().update(recurrence_auto=False)
                     recurrence.times.all().future().filter(
                         recurrence_auto=True
-                    ).exclude(id=recurrence.event_time_anchor.id).delete()
+                    ).exclude(id=existing_anchor).delete()
                     recurrence.sync()
-            for form_to_delete in self.recurrences_form.deleted_forms:
-                # All past times shall be removed from the recurrence set such
-                # that the deletion does not cascade
-                form_to_delete.instance.times.past().update(recurrence=None)
-                form_to_delete.instance.delete()
         else:
             # We have chosen to not repeat the event, so we will delete all
             # automatically created recurrence times.
@@ -365,6 +382,9 @@ class EventProcessFormMixin:
 
     def get_times_form_class(self):
         return forms.EventTimeFormSet
+
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceFormSet
 
 
 class EventCreateView(EventProcessFormMixin, CreateView):
@@ -419,6 +439,9 @@ class EventUpdateView(EventProcessFormMixin, UpdateView):
 
     def get_times_form_class(self):
         return forms.EventTimeUpdateFormSet
+
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceUpdateFormSet
 
 
 class EventImagesUpdateView(UpdateView):
