@@ -398,7 +398,7 @@ class EventRecurrenceUpdateForm(EventRecurrenceForm):
         models.EventTime.objects.none(),
         label=_("Starting day"),
         help_text=_(
-            "Choose from above date and times. To select a newly created date and time, you need to save and re-visit this page."
+            "Choose the occurrence that will be repeated. To select a newly created date and time, you need to save and re-visit this page."
         ),
     )
 

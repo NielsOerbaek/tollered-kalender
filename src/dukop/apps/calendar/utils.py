@@ -28,7 +28,9 @@ def display_time(dtm):
 
 
 def display_datetime(dtm):
-    return _("{date} at {time}").format(date=date_format(dtm), time=display_time(dtm))
+    return _("{date} at {time}").format(
+        date=date_format(dtm, format=_("l N j"), use_l10n=True), time=display_time(dtm)
+    )
 
 
 def display_interval(start, end=None, line_break=False):
