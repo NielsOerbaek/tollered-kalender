@@ -69,7 +69,7 @@ def analytics_middleware(get_response):  # noqa: max-complexity=11
                         sphere=request.sphere,
                     )
                 except models.Visit.MultipleObjectsReturned:
-                    request.dukop_visit, _ = models.Visit.objects.filter(
+                    request.dukop_visit = models.Visit.objects.filter(
                         visitor_hash=visitor_hash,
                         language_code=path_split[1],
                         sphere=request.sphere,
