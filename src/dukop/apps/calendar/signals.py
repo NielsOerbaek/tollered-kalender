@@ -12,9 +12,10 @@ from .models import EventImage
 @receiver(post_save, sender=models.Event)
 def event_created(**kwargs):
     event = kwargs.get("instance")
-    created = kwargs.get("created", False)
+    original_values = event.get("original_values", {})
 
-    if created:
+    if event.published_on != original_values.get("published_on"):
+
         if hasattr(event, "skip_admin_notifications"):
             return
         admins = {}
@@ -29,7 +30,7 @@ def event_created(**kwargs):
             }
 
         for user in admins.values():
-            mail = email.AdminEventCreated(user=user, context={"event": event})
+            mail = email.AdminEventPublished(user=user, context={"event": event})
             mail.send()
 
 
