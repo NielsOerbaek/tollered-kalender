@@ -12,7 +12,7 @@ from .models import EventImage
 @receiver(post_save, sender=models.Event)
 def event_created(**kwargs):
     event = kwargs.get("instance")
-    original_values = event.get("original_values", {})
+    original_values = getattr(event, "original_values", {})
 
     if event.published_on != original_values.get("published_on"):
 

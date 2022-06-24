@@ -413,6 +413,11 @@ class Event(models.Model):
             "the event is published."
         ),
     )
+    publish_reminders_sent = models.IntegerField(
+        verbose_name=_("Publish reminders sent"),
+        editable=False,
+        null=True,
+    )
 
     owner_user = models.ForeignKey(
         "users.User",

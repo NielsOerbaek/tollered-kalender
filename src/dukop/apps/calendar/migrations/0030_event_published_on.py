@@ -23,5 +23,10 @@ class Migration(migrations.Migration):
             name='published_on',
             field=models.DateTimeField(blank=True, help_text='When an event got published, automatically filled first time that the event is published.', null=True),
         ),
+        migrations.AddField(
+            model_name='event',
+            name='publish_reminders_sent',
+            field=models.IntegerField(editable=False, null=True, verbose_name='Publish reminders sent'),
+        ),
         migrations.RunPython(initiate_published_on, reverse_code=migrations.RunPython.noop),
     ]
