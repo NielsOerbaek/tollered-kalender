@@ -28,3 +28,5 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 # DUKOP_BACKWARDS_DAYS = 100
 
 THUMBNAIL_KVSTORE = "sorl.thumbnail.kvstores.dbm_kvstore.KVStore"
+
+LANGUAGE_CODE = "en"

@@ -9,6 +9,7 @@ from dukop.apps.calendar.utils import timedelta_fixed_time
 from .fixtures_calendar import default_sphere  # noqa
 from .fixtures_calendar import single_event  # noqa
 from .fixtures_calendar import single_event_3_weeks_past  # noqa
+from .fixtures_users import single_user  # noqa
 
 
 # Number of days that an event recurs when no end date is given

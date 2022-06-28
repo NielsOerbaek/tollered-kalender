@@ -92,3 +92,12 @@ class AdminEventPublished(BaseEmail):
 
     def __init__(self, *args, **kwargs):
         super().__init__(None, *args, **kwargs)
+
+
+class UserEventPublishReminder(BaseEmail):
+
+    template = "users/mail/event_publish_reminder.txt"
+    default_subject = _("Duk Op: Remember to publish")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(None, *args, **kwargs)

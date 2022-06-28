@@ -10,7 +10,7 @@ from .models import EventImage
 
 
 @receiver(post_save, sender=models.Event)
-def event_created(**kwargs):
+def event_published(**kwargs):
     event = kwargs.get("instance")
     original_values = getattr(event, "original_values", {})
 

@@ -2,6 +2,7 @@ import pytest
 from django.core.management import call_command
 
 from .fixtures_calendar import default_sphere  # noqa
+from .fixtures_users import single_user  # noqa
 
 
 @pytest.mark.django_db()
