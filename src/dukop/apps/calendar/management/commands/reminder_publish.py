@@ -13,8 +13,16 @@ from dukop.apps.users.email import UserEventPublishReminder
 class Command(BaseCommand):
     help = "Cleans up the calendar"
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--mock-send",
+            action="store_true",
+            help="Mocks the actual sending",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        mock_send = options["mock_send"]
         reminder_threshold = 14
         threshold = timezone.now() - timedelta(days=reminder_threshold)
         to_remind = models.Event.objects.filter(
@@ -30,11 +38,14 @@ class Command(BaseCommand):
         print("Reminding {} unpublished events".format(to_remind.count()))
 
         for event in to_remind:
-            mail = UserEventPublishReminder(
-                user=event.owner_user, context={"event": event}
-            )
-            mail.send()
-            event.publish_reminders_sent = (event.publish_reminders_sent or 0) + 1
-            event.save()
+            if mock_send:
+                print("Would be sending to: {}".format(event.owner_user))
+            else:
+                mail = UserEventPublishReminder(
+                    user=event.owner_user, context={"event": event}
+                )
+                mail.send()
+                event.publish_reminders_sent = (event.publish_reminders_sent or 0) + 1
+                event.save()
 
         print("Done")
