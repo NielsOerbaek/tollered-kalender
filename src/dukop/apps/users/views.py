@@ -299,6 +299,11 @@ class UserUpdate(UpdateView):
         kwargs["user"] = self.user
         return kwargs
 
+    def get_initial(self):
+        initial = super().get_initial()
+        initial["language_code"] = self.user.language_code or self.request.LANGUAGE_CODE
+        return initial
+
     def form_valid(self, form):
         user = form.save()
         new_password = form.cleaned_data.get("new_password1")

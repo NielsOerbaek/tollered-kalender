@@ -101,6 +101,15 @@ class User(PermissionsMixin, AbstractBaseUser):
         max_length=128,
     )
 
+    language_code = models.CharField(
+        max_length=8,
+        verbose_name=_("Preferred language"),
+        help_text=_("Communication from the site will be sent to you in this language"),
+        null=True,
+        default=None,
+        choices=settings.LANGUAGES,
+    )
+
     def __str__(self) -> str:
         """Use a useful string representation."""
         return self.get_display_name()

@@ -3,9 +3,11 @@ Remind owners that have an unpublished future event
 """
 from datetime import timedelta
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
+from django.utils import translation
 from dukop.apps.calendar import models
 from dukop.apps.users.email import UserEventPublishReminder
 
@@ -41,6 +43,9 @@ class Command(BaseCommand):
             if mock_send:
                 print("Would be sending to: {}".format(event.owner_user))
             else:
+                translation.activate(
+                    event.owner_user.language_code or settings.LANGUAGE_CODE
+                )
                 mail = UserEventPublishReminder(
                     user=event.owner_user, context={"event": event}
                 )

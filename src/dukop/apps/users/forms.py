@@ -143,7 +143,10 @@ class UpdateForm(SetPasswordForm, forms.ModelForm):
 
     class Meta:
         model = models.User
-        fields = ("nick",)
+        fields = (
+            "nick",
+            "language_code",
+        )
 
 
 class LocationForm(forms.ModelForm):
