@@ -1,6 +1,3 @@
-"""
-For development purposes: Create a bunch of random events at random times.
-"""
 from datetime import timedelta
 
 from django.core.management.base import BaseCommand

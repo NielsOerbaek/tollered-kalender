@@ -308,6 +308,13 @@ class Event(models.Model):
     https://github.com/bmoeskau/Extensible/blob/master/recurrence-overview.md
     """
 
+    def __init__(self, *args, **kwargs):
+        """Save original values for later diff compare"""
+        super().__init__(*args, **kwargs)
+        self.original_values = {
+            "published_on": self.published_on,
+        }
+
     spheres = models.ManyToManyField(
         Sphere,
         blank=True,
@@ -398,6 +405,19 @@ class Event(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
     deleted_on = models.DateTimeField(null=True, blank=True, editable=False)
+    published_on = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text=_(
+            "When an event got published, automatically filled first time that "
+            "the event is published."
+        ),
+    )
+    publish_reminders_sent = models.IntegerField(
+        verbose_name=_("Publish reminders sent"),
+        editable=False,
+        null=True,
+    )
 
     owner_user = models.ForeignKey(
         "users.User",
@@ -448,6 +468,8 @@ class Event(models.Model):
         Auto-populates the slug field if it isn't filled in.
         """
         sluggify_instance(self, Event, "name", "slug")
+        if self.published and not self.published_on:
+            self.published_on = timezone.now()
         return super().save(*args, **kwargs)
 
     def __str__(self):

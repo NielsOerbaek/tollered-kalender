@@ -85,10 +85,19 @@ class UserToken(BaseEmail):
         return c
 
 
-class AdminEventCreated(BaseEmail):
+class AdminEventPublished(BaseEmail):
 
-    template = "users/mail/admin_event_created.txt"
+    template = "users/mail/admin_event_published.txt"
     default_subject = _("Duk Op: New event")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(None, *args, **kwargs)
+
+
+class UserEventPublishReminder(BaseEmail):
+
+    template = "users/mail/event_publish_reminder.txt"
+    default_subject = _("Duk Op: Remember to publish")
 
     def __init__(self, *args, **kwargs):
         super().__init__(None, *args, **kwargs)

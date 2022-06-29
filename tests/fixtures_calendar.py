@@ -6,9 +6,11 @@ from dukop.apps.calendar import utils
 
 
 @pytest.fixture
-def default_sphere(db):
+def default_sphere(db, single_user):
     models.Sphere._cached_default = None
-    return models.Sphere.get_default()
+    sphere = models.Sphere.get_default()
+    sphere.admins.add(single_user)
+    return sphere
 
 
 @pytest.fixture
