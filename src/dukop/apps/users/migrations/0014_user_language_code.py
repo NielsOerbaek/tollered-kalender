@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='user',
             name='language_code',
-            field=models.CharField(choices=[('en', 'English'), ('da', 'Danish')], default=None, max_length=8, null=True, verbose_name='Preferred language'),
+            field=models.CharField(choices=[('en', 'English'), ('da', 'Danish')], default=None, help_text='Communication from the site will be sent to you in this language', max_length=8, null=True, verbose_name='Preferred language'),
         ),
     ]
