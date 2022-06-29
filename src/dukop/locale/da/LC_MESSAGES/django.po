@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-30 16:39+0200\n"
+"POT-Creation-Date: 2022-06-29 15:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/dukop/apps/calendar/admin.py:57 src/dukop/apps/calendar/models.py:322
+#: src/dukop/apps/calendar/admin.py:57 src/dukop/apps/calendar/models.py:329
 msgid "short description"
 msgstr "kort beskrivelse"
 
@@ -65,7 +65,7 @@ msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:124
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:15
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:55
-#: src/dukop/apps/users/models.py:224
+#: src/dukop/apps/users/models.py:233
 msgid "Location"
 msgstr "Sted"
 
@@ -190,7 +190,7 @@ msgstr "Lørdag"
 msgid "Sunday"
 msgstr "Søndag"
 
-#: src/dukop/apps/calendar/models.py:198 src/dukop/apps/calendar/models.py:336
+#: src/dukop/apps/calendar/models.py:198 src/dukop/apps/calendar/models.py:343
 msgid "slug"
 msgstr "slug"
 
@@ -217,12 +217,12 @@ msgstr "Sfære"
 msgid "Spheres"
 msgstr "Sfærer"
 
-#: src/dukop/apps/calendar/models.py:318 src/dukop/apps/calendar/models.py:1068
-#: src/dukop/apps/users/models.py:156
+#: src/dukop/apps/calendar/models.py:325 src/dukop/apps/calendar/models.py:1090
+#: src/dukop/apps/users/models.py:165
 msgid "name"
 msgstr "navn"
 
-#: src/dukop/apps/calendar/models.py:324
+#: src/dukop/apps/calendar/models.py:331
 msgid ""
 "A special short version of the event description, leave blank to auto-"
 "generate."
@@ -230,128 +230,140 @@ msgstr ""
 "En kort version af event beskrivelsen. Lad den være blank for at den bliver "
 "autogenereret."
 
-#: src/dukop/apps/calendar/models.py:329 src/dukop/apps/calendar/models.py:562
-#: src/dukop/apps/calendar/models.py:598 src/dukop/apps/users/models.py:172
+#: src/dukop/apps/calendar/models.py:336 src/dukop/apps/calendar/models.py:584
+#: src/dukop/apps/calendar/models.py:620 src/dukop/apps/users/models.py:181
 msgid "description"
 msgstr "beskrivelse"
 
-#: src/dukop/apps/calendar/models.py:330
+#: src/dukop/apps/calendar/models.py:337
 msgid "Enter details, which will be displayed on the event's own page."
 msgstr "Skriv detaljer som vil blive vist på begivenhedens egen side."
 
-#: src/dukop/apps/calendar/models.py:337
+#: src/dukop/apps/calendar/models.py:344
 msgid "The part of a URL that is displayed in dukop.dk/event/<slug>/"
 msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/<slug>/"
 
-#: src/dukop/apps/calendar/models.py:347
+#: src/dukop/apps/calendar/models.py:354
 msgid ""
 "A group may host an event and be displayed as the author of the event text."
 msgstr ""
 "En gruppe kan eje en begivenhed og blive vist som forfattere til en event "
 "tekst."
 
-#: src/dukop/apps/calendar/models.py:357
+#: src/dukop/apps/calendar/models.py:364
 msgid "The location (venue) of the event."
 msgstr "Sted for begivenheden"
 
-#: src/dukop/apps/calendar/models.py:366
+#: src/dukop/apps/calendar/models.py:373
 msgid "Online event"
 msgstr "Online begivenhed"
 
-#: src/dukop/apps/calendar/models.py:367
+#: src/dukop/apps/calendar/models.py:374
 msgid "Use the Description field to tell users how to join or sign up."
 msgstr "Brug beskrivelses feltet til at beskrive hvordan man deltager."
 
-#: src/dukop/apps/calendar/models.py:369
+#: src/dukop/apps/calendar/models.py:376
 msgid "TBA"
 msgstr "TBA"
 
-#: src/dukop/apps/calendar/models.py:375
+#: src/dukop/apps/calendar/models.py:382
 msgid "venue name"
 msgstr "venue navn"
 
-#: src/dukop/apps/calendar/models.py:381 src/dukop/apps/users/models.py:180
+#: src/dukop/apps/calendar/models.py:388 src/dukop/apps/users/models.py:189
 msgid "street"
 msgstr "gade"
 
-#: src/dukop/apps/calendar/models.py:387 src/dukop/apps/users/models.py:186
+#: src/dukop/apps/calendar/models.py:394 src/dukop/apps/users/models.py:195
 msgid "city"
 msgstr "by"
 
-#: src/dukop/apps/calendar/models.py:392 src/dukop/apps/users/models.py:191
+#: src/dukop/apps/calendar/models.py:399 src/dukop/apps/users/models.py:200
 msgid "zip code"
 msgstr "post nr"
 
-#: src/dukop/apps/calendar/models.py:404
+#: src/dukop/apps/calendar/models.py:412
+msgid ""
+"When an event got published, automatically filled first time that the event "
+"is published."
+msgstr ""
+
+#: src/dukop/apps/calendar/models.py:417
+#, fuzzy
+#| msgid "Publish this event"
+msgid "Publish reminders sent"
+msgstr "Publicér denne begivenhed"
+
+#: src/dukop/apps/calendar/models.py:424
 msgid "owner (user)"
 msgstr "ejer (bruger)"
 
-#: src/dukop/apps/calendar/models.py:413
+#: src/dukop/apps/calendar/models.py:433
 msgid "owner (group)"
 msgstr "ejer (gruppe)"
 
-#: src/dukop/apps/calendar/models.py:422
+#: src/dukop/apps/calendar/models.py:442
 msgid "Displays username of owner"
 msgstr "Vis brugernavn for vært"
 
-#: src/dukop/apps/calendar/models.py:427
+#: src/dukop/apps/calendar/models.py:447
 msgid "edit secret"
 msgstr "rediger hemmelighed"
 
-#: src/dukop/apps/calendar/models.py:435
+#: src/dukop/apps/calendar/models.py:455
 msgid "view secret"
 msgstr "se hemmelighed"
 
-#: src/dukop/apps/calendar/models.py:444
+#: src/dukop/apps/calendar/models.py:464
 msgid "Event"
 msgstr "Begivenhed"
 
-#: src/dukop/apps/calendar/models.py:468
+#: src/dukop/apps/calendar/models.py:490
 msgid "Unspecified host"
 msgstr "Uspecificeret vært"
 
-#: src/dukop/apps/calendar/models.py:476
+#: src/dukop/apps/calendar/models.py:498
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:56
 msgid "TBA (To Be Announced)"
 msgstr "TBA (To Be Announced)"
 
-#: src/dukop/apps/calendar/models.py:477
+#: src/dukop/apps/calendar/models.py:499
 msgid "Unspecified location"
 msgstr "Uspecificeret sted"
 
-#: src/dukop/apps/calendar/models.py:493
+#: src/dukop/apps/calendar/models.py:515
 msgid "Unspecified"
 msgstr "Uspecificeret"
 
-#: src/dukop/apps/calendar/models.py:517
+#: src/dukop/apps/calendar/models.py:539
 msgid "start"
 msgstr "start"
 
-#: src/dukop/apps/calendar/models.py:520
+#: src/dukop/apps/calendar/models.py:542
 msgid "end"
 msgstr "slutning"
 
-#: src/dukop/apps/calendar/models.py:526
+#: src/dukop/apps/calendar/models.py:548
 msgid "comment"
 msgstr "kommentar"
 
-#: src/dukop/apps/calendar/models.py:527
+#: src/dukop/apps/calendar/models.py:549
 msgid "Leave blank and nothing will be shown to readers"
 msgstr "lad den være blank og intet vil bliv vist"
 
-#: src/dukop/apps/calendar/models.py:540
+#: src/dukop/apps/calendar/models.py:562
 msgid "recurrence"
 msgstr "gentagelse"
 
-#: src/dukop/apps/calendar/models.py:541
+#: src/dukop/apps/calendar/models.py:563
 msgid "Belonging to a recurring recurrence"
 msgstr "Hører til en gentagelse"
 
-#: src/dukop/apps/calendar/models.py:549
+#: src/dukop/apps/calendar/models.py:571
 msgid "automatic recurrence"
 msgstr "automatisk gentagelse"
 
-#: src/dukop/apps/calendar/models.py:551
+#: src/dukop/apps/calendar/models.py:573
 msgid ""
 "If true, this recurrence is currently maintained automatically and has not "
 "been rescheduled. If the recurrence is edited, it may be changed "
@@ -361,7 +373,7 @@ msgstr ""
 "blevet manuelt ændret. Hvis gentagelsen er ændret, vil dette tidspunkt+dao "
 "ændres automatisk"
 
-#: src/dukop/apps/calendar/models.py:564
+#: src/dukop/apps/calendar/models.py:586
 msgid ""
 "Leave blank to use the general event's description. If filled in, will be "
 "displayed together when a user navigates to this specific occurrence of the "
@@ -371,19 +383,19 @@ msgstr ""
 "beskrivelse. Hvis dette felt udfyldes, bliver beskrivelsen vist, når læseren "
 "navigerer til denne forekomst."
 
-#: src/dukop/apps/calendar/models.py:569
+#: src/dukop/apps/calendar/models.py:591
 msgid "Event time"
 msgstr "Begivenhedens tidspunkt"
 
-#: src/dukop/apps/calendar/models.py:605
+#: src/dukop/apps/calendar/models.py:627
 msgid "Event update"
 msgstr "Opdatering fra begivenhed"
 
-#: src/dukop/apps/calendar/models.py:613
+#: src/dukop/apps/calendar/models.py:635
 msgid "image"
 msgstr "billede"
 
-#: src/dukop/apps/calendar/models.py:615
+#: src/dukop/apps/calendar/models.py:637
 msgid ""
 "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels "
 "wide)."
@@ -391,79 +403,79 @@ msgstr ""
 "Tilladte formater: JPEG; PNG; GIF. Upload gerne i høj opløsning.(>1000 "
 "pixels bred). "
 
-#: src/dukop/apps/calendar/models.py:620 src/dukop/apps/calendar/models.py:692
-#: src/dukop/apps/users/models.py:232
+#: src/dukop/apps/calendar/models.py:642 src/dukop/apps/calendar/models.py:714
+#: src/dukop/apps/users/models.py:241
 msgid "0=first, 1=second etc."
 msgstr "0=først, 1=anden etc."
 
-#: src/dukop/apps/calendar/models.py:689
+#: src/dukop/apps/calendar/models.py:711
 msgid "Must begin with 'https://' or 'http://'"
 msgstr "Skal indeholde 'https://' eller 'http:// "
 
-#: src/dukop/apps/calendar/models.py:710
+#: src/dukop/apps/calendar/models.py:732
 msgid "Weekly"
 msgstr "Hver uge"
 
-#: src/dukop/apps/calendar/models.py:711
+#: src/dukop/apps/calendar/models.py:733
 msgid "Even weeks"
 msgstr "Lige uger"
 
-#: src/dukop/apps/calendar/models.py:712
+#: src/dukop/apps/calendar/models.py:734
 msgid "Odd weeks"
 msgstr "Ulige uger"
 
-#: src/dukop/apps/calendar/models.py:713
+#: src/dukop/apps/calendar/models.py:735
 msgid "First week of month"
 msgstr "Første uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:714
+#: src/dukop/apps/calendar/models.py:736
 msgid "Second week of month"
 msgstr "Anden uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:715
+#: src/dukop/apps/calendar/models.py:737
 msgid "Third week of month"
 msgstr "Tredje uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:716
+#: src/dukop/apps/calendar/models.py:738
 msgid "Last week of month"
 msgstr "Sidste uge i måneden"
 
-#: src/dukop/apps/calendar/models.py:720
+#: src/dukop/apps/calendar/models.py:742
 #, python-brace-format
 msgid "every {weekday}"
 msgstr ""
 
-#: src/dukop/apps/calendar/models.py:721
+#: src/dukop/apps/calendar/models.py:743
 #, python-brace-format
 msgid "{weekday}, even weeks"
 msgstr "{weekday}, lige uger"
 
-#: src/dukop/apps/calendar/models.py:722
+#: src/dukop/apps/calendar/models.py:744
 #, python-brace-format
 msgid "{weekday}, odd weeks"
 msgstr "{weekday}, ulige uger"
 
-#: src/dukop/apps/calendar/models.py:723
+#: src/dukop/apps/calendar/models.py:745
 #, python-brace-format
 msgid "first {weekday} of month"
 msgstr "første {weekday} i måneden"
 
-#: src/dukop/apps/calendar/models.py:724
+#: src/dukop/apps/calendar/models.py:746
 #, python-brace-format
 msgid "second {weekday} of month"
 msgstr "anden {weekday} i måneden"
 
-#: src/dukop/apps/calendar/models.py:725
+#: src/dukop/apps/calendar/models.py:747
 #, python-brace-format
 msgid "third {weekday} of month"
 msgstr "tredje {weekday} i måneden"
 
-#: src/dukop/apps/calendar/models.py:726
+#: src/dukop/apps/calendar/models.py:748
 #, python-brace-format
 msgid "last {weekday} of month"
 msgstr "sidste {weekday} i måneden"
 
-#: src/dukop/apps/calendar/models.py:899
+#: src/dukop/apps/calendar/models.py:921
 msgid "End of series"
 msgstr "Slutning på serien"
 
@@ -1093,7 +1105,8 @@ msgstr "Nyt sted"
 msgid ""
 "Your event will appear as TBA - you can edit the event later and add a "
 "location."
-msgstr ""
+msgstr "Din begivenheds lokation vil fremgå som TBA (To Be Announced) - du kan "
+"redigere begivenheden senere og tilføje en lokation."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:66
 msgid "Online only / no location"
@@ -1104,6 +1117,8 @@ msgid ""
 "You can write details about joining in the description and add links further "
 "down in the Links section."
 msgstr ""
+"Du kan skrive detaljer om deltagelse i beskrivelsen og tilføje links længere "
+"nede i Links-sektionen."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:77
 msgid "Host"
@@ -1115,6 +1130,10 @@ msgid ""
 "other events. You can add details about the group later. They can have their "
 "own listing of events. You can even invite other people to the group."
 msgstr ""
+"Fortæl folk om den gruppe, der er arrangør for begivenheden. Gruppen kan også "
+"arrangere andre begivenheder. Du kan tilføje flere detaljer om gruppen på et "
+"senere tidspunkt. Gruppen kan have sin egen visning af begivenheder og du kan "
+"invitere andre til at være medlemmer i gruppen."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:86
 msgid "Display my user as host"
@@ -1125,9 +1144,11 @@ msgid ""
 "You have not set a nick name on your profile, you should do that if you want "
 "someone to see who created the event."
 msgstr ""
+"Du har ikke sat noget alias for din profil, det er nødvendigt for at folk "
+"kan se, hvem der har oprettet begivenheden."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:90
-#: src/dukop/apps/users/templates/users/update.html:49
+#: src/dukop/apps/users/templates/users/update.html:50
 msgid "Update profile"
 msgstr "Opdatér profil"
 
@@ -1156,12 +1177,16 @@ msgid ""
 "If this event recurs on a regular basis, you can indicate this further down "
 "this page."
 msgstr ""
+"Hvis denne begivenhed gentager sig regelmæssigt, kan du indikere dette "
+"længere nede."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:147
 msgid ""
 "This date and time is set to be repeated. If you change it, any "
 "automatically generated repetitions will also be changed accordingly."
 msgstr ""
+"Denne dato og tidspunkt vil gentages. Hvis du ændrer det, bliver alle "
+"automatisk oprettede tilfælde også tilrettet automatisk."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:181
 msgid "Repeat event"
@@ -1169,17 +1194,20 @@ msgstr "Gentag begivenhed"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:181
 msgid "rule,rules"
-msgstr ""
+msgstr "regel,regler"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:183
 msgid ""
 "If you want your event to recur automatically with an interval, you can set "
 "it here instead of adding individual timeslots manually."
 msgstr ""
+"Hvis du vil have din begivenhed til at gentage sig automatisk efter et givet "
+"interval, kan du angive det her i stedet for at oprette alle gentagelserne "
+"manuelt."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:185
 msgid "Existing recurrence rules can be changed below."
-msgstr ""
+msgstr "Eksisterende intervaller for gentagelse kan rettes nedenfor."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:193
 msgid "No"
@@ -1187,7 +1215,7 @@ msgstr "Nej"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:197
 msgid "Existing recurrences will be deleted permanently."
-msgstr ""
+msgstr "Eksisterende gentagelser slettes automatisk."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:205
 msgid "Yes"
@@ -1195,13 +1223,15 @@ msgstr "Ja"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:254
 msgid "Repetitions"
-msgstr ""
+msgstr "Gentagelser"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:256
 msgid ""
 "You can change individual repetitions. This will remove them from the "
 "automatically-handled series."
 msgstr ""
+"Du kan tilrette individuelle gentagelser. Dette vil fjerne dem fra de "
+"automatisk vedligeholdte dele af serien."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:4
 msgid "Images"
@@ -1323,6 +1353,8 @@ msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
 "add images."
 msgstr ""
+"Begivenheden '{event_name}' blev oprettet men er ikke publiceret. Det næste "
+"trin er at tilføje billeder."
 
 #: src/dukop/apps/calendar/views.py:425
 #, python-brace-format
@@ -1337,32 +1369,32 @@ msgstr "Billeder for '{event_name}' blev opdateret"
 #: src/dukop/apps/calendar/views.py:512
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
-msgstr ""
+msgstr "Du har nu oprettet '{event_name}', gennemse nedenfor."
 
 #: src/dukop/apps/calendar/views.py:541
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
-msgstr ""
+msgstr "Begivenheden '{event_name}' er aflyst."
 
 #: src/dukop/apps/calendar/views.py:548
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
-msgstr ""
+msgstr "Begivenheden '{event_name}' er af-aflyst (dvs. er aktiv)."
 
 #: src/dukop/apps/calendar/views.py:585
 #, python-brace-format
 msgid "Event '{event_name}' was published."
-msgstr ""
+msgstr "Begivenheden '{event_name}' er publiceret."
 
 #: src/dukop/apps/calendar/views.py:592
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
-msgstr ""
+msgstr "Begivenheden '{event_name}' er afpubliceret (skjult)."
 
 #: src/dukop/apps/calendar/views.py:629
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
-msgstr ""
+msgstr "Begivenheden '{event_name}' er slettet."
 
 #: src/dukop/apps/calendar/views.py:637
 #, python-brace-format
@@ -1372,12 +1404,12 @@ msgstr ""
 #: src/dukop/apps/calendar/views.py:843
 #, python-brace-format
 msgid "Group '{name}' was updated."
-msgstr ""
+msgstr "Gruppen '{name}' blev opdateret."
 
 #: src/dukop/apps/calendar/views.py:870
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
-msgstr ""
+msgstr "Lokationen '{location_name}' blev opdateret."
 
 #: src/dukop/apps/calendar/widgets.py:187
 msgid "Replace image"
@@ -1459,8 +1491,8 @@ msgstr "Nyheder"
 #| "<h2 id=\"contact\">Contact Duk Op</h2>\n"
 #| "\n"
 #| "<p>If you have questions regarding what you have just read, or about "
-#| "anything else, write an email to <a href=\"mailto:dukop@riseup."
-#| "net\">dukop@riseup.net</a></p>\n"
+#| "anything else, write an email to <a href=\"mailto:dukop@riseup.net"
+#| "\">dukop@riseup.net</a></p>\n"
 #| "\n"
 #| "<p>To the security conscious: We have <a href=\"https://pgp.mit.edu/pks/"
 #| "lookup?op=get&search=0xE74B09BA26CE1DD7\">a PGP key</a>.</p>\n"
@@ -1526,8 +1558,8 @@ msgid ""
 "<h2 id=\"contact\">Contact Duk Op</h2>\n"
 "\n"
 "<p>If you have questions regarding what you have just read, or about "
-"anything else, write an email to <a href=\"mailto:dukop@riseup."
-"net\">dukop@riseup.net</a></p>\n"
+"anything else, write an email to <a href=\"mailto:dukop@riseup.net"
+"\">dukop@riseup.net</a></p>\n"
 "\n"
 "<p>To the security conscious: We have <a href=\"https://pgp.mit.edu/pks/"
 "lookup?op=get&search=0xE74B09BA26CE1DD7\">a PGP key</a>.</p>\n"
@@ -1746,9 +1778,9 @@ msgstr ""
 #| "download-easy.html.en#warning\">warning page</a>.</p>\n"
 #| " <h2 id=\"read\">Further reading material about online security</h2>\n"
 #| " <ul class=\"list\">\n"
-#| "     <li>You can find guides and get an overview on Riseup <a "
-#| "href=\"https://help.riseup.net/en/security/resources\">Security "
-#| "Resources</a></li>\n"
+#| "     <li>You can find guides and get an overview on Riseup <a href="
+#| "\"https://help.riseup.net/en/security/resources\">Security Resources</a></"
+#| "li>\n"
 #| "     <li><a href=\"https://prism-break.org/en/\">Prism Break</a> is a new "
 #| "page that has gathered an overview of the newest and best security "
 #| "programs.</li>\n"
@@ -1989,13 +2021,13 @@ msgstr ""
 "her på Duk Op, er at undgå at dit navn, e-mail eller IP adresse bliver "
 "linket til et bestemt sted, aktivistisk gruppe eller slags aktivitet. "
 "Heldigvis findes der et godt og nemt-at-bruge værktøj, der kan hjælpe med "
-"det! Det hedder TOR (The Onion Router), og den kan downloades her: <a "
-"href=\"https://www.torproject.org\">www.torproject.org</a></p><p>TOR er "
-"meget nemt at bruge: du pakker den ud af sin komprimeret fil, installerer "
-"den (Ubuntu og Linux users: no install needed), og clicker på filen. TOR "
-"åbner så en kopi af Mozilla Firefox, som er sæt op så at du anonymt kan "
-"surfe på nettet. Det betyder så at ingen kan se, hvad for nogle hjemmesider "
-"du besøger &#8211; og, her på Duk Op, at ingen kan se at det er dig, der "
+"det! Det hedder TOR (The Onion Router), og den kan downloades her: <a href="
+"\"https://www.torproject.org\">www.torproject.org</a></p><p>TOR er meget "
+"nemt at bruge: du pakker den ud af sin komprimeret fil, installerer den "
+"(Ubuntu og Linux users: no install needed), og clicker på filen. TOR åbner "
+"så en kopi af Mozilla Firefox, som er sæt op så at du anonymt kan surfe på "
+"nettet. Det betyder så at ingen kan se, hvad for nogle hjemmesider du "
+"besøger &#8211; og, her på Duk Op, at ingen kan se at det er dig, der "
 "opretter en bestemt event. Du kan læse mere om TOR på deres hjemmeside, men "
 "vi kan give dig her et par ideer om, hvordan du kan bruge TOR på Duk Op.</"
 "p><p>Du kan bruge TOR på Duk Op på to forskellige måder:</p><ol><li>Du kan "
@@ -2041,6 +2073,10 @@ msgstr "Duk Op: Engangs-login"
 msgid "Duk Op: New event"
 msgstr "Duk Op: Ny begivenhed"
 
+#: src/dukop/apps/users/email.py:100
+msgid "Duk Op: Remember to publish"
+msgstr ""
+
 #: src/dukop/apps/users/forms.py:21 src/dukop/apps/users/forms.py:85
 msgid "Email"
 msgstr "Email"
@@ -2051,7 +2087,8 @@ msgstr "Engangs-kode"
 
 #: src/dukop/apps/users/forms.py:39
 msgid "The code appears in an email just sent. Type or copy-paste it here."
-msgstr "Koden fremgår af en email, du netop modtog. Indtast eller kopiér+indsæt her."
+msgstr ""
+"Koden fremgår af en email, du netop modtog. Indtast eller kopiér+indsæt her."
 
 #: src/dukop/apps/users/forms.py:62
 msgid "Are you a 'bot' or a 'human'?"
@@ -2083,7 +2120,7 @@ msgstr "skyller"
 msgid "Are you a bot?"
 msgstr "Er du en robot?"
 
-#: src/dukop/apps/users/forms.py:155
+#: src/dukop/apps/users/forms.py:158
 msgid ""
 "Update future events with new location details. If you change the name or "
 "address of the location, you should also choose to update future events. If "
@@ -2118,37 +2155,45 @@ msgstr ""
 msgid "One time passphrase"
 msgstr "engang passphrase"
 
-#: src/dukop/apps/users/models.py:109
+#: src/dukop/apps/users/models.py:106
+msgid "Preferred language"
+msgstr ""
+
+#: src/dukop/apps/users/models.py:107
+msgid "Communication from the site will be sent to you in this language"
+msgstr ""
+
+#: src/dukop/apps/users/models.py:118
 msgid "Unnamed user"
 msgstr "Unavngivet bruger"
 
-#: src/dukop/apps/users/models.py:111
+#: src/dukop/apps/users/models.py:120
 msgid "Nick"
 msgstr "Kaldenavn"
 
-#: src/dukop/apps/users/models.py:148
+#: src/dukop/apps/users/models.py:157
 msgid "User"
 msgstr "Bruger"
 
-#: src/dukop/apps/users/models.py:149
+#: src/dukop/apps/users/models.py:158
 msgid "Users"
 msgstr "Brugere"
 
-#: src/dukop/apps/users/models.py:162
+#: src/dukop/apps/users/models.py:171
 msgid "Do not allow others to add events to this group"
 msgstr "Tillad ikke at andre kan tilføje begivenheder til denne gruppe"
 
-#: src/dukop/apps/users/models.py:167
+#: src/dukop/apps/users/models.py:176
 msgid "Do not show this group"
 msgstr "Vis ikke denne gruppe"
 
-#: src/dukop/apps/users/models.py:173
+#: src/dukop/apps/users/models.py:182
 msgid "Enter details, which will be displayed on the group's own page."
 msgstr ""
 "Skriv detaljer som vil blive vist på gruppens egen side. Du kan bruge "
 "formatering. "
 
-#: src/dukop/apps/users/models.py:203
+#: src/dukop/apps/users/models.py:212
 msgid "Group"
 msgstr "Gruppe"
 
@@ -2278,15 +2323,27 @@ msgstr ""
 msgid "Remember to check your spam folder 🗑️"
 msgstr "Husk at tjekke din spam-mappe 🗑️"
 
-#: src/dukop/apps/users/templates/users/mail/admin_event_created.txt:3
-#, python-format
+#: src/dukop/apps/users/templates/users/mail/admin_event_published.txt:3
+#, fuzzy, python-format
+#| msgid ""
+#| "A new event has been created!\n"
+#| "\n"
+#| "Title: %(name)s\n"
+#| "Published: %(published)s\n"
+#| "Created: %(created)s\n"
+#| "\n"
+#| "%(protocol)s://%(domain)s%(event_url)s\n"
+#| "\n"
 msgid ""
-"A new event has been created!\n"
+"A new event has been published!\n"
 "\n"
 "Title: %(name)s\n"
-"Published: %(published)s\n"
 "Created: %(created)s\n"
 "\n"
+"View event:\n"
+"%(protocol)s://%(domain)s%(event_public_url)s\n"
+"\n"
+"Backend admin:\n"
 "%(protocol)s://%(domain)s%(event_url)s\n"
 "\n"
 msgstr ""
@@ -2303,6 +2360,31 @@ msgstr ""
 #, python-format
 msgid "Dear %(recipient_name)s,"
 msgstr "Kære %(recipient_name)s,"
+
+#: src/dukop/apps/users/templates/users/mail/event_publish_reminder.txt:3
+#, python-format
+msgid ""
+"Hello!\n"
+"\n"
+"This is a reminder that your event \"%(name)s\" has not yet been published.\n"
+"\n"
+"Publish event:\n"
+"%(protocol)s://%(domain)s%(event_publish_url)s\n"
+"\n"
+"Delete event:\n"
+"%(protocol)s://%(domain)s%(event_delete_url)s\n"
+"\n"
+msgstr ""
+"Hej!\n"
+"\n"
+"Dette er en påmindelse om at din begivenhed \"%(name)s\" ikke er publiceret (synlig).\n"
+"\n"
+"Publicer begivenhed:\n"
+"%(protocol)s://%(domain)s%(event_publish_url)s\n"
+"\n"
+"Slet begivenhed:\n"
+"%(protocol)s://%(domain)s%(event_delete_url)s\n"
+"\n"
 
 #: src/dukop/apps/users/templates/users/mail/new_account_token_login.txt:3
 #, python-format
@@ -2507,7 +2589,7 @@ msgstr ""
 "I øjeblikket kan du ikke ændre din e-mail adresse. Denne funktion er på vej "
 "i løbet af 2022 sammen med en masse mere."
 
-#: src/dukop/apps/users/templates/users/update.html:34
+#: src/dukop/apps/users/templates/users/update.html:35
 msgid "Set / change password"
 msgstr "Opret / skift min adgangskode"
 
@@ -2520,7 +2602,7 @@ msgid "If the email isn't there in 2 minutes, check your spam folder."
 msgstr ""
 "Hvis du ikke har modtaget mailen inden for 2 minutter, tjek i din spam mappe."
 
-#: src/dukop/apps/users/views.py:310
+#: src/dukop/apps/users/views.py:315
 msgid "Your profile updates were saved."
 msgstr "Din profil opdatering blev gemt."
 
