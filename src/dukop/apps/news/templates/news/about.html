@@ -80,7 +80,7 @@ Key fingerprint = 5832 0CBF 30E8 8572 F8A4 1943 E74B 09BA 26CE 1DD7
  <p>Here is the short version. We collect:</p>
  <ol class="footnotes">
   <li>from everyone: The client IP address visible to us, possibly and likely identifying the device which you are accessing the internet with - this is inevitably collected by others, too. We log this like everyone else with a webserver would do, but we also purge (delete) those logs again.</li>
-  <li>from registered users: Information that you enter about events, unless you delete the event. Events stop being visible to others 30 days after expiring or immediately upon deletion.</li>
+  <li>from registered users: Information that you enter about events, unless you delete the event. Events stop being visible to others 30 days after expiring or immediately upon deletion. We automatically delete old events 180 days after they end, after which neither event owner or site admins have access to the data.</li>
   <li>from registered users: Your email address, latest login time and nick name (if supplied)</li>
   <li>from registered users: Data about reusable locations and groups (indefinitely or until deletion is requested), including other user accounts invited to manage those locations and groups.</li>
   <li>from registered users: Locations and groups that you have chosen to follow or be a member of (once this functionality exists)</li>
