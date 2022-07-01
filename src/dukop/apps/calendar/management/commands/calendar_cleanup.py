@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 from dukop.apps.calendar import models
+from sorl.thumbnail import delete
 
 
 class Command(BaseCommand):
@@ -46,6 +47,7 @@ class Command(BaseCommand):
             for event in to_delete:
                 for image in event.images.all():
                     print("Deleting image {}".format(image.pk))
+                    delete(image.image)
                     image.delete()
                 event.delete()
 
