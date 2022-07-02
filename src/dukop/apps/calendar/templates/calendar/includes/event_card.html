@@ -53,7 +53,7 @@
         <div class="card__header">
           <div class="card__date">
             {% if display_time.start %}
-                {{ display_time.start|dukop_interval_linebreak:display_time.end }}
+              <span{% if display_time.is_cancelled %} class="date-cancelled"{% endif %}>{{ display_time.start|dukop_interval_linebreak:display_time.end }}</span>
             {% else %}
                 {% with event.times.last as last_occurrence %}
                     {% if last_occurrence.start %}
@@ -111,7 +111,7 @@
             <ul>
             {% for time in future_times|slice:10 %}
                 {% if time.start %}
-                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}">{{ time.start|dukop_interval:time.end }}</a></li>
+                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}"{% if time.is_cancelled %}class="date-cancelled"{% endif %}>{{ time.start|dukop_interval:time.end }}</a></li>
                 {% endif %}
             {% empty %}
                 <li><em>{% trans "No upcoming times" %}</em>
