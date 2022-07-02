@@ -38,7 +38,7 @@ class EventAdmin(admin.ModelAdmin):
         "short_description_truncated",
         "event_image",
     )
-    list_filter = ("featured", "published", "is_cancelled", "times__start")
+    list_filter = ("featured", "published", "deleted", "is_cancelled", "times__start")
     raw_id_fields = ("host",)
     inlines = [
         EventTimeInline,
