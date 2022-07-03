@@ -60,6 +60,7 @@ class IndexView(TemplateView):
                 "times__id",
                 "times__start",
                 "times__end",
+                "times__is_cancelled",
             )
             .order_by("times__start")
             .distinct()

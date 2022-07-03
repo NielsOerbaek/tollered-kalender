@@ -111,7 +111,7 @@
             <ul>
             {% for time in future_times|slice:10 %}
                 {% if time.start %}
-                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}"{% if time.is_cancelled %}class="date-cancelled"{% endif %}>{{ time.start|dukop_interval:time.end }}</a></li>
+                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}"{% if time.is_cancelled %} class="date-cancelled"{% endif %}>{{ time.start|dukop_interval:time.end }}</a></li>
                 {% endif %}
             {% empty %}
                 <li><em>{% trans "No upcoming times" %}</em>
