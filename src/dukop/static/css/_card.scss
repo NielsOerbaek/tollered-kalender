@@ -28,6 +28,12 @@
         z-index: 10; // This does not actually work
       }
   }
+  .date-cancelled {
+      text-decoration: line-through;
+  }
+  a.date-cancelled {
+      text-decoration: line-through underline;
+  }
 
 }
 

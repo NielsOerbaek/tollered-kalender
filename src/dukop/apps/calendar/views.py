@@ -291,7 +291,7 @@ class EventProcessFormMixin:
                     print(
                         "Form not valid so continuing - this should not normally happen."
                     )
-                    continue
+                    # continue
 
                 # We need to validate forms before we can delete them, so
                 # unfortunately, invalid objects have to be deleted in a

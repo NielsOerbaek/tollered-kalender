@@ -1,4 +1,5 @@
 from django import forms
+from django.db.models import Q
 from django.forms.models import BaseInlineFormSet
 from django.forms.models import inlineformset_factory
 from django.utils import timezone
@@ -391,7 +392,8 @@ class EventRecurrenceUpdateForm(EventRecurrenceForm):
         self.event = kwargs.pop("event")
         super().__init__(*args, **kwargs)
         self.fields["event_time_anchor"].queryset = models.EventTime.objects.filter(
-            event=self.event, recurrence_auto=False
+            Q(recurrence=None) | Q(recurrence_anchors__id__gt=0),
+            event=self.event,
         )
 
     event_time_anchor = forms.ModelChoiceField(
