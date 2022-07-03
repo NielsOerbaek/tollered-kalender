@@ -99,9 +99,7 @@
 }
 
 .table__day__cancelled {
-    .table__title,
-    .table__place,
-    .table__time {
+    a div {
         text-decoration: line-through;
     }
 }

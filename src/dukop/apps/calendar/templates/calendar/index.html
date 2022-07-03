@@ -53,28 +53,28 @@
 
 <div class="table">
 {% for recurrence in event_recurrences %}
-<div class="table__day">
+<div class="table__day{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
 
-      {% ifchanged recurrence.times__start|date %}
-      <div class="table__recurrence__date table__header">
-        {{ recurrence.times__start|date:_("l N j") }}
-      </div>
-      {% endifchanged %}
+  {% ifchanged recurrence.times__start|date %}
+  <div class="table__recurrence__date table__header">
+    {{ recurrence.times__start|date:_("l N j") }}
+  </div>
+  {% endifchanged %}
 
-      <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence">
-        <div class="table__recurrence__time">
-          {{ recurrence.times__start|time:"H:i" }}
-        </div>
-        <div class="table__recurrence__title">
-          {{ recurrence.event__name }}
-        </div>
-        <div class="table__recurrence__interval">
-          {{ recurrence|recurrence_interval }}<span class="show-inline-sm hidden">, {{ recurrence.event__venue_name }}</span>
-        </div>
-        <div class="table__recurrence__place hide-sm">
-          {{ recurrence.event__venue_name }}
-        </div>
-      </a>
+  <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence">
+    <div class="table__recurrence__time">
+      {{ recurrence.times__start|time:"H:i" }}
+    </div>
+    <div class="table__recurrence__title">
+      {{ recurrence.event__name }}
+    </div>
+    <div class="table__recurrence__interval">
+      {{ recurrence|recurrence_interval }}<span class="show-inline-sm hidden">, {{ recurrence.event__venue_name }}</span>
+    </div>
+    <div class="table__recurrence__place hide-sm">
+      {{ recurrence.event__venue_name }}
+    </div>
+  </a>
 
 </div>
 {% empty %}

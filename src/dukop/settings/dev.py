@@ -39,16 +39,16 @@ DEBUG_TOOLBAR_PANELS = [
 ]
 
 # This would remove all caching
-# CACHES = {
-#     'default': {
-#         'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
-#     }
-# }
-
-# This emulates caching - overwriting the former setting for now
 CACHES = {
     "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "unique-snowflake",
+        "BACKEND": "django.core.cache.backends.dummy.DummyCache",
     }
 }
+
+# This emulates caching - overwriting the former setting for now
+# CACHES = {
+#     "default": {
+#         "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+#         "LOCATION": "unique-snowflake",
+#     }
+# }
