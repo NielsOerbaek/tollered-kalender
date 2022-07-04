@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Count
 from django.db.models import Max
+from django.db.models import Min
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -57,12 +58,11 @@ class IndexView(TemplateView):
                 "second_week_of_month",
                 "third_week_of_month",
                 "last_week_of_month",
-                "times__id",
-                "times__start",
-                "times__end",
-                "times__is_cancelled",
+                "times__start__week_day",
+                "times__recurrence_auto",
+                next__start=Min("times__start"),
             )
-            .order_by("times__start")
+            .order_by("times__start__week_day")
             .distinct()
         )
 
