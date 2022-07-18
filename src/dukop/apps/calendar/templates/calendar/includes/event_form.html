@@ -153,6 +153,7 @@
         {% include "includes/forms/formfield_tr.html" with field=time.end special_tr_field_class="event_form_datetime" %}
 
         {% if time.instance.pk %}
+            {% include "includes/forms/formfield_tr.html" with field=time.is_cancelled %}
             {% include "includes/forms/formfield_tr.html" with field=time.DELETE %}
         {% endif %}
 
