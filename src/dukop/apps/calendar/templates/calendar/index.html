@@ -54,7 +54,7 @@
 
 <div class="table">
 {% for recurrence in event_recurrences %}
-<div class="table__day{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
+<div class="table__day">
 
   {% ifchanged recurrence.next__start|date:"l" %}
   <div class="table__recurrence__date table__header">
@@ -62,7 +62,7 @@
   </div>
   {% endifchanged %}
 
-  <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence">
+  <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
     <div class="table__recurrence__time">
       {{ recurrence.next__start|time:"H:i" }}
     </div>
