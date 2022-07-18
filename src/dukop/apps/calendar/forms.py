@@ -318,9 +318,22 @@ class EventTimeForm(forms.ModelForm):
             raise forms.ValidationError(gettext("End time has to be after start time."))
         return end
 
+    def clean_DELETE(self):
+        delete = self.cleaned_data.get("DELETE")
+        if (
+            delete
+            and self.instance
+            and self.instance.recurrence_id
+            and not self.instance.recurrence_auto
+        ):
+            raise forms.ValidationError(
+                "You cannot delete this date because it serves as the start of an automatic recurrence. Instead, remove the automatic recurrence and then delete this. Or mark this specific date cancelled."
+            )
+        return delete
+
     class Meta:
         model = models.EventTime
-        fields = ["start", "end"]
+        fields = ["start", "end", "is_cancelled"]
 
 
 class EventTimeUpdateForm(EventTimeForm):

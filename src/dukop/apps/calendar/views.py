@@ -283,6 +283,10 @@ class EventProcessFormMixin:
                 event_times_have_changed = True
                 event_times_saved.append(instance)
 
+        # Delete instances that should be deleted
+        for form_to_delete in self.times_form.deleted_forms:
+            form_to_delete.instance.delete()
+
         for link_form in self.links_form:
             if link_form.has_changed() and link_form.is_valid():
                 link_form.save()
