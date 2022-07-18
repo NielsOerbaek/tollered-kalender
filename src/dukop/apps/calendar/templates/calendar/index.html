@@ -14,7 +14,8 @@
 
 {% now "H" as current_hour %}
 
-{% cache 300 calendar_index latest_event_modified SPHERE current_hour request.LANGUAGE_CODE %}
+{# cache the front page by a lot of different cache invalidators... cache invalidation is hard! #}
+{% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE %}
 
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}
 
@@ -55,21 +56,21 @@
 {% for recurrence in event_recurrences %}
 <div class="table__day{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
 
-  {% ifchanged recurrence.times__start|date %}
+  {% ifchanged recurrence.next__start|date:"l" %}
   <div class="table__recurrence__date table__header">
-    {{ recurrence.times__start|date:_("l N j") }}
+    {{ recurrence.next__start|date:"l" }}
   </div>
   {% endifchanged %}
 
   <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence">
     <div class="table__recurrence__time">
-      {{ recurrence.times__start|time:"H:i" }}
+      {{ recurrence.next__start|time:"H:i" }}
     </div>
     <div class="table__recurrence__title">
       {{ recurrence.event__name }}
     </div>
     <div class="table__recurrence__interval">
-      {{ recurrence|recurrence_interval }}<span class="show-inline-sm hidden">, {{ recurrence.event__venue_name }}</span>
+      {{ recurrence|recurrence_interval }}<span class="show-inline-sm hidden">, {{ recurrence.event__venue_name }}</span>, {% trans "next:" %} {{ recurrence.next__start|date:"N j" }}
     </div>
     <div class="table__recurrence__place hide-sm">
       {{ recurrence.event__venue_name }}

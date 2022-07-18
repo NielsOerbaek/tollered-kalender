@@ -1,10 +1,12 @@
 from datetime import timedelta
+from hashlib import sha1
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Count
 from django.db.models import Max
+from django.db.models import Min
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -57,14 +59,19 @@ class IndexView(TemplateView):
                 "second_week_of_month",
                 "third_week_of_month",
                 "last_week_of_month",
-                "times__id",
-                "times__start",
-                "times__end",
-                "times__is_cancelled",
+                "times__start__week_day",
+                "times__recurrence_auto",
+                next__start=Min("times__start"),
             )
-            .order_by("times__start")
+            .order_by("times__start__week_day")
             .distinct()
         )
+
+        # Calculate a cache key for recurring event list by creating a checksum
+        # of a list of "next start". Collision would seem highly unlikely.
+        c["event_recurrences_cache_key"] = sha1(
+            (" ".join([str(e["next__start"]) for e in c["event_recurrences"]])).encode()
+        ).hexdigest()
 
         c["locations"] = (
             Location.objects.filter(

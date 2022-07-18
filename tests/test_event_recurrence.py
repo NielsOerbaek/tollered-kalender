@@ -188,7 +188,10 @@ def test_last_day_of_month_recurrence(single_event):  # noqa
             )
             assert event_time.start.day > last_day - 7
 
-    expected_counts = [default_length_days // 30, default_length_days // 30 + 1]
+    # Removed "default_length_days // 30 + 1" - we have 180 days maximum default
+    # span, so if the start is on 1st of the month, then last week of month can
+    # be in 29 days, 59 days, 89 days, 119 days, 149 days = 5 times
+    expected_counts = [default_length_days // 30 - 1, default_length_days // 30]
     assert recurrence.times.all().count() in expected_counts
     recurrence.sync()
     assert recurrence.times.all().count() in expected_counts
