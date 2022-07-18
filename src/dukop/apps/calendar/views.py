@@ -1,4 +1,5 @@
 from datetime import timedelta
+from hashlib import sha1
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -65,6 +66,12 @@ class IndexView(TemplateView):
             .order_by("times__start__week_day")
             .distinct()
         )
+
+        # Calculate a cache key for recurring event list by creating a checksum
+        # of a list of "next start". Collision would seem highly unlikely.
+        c["event_recurrences_cache_key"] = sha1(
+            (" ".join([str(e["next__start"]) for e in c["event_recurrences"]])).encode()
+        ).hexdigest()
 
         c["locations"] = (
             Location.objects.filter(
