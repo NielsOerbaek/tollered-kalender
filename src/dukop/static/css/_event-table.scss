@@ -99,11 +99,22 @@
   border-left: 1px solid #ddd;
 }
 
+/* Crosses out an entire row */
 .table__day__cancelled {
     a div {
         text-decoration: line-through;
     }
 }
+
+/* Only cross out click-able part
+   (for rows with a date/day header that relates to more than one clickable
+   event) */
+a.table__day__cancelled {
+    div {
+        text-decoration: line-through;
+    }
+}
+
 
 .article-table {
     border: 0;

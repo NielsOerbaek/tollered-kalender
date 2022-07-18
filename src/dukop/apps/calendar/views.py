@@ -61,6 +61,7 @@ class IndexView(TemplateView):
                 "last_week_of_month",
                 "times__start__week_day",
                 "times__recurrence_auto",
+                "times__is_cancelled",
                 next__start=Min("times__start"),
             )
             .order_by("times__start__week_day")
