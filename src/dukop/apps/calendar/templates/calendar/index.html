@@ -10,6 +10,7 @@
 
 {% addtoblock "js" %}
 <script type="text/javascript" src="{% static 'calendar/js/calendar.js' %}"></script>
+<script type="text/javascript" src="{% static 'calendar/js/scrollspy.js' %}"></script>
 {% endaddtoblock %}
 
 {% now "H" as current_hour %}
@@ -17,8 +18,11 @@
 {# cache the front page by a lot of different cache invalidators... cache invalidation is hard! #}
 {% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE %}
 
+
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}
 
+<div id="landing-page-sticky-navbar">
+<div class="content">
 <div class="page-container">
   <h1 class="title title-center no-margin-top">
     {% for sphere in SPHERES %}
@@ -26,6 +30,8 @@
     {% endfor %}
 
   </h1>
+</div>
+</div>
 </div>
 
 {% for event_time in event_times %}
