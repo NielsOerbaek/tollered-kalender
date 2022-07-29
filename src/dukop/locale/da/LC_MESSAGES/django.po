@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-01 23:45+0200\n"
+"POT-Creation-Date: 2022-07-29 15:21+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,15 +52,15 @@ msgstr "Duk Op næste 30 begivenheder"
 msgid "RSS feed of the latest events on Duk Op"
 msgstr "RSS feed for de seneste begivenheder på Duk Op"
 
-#: src/dukop/apps/calendar/forms.py:48
+#: src/dukop/apps/calendar/forms.py:49
 msgid "Calendars"
 msgstr "Kalendere"
 
-#: src/dukop/apps/calendar/forms.py:50
+#: src/dukop/apps/calendar/forms.py:51
 msgid "Select which versions of calendar spheres this event is relevant for."
 msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 
-#: src/dukop/apps/calendar/forms.py:60
+#: src/dukop/apps/calendar/forms.py:61
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:27
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:124
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:15
@@ -69,7 +69,7 @@ msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 msgid "Location"
 msgstr "Sted"
 
-#: src/dukop/apps/calendar/forms.py:62
+#: src/dukop/apps/calendar/forms.py:63
 msgid ""
 "Choose an existing location and add this event to the location's list of "
 "events"
@@ -77,36 +77,36 @@ msgstr ""
 "Vælg en eksisterende sted og tilføj denne begivenhed til stedets liste over "
 "begivenheder"
 
-#: src/dukop/apps/calendar/forms.py:79
+#: src/dukop/apps/calendar/forms.py:80
 msgid "Save location"
 msgstr "Gem sted"
 
-#: src/dukop/apps/calendar/forms.py:80
+#: src/dukop/apps/calendar/forms.py:81
 msgid "Make the location available for other events later"
 msgstr "Gør stedet anvendeligt for andre begivenheder i fremtiden"
 
-#: src/dukop/apps/calendar/forms.py:95
+#: src/dukop/apps/calendar/forms.py:96
 msgid "You should supply a name of the location"
 msgstr ""
 
-#: src/dukop/apps/calendar/forms.py:197
+#: src/dukop/apps/calendar/forms.py:198
 msgid "Host group"
 msgstr "Vært (gruppe)"
 
-#: src/dukop/apps/calendar/forms.py:198
+#: src/dukop/apps/calendar/forms.py:199
 msgid "Choose one of your existing groups or create a new one"
 msgstr "Vælg en af dine eksisterende grupper eller opret en ny"
 
-#: src/dukop/apps/calendar/forms.py:202
+#: src/dukop/apps/calendar/forms.py:203
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:110
 msgid "New group"
 msgstr "Ny gruppe"
 
-#: src/dukop/apps/calendar/forms.py:204
+#: src/dukop/apps/calendar/forms.py:205
 msgid "Name of the new group, for instance 'Marxist Book Reading Circle'"
 msgstr "Navn på den nye gruppe, f.eks. 'Marxist Book Reading Circle'"
 
-#: src/dukop/apps/calendar/forms.py:227
+#: src/dukop/apps/calendar/forms.py:228
 msgid ""
 "A group may host an event and be displayed as the author of the event text. "
 "You can only choose an existing group if you have been allowed membership of "
@@ -116,23 +116,23 @@ msgstr ""
 "af en event-tekst. Du kan kun vælge en \"ejer\" hvis du er medlem af en "
 "gruppe."
 
-#: src/dukop/apps/calendar/forms.py:290
+#: src/dukop/apps/calendar/forms.py:291
 msgid "Confirm to permanently remove this event"
 msgstr "Bekræft permanent sletning af denne event."
 
-#: src/dukop/apps/calendar/forms.py:310
+#: src/dukop/apps/calendar/forms.py:311
 msgid "Start cannot be in the past."
 msgstr "Starten kan ikke være i fortiden"
 
-#: src/dukop/apps/calendar/forms.py:317 src/dukop/apps/calendar/forms.py:430
+#: src/dukop/apps/calendar/forms.py:318 src/dukop/apps/calendar/forms.py:445
 msgid "End time has to be after start time."
 msgstr "Slut tid skal være efter start tiden."
 
-#: src/dukop/apps/calendar/forms.py:347
+#: src/dukop/apps/calendar/forms.py:361
 msgid "Image file"
 msgstr "Billedfil"
 
-#: src/dukop/apps/calendar/forms.py:349
+#: src/dukop/apps/calendar/forms.py:363
 msgid ""
 "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels "
 "wide). "
@@ -140,21 +140,21 @@ msgstr ""
 "Tilladte formater: JPEG; PNG; GIF. Upload gerne i høj opløsning (>1000 "
 "pixels bred). "
 
-#: src/dukop/apps/calendar/forms.py:399
+#: src/dukop/apps/calendar/forms.py:414
 msgid "Starting day"
 msgstr ""
 
-#: src/dukop/apps/calendar/forms.py:401
+#: src/dukop/apps/calendar/forms.py:416
 msgid ""
 "Choose the occurrence that will be repeated. To select a newly created date "
 "and time, you need to save and re-visit this page."
 msgstr ""
 
-#: src/dukop/apps/calendar/forms.py:415
+#: src/dukop/apps/calendar/forms.py:430
 msgid "Unique description"
 msgstr "Unik beskrivelse"
 
-#: src/dukop/apps/calendar/forms.py:419
+#: src/dukop/apps/calendar/forms.py:434
 msgid ""
 "Enter a unique description to be displayed in place of the general event "
 "description..."
@@ -489,16 +489,27 @@ msgid "Cancel:"
 msgstr "Aflys:"
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:13
+#, fuzzy
+#| msgid ""
+#| "When you cancel an event, it will still be visible. People may need to "
+#| "know that then event has been cancelled. If you want to completely remove "
+#| "the event, you can also delete and unpublish it."
 msgid ""
 "When you cancel an event, it will still be visible. People may need to know "
-"that then event has been cancelled. If you want to completely remove the "
+"that the event has been cancelled. If you want to completely remove the "
 "event, you can also delete and unpublish it."
 msgstr ""
 "Når du aflyser en begivenheden, vil det stadig være synligt. Folk kan have "
 "brug for at vide at det er aflyst. Hvis du vil fjerne det helt, kan du "
 "slette det eller afpublicér det."
 
-#: src/dukop/apps/calendar/templates/calendar/event/cancel.html:26
+#: src/dukop/apps/calendar/templates/calendar/event/cancel.html:19
+msgid ""
+"Your event occurs at several different times. If you want to cancel only "
+"specific times, you should <a href={{ edit_event_url }}>edit the event</a>."
+msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/event/cancel.html:33
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:31
 #: src/dukop/apps/calendar/templates/calendar/group/update.html:73
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:133
@@ -559,10 +570,10 @@ msgid ""
 "invisible to the public (after 30 days), then expire and be deleted from "
 "your view (after 180 days)."
 msgstr ""
-"Nedenfor vises de begivender, som du har oprettet eller en af dine grupper har "
-"oprettet. Bemærk, at begivenheder uden datoer i fremtiden automatisk bliver "
-"usynlige for offentligheden (30 dage efter afslutning), og at de automatisk "
-"udløber og fjernes fra din egen visning (180 dage efter slut)."
+"Nedenfor vises de begivender, som du har oprettet eller en af dine grupper "
+"har oprettet. Bemærk, at begivenheder uden datoer i fremtiden automatisk "
+"bliver usynlige for offentligheden (30 dage efter afslutning), og at de "
+"automatisk udløber og fjernes fra din egen visning (180 dage efter slut)."
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:23
 #: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:57
@@ -763,18 +774,18 @@ msgstr "Ekstra billeder"
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:73
 #: src/dukop/apps/calendar/templates/calendar/group/update.html:53
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:164
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:233
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:319
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:165
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:234
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:320
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:62
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:108
 msgid "Add one more..."
 msgstr "Tilføj en mere..."
 
 #: src/dukop/apps/calendar/templates/calendar/event/update_images.html:78
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:169
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:238
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:324
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:170
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:239
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:325
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:67
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:113
 msgid "Show one less..."
@@ -950,7 +961,7 @@ msgstr "Nedenfor kan du finde en liste af de steder, du er en del af."
 
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:15
 #: src/dukop/apps/calendar/templates/calendar/group/update.html:28
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:294
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:295
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:43
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:37
 msgid "Links"
@@ -977,7 +988,7 @@ msgid "Update location"
 msgstr "Opdater sted"
 
 #: src/dukop/apps/calendar/templates/calendar/group/update.html:30
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:296
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:297
 #: src/dukop/apps/calendar/templates/calendar/location/update.html:39
 msgid ""
 "You can add links (URLs) to other pages, if for instance you have a website "
@@ -1003,7 +1014,7 @@ msgstr ""
 "tilføje begivenheder til et sted."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:10
-#: src/dukop/apps/calendar/templates/calendar/index.html:33
+#: src/dukop/apps/calendar/templates/calendar/index.html:40
 msgid "Click to read more"
 msgstr ""
 
@@ -1193,15 +1204,15 @@ msgstr ""
 "Denne dato og tidspunkt vil gentages. Hvis du ændrer det, bliver alle "
 "automatisk oprettede tilfælde også tilrettet automatisk."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:181
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:182
 msgid "Repeat event"
 msgstr "Gentag begivenhed"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:181
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:182
 msgid "rule,rules"
 msgstr "regel,regler"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:183
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:184
 msgid ""
 "If you want your event to recur automatically with an interval, you can set "
 "it here instead of adding individual timeslots manually."
@@ -1210,27 +1221,27 @@ msgstr ""
 "interval, kan du angive det her i stedet for at oprette alle gentagelserne "
 "manuelt."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:185
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:186
 msgid "Existing recurrence rules can be changed below."
 msgstr "Eksisterende intervaller for gentagelse kan rettes nedenfor."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:193
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:194
 msgid "No"
 msgstr "Nej"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:197
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:198
 msgid "Existing recurrences will be deleted permanently."
 msgstr "Eksisterende gentagelser slettes automatisk."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:205
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:206
 msgid "Yes"
 msgstr "Ja"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:254
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:255
 msgid "Repetitions"
 msgstr "Gentagelser"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:256
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:257
 msgid ""
 "You can change individual repetitions. This will remove them from the "
 "automatically-handled series."
@@ -1274,48 +1285,47 @@ msgstr "Næste"
 msgid "Start"
 msgstr "Start"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:39
+#: src/dukop/apps/calendar/templates/calendar/index.html:46
 msgid "No events found in this period."
 msgstr "Ingen begivenheder i denne periode"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:48
+#: src/dukop/apps/calendar/templates/calendar/index.html:55
 msgid "<strong>Recurring</strong> events"
 msgstr "<strong>Gentagende</strong> begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:60
-#: src/dukop/apps/calendar/utils.py:23 src/dukop/apps/calendar/utils.py:32
-#: src/dukop/apps/calendar/utils.py:49 src/dukop/apps/calendar/utils.py:54
-#: src/dukop/apps/calendar/utils.py:60
-msgid "l N j"
-msgstr "l \\d. j. N"
+#: src/dukop/apps/calendar/templates/calendar/index.html:79
+#, fuzzy
+#| msgid "Next:"
+msgid "next:"
+msgstr "Næste:"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:81
+#: src/dukop/apps/calendar/templates/calendar/index.html:88
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende begivenheder for denne periode."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:92
+#: src/dukop/apps/calendar/templates/calendar/index.html:99
 msgid "Happening"
 msgstr "Sker"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:92
+#: src/dukop/apps/calendar/templates/calendar/index.html:99
 msgid "today"
 msgstr "i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:104
+#: src/dukop/apps/calendar/templates/calendar/index.html:111
 msgid ""
 "Nothing planned today, this is your chance to do something! Gather your "
 "people!"
 msgstr "Det sker ikke ikke en skid i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:159
+#: src/dukop/apps/calendar/templates/calendar/index.html:166
 msgid "<strong>All</strong> unique events"
 msgstr "<strong>Alle</strong> unikke begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:191
+#: src/dukop/apps/calendar/templates/calendar/index.html:198
 msgid "Browse more events..."
 msgstr "Vis flere begivenheder..."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:200
+#: src/dukop/apps/calendar/templates/calendar/index.html:207
 msgid "Active locations"
 msgstr "Aktive steder"
 
@@ -1331,6 +1341,12 @@ msgstr "Åbningstider"
 #: src/dukop/apps/calendar/templates/calendar/location/detail.html:62
 msgid "Address missing"
 msgstr "Adresse mangler"
+
+#: src/dukop/apps/calendar/utils.py:23 src/dukop/apps/calendar/utils.py:32
+#: src/dukop/apps/calendar/utils.py:49 src/dukop/apps/calendar/utils.py:54
+#: src/dukop/apps/calendar/utils.py:60
+msgid "l N j"
+msgstr "l \\d. j. N"
 
 #: src/dukop/apps/calendar/utils.py:31
 #, python-brace-format
@@ -1352,7 +1368,7 @@ msgstr "{start_date} kl. {start_time} - {end_time}"
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr "{start_date} kl. {start_time}{br} til {end_date} kl. {end_time}"
 
-#: src/dukop/apps/calendar/views.py:400
+#: src/dukop/apps/calendar/views.py:414
 #, python-brace-format
 msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
@@ -1361,57 +1377,57 @@ msgstr ""
 "Begivenheden '{event_name}' blev oprettet men er ikke publiceret. Det næste "
 "trin er at tilføje billeder."
 
-#: src/dukop/apps/calendar/views.py:425
+#: src/dukop/apps/calendar/views.py:439
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
 msgstr "Begivenheden '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:504
+#: src/dukop/apps/calendar/views.py:518
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
 msgstr "Billeder for '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:512
+#: src/dukop/apps/calendar/views.py:526
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
 msgstr "Du har nu oprettet '{event_name}', gennemse nedenfor."
 
-#: src/dukop/apps/calendar/views.py:541
+#: src/dukop/apps/calendar/views.py:555
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
 msgstr "Begivenheden '{event_name}' er aflyst."
 
-#: src/dukop/apps/calendar/views.py:548
+#: src/dukop/apps/calendar/views.py:562
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
 msgstr "Begivenheden '{event_name}' er af-aflyst (dvs. er aktiv)."
 
-#: src/dukop/apps/calendar/views.py:585
+#: src/dukop/apps/calendar/views.py:599
 #, python-brace-format
 msgid "Event '{event_name}' was published."
 msgstr "Begivenheden '{event_name}' er publiceret."
 
-#: src/dukop/apps/calendar/views.py:592
+#: src/dukop/apps/calendar/views.py:606
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
 msgstr "Begivenheden '{event_name}' er afpubliceret (skjult)."
 
-#: src/dukop/apps/calendar/views.py:629
+#: src/dukop/apps/calendar/views.py:643
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
 msgstr "Begivenheden '{event_name}' er slettet."
 
-#: src/dukop/apps/calendar/views.py:637
+#: src/dukop/apps/calendar/views.py:651
 #, python-brace-format
 msgid "Event '{event_name}' was kept, you did not confirm to delete it."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:843
+#: src/dukop/apps/calendar/views.py:857
 #, python-brace-format
 msgid "Group '{name}' was updated."
 msgstr "Gruppen '{name}' blev opdateret."
 
-#: src/dukop/apps/calendar/views.py:870
+#: src/dukop/apps/calendar/views.py:884
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
 msgstr "Lokationen '{location_name}' blev opdateret."
@@ -1514,7 +1530,8 @@ msgstr ""
 "\n"
 " <ul>\n"
 "     <li><a href=\"#contact\">Kontakt</a></li>\n"
-"     <li><a href=\"#copyrighttrolls\">Copyright og copyright trolls</a></li>\n"
+"     <li><a href=\"#copyrighttrolls\">Copyright og copyright trolls</a></"
+"li>\n"
 "     <li><a href=\"#policy\">Duk Op og Online Sikkerhed</a></li>\n"
 "     <li><a href=\"#why\">Hvorfor skal jeg tænke på internetsikkerhed?</a></"
 "li>\n"
@@ -2554,9 +2571,6 @@ msgstr "Ingen nyheder"
 
 #~ msgid "Event count"
 #~ msgstr "Antal begivenheder"
-
-#~ msgid "Next:"
-#~ msgstr "Næste:"
 
 #~ msgid "Locations that you manage"
 #~ msgstr "Lokationer som du administrerer"
