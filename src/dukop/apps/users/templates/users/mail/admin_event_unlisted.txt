@@ -1,0 +1,14 @@
+{% extends "users/mail/base.txt" %}{% load i18n %}
+
+{% block content %}{% url 'admin:calendar_event_change' event.id as event_url %}{% url 'calendar:event_detail' pk=event.id as event_public_url %}{% blocktrans with name=event.name created=event.created %}An event has been marked unlisted:
+
+Title: {{ name }}
+Created: {{ created }}
+
+View event (if you are a super user!)
+{{ protocol }}://{{ domain }}{{ event_public_url }}
+
+Backend admin (where you can mark it as not unlisted)
+{{ protocol }}://{{ domain }}{{ event_url }}
+
+{% endblocktrans %}{% endblock %}

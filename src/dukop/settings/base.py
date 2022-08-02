@@ -234,3 +234,6 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 2000  # higher than the count of fields
 
 # Allows a redirect straight to the "secret" URL where the one-time token can be entered
 DUKOP_TOKEN_ALLOW_REDIRECT = True
+
+# Global moderation. Current options: "open" or "silent"
+DUKOP_GLOBAL_MODERATION = "open"

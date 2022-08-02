@@ -15,8 +15,9 @@ from .. import utils
 register = template.Library()
 
 
-@register.simple_tag
+@register.simple_tag(takes_context=True)
 def get_event_times(  # noqa: max-complexity=12
+    context,
     from_date=None,
     to_date=None,
     days=None,
@@ -79,9 +80,14 @@ def get_event_times(  # noqa: max-complexity=12
     else:
         order_by = ["start", "end"]
 
+    user = context.get("user")
+    if user and user.is_authenticated:
+        qs = models.EventTime.objects.active(unlisted_except_owner=user)
+    else:
+        qs = models.EventTime.objects.active()
+
     final_qs = (
-        models.EventTime.objects.active()
-        .filter(*lookups)
+        qs.filter(*lookups)
         .select_related("event")
         .prefetch_related("event__images", "event__links")
         .order_by(*order_by)

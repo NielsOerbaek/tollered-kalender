@@ -94,6 +94,15 @@ class AdminEventPublished(BaseEmail):
         super().__init__(None, *args, **kwargs)
 
 
+class AdminEventUnlisted(BaseEmail):
+
+    template = "users/mail/admin_event_unlisted.txt"
+    default_subject = _("Duk Op: Unlisted event")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(None, *args, **kwargs)
+
+
 class UserEventPublishReminder(BaseEmail):
 
     template = "users/mail/event_publish_reminder.txt"

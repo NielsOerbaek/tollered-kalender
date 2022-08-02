@@ -16,7 +16,7 @@
 {% now "H" as current_hour %}
 
 {# cache the front page by a lot of different cache invalidators... cache invalidation is hard! #}
-{% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE %}
+{% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id %}
 
 
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}

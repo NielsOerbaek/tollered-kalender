@@ -59,9 +59,20 @@ def sluggify_instance(instance, ModelClass, name_field, slug_field):
 
 
 class EventQuerySet(models.QuerySet):
-    def active(self):
+    def active(self, unlisted_except_owner=None):
         """Returns queryset of active events"""
-        return self.filter(published=True, deleted=False)
+        if unlisted_except_owner:
+            return self.filter(
+                Q(unlisted=False)
+                | Q(
+                    Q(owner_user=unlisted_except_owner)
+                    | Q(owner_group__members=unlisted_except_owner)
+                ),
+                published=True,
+                deleted=False,
+            )
+        else:
+            return self.filter(published=True, deleted=False, unlisted=False)
 
     def future(self, truncate_time_today=True):
         """
@@ -94,8 +105,8 @@ class EventManager(models.Manager):
             .prefetch_related("images")
         )
 
-    def active(self):
-        return self.get_queryset().active()
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
 
     def future(self):
         return self.get_queryset().future()
@@ -125,9 +136,22 @@ class EventTimeQuerySet(models.QuerySet):
             now = utils.get_now()
         return self.filter(Q(start__lt=now) & (Q(end__lt=now) | Q(end=None)))
 
-    def active(self):
+    def active(self, unlisted_except_owner=None):
         """Returns EventTime queryset of active events"""
-        return self.filter(event__published=True, event__deleted=False)
+        if unlisted_except_owner:
+            return self.filter(
+                Q(event__unlisted=False)
+                | Q(
+                    Q(event__owner_user=unlisted_except_owner)
+                    | Q(event__owner_group__members=unlisted_except_owner)
+                ),
+                event__published=True,
+                event__deleted=False,
+            )
+        else:
+            return self.filter(
+                event__published=True, event__deleted=False, event__unlisted=False
+            )
 
 
 class EventTimeManager(models.Manager):
@@ -140,8 +164,8 @@ class EventTimeManager(models.Manager):
     def past(self, truncate_time_today=True):
         return self.get_queryset().past(truncate_time_today=truncate_time_today)
 
-    def active(self):
-        return self.get_queryset().active()
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
 
 
 class EventRecurrenceQuerySet(models.QuerySet):
@@ -165,9 +189,22 @@ class EventRecurrenceQuerySet(models.QuerySet):
             now = utils.get_now()
         return self.filter(Q(times__start__lt=now), Q(end__lt=now) | Q(end=None))
 
-    def active(self):
+    def active(self, unlisted_except_owner=None):
         """Returns EventTime queryset of active events"""
-        return self.filter(event__published=True, event__deleted=False)
+        if unlisted_except_owner:
+            return self.filter(
+                Q(event__unlisted=False)
+                | Q(
+                    Q(event__owner_user=unlisted_except_owner)
+                    | Q(event__owner_group__members=unlisted_except_owner)
+                ),
+                event__published=True,
+                event__deleted=False,
+            )
+        else:
+            return self.filter(
+                event__published=True, event__deleted=False, event__unlisted=False
+            )
 
 
 class EventRecurrenceManager(models.Manager):
@@ -180,8 +217,8 @@ class EventRecurrenceManager(models.Manager):
     def past(self, truncate_time_today=True):
         return self.get_queryset().past(truncate_time_today=truncate_time_today)
 
-    def active(self):
-        return self.get_queryset().active()
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
 
 
 class Sphere(models.Model):
@@ -217,6 +254,20 @@ class Sphere(models.Model):
         related_name="metaspheres",
         symmetrical=False,
     )
+
+    MODERATION_OPEN = "00-open"
+    MODERATION_SILENT = "50-silent"
+    moderation = models.CharField(
+        default=MODERATION_OPEN,
+        choices=[
+            (MODERATION_OPEN, _("Open (no moderation)")),
+            (MODERATION_SILENT, _("Silent (lockdown against abuse)")),
+        ],
+        max_length=16,
+    )
+
+    def get_moderation(self):
+        return self.moderation.split("-")[-1] if self.moderation else None
 
     class Meta:
         ordering = ("-default", "name")
@@ -313,6 +364,7 @@ class Event(models.Model):
         super().__init__(*args, **kwargs)
         self.original_values = {
             "published_on": self.published_on,
+            "unlisted": self.unlisted,
         }
 
     spheres = models.ManyToManyField(
@@ -367,6 +419,13 @@ class Event(models.Model):
     featured = models.BooleanField(default=False)
     published = models.BooleanField(default=True)
     deleted = models.BooleanField(default=False)
+    unlisted = models.BooleanField(
+        default=False,
+        verbose_name=_("unlisted"),
+        help_text=_(
+            "Event does not show up anywhere on lists but may otherwise seem active."
+        ),
+    )
 
     online = models.BooleanField(
         default=False,
@@ -474,6 +533,17 @@ class Event(models.Model):
 
     def __str__(self):
         return self.name
+
+    def reset_moderation(self):
+        moderation = settings.DUKOP_GLOBAL_MODERATION
+        max_moderation = self.spheres.all().order_by("-moderation").first()
+        if max_moderation:
+            moderation = max_moderation.get_moderation()
+
+        if moderation == "silent" and not self.unlisted:
+            self.unlisted = True
+            # Notifications are sent through signals
+            self.save()
 
     def share_link(self):
         current_site = Site.objects.get_current()
