@@ -37,8 +37,12 @@ class IndexView(TemplateView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        if self.request.user.is_authenticated:
+            user = self.request.user
+        else:
+            user = None
         c["event_recurrences"] = (
-            models.EventRecurrence.objects.active()
+            models.EventRecurrence.objects.active(unlisted_except_owner=user)
             .future()
             .filter(
                 Q(event__spheres=self.request.sphere)
@@ -128,9 +132,19 @@ class EventDetailView(DetailView):
         qs = super().get_queryset().filter(deleted=False)
 
         # Once times__end is not nullable, we can solely refer to the end time
-        q_visible_to_all = Q(published=True) & Q(
-            Q(times__start__gte=timezone.now() - timedelta(days=self.max_days_lookback))
-            | Q(times__end__gte=timezone.now() - timedelta(days=self.max_days_lookback))
+        q_visible_to_all = (
+            Q(published=True)
+            & Q(unlisted=False)
+            & Q(
+                Q(
+                    times__start__gte=timezone.now()
+                    - timedelta(days=self.max_days_lookback)
+                )
+                | Q(
+                    times__end__gte=timezone.now()
+                    - timedelta(days=self.max_days_lookback)
+                )
+            )
         )
 
         if (
@@ -146,7 +160,7 @@ class EventDetailView(DetailView):
         elif self.request.user and self.request.user.is_staff:
             # Okay that's a bit explicit.. but for staff members, we
             # currently allow all events to be displayed, however they should be
-            # filted by sphere admins at some point.
+            # filtered by sphere admins at some point, not by is_staff
             qs = qs
         else:
             qs = qs.filter(q_visible_to_all)
@@ -408,6 +422,11 @@ class EventCreateView(EventProcessFormMixin, CreateView):
     form_class = forms.CreateEventForm
 
     def get_success_url(self):
+
+        # This should be moved somewhere else, currently we just execute
+        # moderation steps on creation of new events
+        self.object.reset_moderation()
+
         messages.success(
             self.request,
             _(

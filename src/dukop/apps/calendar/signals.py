@@ -34,6 +34,31 @@ def event_published(**kwargs):
             mail.send()
 
 
+@receiver(post_save, sender=models.Event)
+def event_unlisted(**kwargs):
+    event = kwargs.get("instance")
+    original_values = getattr(event, "original_values", {})
+
+    if event.unlisted and not original_values.get("unlisted"):
+
+        if hasattr(event, "skip_admin_notifications"):
+            return
+        admins = {}
+        for sphere in event.spheres.all():
+            for user in sphere.admins.filter(is_active=True):
+                admins[user.id] = user
+
+        if event.spheres.all().count() == 0:
+            admins = {
+                user.id: user
+                for user in User.objects.filter(is_superuser=True, is_active=True)
+            }
+
+        for user in admins.values():
+            mail = email.AdminEventUnlisted(user=user, context={"event": event})
+            mail.send()
+
+
 @receiver(post_delete, sender=EventImage)
 def post_save_image(sender, instance, *args, **kwargs):
     """Clean Old Image file"""
