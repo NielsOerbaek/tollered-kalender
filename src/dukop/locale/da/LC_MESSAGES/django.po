@@ -289,10 +289,8 @@ msgid ""
 msgstr ""
 
 #: src/dukop/apps/calendar/models.py:417
-#, fuzzy
-#| msgid "Publish this event"
 msgid "Publish reminders sent"
-msgstr "Publicér denne begivenhed"
+msgstr "Publiceringspåmindelser sendt"
 
 #: src/dukop/apps/calendar/models.py:424
 msgid "owner (user)"
@@ -489,25 +487,22 @@ msgid "Cancel:"
 msgstr "Aflys:"
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:13
-#, fuzzy
-#| msgid ""
-#| "When you cancel an event, it will still be visible. People may need to "
-#| "know that then event has been cancelled. If you want to completely remove "
-#| "the event, you can also delete and unpublish it."
 msgid ""
 "When you cancel an event, it will still be visible. People may need to know "
 "that the event has been cancelled. If you want to completely remove the "
 "event, you can also delete and unpublish it."
 msgstr ""
-"Når du aflyser en begivenheden, vil det stadig være synligt. Folk kan have "
+"Når du aflyser en begivenheden, vil den stadig være synlig. Folk kan have "
 "brug for at vide at det er aflyst. Hvis du vil fjerne det helt, kan du "
-"slette det eller afpublicér det."
+"slette eller afpublicér den."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:19
 msgid ""
 "Your event occurs at several different times. If you want to cancel only "
 "specific times, you should <a href={{ edit_event_url }}>edit the event</a>."
 msgstr ""
+"Din begivenheder forekommer flere gange. Hvis du blot vil aflyse en forekomst, "
+"skal du <a href={{ edit_event_url }}>redigere begivenheden</a>."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:33
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:31
@@ -1294,10 +1289,8 @@ msgid "<strong>Recurring</strong> events"
 msgstr "<strong>Gentagende</strong> begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:79
-#, fuzzy
-#| msgid "Next:"
 msgid "next:"
-msgstr "Næste:"
+msgstr "næste:"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:88
 msgid "No recurring events found in this period."
@@ -2149,16 +2142,6 @@ msgid "Remember to check your spam folder 🗑️"
 msgstr "Husk at tjekke din spam-mappe 🗑️"
 
 #: src/dukop/apps/users/templates/users/mail/admin_event_published.txt:3
-#, fuzzy, python-format
-#| msgid ""
-#| "A new event has been created!\n"
-#| "\n"
-#| "Title: %(name)s\n"
-#| "Published: %(published)s\n"
-#| "Created: %(created)s\n"
-#| "\n"
-#| "%(protocol)s://%(domain)s%(event_url)s\n"
-#| "\n"
 msgid ""
 "A new event has been published!\n"
 "\n"
@@ -2172,12 +2155,15 @@ msgid ""
 "%(protocol)s://%(domain)s%(event_url)s\n"
 "\n"
 msgstr ""
-"En ny begivenhed er blevet oprettet !\n"
+"En ny begivenhed er blevet publiceret!\n"
 "\n"
 "Titel: %(name)s\n"
-"Offetnliggjort: %(published)s\n"
 "Oprettet: %(created)s\n"
 "\n"
+"Vis event:\n"
+"%(protocol)s://%(domain)s%(event_public_url)s\n"
+"\n"
+"Backend admin:\n"
 "%(protocol)s://%(domain)s%(event_url)s\n"
 "\n"
 
