@@ -61,7 +61,7 @@ def sluggify_instance(instance, ModelClass, name_field, slug_field):
 class EventQuerySet(models.QuerySet):
     def active(self):
         """Returns queryset of active events"""
-        return self.filter(published=True, deleted=False)
+        return self.filter(published=True, deleted=False, unlisted=False)
 
     def future(self, truncate_time_today=True):
         """
@@ -127,7 +127,9 @@ class EventTimeQuerySet(models.QuerySet):
 
     def active(self):
         """Returns EventTime queryset of active events"""
-        return self.filter(event__published=True, event__deleted=False)
+        return self.filter(
+            event__published=True, event__deleted=False, event__unlisted=False
+        )
 
 
 class EventTimeManager(models.Manager):
@@ -167,7 +169,9 @@ class EventRecurrenceQuerySet(models.QuerySet):
 
     def active(self):
         """Returns EventTime queryset of active events"""
-        return self.filter(event__published=True, event__deleted=False)
+        return self.filter(
+            event__published=True, event__deleted=False, event__unlisted=False
+        )
 
 
 class EventRecurrenceManager(models.Manager):
@@ -367,6 +371,13 @@ class Event(models.Model):
     featured = models.BooleanField(default=False)
     published = models.BooleanField(default=True)
     deleted = models.BooleanField(default=False)
+    unlisted = models.BooleanField(
+        default=False,
+        verbose_name=_("unlisted"),
+        help_text=_(
+            "Event does not show up anywhere on lists but may otherwise seem active."
+        ),
+    )
 
     online = models.BooleanField(
         default=False,
