@@ -24,5 +24,8 @@ class EventVisit(models.Model):
     visit = models.ForeignKey("Visit", on_delete=models.CASCADE)
     created = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        unique_together = ("event", "visit")
+
 
 # TODO: Create a digest to replace all the garbage analytics created in EventVisit
