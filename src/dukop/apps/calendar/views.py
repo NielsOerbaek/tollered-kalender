@@ -8,6 +8,7 @@ from django.db.models import Count
 from django.db.models import Max
 from django.db.models import Min
 from django.db.models import Q
+from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.urls.base import reverse
@@ -174,10 +175,14 @@ class EventDetailView(DetailView):
         if hasattr(self.request, "dukop_visit"):
             from dukop.apps.analytics.models import EventVisit
 
-            EventVisit.objects.get_or_create(
-                event=obj,
-                visit=self.request.dukop_visit,
-            )
+            try:
+                EventVisit.objects.get_or_create(
+                    event=obj,
+                    visit=self.request.dukop_visit,
+                )
+            except IntegrityError:
+                # This is okay, it can happen because of a race condition
+                pass
         return obj
 
     def get_context_data(self, **kwargs):
