@@ -29,7 +29,11 @@ def get_event_times(  # noqa: max-complexity=12
     host=None,
     location=None,
     hide_recurring=False,
+    display_all_times=False,
 ):
+    """
+    :param display_all_times: will display other upcoming times inside the event, not just the single EventTime object that we are iterating over.
+    """
 
     lookups = []
 
@@ -86,12 +90,17 @@ def get_event_times(  # noqa: max-complexity=12
     else:
         qs = models.EventTime.objects.active()
 
+    # Select double the amount of EventTime objects that we need, as we will
+    # later trim this list.
+    # TODO: Introduce a HAVING clause and filter out events with lots of
+    # occurrences, such that they are only listed if they are "featured".
     final_qs = (
         qs.filter(*lookups)
         .select_related("event")
         .prefetch_related("event__images", "event__links")
         .order_by(*order_by)
-    ).distinct()[:max_count]
+    ).distinct()[: (max_count * 2)]
+
     # We need the result as a list, as it will be iterated many times in different
     # locations - and it needs to be re-sorted
     final_list = list(final_qs)
@@ -99,6 +108,20 @@ def get_event_times(  # noqa: max-complexity=12
     if reorder_at_the_end:
         # Sorts the list in-place
         final_list.sort(key=lambda x: (x.start, x.end))
+
+    # This will make us remove events that are listed several times. As we are
+    # iterating over EventTime and not Event, we will have to trim the list
+    # again.
+    final_list_without_duplicate_events = []
+    if display_all_times:
+        seen_events = set()
+        for item in final_list:
+            if item.event.id not in seen_events:
+                final_list_without_duplicate_events.append(item)
+            seen_events.add(item.event.id)
+
+    # Trim the list again
+    final_list = final_list_without_duplicate_events[:max_count]
 
     return final_list
 

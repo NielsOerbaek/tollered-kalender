@@ -122,6 +122,15 @@
   letter-spacing: -1px;
 }
 
+/*
+This date is displayed below the next upcoming date and time as a secondary
+upcoming event time.
+*/
+.card__date__not_next_but_upcoming {
+  font-size: 80%;
+}
+
+
 .location-card h1 {
     font-size: 1.5em;
     color: #00BF91;

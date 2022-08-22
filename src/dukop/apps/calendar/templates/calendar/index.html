@@ -19,7 +19,7 @@
 {% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id %}
 
 
-{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True as event_times %}
+{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=True as event_times %}
 
 <div id="landing-page-sticky-navbar">
 <div class="content">
@@ -36,7 +36,7 @@
 
 {% for event_time in event_times %}
 <div class="card" data-hash="event-{{ event_time.event.pk }}" id="event-{{ event_time.event.pk }}">
-  {% include "calendar/includes/event_card.html" with event_time=event_time event=event_time.event event_hide_share=True event_truncate=100 %}
+  {% include "calendar/includes/event_card.html" with event_time=event_time event=event_time.event event_hide_share=True event_truncate=100 display_all_times=True %}
   <a class="card__toggle js-toggle-card" href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" title="{% trans "Click to read more" %}"></a>
 </div>
 
