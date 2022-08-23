@@ -119,6 +119,8 @@ def get_event_times(  # noqa: max-complexity=12
             if item.event.id not in seen_events:
                 final_list_without_duplicate_events.append(item)
             seen_events.add(item.event.id)
+    else:
+        final_list_without_duplicate_events = final_list
 
     # Trim the list again
     final_list = final_list_without_duplicate_events[:max_count]
