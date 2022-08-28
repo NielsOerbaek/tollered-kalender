@@ -68,7 +68,7 @@
   </div>
   {% endifchanged %}
 
-  <a href="{% url "calendar:event_detail" pk=recurrence.event__pk %}" class="table__event__recurrence{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
+  <a href="{% url "calendar:event_detail" pk=recurrence.event__pk time_pk=recurrence.next_time %}" class="table__event__recurrence{% if recurrence.times__is_cancelled %} table__day__cancelled{% endif %}">
     <div class="table__recurrence__time">
       {{ recurrence.next__start|time:"H:i" }}
     </div>
@@ -195,7 +195,7 @@
   {% if event_times|length == 100 %}
   {% with event_times|last as last_event %}
   <ul class="pagination">
-    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse more events..." %}</a></li>
+    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
   </ul>
   {% endwith %}
   {% endif %}
