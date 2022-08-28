@@ -8,6 +8,8 @@ from django.db.models import Count
 from django.db.models import Max
 from django.db.models import Min
 from django.db.models import Q
+from django.db.models.expressions import OuterRef
+from django.db.models.expressions import Subquery
 from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -52,6 +54,20 @@ class IndexView(TemplateView):
                 times__start__gte=get_now(),  # Not sure why this is necessary,
                 # future() does the same
             )
+            # The way to select the related PK of the next EventTime object is
+            # with a subquery. It's not pretty nor particularly efficient but
+            # all of this should be heavily cached.
+            .annotate(
+                next_time=Subquery(
+                    models.EventTime.objects.filter(
+                        recurrence=OuterRef("pk"),
+                        start__lte=get_now() + timedelta(days=30),
+                        start__gte=get_now(),  # Not sure why this is necessary,
+                    )
+                    .order_by("start")
+                    .values("pk")[:1]
+                )
+            )
             .values(
                 "event__name",
                 "event__pk",
@@ -65,8 +81,13 @@ class IndexView(TemplateView):
                 "third_week_of_month",
                 "last_week_of_month",
                 "times__start__week_day",
+                # We want to list automatic and non-automatic recurrences
+                # separately, so we get the first next date of both
                 "times__recurrence_auto",
+                # Selecting cancelled and non-cancelled recurrences like this
+                # will force the next cancelled recurring occurrence to show up
                 "times__is_cancelled",
+                "next_time",
                 next__start=Min("times__start"),
             )
             .order_by("times__start__week_day")
