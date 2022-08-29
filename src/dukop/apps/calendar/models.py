@@ -14,6 +14,7 @@ from django.core.files.temp import NamedTemporaryFile
 from django.db import models
 from django.db import transaction
 from django.db.models import Q
+from django.db.models.deletion import ProtectedError
 from django.template.defaultfilters import truncatewords
 from django.urls.base import reverse
 from django.utils import timezone
@@ -276,7 +277,19 @@ class Sphere(models.Model):
 
     def save(self, *args, **kwargs):
         sluggify_instance(self, Sphere, "name", "slug")
+        # Change all other existing default=True instances to default=False
+        if self.default:
+            Sphere.objects.exclude(pk=self.pk).filter(default=True).update(
+                default=False
+            )
         return super().save(*args, **kwargs)
+
+    def delete(self):
+        if not self.default:
+            if not Sphere.objects.filter(default=True).exists():
+                raise ProtectedError(
+                    "Cannot delete the default Sphere since there's no other default!"
+                )
 
     def __str__(self):
         return self.name
