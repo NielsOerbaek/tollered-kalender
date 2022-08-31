@@ -14,6 +14,7 @@ body {
   min-height: 100vh;
   margin: 0em;
   padding: 0;
+  padding-bottom: 100px; // Matches the sticky nav on the calendar index
   font-family: -apple-system, BlinkMacSystemFont, "Titillium Web","Helvetica Neue", "Ubuntu", Helvetica, Arial, sans-serif;
   line-height: 1.4em;
 }
