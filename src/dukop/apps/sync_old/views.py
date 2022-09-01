@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http.response import Http404
 from django.urls.base import reverse
 from django.utils.translation import activate
@@ -24,6 +25,8 @@ class RedirectOld(RedirectView):
         try:
             locale = self.request.GET.get("locale") or "en"
             locale = locale[:2]
+            if locale not in [l_[0] for l_ in settings.LANGUAGES]:
+                locale = "en"
             activate(locale)
             url = reverse("calendar:event_detail", kwargs={"pk": event_sync.event.id})
         finally:
