@@ -788,8 +788,8 @@ class EventLink(models.Model):
 
     event = models.ForeignKey(Event, related_name="links", on_delete=models.CASCADE)
     link = models.URLField(
-        blank=True,
-        null=True,
+        blank=False,
+        null=False,
         max_length=2048,
         help_text=_("Must begin with 'https://' or 'http://'"),
     )
