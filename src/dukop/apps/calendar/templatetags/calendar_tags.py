@@ -5,6 +5,7 @@ from django.contrib.sites.models import Site
 from django.db.models import Q
 from django.template.defaultfilters import truncatechars
 from django.urls.base import reverse
+from django.utils import timezone
 from django.utils.html import linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.timezone import localtime
@@ -106,8 +107,12 @@ def get_event_times(  # noqa: max-complexity=12
     final_list = list(final_qs)
 
     if reorder_at_the_end:
+        # We cannot compare NoneType with datetime.datetime
+        compare_to_if_none = timezone.now() + timedelta(days=365)
         # Sorts the list in-place
-        final_list.sort(key=lambda x: (x.start, x.end))
+        final_list.sort(
+            key=lambda x: (x.start or compare_to_if_none, x.end or compare_to_if_none)
+        )
 
     # This will make us remove events that are listed several times. As we are
     # iterating over EventTime and not Event, we will have to trim the list
