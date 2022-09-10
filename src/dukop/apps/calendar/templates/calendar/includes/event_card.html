@@ -41,7 +41,9 @@
             {% if event.links.all %}
                 <h5>{% trans "More information" %}</h5>
                 {% for link in event.links.all %}
-                <p><a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a></p>
+                  {% if link.link %}
+                    <p><a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a></p>
+                  {% endif %}
                 {% endfor %}
             {% endif %}
         </div>

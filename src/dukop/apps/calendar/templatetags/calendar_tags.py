@@ -220,6 +220,9 @@ def url_alias(url):
     Turns for instance "https://mastodon.org/blah/blah" into "mastodon.org"
     """
 
+    if not url:
+        return "Invalid URL"
+
     try:
         __, domain_path = url.split("://")
         domain = domain_path.split("/")[0]
