@@ -787,12 +787,17 @@ class EventDashboardView(ListView):
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deleted=False)
-        qs = qs.filter(
-            Q(owner_user=self.request.user)
-            | Q(owner_group__members=self.request.user)
-            | Q(location__members=self.request.user)
-            | Q(host__members=self.request.user)
-        ).distinct()
+        qs = (
+            qs.filter(
+                Q(owner_user=self.request.user)
+                | Q(owner_group__members=self.request.user)
+                | Q(location__members=self.request.user)
+                | Q(host__members=self.request.user)
+            )
+            .annotate(next=Min("times__start"))
+            .order_by("-next")
+            .distinct()
+        )
         return qs
 
 
