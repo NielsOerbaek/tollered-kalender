@@ -8,6 +8,8 @@ from django.utils.translation import gettext_lazy as _
 class BaseEmail(EmailMessage):
 
     template = "users/mail/base.txt"
+    # Optional: Set to a template path for subject
+    template_subject = None
     default_subject = "SET SUBJECT HERE"
 
     def __init__(self, request, *args, **kwargs):
@@ -18,11 +20,12 @@ class BaseEmail(EmailMessage):
             self.context["user"] = self.user
             self.context["recipient_name"] = self.user.get_display_name()
 
-        kwargs.setdefault("subject", self.default_subject)
+        # Necessary to set request before instantiating body and subject
+        self.request = request
+        kwargs.setdefault("subject", self.get_subject())
+        kwargs.setdefault("body", self.get_body())
 
         super().__init__(*args, **kwargs)
-        self.request = request
-        self.body = self.get_body()
 
     def get_context_data(self):
         c = self.context
@@ -37,6 +40,13 @@ class BaseEmail(EmailMessage):
 
     def get_body(self):
         return loader.render_to_string(self.template, self.get_context_data())
+
+    def get_subject(self):
+        if self.template_subject:
+            return loader.render_to_string(
+                self.template_subject, self.get_context_data()
+            )
+        return self.default_subject
 
     def send_with_feedback(self, success_msg=None, no_message=False):
         if not success_msg:
@@ -88,7 +98,7 @@ class UserToken(BaseEmail):
 class AdminEventPublished(BaseEmail):
 
     template = "users/mail/admin_event_published.txt"
-    default_subject = _("Duk Op: New event")
+    template_subject = "users/mail/admin_event_published_subject.txt"
 
     def __init__(self, *args, **kwargs):
         super().__init__(None, *args, **kwargs)
