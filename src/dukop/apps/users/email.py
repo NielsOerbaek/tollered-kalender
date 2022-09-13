@@ -45,7 +45,7 @@ class BaseEmail(EmailMessage):
         if self.template_subject:
             return loader.render_to_string(
                 self.template_subject, self.get_context_data()
-            )
+            ).strip()
         return self.default_subject
 
     def send_with_feedback(self, success_msg=None, no_message=False):
