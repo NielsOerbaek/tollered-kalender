@@ -42,7 +42,7 @@ def test_simple_event(default_sphere, single_user):  # noqa
     event.save()
 
     first_message = mail.outbox[0]
-    assert "New event" in first_message.subject
+    assert "Event published" in first_message.subject
 
     mail.outbox = []
     call_command("reminder_publish")
