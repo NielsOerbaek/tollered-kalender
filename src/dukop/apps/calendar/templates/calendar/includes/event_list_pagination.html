@@ -1,0 +1,24 @@
+{% load i18n %}
+{% if event_times %}
+
+<ul class="pagination">
+  <li>
+    {% if sphere.id %}
+      {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_previous as previous_url %}
+      {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_next as next_url %}
+    {% else %}
+      {% url "calendar:event_list" pivot_date=pivot_date_previous as previous_url %}
+      {% url "calendar:event_list" pivot_date=pivot_date_next as next_url %}
+    {% endif %}
+    <a href="{{ previous_url }}">
+      « {% trans "Previous week" %}
+    </a>
+  </li>
+  <li>
+    <a href="{{ next_url }}">
+      {% trans "Next week" %} »
+    </a>
+  </li>
+</ul>
+
+{% endif %}
