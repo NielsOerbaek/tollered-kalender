@@ -184,3 +184,12 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
     assert response.status_code == 302
 
     assert models.Event.objects.get(id=single_event.id).name == event_name
+
+
+def test_event_list_view(single_event, client):  # noqa
+
+    response = client.get(
+        reverse("calendar:event_list"),
+    )
+
+    assert response.status_code == 200
