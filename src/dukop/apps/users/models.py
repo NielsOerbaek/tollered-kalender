@@ -25,6 +25,7 @@ class UserManager(BaseUserManager):
 
     def create_user(self, password: str = None, **kwargs):
         user = self.model(**kwargs)
+        user.email = user.email.lower()
         if password:
             user.set_password(password)
         else:
