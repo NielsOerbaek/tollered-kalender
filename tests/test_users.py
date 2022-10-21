@@ -18,6 +18,7 @@ def test_user_login_email(client, default_sphere, single_user):  # noqa
     user.is_active = True  # The user is active by default
     user.save()
     data = {}
+    mail.outbox = []
 
     # Assert that it works with a correct email
     response = client.get(reverse("users:login"))
@@ -27,10 +28,12 @@ def test_user_login_email(client, default_sphere, single_user):  # noqa
     assert response.status_code == 302
     assert len(mail.outbox) == 1
 
+    data = {}
+    mail.outbox = []
     # Assert that it does not work with the attacker email
     response = client.get(reverse("users:login"))
     data["csrf_token"] = response.context["csrf_token"]
     data["email"] = "John@Gıthub.com"
     response = client.post(reverse("users:login"), data=data)
     assert response.status_code == 302
-    assert len(mail.outbox) == 1
+    assert len(mail.outbox) == 0
