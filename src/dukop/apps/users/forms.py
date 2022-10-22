@@ -23,9 +23,17 @@ class EmailLogin(forms.Form):
         widget=forms.EmailInput(attrs={"autofocus": True}),
     )
 
+    def clean_email(self):
+        email = self.cleaned_data.get("email")
+        if email:
+            return email.lower()
+
 
 class PasswordLogin(AuthenticationForm):
-    pass
+    def clean_username(self):
+        username = self.cleaned_data.get("username")
+        if username:
+            return username.lower()
 
 
 class TokenLogin(forms.Form):
