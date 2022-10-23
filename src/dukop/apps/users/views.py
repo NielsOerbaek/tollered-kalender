@@ -73,7 +73,9 @@ class LoginView(FormView, SuccessURLAllowedHostsMixin):
         messages.success(self.request, "Check your inbox")
         user = None
         try:
-            user = models.User.objects.get(email=form.cleaned_data["email"])
+            user = models.User.objects.get(
+                email=form.cleaned_data["email"], is_active=True
+            )
             passphrase = user.set_token()
             mail = email.UserToken(
                 self.request,

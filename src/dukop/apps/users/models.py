@@ -17,7 +17,7 @@ class UserManager(BaseUserManager):
 
     def token_eligible(self):
         return (
-            self.filter(token_expiry__gte=timezone.now())
+            self.filter(is_active=True, token_expiry__gte=timezone.now())
             .exclude(token_uuid=None)
             .exclude(token_uuid_hashed_with_passphrase=None)
             .exclude(token_uuid_hashed_with_passphrase="")
