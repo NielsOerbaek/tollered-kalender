@@ -59,3 +59,17 @@ def test_user_inactive(client, default_sphere, single_user):  # noqa
     response = client.post(reverse("users:login"), data=data)
     assert response.status_code == 302
     assert len(mail.outbox) == 0
+
+    # https://dev.to/jagracey/hacking-github-s-auth-with-unicode-s-turkish-dotless-i-460n
+    user.is_active = True  # The user is active by default
+    user.save()
+    data = {}
+    mail.outbox = []
+
+    # Assert that it works with a correct email
+    response = client.get(reverse("users:login"))
+    data["csrf_token"] = response.context["csrf_token"]
+    data["email"] = "John@Github.com"
+    response = client.post(reverse("users:login"), data=data)
+    assert response.status_code == 302
+    assert len(mail.outbox) == 1
