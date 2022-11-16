@@ -118,6 +118,11 @@ class SignupForm(forms.Form):
             return self.cleaned_data["no_bots"].lower()
         raise forms.ValidationError("Nah, you seem like a bot")
 
+    def clean_email(self):
+        email = self.cleaned_data.get("email")
+        if email:
+            return email.lower()
+
 
 class UpdateForm(SetPasswordForm, forms.ModelForm):
 
