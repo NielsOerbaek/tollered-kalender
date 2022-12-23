@@ -9,6 +9,15 @@
 
 $base-url: "/static/img/remixicons";
 
+/* icons that aren't actually from remix */
+.dukop-inline-icon {
+   width: auto;
+   height: 24px;
+   display: inline-block;
+   margin: 0px 5px -4px 5px;
+}
+
+/* Remix icons */
 .icon {
     width: 24px;
     height: 24px;
