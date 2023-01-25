@@ -24,16 +24,22 @@
 <div id="landing-page-sticky-navbar">
 <div class="content">
 <div class="page-container">
+  <div class="template__nav-item" style="float: left; color: #fff; text-align: center;">
+      <a>Special events</a><br>
+      <a>Recurring events</a><br>
+      <a>Happening today</a><br>
+      <a>All events</a>
+  </div>
   <h1 class="title title-center no-margin-top">
     {% for sphere in SPHERES %}
     <a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="sphere-link{% if sphere.pk == SPHERE.id %} sphere-link-chosen{% endif %}">{{ sphere.name }}</a>
     {% endfor %}
-
   </h1>
+<div style="clear: both"></div>
 </div>
 </div>
 </div>
-
+<div class="template__section">
 {% for event_time in event_times %}
 <div class="card" data-hash="event-{{ event_time.event.pk }}" id="event-{{ event_time.event.pk }}">
   {% include "calendar/includes/event_card.html" with event_time=event_time event=event_time.event event_hide_share=True event_truncate=100 display_all_times=True %}
@@ -47,8 +53,9 @@
 </div>
 
 {% endfor %}
+</div>
 
-
+<div class="template__section">
 <div class="page-container">
   {% url 'calendar:index' as url_calendar_index %}
   <h1 class="title" id="recurring">
@@ -91,10 +98,12 @@
 </div>
 
 </div>
+</div>
 
 
 {% get_event_times from_date="today_from_08" max_count=30 sphere=SPHERE as todays_events %}
 
+<div class="template__section">
 <div class="page-container">
   <h1 class="title title--space">{% trans "Happening" %} <strong>{% trans "today" %}</strong></h1>
   <div class="timeline">
@@ -158,8 +167,11 @@
   </div>
 
 </div>
+</div>
 
 {% get_event_times sphere=SPHERE hide_recurring=True max_count=100 as event_times %}
+
+<div class="template__section">
 
 <div class="page-container">
 
@@ -199,6 +211,8 @@
   </ul>
   {% endwith %}
   {% endif %}
+
+</div>
 
 </div>
 
