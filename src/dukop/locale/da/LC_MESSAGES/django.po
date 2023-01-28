@@ -1314,7 +1314,7 @@ msgstr "Sker i dag"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:37
 msgid "All events"
-msgstr "Alle begivenheder fra"
+msgstr "Alle begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:52
 msgid "No events found in this period."
