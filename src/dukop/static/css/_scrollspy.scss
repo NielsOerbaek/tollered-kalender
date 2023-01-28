@@ -25,12 +25,14 @@
     margin: 0 auto;
     list-style: none;
     text-align: center;
+    padding: 0; // overrides inherited rules
     li {
       display: inline-block;
     }
     li > a {
       @extend .title;
       font-size: 0.8em;
+      white-space: nowrap;
     }
     li.active a {
       font-weight: bold;
@@ -48,6 +50,34 @@
   ul.sticky-nav-list {
     li > a {
       font-size: 1.3em !important;
+    }
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .sticky {
+
+    .sphere-sticky-nav {
+      ul.sticky-nav-list {
+        a.sphere-link {
+          font-size: 1.1em;
+        }
+      }
+    }
+    .event-type-sticky-nav {
+      ul.sticky-nav-list {
+        li > a {
+          font-size: 1.1em !important;
+        }
+      }
+    }
+
+    .sphere-sticky-nav {
+      padding: 5px 0;
+    }
+
+    .event-type-sticky-nav {
+      padding: 5px 0;
     }
   }
 }
