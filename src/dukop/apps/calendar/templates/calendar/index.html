@@ -22,18 +22,24 @@
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=True as event_times %}
 
 <div id="landing-page-sticky-navbar">
-<div class="content">
-<div class="page-container">
-  <h1 class="title title-center no-margin-top">
-    {% for sphere in SPHERES %}
-    <a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="sphere-link{% if sphere.pk == SPHERE.id %} sphere-link-chosen{% endif %}">{{ sphere.name }}</a>
-    {% endfor %}
+  <nav class="sphere-sticky-nav">
+    <ul class="sticky-nav-list">
+      {% for sphere in SPHERES %}
+      <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="sphere-link{% if sphere.pk == SPHERE.id %} sphere-link-chosen{% endif %}">{{ sphere.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <nav class="sphere-sticky-nav event-type-sticky-nav">
+    <ul class="sticky-nav-list sticky-scrollspy">
+      <li><a href="#special-events">{% trans "Special events" %}</a></li>
+      <li><a href="#recurring-events">{% trans "Recurring events" %}</a></li>
+      <li><a href="#happening-today">{% trans "Happening today" %}</a></li>
+      <li><a href="#all-events">{% trans "All events" %}</a></li>
+    </ul>
+  </nav>
+</div>
 
-  </h1>
-</div>
-</div>
-</div>
-
+<section id="special-events">
 {% for event_time in event_times %}
 <div class="card" data-hash="event-{{ event_time.event.pk }}" id="event-{{ event_time.event.pk }}">
   {% include "calendar/includes/event_card.html" with event_time=event_time event=event_time.event event_hide_share=True event_truncate=100 display_all_times=True %}
@@ -47,8 +53,9 @@
 </div>
 
 {% endfor %}
+</section>
 
-
+<section id="recurring-events">
 <div class="page-container">
   {% url 'calendar:index' as url_calendar_index %}
   <h1 class="title" id="recurring">
@@ -91,10 +98,12 @@
 </div>
 
 </div>
+</section>
 
 
 {% get_event_times from_date="today_from_08" max_count=30 sphere=SPHERE as todays_events %}
 
+<section id="happening-today">
 <div class="page-container">
   <h1 class="title title--space">{% trans "Happening" %} <strong>{% trans "today" %}</strong></h1>
   <div class="timeline">
@@ -158,12 +167,15 @@
   </div>
 
 </div>
+</section>
 
 {% get_event_times sphere=SPHERE hide_recurring=True max_count=100 as event_times %}
 
+<section id="all-special-events">
+
 <div class="page-container">
 
-  <h1 class="title title--space">{% trans "<strong>All</strong> unique events" %}</h1>
+  <h1 class="title title--space">{% trans "<strong>All</strong> special events" %}</h1>
 
   <div class="table">
 
@@ -202,6 +214,7 @@
 
 </div>
 
+</section>
 
 <div class="page-container">
   <h1 class="title title--space">{% trans "Active locations" %}</h1>

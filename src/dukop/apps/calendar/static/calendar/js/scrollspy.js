@@ -2,8 +2,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
   // grab the sections (targets) and menu_links (triggers)
   // for menu items to apply active link styles to
-  const sections = document.querySelectorAll(".template__section");
-  const menu_links = document.querySelectorAll(".template__nav-item a");
+  const sections = document.querySelectorAll("section");
+  const menu_links = document.querySelectorAll(".sticky-scrollspy li");
 
   // functions to add and remove the active class from links as appropriate
   const makeActive = (link) => menu_links[link].classList.add("active");

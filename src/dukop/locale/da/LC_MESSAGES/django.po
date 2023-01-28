@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-12-23 18:43+0100\n"
+"POT-Creation-Date: 2023-01-28 12:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1025,7 +1025,7 @@ msgstr ""
 "tilføje begivenheder til et sted."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:10
-#: src/dukop/apps/calendar/templates/calendar/index.html:40
+#: src/dukop/apps/calendar/templates/calendar/index.html:46
 msgid "Click to read more"
 msgstr ""
 
@@ -1057,10 +1057,8 @@ msgid "More information"
 msgstr "Mere information"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:74
-#, fuzzy
-#| msgid "Remove timeslot"
 msgid "+more times..."
-msgstr "Fjern tidsvindue"
+msgstr "+flere tider"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:78
 msgid "Recurring"
@@ -1302,47 +1300,61 @@ msgstr "Næste"
 msgid "Start"
 msgstr "Start"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:46
+#: src/dukop/apps/calendar/templates/calendar/index.html:34
+msgid "Special events"
+msgstr "Specielle begivenheder"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:35
+msgid "Recurring events"
+msgstr "Gentagende begivenheder"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:36
+msgid "Happening today"
+msgstr "Sker i dag"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:37
+msgid "All events"
+msgstr "Alle begivenheder fra"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:52
 msgid "No events found in this period."
 msgstr "Ingen begivenheder i denne periode"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:55
+#: src/dukop/apps/calendar/templates/calendar/index.html:62
 msgid "<strong>Recurring</strong> events"
 msgstr "<strong>Gentagende</strong> begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:79
+#: src/dukop/apps/calendar/templates/calendar/index.html:86
 msgid "next:"
 msgstr "næste:"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:88
+#: src/dukop/apps/calendar/templates/calendar/index.html:95
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende begivenheder for denne periode."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:99
+#: src/dukop/apps/calendar/templates/calendar/index.html:108
 msgid "Happening"
 msgstr "Sker"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:99
+#: src/dukop/apps/calendar/templates/calendar/index.html:108
 msgid "today"
 msgstr "i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:111
+#: src/dukop/apps/calendar/templates/calendar/index.html:120
 msgid ""
 "Nothing planned today, this is your chance to do something! Gather your "
 "people!"
 msgstr "Det sker ikke ikke en skid i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:166
-msgid "<strong>All</strong> unique events"
-msgstr "<strong>Alle</strong> unikke begivenheder"
+#: src/dukop/apps/calendar/templates/calendar/index.html:178
+msgid "<strong>All</strong> special events"
+msgstr "<strong>Alle</strong> specielle begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:198
-#, fuzzy
-#| msgid "Browse more events..."
+#: src/dukop/apps/calendar/templates/calendar/index.html:210
 msgid "Browse events..."
-msgstr "Vis flere begivenheder..."
+msgstr "Vis flere..."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:207
+#: src/dukop/apps/calendar/templates/calendar/index.html:220
 msgid "Active locations"
 msgstr "Aktive steder"
 
@@ -1912,10 +1924,8 @@ msgid "Duk Op: 1-time login"
 msgstr "Duk Op: Engangs-login"
 
 #: src/dukop/apps/users/email.py:110
-#, fuzzy
-#| msgid "Duk Op: New event"
 msgid "Duk Op: Unlisted event"
-msgstr "Duk Op: Ny begivenhed"
+msgstr "Duk Op: Skjult begivenhed"
 
 #: src/dukop/apps/users/email.py:119
 msgid "Duk Op: Remember to publish"
@@ -2195,10 +2205,8 @@ msgstr ""
 "\n"
 
 #: src/dukop/apps/users/templates/users/mail/admin_event_published_subject.txt:1
-#, fuzzy
-#| msgid "Duk Op: Remember to publish"
 msgid "Duk Op: Event published"
-msgstr "Duk Op: Husk at publicere"
+msgstr "Duk Op: Begivenhed publiceret"
 
 #: src/dukop/apps/users/templates/users/mail/admin_event_unlisted.txt:3
 #, fuzzy, python-format
@@ -2614,8 +2622,8 @@ msgid ""
 "Let's dodge surveillance capitalism and use alternatives. We invite you to "
 "join us in the Fediverse."
 msgstr ""
-"Hvad med om vi modarbejder overvågningskapitalismen og bruger alternativerne? "
-"Vi inviterer dig hermed ind i Fediverset!"
+"Hvad med om vi modarbejder overvågningskapitalismen og bruger "
+"alternativerne? Vi inviterer dig hermed ind i Fediverset!"
 
 #: src/dukop/templates/base.html:158
 msgid "Follow us on Mastodon"
