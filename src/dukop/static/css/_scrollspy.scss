@@ -1,15 +1,53 @@
-
 /* The sticky class is added to the navbar with JS when it reaches its scroll position */
 .sticky {
+  display: block !important;
   position: fixed;
   bottom: 0;
   width: 100%;
-  background: #000;
   z-index: 1000;
-    .content {
-      padding-bottom: 20px;
-      a.sphere-link {
-        color: #fff !important;
-      }
+  .sphere-sticky-nav {
+    background: #000;
+    padding: 20px 0;
+  }
+  .event-type-sticky-nav {
+    padding: 20px 0;
+    background: #3c8e56;
+  }
+  li > a {
+    color: #fff !important;
+  }
+}
+
+.sphere-sticky-nav {
+  ul.sticky-nav-list {
+    @extend .container;
+    max-width: unset;
+    margin: 0 auto;
+    list-style: none;
+    text-align: center;
+    li {
+      display: inline-block;
     }
+    li > a {
+      @extend .title;
+      font-size: 0.8em;
+    }
+    li.active a {
+      font-weight: bold;
+    }
+    a.sphere-link {
+      @extend .title;
+    }
+    a.sphere-link-chosen {
+      font-weight: bold !important;
+    }
+  }
+}
+
+.event-type-sticky-nav {
+  ul.sticky-nav-list {
+    li > a {
+      font-size: 1.3em !important;
+    }
+  }
 }
