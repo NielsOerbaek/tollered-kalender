@@ -21,6 +21,9 @@
 
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=True as event_times %}
 
+{# This element will take up the same space as the stick navbar when it's attached to the bottom to avoid issues with scrolling #}
+<div id="landing-page-sticky-navbar-placeholder"></div>
+
 <div id="landing-page-sticky-navbar">
   <nav class="sphere-sticky-nav">
     <ul class="sticky-nav-list">

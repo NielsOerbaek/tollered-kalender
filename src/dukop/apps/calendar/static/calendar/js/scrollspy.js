@@ -59,14 +59,19 @@ window.onscroll = function() {myFunction()};
 // Get the navbar
 var navbar = document.getElementById("landing-page-sticky-navbar");
 
+var navbar_placeholder = document.getElementById("landing-page-sticky-navbar-placeholder");
+
 // Get the offset position of the navbar
 var sticky = navbar.offsetTop;
+var sticky_height = navbar.offsetHeight;
 
 // Add the sticky class to the navbar when you reach its scroll position. Remove "sticky" when you leave the scroll position
 function myFunction() {
   if (window.pageYOffset >= sticky) {
     navbar.classList.add("sticky");
+    navbar_placeholder.style.height = sticky_height + "px";
   } else {
     navbar.classList.remove("sticky");
+    navbar_placeholder.style.height = 0;
   }
 }
