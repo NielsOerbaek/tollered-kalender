@@ -24,6 +24,7 @@ def get_event_times(  # noqa: max-complexity=12
     days=None,
     max_count=100,
     featured_first=False,
+    latest_first=False,
     featured=None,
     has_image=None,
     sphere=None,
@@ -82,6 +83,9 @@ def get_event_times(  # noqa: max-complexity=12
     if featured_first:
         order_by = ["-event__featured", "start", "end"]
         reorder_at_the_end = True
+    elif latest_first:
+        order_by = ["-event__id"]
+        reorder_at_the_end = False
     else:
         order_by = ["start", "end"]
 

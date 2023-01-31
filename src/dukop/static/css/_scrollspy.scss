@@ -48,6 +48,9 @@
 
 .event-type-sticky-nav {
   ul.sticky-nav-list {
+    li {
+      margin-right: 5px;
+    }
     li > a {
       font-size: 1.3em !important;
     }

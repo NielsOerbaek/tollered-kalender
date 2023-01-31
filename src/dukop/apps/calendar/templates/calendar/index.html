@@ -34,6 +34,7 @@
       <li><a href="#special-events">{% trans "Special events" %}</a></li>
       <li><a href="#recurring-events">{% trans "Recurring events" %}</a></li>
       <li><a href="#happening-today">{% trans "Happening today" %}</a></li>
+      <li><a href="#latest-events">{% trans "Newest events" %}</a></li>
       <li><a href="#all-events">{% trans "All events" %}</a></li>
     </ul>
   </nav>
@@ -167,6 +168,53 @@
   </div>
 
 </div>
+</section>
+
+{% get_event_times sphere=SPHERE hide_recurring=True latest_first=True max_count=10 as event_times %}
+
+<section id="latest-events">
+
+<div class="page-container">
+
+  <h1 class="title title--space">{% trans "<strong>Recently added</strong> events" %}</h1>
+
+  <div class="table">
+
+  {% for event_time in event_times %}
+
+    <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
+      {% ifchanged event_time.start.date %}
+      <div class="table__header">
+        {{ event_time.start.date|dukop_date }}
+      </div>
+      {% endifchanged %}
+
+      <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
+        <div class="table__time">
+          {{ event_time.start|time:"H:i" }}
+        </div>
+        <div class="table__title">
+          {{ event_time.event.name }}
+        </div>
+        <div class="table__place">
+          {{ event_time.event.venue_name }}
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+
+  </div>
+
+  {% if event_times|length == 100 %}
+  {% with event_times|last as last_event %}
+  <ul class="pagination">
+    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
+  </ul>
+  {% endwith %}
+  {% endif %}
+
+</div>
+
 </section>
 
 {% get_event_times sphere=SPHERE hide_recurring=True max_count=100 as event_times %}

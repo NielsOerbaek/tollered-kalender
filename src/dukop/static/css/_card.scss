@@ -24,8 +24,13 @@
       z-index: 10; // This does not actually work
       a.button {
         position: relative;
-        display: inline-block;
+        display: block;
+        padding: 4px;
         z-index: 10; // This does not actually work
+        .icon {
+          display: block;
+          margin: 0;
+        }
       }
   }
   .date-cancelled {
