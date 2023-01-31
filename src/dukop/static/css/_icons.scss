@@ -49,6 +49,9 @@ $base-url: "/static/img/remixicons";
     &__image{
         background-image: url($base-url + "/image.svg");
     }
+    &__maximize2{
+        background-image: url($base-url + "/maximize-2.svg");
+    }
     &__monitor{
         background-image: url($base-url + "/monitor.svg");
     }
