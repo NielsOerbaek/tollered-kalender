@@ -103,6 +103,13 @@
         max-width: 264px;
       }
     }
+    &__menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
   }
 
 }
