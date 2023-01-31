@@ -1,3 +1,6 @@
+import hashlib
+import uuid
+
 import pytz
 from django.contrib.syndication.views import Feed
 from django.shortcuts import get_object_or_404
@@ -75,6 +78,12 @@ class EventFeed(ICalFeed):
         if item.event.zip_code:
             location += " " + item.event.zip_code
         return location
+
+    def item_guid(self, item):
+        """Returns a consistent UUID based on the ID of the event"""
+        m = hashlib.md5()
+        m.update(str(item.id).encode("utf-8"))
+        return uuid.UUID(m.hexdigest())
 
 
 class EventFeedDetail(EventFeed):
@@ -179,7 +188,7 @@ class RssFeed(Feed):
         return reverse("calendar:feed_rss")
 
     def feed_guid(self, obj):
-        return 1
+        return obj.id
 
     def link(self):
         return reverse("calendar:index")
