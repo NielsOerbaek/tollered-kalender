@@ -188,7 +188,10 @@ class RssFeed(Feed):
         return reverse("calendar:feed_rss")
 
     def feed_guid(self, obj):
-        return obj.id
+        if obj:
+            return obj.id
+        else:
+            return 1
 
     def link(self):
         return reverse("calendar:index")
