@@ -6,7 +6,10 @@ from ratelimit.exceptions import Ratelimited
 
 def handler403(request, exception=None):
     if isinstance(exception, Ratelimited):
-        return HttpResponse("Sorry you are blocked", status=429)
+        return HttpResponse(
+            "Sorry you are blocked - you may have been blocked by security mechanisms. Try again in 1 hour.",
+            status=429,
+        )
     return HttpResponseForbidden("Forbidden")
 
 

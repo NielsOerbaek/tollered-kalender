@@ -2,6 +2,7 @@ import random
 from datetime import timedelta
 
 import pytest
+from django.forms.fields import SplitDateTimeField
 from django.urls.base import reverse
 from django.utils import timezone
 from dukop.apps.calendar import forms
@@ -37,9 +38,18 @@ def create_form_data(response):
             # retrieve all the fields
             for field_name in current_form.fields:
                 value = current_form[field_name].value()
-                data["%s-%s" % (current_form.prefix, field_name)] = (
-                    value if value is not None else ""
-                )
+                if isinstance(current_form.fields[field_name], SplitDateTimeField):
+                    if value:
+                        data[
+                            "%s-%s_0" % (current_form.prefix, field_name)
+                        ] = value.date()
+                        data[
+                            "%s-%s_1" % (current_form.prefix, field_name)
+                        ] = value.strftime("%H:%M")
+                else:
+                    data["%s-%s" % (current_form.prefix, field_name)] = (
+                        value if value is not None else ""
+                    )
     data["spheres"] = models.Sphere.get_default().pk
 
     return data
@@ -70,14 +80,21 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
     data["name"] = event_name
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
     data["spheres"] = models.Sphere.objects.get(slug="cph").id
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
     response = client.post(reverse("calendar:event_create"), data=data)
-    print(response.content)
+
     assert response.status_code == 302
 
-    assert models.Event.objects.all().latest("id").name == event_name
+    event = models.Event.objects.all().latest("id")
+
+    assert event.name == event_name
+
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": event.id}))
+
+    assert response.status_code == 200
 
 
 @pytest.mark.django_db(transaction=True)
@@ -112,6 +129,7 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
     data["name"] = event_name
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
     data["recurrence_choice"] = True
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
@@ -156,6 +174,7 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
 
     data["name"] = event_name
     data["location_choice"] = forms.EventForm.LOCATION_NEW
+    data["venue_name"] = "Test venue"
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
@@ -165,3 +184,12 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
     assert response.status_code == 302
 
     assert models.Event.objects.get(id=single_event.id).name == event_name
+
+
+def test_event_list_view(single_event, client):  # noqa
+
+    response = client.get(
+        reverse("calendar:event_list"),
+    )
+
+    assert response.status_code == 200

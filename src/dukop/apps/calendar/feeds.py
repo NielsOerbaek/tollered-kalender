@@ -1,3 +1,6 @@
+import hashlib
+import uuid
+
 import pytz
 from django.contrib.syndication.views import Feed
 from django.shortcuts import get_object_or_404
@@ -6,7 +9,6 @@ from django.utils import feedgenerator
 from django.utils.feedgenerator import rfc2822_date
 from django.utils.translation import gettext as _
 from django_ical.views import ICalFeed
-from sorl.thumbnail.shortcuts import get_thumbnail
 
 from . import models
 
@@ -65,7 +67,7 @@ class EventFeed(ICalFeed):
         return item.start.astimezone(pytz.timezone("UTC"))
 
     def item_end_datetime(self, item):
-        return item.end.astimezone(pytz.timezone("UTC"))
+        return item.end.astimezone(pytz.timezone("UTC")) if item.end else None
 
     def item_location(self, item):
         location = item.event.venue_name or ""
@@ -76,6 +78,12 @@ class EventFeed(ICalFeed):
         if item.event.zip_code:
             location += " " + item.event.zip_code
         return location
+
+    def item_guid(self, item):
+        """Returns a consistent UUID based on the ID of the event"""
+        m = hashlib.md5()
+        m.update(str(item.id).encode("utf-8"))
+        return uuid.UUID(m.hexdigest())
 
 
 class EventFeedDetail(EventFeed):
@@ -142,10 +150,16 @@ class RssFeed(Feed):
     def item_enclosures(self, item):
         """
         See: https://stackoverflow.com/questions/60227116/django-rss-feed-add-image-to-description
+
+        RSS feeds can only have one photo:
+        https://www.rssboard.org/rss-profile#element-channel-item-enclosure
         """
         images = []
-        for image in item.event.images.all():
-            thumbnail = get_thumbnail(image.image, "800x800", quality=90)
+
+        for image in item.event.images.all()[:1]:
+            thumbnail = image.thumb(
+                width=800, height=800, crop=None, image_format="JPEG"
+            )
             images.append(
                 feedgenerator.Enclosure(
                     self.get_image_url(thumbnail.url),
@@ -174,7 +188,10 @@ class RssFeed(Feed):
         return reverse("calendar:feed_rss")
 
     def feed_guid(self, obj):
-        return 1
+        if obj:
+            return obj.id
+        else:
+            return 1
 
     def link(self):
         return reverse("calendar:index")

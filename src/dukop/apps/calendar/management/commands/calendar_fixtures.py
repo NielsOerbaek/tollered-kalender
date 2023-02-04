@@ -148,6 +148,50 @@ def random_image(use_local=False):
     return random.choice(IMAGES)
 
 
+def create_event(offset=0):
+    start = (timezone.now() + timedelta(days=offset)).replace(
+        hour=0, minute=0, second=0
+    )
+    end = (
+        timezone.now() + timedelta(days=offset + random.choice([0, 0, 0, 0, 0, 1]))
+    ).replace(hour=0, minute=0, second=0)
+
+    start += timedelta(hours=random.choice(range(0, 24)))
+    start += timedelta(minutes=random.choice([0, 0, 15, 30, 30, 45]))
+    end += timedelta(hours=random.choice(range(0, 24)))
+    end += timedelta(minutes=random.choice([0, 0, 15, 30, 30, 45]))
+
+    location = Location.objects.get_or_create(name=random_location())[0]
+    group = Group.objects.get_or_create(name=random_group())[0]
+
+    event = models.Event.objects.create(
+        published=True,
+        featured=random.choice([False, False, False, False, False, True]),
+        name=random_event_name(),
+        description=LOREM_IPSUM,
+        short_description=LOREM_IPSUM[:100],
+        venue_name=location.name,
+        host=group,
+        location=location,
+    )
+    event_time = models.EventTime.objects.create(
+        event=event,
+        start=start,
+        end=end,
+        comment="This is a randomly generated time",
+    )
+
+    event.spheres.add(models.Sphere.get_default())
+
+    if random.choice([True, False]):
+        image_data = random_image(use_local=False)
+        event_image = models.EventImage(event=event)
+        event_image.image.save("jpeg", ContentFile(image_data))
+        event_image.save()
+
+    return event, event_time
+
+
 class Command(BaseCommand):
     help = "Create test data"
 
@@ -179,56 +223,22 @@ class Command(BaseCommand):
 
         no_days = options["days"]
         max_per_day = options["max_per_day"]
-        local_image = options.get("local_image", False)
+
         try:
-            self.stdout.write("Starting to import")
+            self.stdout.write("Starting to create random events")
 
             for n in range(no_days):
 
                 for __ in range(random.choice(range(1, max_per_day))):
+                    event, event_time = create_event(offset=n)
 
-                    start = (timezone.now() + timedelta(days=n)).replace(
-                        hour=0, minute=0, second=0
-                    )
-                    end = (
-                        timezone.now()
-                        + timedelta(days=n + random.choice([0, 0, 0, 0, 0, 1]))
-                    ).replace(hour=0, minute=0, second=0)
-
-                    start += timedelta(hours=random.choice(range(0, 24)))
-                    start += timedelta(minutes=random.choice([0, 0, 15, 30, 30, 45]))
-                    end += timedelta(hours=random.choice(range(0, 24)))
-                    end += timedelta(minutes=random.choice([0, 0, 15, 30, 30, 45]))
-
-                    location = Location.objects.get_or_create(name=random_location())[0]
-                    group = Group.objects.get_or_create(name=random_group())[0]
-
-                    event = models.Event.objects.create(
-                        published=True,
-                        featured=random.choice(
-                            [False, False, False, False, False, True]
-                        ),
-                        name=random_event_name(),
-                        description=LOREM_IPSUM,
-                        short_description=LOREM_IPSUM[:100],
-                        venue_name=location.name,
-                        host=group,
-                        location=location,
-                    )
-                    models.EventTime.objects.create(
-                        event=event,
-                        start=start,
-                        end=end,
-                        comment="This is a randomly generated time",
-                    )
-
-                    event.spheres.add(models.Sphere.get_default())
-
-                    if random.choice([True, False]):
-                        image_data = random_image(use_local=local_image)
-                        event_image = models.EventImage(event=event)
-                        event_image.image.save("jpeg", ContentFile(image_data))
-                        event_image.save()
+                    if random.randint(0, 5) == 0:
+                        recurrence = models.EventRecurrence.objects.create(
+                            event=event,
+                            event_time_anchor=event_time,
+                            every_week=True,
+                        )
+                        recurrence.sync()
 
             if NewsStory.objects.all().count() == 0:
                 self.stdout.write(

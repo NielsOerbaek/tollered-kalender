@@ -6,12 +6,24 @@ register = template.Library()
 
 
 @register.simple_tag
-def get_short_news(
-    max_count=3,
-):
-
+def get_short_news(max_count=3):
     return (
         models.NewsStory.objects.filter(published=True)
         .exclude(short_story="")
+        .order_by("-created")[: int(max_count)]
+    )
+
+
+@register.simple_tag(takes_context=True)
+def get_news_banner(context, max_count=3):
+    request = context["request"]
+    used_ids = request.session.get("banner_news_dismissed", "").split(";")
+    used_ids = filter(lambda x: bool(x), used_ids)
+    return (
+        models.NewsStory.objects.filter(
+            published=True,
+            display_as_banner=True,
+        )
+        .exclude(id__in=used_ids)
         .order_by("-created")[: int(max_count)]
     )

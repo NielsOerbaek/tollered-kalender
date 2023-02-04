@@ -7,20 +7,25 @@ from builtins import staticmethod
 from datetime import datetime
 from functools import lru_cache
 
+from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.cache import cache
+from django.core.files.temp import NamedTemporaryFile
 from django.db import models
 from django.db import transaction
 from django.db.models import Q
+from django.db.models.deletion import ProtectedError
 from django.template.defaultfilters import truncatewords
 from django.urls.base import reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.utils.formats import date_format
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar.utils import display_datetime
 from dukop.apps.calendar.utils import display_time
 from dukop.apps.calendar.utils import timedelta_fixed_time
+from PIL import Image
 from sorl.thumbnail import get_thumbnail
 
 from . import utils
@@ -28,6 +33,8 @@ from . import utils
 
 def image_upload_to(instance, filename):
     ext = filename.split(".")[-1]
+    if not ext:
+        ext = "jpeg"
     filename = "%s.%s" % (uuid.uuid4(), ext)
     return os.path.join("uploads/events", filename)
 
@@ -53,21 +60,60 @@ def sluggify_instance(instance, ModelClass, name_field, slug_field):
 
 
 class EventQuerySet(models.QuerySet):
-    def active(self):
+    def active(self, unlisted_except_owner=None):
         """Returns queryset of active events"""
-        return self.filter(published=True, deleted=False)
+        if unlisted_except_owner:
+            return self.filter(
+                Q(unlisted=False)
+                | Q(
+                    Q(owner_user=unlisted_except_owner)
+                    | Q(owner_group__members=unlisted_except_owner)
+                ),
+                published=True,
+                deleted=False,
+            )
+        else:
+            return self.filter(published=True, deleted=False, unlisted=False)
+
+    def future(self, truncate_time_today=True):
+        """
+        Selects all events that start in the future or haven't yet finished
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(Q(times__start__gte=now) | Q(times__end__gte=now)).distinct()
+
+    def past(self, truncate_time_today=True):
+        """
+        Selects all irrelevant events, i.e. events that have ended
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(
+            Q(times__start__lt=now) & (Q(times__end__lt=now) | Q(times__end=None))
+        ).distinct()
 
 
 class EventManager(models.Manager):
     def get_queryset(self):
         return (
-            EventTimeQuerySet(self.model, using=self._db)
+            EventQuerySet(self.model, using=self._db)
             .prefetch_related("times")
             .prefetch_related("images")
         )
 
-    def active(self):
-        return self.get_queryset().active()
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
+
+    def future(self):
+        return self.get_queryset().future()
+
+    def past(self):
+        return self.get_queryset().past()
 
 
 class EventTimeQuerySet(models.QuerySet):
@@ -91,9 +137,22 @@ class EventTimeQuerySet(models.QuerySet):
             now = utils.get_now()
         return self.filter(Q(start__lt=now) & (Q(end__lt=now) | Q(end=None)))
 
-    def active(self):
+    def active(self, unlisted_except_owner=None):
         """Returns EventTime queryset of active events"""
-        return self.filter(event__published=True, event__deleted=False)
+        if unlisted_except_owner:
+            return self.filter(
+                Q(event__unlisted=False)
+                | Q(
+                    Q(event__owner_user=unlisted_except_owner)
+                    | Q(event__owner_group__members=unlisted_except_owner)
+                ),
+                event__published=True,
+                event__deleted=False,
+            )
+        else:
+            return self.filter(
+                event__published=True, event__deleted=False, event__unlisted=False
+            )
 
 
 class EventTimeManager(models.Manager):
@@ -106,8 +165,61 @@ class EventTimeManager(models.Manager):
     def past(self, truncate_time_today=True):
         return self.get_queryset().past(truncate_time_today=truncate_time_today)
 
-    def active(self):
-        return self.get_queryset().active()
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
+
+
+class EventRecurrenceQuerySet(models.QuerySet):
+    def future(self, truncate_time_today=True):
+        """
+        Selects all events that start in the future or haven't yet finished
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(Q(times__start__gte=now), Q(end__gt=now) | Q(end=None))
+
+    def past(self, truncate_time_today=True):
+        """
+        Selects all irrelevant events, i.e. events that have ended
+        """
+        if truncate_time_today:
+            now = utils.get_now().replace(minute=0, hour=0, second=0)
+        else:
+            now = utils.get_now()
+        return self.filter(Q(times__start__lt=now), Q(end__lt=now) | Q(end=None))
+
+    def active(self, unlisted_except_owner=None):
+        """Returns EventTime queryset of active events"""
+        if unlisted_except_owner:
+            return self.filter(
+                Q(event__unlisted=False)
+                | Q(
+                    Q(event__owner_user=unlisted_except_owner)
+                    | Q(event__owner_group__members=unlisted_except_owner)
+                ),
+                event__published=True,
+                event__deleted=False,
+            )
+        else:
+            return self.filter(
+                event__published=True, event__deleted=False, event__unlisted=False
+            )
+
+
+class EventRecurrenceManager(models.Manager):
+    def get_queryset(self):
+        return EventRecurrenceQuerySet(self.model, using=self._db)
+
+    def future(self, truncate_time_today=True):
+        return self.get_queryset().future(truncate_time_today=truncate_time_today)
+
+    def past(self, truncate_time_today=True):
+        return self.get_queryset().past(truncate_time_today=truncate_time_today)
+
+    def active(self, unlisted_except_owner=None):
+        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
 
 
 class Sphere(models.Model):
@@ -144,6 +256,20 @@ class Sphere(models.Model):
         symmetrical=False,
     )
 
+    MODERATION_OPEN = "00-open"
+    MODERATION_SILENT = "50-silent"
+    moderation = models.CharField(
+        default=MODERATION_OPEN,
+        choices=[
+            (MODERATION_OPEN, _("Open (no moderation)")),
+            (MODERATION_SILENT, _("Silent (lockdown against abuse)")),
+        ],
+        max_length=16,
+    )
+
+    def get_moderation(self):
+        return self.moderation.split("-")[-1] if self.moderation else None
+
     class Meta:
         ordering = ("-default", "name")
         verbose_name = _("Sphere")
@@ -151,7 +277,19 @@ class Sphere(models.Model):
 
     def save(self, *args, **kwargs):
         sluggify_instance(self, Sphere, "name", "slug")
+        # Change all other existing default=True instances to default=False
+        if self.default:
+            Sphere.objects.exclude(pk=self.pk).filter(default=True).update(
+                default=False
+            )
         return super().save(*args, **kwargs)
+
+    def delete(self):
+        if not self.default:
+            if not Sphere.objects.filter(default=True).exists():
+                raise ProtectedError(
+                    "Cannot delete the default Sphere since there's no other default!"
+                )
 
     def __str__(self):
         return self.name
@@ -234,6 +372,14 @@ class Event(models.Model):
     https://github.com/bmoeskau/Extensible/blob/master/recurrence-overview.md
     """
 
+    def __init__(self, *args, **kwargs):
+        """Save original values for later diff compare"""
+        super().__init__(*args, **kwargs)
+        self.original_values = {
+            "published_on": self.published_on,
+            "unlisted": self.unlisted,
+        }
+
     spheres = models.ManyToManyField(
         Sphere,
         blank=True,
@@ -286,6 +432,13 @@ class Event(models.Model):
     featured = models.BooleanField(default=False)
     published = models.BooleanField(default=True)
     deleted = models.BooleanField(default=False)
+    unlisted = models.BooleanField(
+        default=False,
+        verbose_name=_("unlisted"),
+        help_text=_(
+            "Event does not show up anywhere on lists but may otherwise seem active."
+        ),
+    )
 
     online = models.BooleanField(
         default=False,
@@ -324,6 +477,19 @@ class Event(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
     deleted_on = models.DateTimeField(null=True, blank=True, editable=False)
+    published_on = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text=_(
+            "When an event got published, automatically filled first time that "
+            "the event is published."
+        ),
+    )
+    publish_reminders_sent = models.IntegerField(
+        verbose_name=_("Publish reminders sent"),
+        editable=False,
+        null=True,
+    )
 
     owner_user = models.ForeignKey(
         "users.User",
@@ -333,6 +499,7 @@ class Event(models.Model):
         on_delete=models.SET_NULL,
         related_name="owned_events",
     )
+    # This will become a ManyToManyField
     owner_group = models.ForeignKey(
         "users.Group",
         verbose_name=_("owner (group)"),
@@ -340,6 +507,11 @@ class Event(models.Model):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="owned_events",
+    )
+
+    display_owner_user = models.BooleanField(
+        default=False,
+        verbose_name=_("Displays username of owner"),
     )
 
     edit_secret = models.CharField(
@@ -368,10 +540,23 @@ class Event(models.Model):
         Auto-populates the slug field if it isn't filled in.
         """
         sluggify_instance(self, Event, "name", "slug")
+        if self.published and not self.published_on:
+            self.published_on = timezone.now()
         return super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
+
+    def reset_moderation(self):
+        moderation = settings.DUKOP_GLOBAL_MODERATION
+        max_moderation = self.spheres.all().order_by("-moderation").first()
+        if max_moderation:
+            moderation = max_moderation.get_moderation()
+
+        if moderation == "silent" and not self.unlisted:
+            self.unlisted = True
+            # Notifications are sent through signals
+            self.save()
 
     def share_link(self):
         current_site = Site.objects.get_current()
@@ -383,9 +568,18 @@ class Event(models.Model):
     def get_display_host(self):
         if self.host:
             return self.host.name
-        if self.owner_user:
+        if self.owner_user and self.display_owner_user:
             return self.owner_user.get_display_name()
         return _("Unspecified host")
+
+    def get_display_venue(self):
+        if self.venue_name:
+            return self.venue_name
+        if self.location:
+            return self.location.name
+        if self.location_tba:
+            return _("TBA (To Be Announced)")
+        return _("Unspecified location")
 
     def get_short_description(self):
         """
@@ -409,6 +603,13 @@ class Event(models.Model):
         if self.owner_user == user:
             return True
         return False
+
+    def get_absolute_url(self):
+        if self.slug:
+            return reverse(
+                "calendar:event_detail", kwargs={"slug": self.slug, "pk": self.id}
+            )
+        return reverse("calendar:event_detail", kwargs={"pk": self.id})
 
 
 class EventTime(models.Model):
@@ -482,6 +683,12 @@ class EventTime(models.Model):
                 representation += " - {}".format(display_datetime(self.end))
         return representation
 
+    def get_absolute_url(self):
+        return reverse(
+            "calendar:event_detail",
+            kwargs={"slug": self.event.slug, "pk": self.event.id, "time_pk": self.id},
+        )
+
 
 class EventUpdate(models.Model):
     """
@@ -523,24 +730,53 @@ class EventImage(models.Model):
     class Meta:
         ordering = ("priority",)
 
-    def thumb(self, width=100, height=75):
-        try:
-            return get_thumbnail(
-                self.image.file,
-                "{}x{}".format(width, height),
-                crop="center",
-                quality=90,
-            )
-        except OSError as e:
-            if "RGBA" in str(e):
-                return get_thumbnail(
-                    self.image.file,
-                    "{}x{}".format(width, height),
-                    crop="center",
-                    format="PNG",
+    def thumb(self, width=100, height=75, crop="center", image_format=None):
+        img = Image.open(self.image.file)
+        fill_color = "#ffffff"
+        kwargs = {}
+        if crop:
+            kwargs["crop"] = crop
+        if img.mode in ("RGBA", "LA"):
+            # Necessary because of "Bad Transparency Mask"
+            if img.mode == "LA":
+                img = img.convert("RGBA")
+            # If we have forced a specific format, then we will also force the
+            # background color to be set
+            if image_format:
+                extension = (
+                    self.image.file.split(".")[-1] if "." in self.image.file else "png"
                 )
+                background = Image.new(img.mode[:-1], img.size, fill_color)
+                background.paste(img, (0, 0), img)
+                storage_prefix = "/".join((settings.MEDIA_ROOT, "cache", "tmp"))
+                if not os.path.exists(storage_prefix):
+                    os.makedirs(storage_prefix)
+                temp_img = NamedTemporaryFile(
+                    mode="wb+", suffix="." + extension, dir=storage_prefix
+                )
+                background.save(temp_img)
+                thumbnail = get_thumbnail(
+                    "cache/tmp/" + temp_img.name.split("/")[-1],
+                    "{}x{}".format(width, height),
+                    quality=90,
+                    format="JPEG",
+                    **kwargs
+                )
+            # If we did not force the format, we will silently convert to PNG
+            # output
             else:
-                raise
+                thumbnail = get_thumbnail(
+                    self.image,
+                    "{}x{}".format(width, height),
+                    quality=90,
+                    format="PNG",
+                    **kwargs
+                )
+        else:
+            thumbnail = get_thumbnail(
+                self.image, "{}x{}".format(width, height), quality=90, **kwargs
+            )
+        return thumbnail
 
 
 class EventLink(models.Model):
@@ -552,8 +788,8 @@ class EventLink(models.Model):
 
     event = models.ForeignKey(Event, related_name="links", on_delete=models.CASCADE)
     link = models.URLField(
-        blank=True,
-        null=True,
+        blank=False,
+        null=False,
         max_length=2048,
         help_text=_("Must begin with 'https://' or 'http://'"),
     )
@@ -567,31 +803,12 @@ class EventLink(models.Model):
         ordering = ("priority", "link")
 
 
-class EventRecurrence(models.Model):
+class Recurrence(models.Model):
     """
     Inspired by RRULE for iCal format:
 
     https://www.kanzaki.com/docs/ical/rrule.html
     """
-
-    #: A series is based on an event and an anchored EventTime, which is then
-    #: repeated in the recurrence. This means that we have the flexibility to
-    #: have several recurrences for the same event.
-    event = models.ForeignKey(
-        Event, related_name="recurrences", on_delete=models.CASCADE
-    )
-
-    #: In order to duplicate an event, we need to start with the first time slot
-    #: which is then duplicated. Afterwards, it might be edited separately, so
-    #: this field is only useful for populating an EventRecurrence the first time.
-    #: For weekly events, the anchor decides the weekday.
-    event_time_anchor = models.ForeignKey(
-        EventTime,
-        blank=True,
-        null=True,
-        on_delete=models.SET_NULL,
-        related_name="recurrence_anchors",
-    )
 
     #: List of types of recurrences that users can choose.
     RECURRENCE_TYPES = [
@@ -604,6 +821,16 @@ class EventRecurrence(models.Model):
         ("last_week_of_month", _("Last week of month")),
     ]
 
+    RECURRENCE_TYPES_WITH_WEEKDAY_NAME = [
+        ("every_week", _("every {weekday}")),
+        ("biweekly_even", _("{weekday}, even weeks")),
+        ("biweekly_odd", _("{weekday}, odd weeks")),
+        ("first_week_of_month", _("first {weekday} of month")),
+        ("second_week_of_month", _("second {weekday} of month")),
+        ("third_week_of_month", _("third {weekday} of month")),
+        ("last_week_of_month", _("last {weekday} of month")),
+    ]
+
     # Notice how these recurrences intersect. The really hard part occurs when
     # an recurrence changes it recurrence. You can't say if an existing "every_week"
     # recurrence is supposed to be the same as a new set of "last_week_of_month".
@@ -614,18 +841,6 @@ class EventRecurrence(models.Model):
     second_week_of_month = models.BooleanField(default=False)
     third_week_of_month = models.BooleanField(default=False)
     last_week_of_month = models.BooleanField(default=False)
-
-    #: The end time of an recurrence gives us an upper bound so occurences aren't
-    #: created for eternity. If none is supplied, we use a system-default
-    #: relative to ``now()``. It should mean ``<``
-    end = models.DateField(
-        null=True,
-        blank=True,
-        verbose_name=_("End of series"),
-    )
-
-    created = models.DateTimeField(auto_now_add=True)
-    modified = models.DateTimeField(auto_now=True)
 
     @classmethod
     def recurrence_type_static(cls, obj):
@@ -640,7 +855,23 @@ class EventRecurrence(models.Model):
                 return type_id
 
     @classmethod
-    def recurrence_name_static(cls, obj):
+    def recurrence_name_static(cls, obj, weekday_name=None):  # noqa: max-complexity=12
+        """
+        Returns a verbose representation of the recurrence, possibly using a
+        label with the name of the weekday.
+        """
+        if weekday_name:
+            if isinstance(obj, dict):
+                # A dictionary
+                for type_id, name in cls.RECURRENCE_TYPES_WITH_WEEKDAY_NAME:
+                    if obj.get(type_id, False):
+                        return name.format(weekday=weekday_name)
+            # A normal model instance w/ attributes
+            for type_id, name in cls.RECURRENCE_TYPES_WITH_WEEKDAY_NAME:
+                if getattr(obj, type_id, False):
+                    return name.format(weekday=weekday_name)
+
+        # No weekday, just return the generic representation
         if isinstance(obj, dict):
             # A dictionary
             for type_id, name in cls.RECURRENCE_TYPES:
@@ -658,150 +889,6 @@ class EventRecurrence(models.Model):
     @property
     def recurrence_name(self):
         return self.recurrence_name_static(self)
-
-    @method_decorator(transaction.atomic)
-    def sync(self, maximum=180, create_old_times=False):
-        """
-        This is in a transaction.
-
-        Stupid examples of things that are annoying:
-
-        - Editing the weekday of a recurrence, what to do with existing EventTimes!?
-        - Editing the recurrence frequency
-
-        Creates the necessary EventTime objects for an Event.
-        That is to say: Given a "main" or "prototype" event, populate a series
-        of copied EventTime for some maximum, respecting
-        """
-        if create_old_times:
-            start = self.event_time_anchor.start
-        else:
-            tz = timezone.get_current_timezone()
-            start = max(
-                tz.localize(
-                    datetime.combine(
-                        utils.get_now().date(),
-                        timezone.localtime(self.event_time_anchor.start).time(),
-                    )
-                ),
-                self.event_time_anchor.start,
-            )
-
-        existing_times = {
-            et.start.date(): et
-            for et in self.times.filter(
-                recurrence_auto=True, start__date__gte=start.date()
-            )
-        }
-        updated_times = []
-        for event_time in self.event_time_generator(start, maximum, existing_times):
-            event_time.save()
-            updated_times.append(event_time)
-
-        # Delete everything that existed before but is not part of this generated series
-        for et in existing_times.values():
-            if et not in updated_times:
-                et.delete()
-
-    def event_time_generator(  # noqa: max-complexity: 16
-        self, start, maximum, existing_times
-    ):
-        """A generator that yields new EventTime objects (unsaved)"""
-        assert self.event_time_anchor, "Needs event_time_anchor (the first occurrence)"
-
-        # Yield the anchor EventTime object through the update_or_add_to_recurrence
-        # method, thus ensuring its validity for this recurrence.
-        if start.date() <= self.event_time_anchor.start.date():
-            yield self.update_or_add_to_recurrence(
-                existing_times, event_time=self.event_time_anchor
-            )
-
-        # The end of the recurrence, either as given by an explicit user-defined
-        # end datetime or as a number of days relative to the start of the
-        # recurrence.
-        system_wide_maximum = timedelta_fixed_time(start, days=maximum).date()
-        end = self.end or system_wide_maximum
-
-        end = timezone.make_aware(
-            datetime.combine(min(end, system_wide_maximum), datetime.min.time())
-        )
-
-        # We store the duration of the anchor event in order to create dynamic
-        # end times of each EventTime in the recurrence.
-        if self.event_time_anchor.end:
-            duration = self.event_time_anchor.end - self.event_time_anchor.start
-        else:
-            duration = None
-
-        if self.every_week:
-            for event_time_start, event_time_end in self._every_week_generator(
-                start, end, duration
-            ):
-                yield self.update_or_add_to_recurrence(
-                    existing_times, event_time_start, event_time_end
-                )
-
-        else:
-            if self.biweekly_even or self.biweekly_odd:
-                for event_time_start, event_time_end in self._biweekly_generator(
-                    start, end, duration, even_not_odd=self.biweekly_even
-                ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
-
-            if self.first_week_of_month:
-                for event_time_start, event_time_end in self._monthly_generator(
-                    start, end, duration, offset_weeks=0
-                ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
-            if self.second_week_of_month:
-                for event_time_start, event_time_end in self._monthly_generator(
-                    start, end, duration, offset_weeks=1
-                ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
-            if self.third_week_of_month:
-                for event_time_start, event_time_end in self._monthly_generator(
-                    start, end, duration, offset_weeks=2
-                ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
-            if self.last_week_of_month:
-                for (
-                    event_time_start,
-                    event_time_end,
-                ) in self._last_day_of_month_generator(start, end, duration):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
-
-    def update_or_add_to_recurrence(
-        self,
-        existing_times,
-        event_time_start=None,
-        event_time_end=None,
-        event_time=None,
-    ):
-        """
-        Updates an existing event_time in series, but if none exists, we
-        create a new object.
-        """
-        assert event_time_start or event_time
-        if event_time_start:
-            if event_time_start.date() in existing_times:
-                event_time = existing_times[event_time_start.date()]
-            else:
-                event_time = EventTime(event=self.event)
-                event_time.start = event_time_start
-                event_time.end = event_time_end
-        event_time.recurrence = self
-        event_time.recurrence_auto = True
-        return event_time
 
     def _every_week_generator(self, start, end, duration):
         current_start = timedelta_fixed_time(start, days=7)
@@ -883,6 +970,201 @@ class EventRecurrence(models.Model):
                 break
             yield current_start, current_end
 
+    class Meta:
+        abstract = True
+
+
+class EventRecurrence(Recurrence):
+
+    #: A series is based on an event and an anchored EventTime, which is then
+    #: repeated in the recurrence. This means that we have the flexibility to
+    #: have several recurrences for the same event.
+    event = models.ForeignKey(
+        Event, related_name="recurrences", on_delete=models.CASCADE
+    )
+
+    #: In order to duplicate an event, we need to start with the first time slot
+    #: which is then duplicated. Afterwards, it might be edited separately, so
+    #: this field is only useful for populating an EventRecurrence the first time.
+    #: For weekly events, the anchor decides the weekday.
+    event_time_anchor = models.ForeignKey(
+        EventTime,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name="recurrence_anchors",
+    )
+
+    #: The end time of an recurrence gives us an upper bound so occurences aren't
+    #: created for eternity. If none is supplied, we use a system-default
+    #: relative to ``now()``. It should mean ``<``
+    end = models.DateField(
+        null=True,
+        blank=True,
+        verbose_name=_("End of series"),
+    )
+
+    created = models.DateTimeField(auto_now_add=True)
+    modified = models.DateTimeField(auto_now=True)
+
+    objects = EventRecurrenceManager()
+
+    @property
+    def recurrence_name(self):
+        if self.event_time_anchor:
+            weekday_name = date_format(self.event_time_anchor.start, "l")
+        else:
+            weekday_name = "no weekdays"
+        return self.recurrence_name_static(self, weekday_name=weekday_name)
+
+    @method_decorator(transaction.atomic)
+    def sync(self, maximum=180, create_old_times=False):
+        """
+        This is in a transaction.
+
+        Stupid examples of things that are annoying:
+
+        - Editing the weekday of a recurrence, what to do with existing EventTimes!?
+        - Editing the recurrence frequency
+
+        Creates the necessary EventTime objects for an Event.
+        That is to say: Given a "main" or "prototype" event, populate a series
+        of copied EventTime for some maximum, respecting
+        """
+        if create_old_times:
+            start = self.event_time_anchor.start
+        else:
+            tz = timezone.get_current_timezone()
+            start = max(
+                tz.localize(
+                    datetime.combine(
+                        utils.get_now().date(),
+                        timezone.localtime(self.event_time_anchor.start).time(),
+                    )
+                ),
+                self.event_time_anchor.start,
+            )
+
+        existing_times = {
+            et.start.date(): et
+            for et in self.times.filter(
+                recurrence_auto=True, start__date__gte=start.date()
+            )
+        }
+        updated_times = []
+        for event_time in self.event_time_generator(start, maximum, existing_times):
+            event_time.save()
+            updated_times.append(event_time)
+
+        # Delete everything that existed before but is not part of this generated series
+        for et in existing_times.values():
+            if et not in updated_times:
+                print("Deleting blah")
+                et.delete()
+
+    def event_time_generator(  # noqa: max-complexity: 16
+        self, start, maximum, existing_times
+    ):
+        """A generator that yields new EventTime objects (unsaved)"""
+        assert self.event_time_anchor, "Needs event_time_anchor (the first occurrence)"
+
+        # Yield the anchor EventTime object through the update_or_add_to_recurrence
+        # method, thus ensuring its validity for this recurrence.
+        if start.date() <= self.event_time_anchor.start.date():
+            yield self.update_or_add_to_recurrence(
+                existing_times,
+                event_time=self.event_time_anchor,
+                is_auto_created=False,
+            )
+
+        # The end of the recurrence, either as given by an explicit user-defined
+        # end datetime or as a number of days relative to the start of the
+        # recurrence.
+        system_wide_maximum = timedelta_fixed_time(start, days=maximum).date()
+        end = self.end or system_wide_maximum
+
+        end = timezone.make_aware(
+            datetime.combine(min(end, system_wide_maximum), datetime.min.time())
+        )
+
+        # We store the duration of the anchor event in order to create dynamic
+        # end times of each EventTime in the recurrence.
+        if self.event_time_anchor.end:
+            duration = self.event_time_anchor.end - self.event_time_anchor.start
+        else:
+            duration = None
+
+        if self.every_week:
+            for event_time_start, event_time_end in self._every_week_generator(
+                start, end, duration
+            ):
+                yield self.update_or_add_to_recurrence(
+                    existing_times, event_time_start, event_time_end
+                )
+
+        else:
+            if self.biweekly_even or self.biweekly_odd:
+                for event_time_start, event_time_end in self._biweekly_generator(
+                    start, end, duration, even_not_odd=self.biweekly_even
+                ):
+                    yield self.update_or_add_to_recurrence(
+                        existing_times, event_time_start, event_time_end
+                    )
+
+            if self.first_week_of_month:
+                for event_time_start, event_time_end in self._monthly_generator(
+                    start, end, duration, offset_weeks=0
+                ):
+                    yield self.update_or_add_to_recurrence(
+                        existing_times, event_time_start, event_time_end
+                    )
+            if self.second_week_of_month:
+                for event_time_start, event_time_end in self._monthly_generator(
+                    start, end, duration, offset_weeks=1
+                ):
+                    yield self.update_or_add_to_recurrence(
+                        existing_times, event_time_start, event_time_end
+                    )
+            if self.third_week_of_month:
+                for event_time_start, event_time_end in self._monthly_generator(
+                    start, end, duration, offset_weeks=2
+                ):
+                    yield self.update_or_add_to_recurrence(
+                        existing_times, event_time_start, event_time_end
+                    )
+            if self.last_week_of_month:
+                for (
+                    event_time_start,
+                    event_time_end,
+                ) in self._last_day_of_month_generator(start, end, duration):
+                    yield self.update_or_add_to_recurrence(
+                        existing_times, event_time_start, event_time_end
+                    )
+
+    def update_or_add_to_recurrence(
+        self,
+        existing_times,
+        event_time_start=None,
+        event_time_end=None,
+        event_time=None,
+        is_auto_created=True,
+    ):
+        """
+        Updates an existing event_time in series, but if none exists, we
+        create a new object.
+        """
+        assert event_time_start or event_time
+        if event_time_start:
+            if event_time_start.date() in existing_times:
+                event_time = existing_times[event_time_start.date()]
+            else:
+                event_time = EventTime(event=self.event)
+                event_time.start = event_time_start
+                event_time.end = event_time_end
+        event_time.recurrence = self
+        event_time.recurrence_auto = is_auto_created
+        return event_time
+
 
 class Weekday(models.Model):
 
@@ -891,6 +1173,37 @@ class Weekday(models.Model):
         verbose_name=_("name"),
     )
     number = models.PositiveSmallIntegerField(default=0, unique=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ("number",)
+
+
+class OpeningHours(Recurrence):
+    """
+    A Location can have regular opening hours which we will display in a
+    specific way, but not intended for normal calendar views and feeds.
+
+    We do not support completely arbitrary opening hours, they are all based on
+    a specific week day.
+
+    With time, we can expand this to contain start and end dates, and individual
+    exceptions (closing dates and closing hours).
+    """
+
+    weekday = models.ForeignKey(Weekday, on_delete=models.PROTECT)
+    location = models.ForeignKey(
+        "users.Location",
+        on_delete=models.CASCADE,
+        related_name="opening_hours",
+    )
+    opens = models.TimeField()
+    closes = models.TimeField()
+
+    class Meta:
+        ordering = ("weekday__number", "opens")
 
 
 class OldEventSync(models.Model):

@@ -58,7 +58,10 @@
 
                         {% if user.is_authenticated %}
                             <a class="header__link" href="{% url "calendar:event_create" %}">{% trans "Create event" %}</a>
-                            <a class="header__link header__link__small" href="{% url "calendar:event_dashboard" %}">{% trans "My events" %}</a>
+                            <a class="header__link header__link__small" href="{% url "calendar:event_dashboard" %}">{% trans "Events" %}</a>
+                              {% if user.is_superuser or user|has_locations %}
+                            <a class="header__link header__link__small" href="{% url "calendar:group_dashboard" %}">{% trans "Groups & locations" %}</a>
+                            {% endif %}
                             <a class="header__link header__link__small" href="{% url "users:update" %}">{% trans "Profile" %}</a>
                             <a class="header__link header__link__small" href="{% url "users:logout" %}">{% trans "Log out" %}</a>
                         {% else %}
@@ -72,6 +75,21 @@
             </div>
         </div>
     </header>
+
+{% get_news_banner as news_as_banner %}
+
+{% for story in news_as_banner %}
+
+  <div class="card card--static card-messages card-news-banners">
+    <div class="alert alert-info alert-dismissible" role="alert">
+      <a href="{% url "news:dismiss_banner" pk=story.id %}?next={{ request.path|urlencode }}" class="close">
+        <span aria-hidden="true">&times;</span>
+      </a>
+      {{ story.headline }} <a href="{% url "news:story" pk=story.id %}">{% trans "Read more" %} &gt;</a>
+    </div>
+  </div>
+
+{% endfor %}
 
 {% if messages %}
 
@@ -111,7 +129,7 @@
                 <div class="footer__content">
                     <div class="footer__about">
                       <h2 class="title title--footer">{% trans "About us" %}</h2>
-                      <p>{% trans "Duk Op is your guide to what happens in and around Copenhagen, whether you are looking for demonstrations, concerts, parties, meetings, soup kitchens, gardening days, workshops, art exhibitions, film screenings and much more." %}</p>
+                      <p>{% trans "Duk Op is your guide to what happens in and around Copenhagen, Aarhus and Sydfyn, whether you are looking for demonstrations, concerts, parties, meetings, soup kitchens, gardening days, workshops, art exhibitions, film screenings and much more." %}</p>
                       <p>
                         <a href="{% url "news:about" %}">{% trans "Read more" %}</a><br>
                         <a href="{% url "news:about" %}#contact">{% trans "Contact us" %}</a>
@@ -133,6 +151,12 @@
                         </p>
                         <p>
                             <a href="{% url "calendar:feeds" %}">{% trans "More feed subscription options" %}</a>
+                        </p>
+                        <h2 class="title title--footer">{% trans "Social media" %} <img src="{% static "img/icon_mastodon.svg" %}" class="dukop-inline-icon" /></h2>
+                        <p>{% trans "Let's dodge surveillance capitalism and use alternatives. We invite you to join us in the Fediverse." %}</p>
+                        <p>
+                            <a href="https://norrebro.space/@dukop" rel="me">{% trans "Follow us on Mastodon" %}</a><br>
+                            <a href="https://fedi.dk" target="_blank">{% trans "Read more about Mastodon on fedi.dk" %}</a>
                         </p>
                         <h2 class="title title--footer">{% trans "Latest news" %}</h2>
                         {% get_short_news as latest_news %}

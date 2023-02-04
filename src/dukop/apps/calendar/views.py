@@ -1,4 +1,5 @@
 from datetime import timedelta
+from hashlib import sha1
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -7,6 +8,9 @@ from django.db.models import Count
 from django.db.models import Max
 from django.db.models import Min
 from django.db.models import Q
+from django.db.models.expressions import OuterRef
+from django.db.models.expressions import Subquery
+from django.db.utils import IntegrityError
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.urls.base import reverse
@@ -19,6 +23,9 @@ from django.views.generic.edit import CreateView
 from django.views.generic.edit import UpdateView
 from django.views.generic.list import ListView
 from dukop.apps.calendar.utils import get_now
+from dukop.apps.users.forms import GroupForm
+from dukop.apps.users.forms import GroupLinkFormSet
+from dukop.apps.users.forms import LocationForm
 from dukop.apps.users.models import Group
 from dukop.apps.users.models import Location
 from ratelimit.decorators import ratelimit
@@ -33,12 +40,33 @@ class IndexView(TemplateView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        if self.request.user.is_authenticated:
+            user = self.request.user
+        else:
+            user = None
         c["event_recurrences"] = (
-            models.EventRecurrence.objects.filter(
-                event__published=True,
-                times__start__gte=get_now(),
+            models.EventRecurrence.objects.active(unlisted_except_owner=user)
+            .future()
+            .filter(
+                Q(event__spheres=self.request.sphere)
+                | Q(event__spheres__metaspheres=self.request.sphere),
                 times__start__lte=get_now() + timedelta(days=30),
-                end__gte=get_now(),
+                times__start__gte=get_now(),  # Not sure why this is necessary,
+                # future() does the same
+            )
+            # The way to select the related PK of the next EventTime object is
+            # with a subquery. It's not pretty nor particularly efficient but
+            # all of this should be heavily cached.
+            .annotate(
+                next_time=Subquery(
+                    models.EventTime.objects.filter(
+                        recurrence=OuterRef("pk"),
+                        start__lte=get_now() + timedelta(days=30),
+                        start__gte=get_now(),  # Not sure why this is necessary,
+                    )
+                    .order_by("start")
+                    .values("pk")[:1]
+                )
             )
             .values(
                 "event__name",
@@ -52,14 +80,30 @@ class IndexView(TemplateView):
                 "second_week_of_month",
                 "third_week_of_month",
                 "last_week_of_month",
-                next=Min("times__start"),
+                "times__start__week_day",
+                # We want to list automatic and non-automatic recurrences
+                # separately, so we get the first next date of both
+                "times__recurrence_auto",
+                # Selecting cancelled and non-cancelled recurrences like this
+                # will force the next cancelled recurring occurrence to show up
+                "times__is_cancelled",
+                "next_time",
+                next__start=Min("times__start"),
             )
-            .order_by("-next")
+            .order_by("times__start__week_day")
             .distinct()
         )
 
+        # Calculate a cache key for recurring event list by creating a checksum
+        # of a list of "next start". Collision would seem highly unlikely.
+        c["event_recurrences_cache_key"] = sha1(
+            (" ".join([str(e["next__start"]) for e in c["event_recurrences"]])).encode()
+        ).hexdigest()
+
         c["locations"] = (
             Location.objects.filter(
+                Q(events_here__spheres=self.request.sphere)
+                | Q(events_here__spheres__metaspheres=self.request.sphere),
                 deactivated=False,
                 events_here__times__start__gte=get_now() - timedelta(days=1),
                 events_here__published=True,
@@ -72,6 +116,20 @@ class IndexView(TemplateView):
             )
             .order_by("-latest")
             .distinct()[:30]
+        )
+        latest_event_time = (
+            models.EventTime.objects.all()
+            .order_by("-modified")
+            .values("modified")
+            .first()
+        )
+        latest_event = (
+            models.Event.objects.all().order_by("-modified").values("modified").first()
+        )
+        some_old_time = timezone.now() - timedelta(days=100)
+        c["latest_event_modified"] = max(
+            latest_event_time.get("modified") if latest_event_time else some_old_time,
+            latest_event.get("modified") if latest_event else some_old_time,
         )
         return c
 
@@ -90,25 +148,72 @@ class EventDetailView(DetailView):
     template_name = "calendar/event/detail.html"
     model = models.Event
     context_object_name = "event"
+    max_days_lookback = 30
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deleted=False)
 
-        if not self.request.user or not self.request.user.is_staff:
-            if self.request.user.is_authenticated:
-                qs = qs.filter(
-                    Q(published=True)
-                    | Q(owner_user=self.request.user)
-                    | Q(owner_group__members=self.request.user)
+        # Once times__end is not nullable, we can solely refer to the end time
+        q_visible_to_all = (
+            Q(published=True)
+            & Q(unlisted=False)
+            & Q(
+                Q(
+                    times__start__gte=timezone.now()
+                    - timedelta(days=self.max_days_lookback)
                 )
-            else:
-                qs = qs.filter(published=True)
-        return qs
+                | Q(
+                    times__end__gte=timezone.now()
+                    - timedelta(days=self.max_days_lookback)
+                )
+            )
+        )
+
+        if (
+            self.request.user
+            and self.request.user.is_authenticated
+            and not self.request.user.is_staff
+        ):
+            qs = qs.filter(
+                q_visible_to_all
+                | Q(owner_user=self.request.user)
+                | Q(owner_group__members=self.request.user)
+            )
+        elif self.request.user and self.request.user.is_staff:
+            # Okay that's a bit explicit.. but for staff members, we
+            # currently allow all events to be displayed, however they should be
+            # filtered by sphere admins at some point, not by is_staff
+            qs = qs
+        else:
+            qs = qs.filter(q_visible_to_all)
+
+        # distinct() is necessary, otherwise get() will fail with
+        # MultipleObjectsReturned
+        return qs.distinct()
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset=queryset)
+        if hasattr(self.request, "dukop_visit"):
+            from dukop.apps.analytics.models import EventVisit
+
+            try:
+                EventVisit.objects.get_or_create(
+                    event=obj,
+                    visit=self.request.dukop_visit,
+                )
+            except IntegrityError:
+                # This is okay, it can happen because of a race condition
+                pass
+        return obj
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         if self.kwargs.get("time_pk", None):
-            c["selected_time"] = models.EventTime.objects.get(pk=self.kwargs["time_pk"])
+            c["selected_time"] = get_object_or_404(
+                models.EventTime.objects.future(),
+                pk=self.kwargs["time_pk"],
+                event=self.object,
+            )
         return c
 
 
@@ -122,7 +227,9 @@ class EventProcessFormMixin:
             ),
         )
         self.links_form = forms.EventLinkFormSet(instance=self.object)
-        self.recurrences_form = forms.EventRecurrenceFormSet(instance=self.object)
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
+            instance=self.object
+        )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
             instance=self.object,
             queryset=models.EventTime.objects.exclude(recurrence=None)
@@ -139,7 +246,7 @@ class EventProcessFormMixin:
         self.links_form = forms.EventLinkFormSet(
             data=request.POST, instance=self.object
         )
-        self.recurrences_form = forms.EventRecurrenceFormSet(
+        self.recurrences_form = self.get_recurrencenses_formset_class()(
             data=request.POST, instance=self.object
         )
         self.recurrences_times_form = forms.EventRecurrenceTimesFormSet(
@@ -169,10 +276,20 @@ class EventProcessFormMixin:
                 (not self.object)
                 or len(self.recurrences_times_form) == 0
                 or self.recurrences_times_form.is_valid()
-            )  # Something wrong here? It has been disabled
+            )
         ):
             return self.form_valid(form)
         else:
+            # print("form errors")
+            # print(form.errors)
+            # print("times_form errors")
+            # print(self.times_form.errors)
+            # print("links_form errors")
+            # print(self.links_form.errors)
+            # print("recurrences_form errors")
+            # print(self.recurrences_form.errors)
+            # print("recurrences_times_form errors")
+            # print(self.recurrences_times_form.errors)
             return self.form_invalid(form)
 
     @transaction.atomic()
@@ -194,30 +311,85 @@ class EventProcessFormMixin:
         # with the generated event object.
         self._create_formset_instances(self.request)
 
+        # Maintain this variable in case we should sync automatic recurrences
+        event_times_have_changed = False
+        event_times_saved = []
         for time_form in self.times_form:
             if time_form.has_changed() and time_form.is_valid():
-                time_form.save()
+                instance = time_form.save()
+                # This seems to fix a lot of issues with the related manager
+                # which does not updated Event.times.all().first() properly
+                instance.event.refresh_from_db()
+                event_times_have_changed = True
+                event_times_saved.append(instance)
+
+        # Delete instances that should be deleted
+        for form_to_delete in self.times_form.deleted_forms:
+            form_to_delete.instance.delete()
 
         for link_form in self.links_form:
             if link_form.has_changed() and link_form.is_valid():
                 link_form.save()
-        for obj in getattr(self.links_form, "deleted_objects", []):
-            obj.delete()
+
+        for form_to_delete in self.links_form.deleted_forms:
+            form_to_delete.instance.delete()
 
         if form.cleaned_data["recurrence_choice"]:
-            for recurrence_form in self.recurrences_form:
-                if recurrence_form.has_changed() and recurrence_form.is_valid():
+
+            for cnt, recurrence_form in enumerate(self.recurrences_form):
+
+                if not recurrence_form.is_valid():
+                    # At this point, we are actually a bit confused if this
+                    # form is not valid...
+                    print(
+                        "Form not valid so continuing - this should not normally happen."
+                    )
+                    # continue
+
+                # We need to validate forms before we can delete them, so
+                # unfortunately, invalid objects have to be deleted in a
+                # different way
+                if self.recurrences_form._should_delete_form(recurrence_form):
+                    recurrence_form.instance.times.past().update(recurrence=None)
+                    recurrence_form.instance.delete()
+                    continue
+
+                recurrence_has_changed = False
+                # 1. If the recurrence has changed, then we want to sync events
+                # again.
+                # 2. If the anchor event time has changed and the form contains
+                # an existing instance, then we want to sync it
+                if recurrence_form.has_changed():
+                    recurrence_has_changed = True
                     recurrence = recurrence_form.save(commit=False)
                     recurrence.event = event
-                    recurrence.event_time_anchor = event.times.all().first()
+
+                    # If the form does not contain an event_time_anchor (which
+                    # the creation form doesn't), then use the corresponding
+                    # index of a saved event time.
+                    if "event_time_anchor" not in recurrence_form.cleaned_data:
+                        recurrence.event_time_anchor = event_times_saved[cnt]
+
                     recurrence.save()
+                elif event_times_have_changed and recurrence_form.instance.pk:
+                    recurrence_has_changed = True
+                    recurrence = recurrence_form.instance
+
+                if recurrence_has_changed:
+                    if recurrence.event_time_anchor:
+                        existing_anchor = recurrence.event_time_anchor.id
+                    else:
+                        existing_anchor = None
                     # Ensure that everything in the past is kept and marked
                     # as no longer automatically updated
                     recurrence.times.all().past().update(recurrence_auto=False)
+                    recurrence.times.all().future().filter(
+                        recurrence_auto=True
+                    ).exclude(id=existing_anchor).delete()
                     recurrence.sync()
-            for obj in getattr(self.recurrences_form, "deleted_objects", []):
-                obj.delete()
         else:
+            # We have chosen to not repeat the event, so we will delete all
+            # automatically created recurrence times.
             if self.object.pk:
                 for recurrence in self.object.recurrences.all():
                     recurrence.event_time_anchor.recurrence = None
@@ -233,6 +405,8 @@ class EventProcessFormMixin:
                 times = recurrence_time_form.save(commit=False)
                 times.recurrence_auto = False
                 times.save()
+        for form_to_delete in self.recurrences_times_form.deleted_forms:
+            form_to_delete.instance.delete()
 
         return self.get_success_url()
 
@@ -263,6 +437,9 @@ class EventProcessFormMixin:
     def get_times_form_class(self):
         return forms.EventTimeFormSet
 
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceFormSet
+
 
 class EventCreateView(EventProcessFormMixin, CreateView):
 
@@ -271,6 +448,11 @@ class EventCreateView(EventProcessFormMixin, CreateView):
     form_class = forms.CreateEventForm
 
     def get_success_url(self):
+
+        # This should be moved somewhere else, currently we just execute
+        # moderation steps on creation of new events
+        self.object.reset_moderation()
+
         messages.success(
             self.request,
             _(
@@ -304,16 +486,21 @@ class EventUpdateView(EventProcessFormMixin, UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = DetailView.get_queryset(self).filter(deleted=False)
+        qs = super().get_queryset().filter(deleted=False)
         if not self.request.user.is_superuser:
             qs = qs.filter(
                 Q(owner_user=self.request.user)
                 | Q(owner_group__members=self.request.user)
+                | Q(location__members=self.request.user)
+                | Q(host__members=self.request.user)
             ).distinct()
         return qs
 
     def get_times_form_class(self):
         return forms.EventTimeUpdateFormSet
+
+    def get_recurrencenses_formset_class(self):
+        return forms.EventRecurrenceUpdateFormSet
 
 
 class EventImagesUpdateView(UpdateView):
@@ -362,17 +549,10 @@ class EventImagesUpdateView(UpdateView):
             return self.form_invalid(form)
 
     def form_valid(self, form):
-        for cnt, image_form in enumerate(self.images_form):
-            if (
-                image_form.is_valid()
-                and image_form.has_changed()
-                and image_form.cleaned_data.get("image")
-            ):
-                image = image_form.save(commit=True)
-                image.priority = cnt
-                image.save()
+        self.images_form.save(commit=True)
         for obj in getattr(self.images_form, "deleted_objects", []):
-            obj.delete()
+            if obj.pk:
+                obj.delete()
 
         return self.get_success_url()
 
@@ -457,8 +637,8 @@ class EventPublishView(UpdateView):
         return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
-        form.save()
-        if form.cleaned_data["published"]:
+        event = form.save()
+        if event.published:
             messages.success(
                 self.request,
                 _("Event '{event_name}' was published.").format(
@@ -560,7 +740,8 @@ class EventListView(ListView):
 
         if not self.request.user or not self.request.user.is_staff:
             q_visible_to_all = Q(event__published=True) & Q(
-                start__gte=timezone.now() - timedelta(days=self.max_days_lookback)
+                Q(start__gte=timezone.now() - timedelta(days=self.max_days_lookback))
+                | Q(end__gte=timezone.now() - timedelta(days=self.max_days_lookback))
             )
             if self.request.user.is_authenticated:
                 qs = qs.filter(
@@ -588,7 +769,7 @@ class EventListView(ListView):
         return c
 
 
-class EventDashboard(ListView):
+class EventDashboardView(ListView):
     """
     This lists all Event objects -- BUT! Notice that the listing is happening
     via the EventTime relation. We are only ever interested in listing events
@@ -606,9 +787,17 @@ class EventDashboard(ListView):
 
     def get_queryset(self):
         qs = super().get_queryset().filter(deleted=False)
-        qs = qs.filter(
-            Q(owner_user=self.request.user) | Q(owner_group__members=self.request.user)
-        ).distinct()
+        qs = (
+            qs.filter(
+                Q(owner_user=self.request.user)
+                | Q(owner_group__members=self.request.user)
+                | Q(location__members=self.request.user)
+                | Q(host__members=self.request.user)
+            )
+            .annotate(next=Min("times__start"))
+            .order_by("-next")
+            .distinct()
+        )
         return qs
 
 
@@ -630,6 +819,34 @@ class GroupDetailView(DetailView):
         return Group.objects.filter(deactivated=False)
 
 
+class GroupDashboardView(ListView):
+    """
+    This lists all Event objects -- BUT! Notice that the listing is happening
+    via the EventTime relation. We are only ever interested in listing events
+    from their occurrence in time, past present or future. The essential feature
+    of the list is to be chronological.
+    """
+
+    template_name = "calendar/group/dashboard.html"
+    model = Group
+    context_object_name = "groups"
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self):
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deactivated=False)
+            .prefetch_related("location")
+        )
+        if not self.request.user.is_superuser:
+            qs = qs.filter(members=self.request.user)
+        return qs
+
+
 class LocationDetailView(DetailView):
 
     template_name = "calendar/location/detail.html"
@@ -637,3 +854,118 @@ class LocationDetailView(DetailView):
 
     def get_queryset(self):
         return Location.objects.filter(deactivated=False)
+
+
+class GroupUpdateMixin:
+    """Used for updating both groups and locations"""
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        self.object = self.get_object(self.get_queryset())
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request, *args, **kwargs):
+        self.links_form = GroupLinkFormSet(instance=self.object, prefix="links_form")
+        return super().get(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["links"] = self.links_form
+        return c
+
+
+class GroupUpdateView(GroupUpdateMixin, UpdateView):
+
+    template_name = "calendar/group/update.html"
+    context_object_name = "group"
+    model = Group
+    form_class = GroupForm
+
+    def get_queryset(self):
+        qs = super().get_queryset().filter(deactivated=False)
+        if not self.request.user.is_superuser:
+            qs = qs.filter(members=self.request.user)
+        return qs
+
+    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
+    def post(self, request, *args, **kwargs):
+        form = self.get_form()
+        self.links_form = GroupLinkFormSet(
+            data=request.POST, instance=self.object, prefix="links_form"
+        )
+        if form.is_valid() and self.links_form.is_valid():
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
+    def form_valid(self, form):
+        group = form.save()
+        self.links_form.save()
+        messages.success(
+            self.request,
+            _("Group '{name}' was updated.").format(name=group.name),
+        )
+        return redirect("calendar:group_dashboard")
+
+
+class LocationUpdateView(GroupUpdateMixin, UpdateView):
+
+    template_name = "calendar/location/update.html"
+    context_object_name = "location"
+    model = Location
+    form_class = LocationForm
+
+    def get_queryset(self):
+        qs = super().get_queryset().filter(deactivated=False)
+        if not self.request.user.is_superuser:
+            qs = qs.filter(members=self.request.user)
+        return qs
+
+    def form_valid(self, form):
+        location = form.save()
+        self.links_form.save(commit=True)
+        self.opening_hours_form.save(commit=True)
+        for obj in getattr(self.opening_hours_form, "deleted_objects", []):
+            if obj.pk:
+                obj.delete()
+        messages.success(
+            self.request,
+            _("Location '{location_name}' was updated.").format(
+                location_name=location.name
+            ),
+        )
+        return redirect("calendar:group_dashboard")
+
+    def get(self, request, *args, **kwargs):
+        """Handle GET requests: instantiate a blank version of the form."""
+        self.opening_hours_form = forms.OpeningHoursFormSet(
+            prefix="opening_hours", instance=self.object
+        )
+        return super().get(request, *args, **kwargs)
+
+    @method_decorator(ratelimit(key="ip", rate="10/d", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="5/h", method="POST"))
+    def post(self, request, *args, **kwargs):
+        form = self.get_form()
+        self.links_form = GroupLinkFormSet(
+            data=request.POST, instance=self.object, prefix="links_form"
+        )
+        self.opening_hours_form = forms.OpeningHoursFormSet(
+            prefix="opening_hours",
+            data=request.POST,
+            instance=self.object,
+        )
+        if (
+            form.is_valid()
+            and self.links_form.is_valid()
+            and self.opening_hours_form.is_valid()
+        ):
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["opening_hours"] = self.opening_hours_form
+        return c

@@ -1,0 +1,13 @@
+{% extends "users/mail/base.txt" %}{% load i18n %}
+
+{% block content %}{% url 'calendar:event_publish' pk=event.id as event_publish_url %}{% url 'calendar:event_delete' pk=event.id as event_delete_url %}{% blocktrans with name=event.name created=event.created %}Hello!
+
+This is a reminder that your event "{{ name }}" has not yet been published.
+
+Publish event:
+{{ protocol }}://{{ domain }}{{ event_publish_url }}
+
+Delete event:
+{{ protocol }}://{{ domain }}{{ event_delete_url }}
+
+{% endblocktrans %}{% endblock %}

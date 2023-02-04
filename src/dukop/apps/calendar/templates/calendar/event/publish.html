@@ -7,7 +7,7 @@
 
 <div class="create-event">
 
-  <h1 class="card__title">{% trans "Publish:" %} {{ event.name }}</h1>
+  <h1 class="card__title">{{ event.name }}</h1>
 
   <p>
     {% trans "You can publish and unpublish an event. You can keep the event unpublished while you work on its contents and then finally publish it." %}
@@ -15,18 +15,14 @@
 
   <form method="POST" action="">
     {% csrf_token %}
-    <table>
-      {% include "calendar/includes/event_form_render_field_tr.html" with field=form.published %}
-    </table>
-    <hr>
-    <table>
-      <tr>
-        <th><br></th>
-        <td>
-            <button type="submit" class="button-big">{% trans "Save changes" %}</button>
-        </td>
-      </tr>
-    </table>
+
+    {% if event.published %}
+    <p>{% trans "This event is currently" %} <strong>{% trans "published" %}</strong></p>
+      <button type="submit" class="button-big" name="{{ form.change_unpublished.html_name }}" value="yes">{% trans "Unpublish" %}</button>
+    {% else %}
+    <p>{% trans "This event is currently" %} <strong>{% trans "unpublished" %}</strong></p>
+      <button type="submit" class="button-big" name="{{ form.change_published.html_name }}" value="yes">{% trans "Publish" %}</button>
+    {% endif %}
 
   </form>
 

@@ -6,9 +6,8 @@ from dukop.apps.calendar.models import Sphere
 from . import models
 
 
-def analytics_middleware(get_response):
+def analytics_middleware(get_response):  # noqa: max-complexity=11
     def middleware(request):
-        response = get_response(request)
 
         # Currently, ignore DNT headers as we are not tracking stuff in these
         # analytics, we just record an anonymous visit no more explicit than
@@ -63,14 +62,22 @@ def analytics_middleware(get_response):
 
             # If we should not ignore this path and a language code is present
             if not ignore and language_code and request.sphere:
-                request.dukop_visit, _ = models.Visit.objects.get_or_create(
-                    visitor_hash=visitor_hash,
-                    language_code=path_split[1],
-                    sphere=request.sphere,
-                )
+                try:
+                    request.dukop_visit, _ = models.Visit.objects.get_or_create(
+                        visitor_hash=visitor_hash,
+                        language_code=path_split[1],
+                        sphere=request.sphere,
+                    )
+                except models.Visit.MultipleObjectsReturned:
+                    request.dukop_visit = models.Visit.objects.filter(
+                        visitor_hash=visitor_hash,
+                        language_code=path_split[1],
+                        sphere=request.sphere,
+                    ).first()
+            else:
+                pass  # DNT
 
-        else:
-            pass  # DNT
+        response = get_response(request)
 
         return response
 

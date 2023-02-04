@@ -8,6 +8,8 @@ from django.utils.translation import gettext_lazy as _
 class BaseEmail(EmailMessage):
 
     template = "users/mail/base.txt"
+    # Optional: Set to a template path for subject
+    template_subject = None
     default_subject = "SET SUBJECT HERE"
 
     def __init__(self, request, *args, **kwargs):
@@ -18,11 +20,12 @@ class BaseEmail(EmailMessage):
             self.context["user"] = self.user
             self.context["recipient_name"] = self.user.get_display_name()
 
-        kwargs.setdefault("subject", self.default_subject)
+        # Necessary to set request before instantiating body and subject
+        self.request = request
+        kwargs.setdefault("subject", self.get_subject())
+        kwargs.setdefault("body", self.get_body())
 
         super().__init__(*args, **kwargs)
-        self.request = request
-        self.body = self.get_body()
 
     def get_context_data(self):
         c = self.context
@@ -30,11 +33,20 @@ class BaseEmail(EmailMessage):
         c["request"] = self.request
         c["domain"] = site.domain
         c["site_name"] = site.name
-        c["protocol"] = "https" if self.request and self.request.is_secure() else "http"
+        c["protocol"] = (
+            "http" if self.request and not self.request.is_secure() else "https"
+        )
         return c
 
     def get_body(self):
         return loader.render_to_string(self.template, self.get_context_data())
+
+    def get_subject(self):
+        if self.template_subject:
+            return loader.render_to_string(
+                self.template_subject, self.get_context_data()
+            ).strip()
+        return self.default_subject
 
     def send_with_feedback(self, success_msg=None, no_message=False):
         if not success_msg:
@@ -56,11 +68,13 @@ class UserConfirm(BaseEmail):
 
     def __init__(self, *args, **kwargs):
         self.next = kwargs.pop("next", None)
+        self.passphrase = kwargs.pop("passphrase")
         super().__init__(*args, **kwargs)
 
     def get_context_data(self):
         c = super().get_context_data()
         c["next"] = self.next
+        c["token_passphrase"] = self.passphrase
         return c
 
 
@@ -71,18 +85,38 @@ class UserToken(BaseEmail):
 
     def __init__(self, *args, **kwargs):
         self.next = kwargs.pop("next", None)
+        self.passphrase = kwargs.pop("passphrase")
         super().__init__(*args, **kwargs)
 
     def get_context_data(self):
         c = super().get_context_data()
         c["next"] = self.next
+        c["token_passphrase"] = self.passphrase
         return c
 
 
-class AdminEventCreated(BaseEmail):
+class AdminEventPublished(BaseEmail):
 
-    template = "users/mail/admin_event_created.txt"
-    default_subject = _("Duk Op: New event")
+    template = "users/mail/admin_event_published.txt"
+    template_subject = "users/mail/admin_event_published_subject.txt"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(None, *args, **kwargs)
+
+
+class AdminEventUnlisted(BaseEmail):
+
+    template = "users/mail/admin_event_unlisted.txt"
+    default_subject = _("Duk Op: Unlisted event")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(None, *args, **kwargs)
+
+
+class UserEventPublishReminder(BaseEmail):
+
+    template = "users/mail/event_publish_reminder.txt"
+    default_subject = _("Duk Op: Remember to publish")
 
     def __init__(self, *args, **kwargs):
         super().__init__(None, *args, **kwargs)

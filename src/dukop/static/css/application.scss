@@ -12,25 +12,26 @@
 @import "places";
 @import "card";
 @import "timeline";
-@import "create-form";
+@import "form-in-table";
 @import "event-table";
 @import "message";
 @import "tags";
 @import "pagination";
+@import "scrollspy";
 
 h1,
 h2,
 h3,
 h4,
 h5 {
-  margin: 0.8em 0 0.4em 0;
+  margin: 0.7em 0 0.4em 0;
   padding: 0;
   line-height: 130%;
   font-weight: bold;
 }
 
 h1 {
-  margin: 1.3em 0 0.4em 0;
+  margin: 1.0em 0 0.4em 0;
   font-size: 2.2em;
 }
 h1.no-margin-top,
@@ -149,23 +150,20 @@ a.sphere-link-chosen {
 }
 
 .footer {
-  margin-top: 40px;
-  @include tablet {
-    .footer__about {
-      margin-right: 20px;
-    }
-    .footer__news {
-      margin-left: 20px;
-    }
+    margin-top: 40px;
     .footer__content {
       display: flex;
-      padding: 10px;
+      padding: 0px;
+      gap: 20px;
     }
     .footer__content > div {
       flex: 1;
     }
-  }
-
+    @include mobile {
+        .footer__content {
+            display: block;
+        }
+    }
 }
 
 .feed-link-input {
@@ -175,9 +173,9 @@ a.sphere-link-chosen {
 }
 
 .page-container {
-  padding: 0 40px;
-  @include tablet {
-    padding: 0 1.1vw;
+  padding: 0 1.1vw;
+  @include mobile {
+    padding: 0 10px;
   }
 }
 

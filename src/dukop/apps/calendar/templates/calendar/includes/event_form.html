@@ -2,57 +2,15 @@
 
 <table>
 
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=form.name %}
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=form.description %}
+  {% include "includes/forms/formfield_tr.html" with field=form.name %}
+  {% include "includes/forms/formfield_tr.html" with field=form.description %}
 
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=form.spheres %}
+  {% include "includes/forms/formfield_tr.html" with field=form.spheres %}
 
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=form.online %}
+  {% include "includes/forms/formfield_tr.html" with field=form.online %}
 
 </table>
 
-{% if form.host_choice %}
-
-<h2>{% trans "Host" %}</h2>
-
-<p>{% trans "Tell people about the group that hosts an event - the group may also host other events. You can add details about the group later. They can have their own listing of events. You can even invite other people to the group." %}</p>
-
-<div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.0.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_0"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.0.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_0">
-      {% trans "Existing group" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.host %}
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_1"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_1">
-      {% trans "New group" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.new_host %}
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_2">
-      {% trans "Unspecified" %}
-  </label>
-</div>
-
-</div>
-
-{% endif %}
 
 <h2>{% trans "Location" %}</h2>
 
@@ -65,7 +23,13 @@
   </label>
   <div class="collapsible-content">
   <table>
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.location %}
+    {% include "includes/forms/formfield_tr.html" with field=form.location %}
+    <th></th>
+    <td>
+      {% if form.instance.pk and form.instance.location|location_can_edit:user %}
+        {% blocktrans with location=form.instance.location.name %}You can edit {{ location }}{% endblocktrans %} <a href="{% url "calendar:location_detail" pk=form.instance.location.id %}">{% trans "here »" %}</a>
+    {% endif %}
+    </td>
   </table>
   </div>
 </div>
@@ -77,11 +41,11 @@
   </label>
   <div class="collapsible-content">
   <table>
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.venue_name %}
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.street %}
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.zip_code %}
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.city %}
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=form.location_new %}
+    {% include "includes/forms/formfield_tr.html" with field=form.venue_name %}
+    {% include "includes/forms/formfield_tr.html" with field=form.street %}
+    {% include "includes/forms/formfield_tr.html" with field=form.zip_code %}
+    {% include "includes/forms/formfield_tr.html" with field=form.city %}
+    {% include "includes/forms/formfield_tr.html" with field=form.location_new %}
   </table>
   </div>
 </div>
@@ -108,6 +72,61 @@
 
 </div>
 
+{% if form.host_choice %}
+
+<h2>{% trans "Host" %}</h2>
+
+<p>{% trans "Tell people about the group that hosts an event - the group may also host other events. You can add details about the group later. They can have their own listing of events. You can even invite other people to the group." %}</p>
+
+<div>
+
+<div class="collapsible-bar collapsible-bar-show-input">
+  <input type="radio" value="{{ form.host_choice.field.choices.0.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_0"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.0.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_0">
+      {% trans "Display my user as host" %}
+  </label>
+  {% if not user.nick %}
+  <div class="collapsible-content">
+  <p>{% trans "You have not set a nick name on your profile, you should do that if you want someone to see who created the event." %} <a href="{% url "users:update" %}" target="_blank">{% trans "Update profile" %} »</a></p>
+  </div>
+  {% endif %}
+</div>
+
+<div class="collapsible-bar collapsible-bar-show-input">
+  <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_1"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_1">
+      {% trans "Existing group" %}
+  </label>
+  <div class="collapsible-content">
+  <table>
+    {% include "includes/forms/formfield_tr.html" with field=form.host %}
+  </table>
+  </div>
+</div>
+
+<div class="collapsible-bar collapsible-bar-show-input">
+  <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_2">
+      {% trans "New group" %}
+  </label>
+  <div class="collapsible-content">
+  <table>
+    {% include "includes/forms/formfield_tr.html" with field=form.new_host %}
+  </table>
+  </div>
+</div>
+
+<div class="collapsible-bar collapsible-bar-show-input">
+  <input type="radio" value="{{ form.host_choice.field.choices.3.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_3"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.3.0 %} checked="true"{% endif %}>
+  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_3">
+      {% trans "Unspecified or anonymous" %}
+  </label>
+</div>
+
+</div>
+
+{% endif %}
+
 
 <h2>{% trans "Date and times" %}</h2>
 <p>
@@ -123,15 +142,19 @@
 
 <div>
 {% for time in times %}
-<div class="formset--element {% if not time.errors and not forloop.first %}hide{% endif %}">
+<div class="formset--element {% if not time.errors and not forloop.first and not time.instance.pk %}hide{% endif %}">
+{% if time.instance.recurrence_anchors.all.exists %}
+<p><strong><em>{% trans "This date and time is set to be repeated. If you change it, any automatically generated repetitions will also be changed accordingly." %}</em></strong></p>
+{% endif %}
 {{ time.id }}
     <table>
 
-        {% include "calendar/includes/event_form_render_field_tr.html" with field=time.start special_tr_field_class="event_form_datetime" %}
-        {% include "calendar/includes/event_form_render_field_tr.html" with field=time.end special_tr_field_class="event_form_datetime" %}
+        {% include "includes/forms/formfield_tr.html" with field=time.start special_tr_field_class="event_form_datetime" %}
+        {% include "includes/forms/formfield_tr.html" with field=time.end special_tr_field_class="event_form_datetime" %}
 
         {% if time.instance.pk %}
-            {% include "calendar/includes/event_form_render_field_tr.html" with field=time.DELETE %}
+            {% include "includes/forms/formfield_tr.html" with field=time.is_cancelled %}
+            {% include "includes/forms/formfield_tr.html" with field=time.DELETE %}
         {% endif %}
 
     </table>
@@ -144,7 +167,7 @@
         {% endif %}
         {% if not forloop.first %}
         <button type="button" class="formset-remove-link">
-          {% trans "Have one less..." %}
+          {% trans "Show one less..." %}
         </button>
         {% endif %}
     </div>
@@ -192,13 +215,16 @@
 
     <div>
     {% for recurrence in recurrences %}
-    <div class="formset--element {% if not recurrence.errors and not forloop.first %}hide{% endif %}">
+    <div class="formset--element {% if not recurrence.errors and not forloop.first and not recurrence.instance.pk %}hide{% endif %}">
     {{ recurrence.id }}
     <table>
-      {% include "calendar/includes/event_form_render_field_tr.html" with field=recurrence.interval_type %}
-      {% include "calendar/includes/event_form_render_field_tr.html" with field=recurrence.end special_tr_field_class="event_form_datetime" %}
+      {% include "includes/forms/formfield_tr.html" with field=recurrence.interval_type %}
+      {% include "includes/forms/formfield_tr.html" with field=recurrence.end special_tr_field_class="event_form_datetime" %}
+      {% if recurrence.event_time_anchor %}
+      {% include "includes/forms/formfield_tr.html" with field=recurrence.event_time_anchor %}
+      {% endif %}
       {% if recurrence.instance.pk %}
-        {% include "calendar/includes/event_form_render_field_tr.html" with field=recurrence.DELETE %}
+        {% include "includes/forms/formfield_tr.html" with field=recurrence.DELETE %}
       {% endif %}
     </table>
 
@@ -210,7 +236,7 @@
         {% endif %}
         {% if not forloop.first %}
         <button type="button" class="formset-remove-link">
-          {% trans "Have one less..." %}
+          {% trans "Show one less..." %}
         </button>
         {% endif %}
     </div>
@@ -251,10 +277,13 @@
 </label>
 <div class="collapsible-content">
 <table>
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=event_time.start special_tr_field_class="event_form_datetime" %}
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=event_time.end special_tr_field_class="event_form_datetime" %}
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=event_time.description %}
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=event_time.is_cancelled %}
+  {% include "includes/forms/formfield_tr.html" with field=event_time.start special_tr_field_class="event_form_datetime" %}
+  {% include "includes/forms/formfield_tr.html" with field=event_time.end special_tr_field_class="event_form_datetime" %}
+  {% include "includes/forms/formfield_tr.html" with field=event_time.description %}
+  {% include "includes/forms/formfield_tr.html" with field=event_time.is_cancelled %}
+  {% if not event_time.instance.recurrence_auto and event_time.instance.pk %}
+      {% include "includes/forms/formfield_tr.html" with field=event_time.DELETE %}
+  {% endif %}
 </table>
 </div>
 </div>
@@ -274,13 +303,13 @@
 
 <div>
 {% for link in links %}
-<div class="formset--element {% if not link.errors and not forloop.first %}hide{% endif %}">
+<div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
 {{ link.id }}
 <table>
 
-  {% include "calendar/includes/event_form_render_field_tr.html" with field=link.link %}
+  {% include "includes/forms/formfield_tr.html" with field=link.link %}
   {% if link.instance.pk %}
-    {% include "calendar/includes/event_form_render_field_tr.html" with field=link.DELETE %}
+    {% include "includes/forms/formfield_tr.html" with field=link.DELETE %}
   {% endif %}
 
 </table>
@@ -293,7 +322,7 @@
     {% endif %}
     {% if not forloop.first %}
     <button type="button" class="formset-remove-link">
-      {% trans "Have one less..." %}
+      {% trans "Show one less..." %}
     </button>
     {% endif %}
 </div>

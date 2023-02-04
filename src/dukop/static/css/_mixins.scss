@@ -1,8 +1,15 @@
+$mobile-width: 0px;
 $tablet-width: 760px;
 $desktop-width: 1000px;
 
+@mixin mobile {
+  @media (min-width: #{$mobile-width}) and (max-width: #{$tablet-width}) {
+    @content;
+  }
+}
+
 @mixin tablet {
-  @media (min-width: #{$tablet-width}) {
+  @media (min-width: #{$tablet-width}) and (max-width: #{$desktop-width}) {
     @content;
   }
 }

@@ -10,30 +10,58 @@
 
     <h1>{{ location.name }}</h1>
 
-    {{ location.description|default:"No description written" }}
+    {% if location|location_can_edit:user %}
+      <p><a href="{% url "calendar:location_detail" pk=location.id %}">{% trans "Edit" %}</a></p>
+    {% endif %}
+
+    {{ location.description|default:"No description written"|linebreaks }}
+
+    {% with location.opening_hours.all as opening_hours %}
+
+    {% if opening_hours.exists %}
+
+    <h2>{% trans "Opening hours" %}</h2>
+
+
+    <table class="table table-condensed">
+    {% for opening_hour in opening_hours %}
+
+    <tr>
+      <th>{{ opening_hour.weekday }}</th>
+      <td>{{ opening_hour.opens }}-{{ opening_hour.closes }}</td>
+      <td>{{ opening_hour.recurrence_name }}</td>
+    </tr>
+
+    {% endfor %}
+    </table>
+
+    {% endif %}
+
+    {% endwith %}
+
 
     <h2>{% trans "Links" %}</h2>
 
-    {% if location.link1 %}
-    <p><a href="{{ location.link1 }}" target="_blank">{{ location.link1|url_alias }}</a></p>
-    {% endif %}
-    {% if location.link2 %}
-    <p><a href="{{ location.link2 }}" target="_blank">{{ location.link2|url_alias }}</a></p>
-    {% endif %}
-    {% if location.link3 %}
-    <p><a href="{{ location.link3 }}" target="_blank">{{ location.link3|url_alias }}</a></p>
-    {% endif %}
-
-    {% if not location.link1 and not location.link2 and not location.link3 %}
-        <em>{% trans "No links" %}</em>
-    {% endif %}
+    {% for link in location.links.all %}
+    <p>
+      <a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a>
+    </p>
+    {% empty %}
+    <p>
+      <em>{% trans "No links" %}</em>
+    </p>
+    {% endfor %}
 
     <h2>{% trans "Location" %}</h2>
-
-    <strong>{{ location.venue_name }}</strong><br>
-    {{ location.street }}<br>
-    {{ location.zip_code }} {{ location.city }}
-
+    <p>
+    {% if location.street %}
+      <strong>{{ location.name }}</strong><br>
+      {{ location.street }}<br>
+      {{ location.zip_code }} {{ location.city }}
+    {% else %}
+     <em>{% trans "Address missing" %}</em>
+    {% endif %}
+    </p>
 
 <h2>{% trans "Upcoming events" %}</h2>
 
@@ -68,6 +96,13 @@
   <p><em>{% trans "Nothing to see in this period." %}</em></p>
 
 {% endfor %}
+
+
+{% if location|group_can_edit:request.user %}
+  <h2>{% trans "Group actions" %}</h2>
+  {% include "calendar/includes/location_owner_buttons.html" %}
+{% endif %}
+
 
 </div>
 

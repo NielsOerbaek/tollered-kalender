@@ -5,6 +5,7 @@ from django.contrib.sites.models import Site
 from django.db.models import Q
 from django.template.defaultfilters import truncatechars
 from django.urls.base import reverse
+from django.utils import timezone
 from django.utils.html import linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.timezone import localtime
@@ -15,23 +16,28 @@ from .. import utils
 register = template.Library()
 
 
-@register.simple_tag
+@register.simple_tag(takes_context=True)
 def get_event_times(  # noqa: max-complexity=12
+    context,
     from_date=None,
     to_date=None,
     days=None,
     max_count=100,
-    or_featured=False,
+    featured_first=False,
+    latest_first=False,
     featured=None,
-    published=True,
     has_image=None,
     sphere=None,
     host=None,
     location=None,
     hide_recurring=False,
+    display_all_times=False,
 ):
+    """
+    :param display_all_times: will display other upcoming times inside the event, not just the single EventTime object that we are iterating over.
+    """
 
-    lookups = [Q(event__published=published)]
+    lookups = []
 
     if sphere:
         lookups.append(
@@ -40,23 +46,20 @@ def get_event_times(  # noqa: max-complexity=12
 
     if from_date == "today_from_08":
         from_date = utils.get_now().replace(minute=0, hour=8, second=0)
+        to_date = (from_date + timedelta(days=1)).replace(hour=0)
     elif from_date == "future":
         from_date = utils.get_now()
     else:
         from_date = utils.get_now().replace(minute=0, hour=0, second=0)
 
-    if days:
+    if days and not to_date:
         to_date = from_date + timedelta(days=days)
 
     if from_date:
         lookups.append((Q(start__gte=from_date) & Q(end=None)) | Q(end__gte=from_date))
 
-    if or_featured:
-        if to_date:
-            lookups.append(Q(start__lte=to_date) | Q(event__featured=True))
-    else:
-        if to_date:
-            lookups.append(Q(start__lte=to_date))
+    if to_date:
+        lookups.append(Q(start__lte=to_date))
 
     if featured is not None:
         lookups.append(Q(event__featured=bool(featured)))
@@ -76,12 +79,62 @@ def get_event_times(  # noqa: max-complexity=12
         else:
             lookups.append(Q(event__images=None))
 
-    return (
-        models.EventTime.objects.active()
-        .filter(*lookups)
+    reorder_at_the_end = False
+    if featured_first:
+        order_by = ["-event__featured", "start", "end"]
+        reorder_at_the_end = True
+    elif latest_first:
+        order_by = ["-event__id"]
+        reorder_at_the_end = False
+    else:
+        order_by = ["start", "end"]
+
+    user = context.get("user")
+    if user and user.is_authenticated:
+        qs = models.EventTime.objects.active(unlisted_except_owner=user)
+    else:
+        qs = models.EventTime.objects.active()
+
+    # Select double the amount of EventTime objects that we need, as we will
+    # later trim this list.
+    # TODO: Introduce a HAVING clause and filter out events with lots of
+    # occurrences, such that they are only listed if they are "featured".
+    final_qs = (
+        qs.filter(*lookups)
         .select_related("event")
         .prefetch_related("event__images", "event__links")
-    ).distinct()[:max_count]
+        .order_by(*order_by)
+    ).distinct()[: (max_count * 2)]
+
+    # We need the result as a list, as it will be iterated many times in different
+    # locations - and it needs to be re-sorted
+    final_list = list(final_qs)
+
+    if reorder_at_the_end:
+        # We cannot compare NoneType with datetime.datetime
+        compare_to_if_none = timezone.now() + timedelta(days=365)
+        # Sorts the list in-place
+        final_list.sort(
+            key=lambda x: (x.start or compare_to_if_none, x.end or compare_to_if_none)
+        )
+
+    # This will make us remove events that are listed several times. As we are
+    # iterating over EventTime and not Event, we will have to trim the list
+    # again.
+    final_list_without_duplicate_events = []
+    if display_all_times:
+        seen_events = set()
+        for item in final_list:
+            if item.event.id not in seen_events:
+                final_list_without_duplicate_events.append(item)
+            seen_events.add(item.event.id)
+    else:
+        final_list_without_duplicate_events = final_list
+
+    # Trim the list again
+    final_list = final_list_without_duplicate_events[:max_count]
+
+    return final_list
 
 
 @register.simple_tag
@@ -144,7 +197,15 @@ def dukop_interval(start, end=None):
     """
     Displays an interval, e.g. "2021-04-02 15:00-16:00"
     """
-    return utils.display_interval(start, end)
+    return utils.display_interval(start, end, line_break=False)
+
+
+@register.filter_function
+def dukop_interval_linebreak(start, end=None):
+    """
+    Displays an interval, e.g. "2021-04-02 15:00<br> - 2021-04-03 16:00"
+    """
+    return mark_safe(utils.display_interval(start, end, line_break=True))
 
 
 @register.simple_tag
@@ -162,6 +223,9 @@ def url_alias(url):
     """
     Turns for instance "https://mastodon.org/blah/blah" into "mastodon.org"
     """
+
+    if not url:
+        return "Invalid URL"
 
     try:
         __, domain_path = url.split("://")
@@ -181,6 +245,16 @@ def event_can_edit(event, user):
 
 
 @register.filter
+def group_can_edit(group, user):
+    return group.can_edit(user)
+
+
+@register.filter
+def location_can_edit(location, user):
+    return location.members.filter(id=user.id).exists()
+
+
+@register.filter
 @mark_safe
 def event_description(event, truncate=100):
     truncated_description = ""
@@ -195,3 +269,8 @@ def event_description(event, truncate=100):
 @register.filter
 def recurrence_interval(recurrence_like_obj):
     return models.EventRecurrence.recurrence_name_static(recurrence_like_obj)
+
+
+@register.filter
+def has_locations(user):
+    return user.dukop_groups.all().exists()

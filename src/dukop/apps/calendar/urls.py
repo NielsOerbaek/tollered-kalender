@@ -29,8 +29,25 @@ urlpatterns = [
     path(
         "location/<int:pk>/", views.LocationDetailView.as_view(), name="location_detail"
     ),
+    path(
+        "location/update/<int:pk>/",
+        views.LocationUpdateView.as_view(),
+        name="location_update",
+    ),
+    path(
+        "group/update/<int:pk>/",
+        views.GroupUpdateView.as_view(),
+        name="group_update",
+    ),
+    path(
+        "group/dashboard/",
+        views.GroupDashboardView.as_view(),
+        name="group_dashboard",
+    ),
     path("events/", views.EventListView.as_view(), name="event_list"),
-    path("events/dashboard/", views.EventDashboard.as_view(), name="event_dashboard"),
+    path(
+        "events/dashboard/", views.EventDashboardView.as_view(), name="event_dashboard"
+    ),
     path("event/<int:pk>/", views.EventDetailView.as_view(), name="event_detail"),
     path(
         "event/<int:pk>/<int:time_pk>/",
@@ -88,6 +105,11 @@ urlpatterns = [
     ),
     path(
         "sphere/<int:sphere_id>/events/",
+        views.EventListView.as_view(),
+        name="event_list",
+    ),
+    path(
+        "events/<date:pivot_date>/",
         views.EventListView.as_view(),
         name="event_list",
     ),

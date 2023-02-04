@@ -1,6 +1,9 @@
 from django import forms
+from django.db.models import Q
+from django.forms.models import BaseInlineFormSet
 from django.forms.models import inlineformset_factory
 from django.utils import timezone
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar import widgets
 from dukop.apps.calendar.utils import get_now
@@ -56,7 +59,9 @@ class EventForm(forms.ModelForm):
         ).distinct(),
         required=False,
         label=_("Location"),
-        help_text=_("Choose an existing location or create a new one"),
+        help_text=_(
+            "Choose an existing location and add this event to the location's list of events"
+        ),
     )
 
     location_choice = forms.TypedChoiceField(
@@ -82,6 +87,14 @@ class EventForm(forms.ModelForm):
         required=False,
         initial=False,
     )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        venue_name = self.cleaned_data.get("venue_name", None)
+        location_choice = self.cleaned_data.get("location_choice", None)
+        if location_choice == self.LOCATION_NEW and not venue_name:
+            self.add_error("venue_name", _("You should supply a name of the location"))
+        return cleaned_data
 
     class Meta:
         model = models.Event
@@ -153,7 +166,7 @@ class EventForm(forms.ModelForm):
 
 class CreateEventForm(EventForm):
 
-    HOST_EXISTING, HOST_NEW, HOST_NONE = range(3)
+    HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -169,6 +182,7 @@ class CreateEventForm(EventForm):
 
     host_choice = forms.TypedChoiceField(
         choices=[
+            (HOST_USER, "user"),
             (HOST_EXISTING, "existing"),
             (HOST_NEW, "new"),
             (HOST_NONE, "unspecified"),
@@ -224,6 +238,8 @@ class CreateEventForm(EventForm):
 
         host_choice = self.cleaned_data["host_choice"]
 
+        if host_choice == self.HOST_USER:
+            instance.display_owner_user = True
         if host_choice == self.HOST_NEW:
             host = Group.objects.create(name=self.cleaned_data["new_host"])
             host.members.add(self.user)
@@ -244,6 +260,19 @@ class EventCancelForm(forms.ModelForm):
 
 
 class EventPublishForm(forms.ModelForm):
+
+    change_published = forms.CharField(required=False)
+    change_unpublished = forms.CharField(required=False)
+
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        if self.cleaned_data["change_published"]:
+            event.published = True
+        elif self.cleaned_data["change_unpublished"]:
+            event.published = False
+        event.save()
+        return event
+
     class Meta:
         model = models.Event
         fields = ("published",)
@@ -263,19 +292,48 @@ class EventDeleteForm(forms.ModelForm):
 
 
 class EventTimeForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        initial = kwargs.get("initial", {})
+        # default_start = (timezone.now() + timedelta(days=1)).replace(
+        #     hour=12, minute=0, second=0
+        # )
+        # initial.setdefault("start", default_start)
+        kwargs["initial"] = initial
+        super().__init__(*args, **kwargs)
 
     start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
     end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
 
     def clean_start(self):
-        start = self.cleaned_data["start"]
-        if self.has_changed() and start < get_now():
-            raise forms.ValidationError("Start cannot be in the past.")
+        start = self.cleaned_data.get("start")
+        # Existing objects can be edited to happen in the past
+        if self.has_changed() and not self.instance.pk and start < get_now():
+            raise forms.ValidationError(gettext("Start cannot be in the past."))
         return start
+
+    def clean_end(self):
+        start = self.cleaned_data.get("start")
+        end = self.cleaned_data.get("end")
+        if self.has_changed() and start and end and start >= end:
+            raise forms.ValidationError(gettext("End time has to be after start time."))
+        return end
+
+    def clean_DELETE(self):
+        delete = self.cleaned_data.get("DELETE")
+        if (
+            delete
+            and self.instance
+            and self.instance.recurrence_id
+            and not self.instance.recurrence_auto
+        ):
+            raise forms.ValidationError(
+                "You cannot delete this date because it serves as the start of an automatic recurrence. Instead, remove the automatic recurrence and then delete this. Or mark this specific date cancelled."
+            )
+        return delete
 
     class Meta:
         model = models.EventTime
-        fields = ["start", "end"]
+        fields = ["start", "end", "is_cancelled"]
 
 
 class EventTimeUpdateForm(EventTimeForm):
@@ -342,6 +400,27 @@ class EventRecurrenceForm(forms.ModelForm):
         fields = ("end",)
 
 
+class EventRecurrenceUpdateForm(EventRecurrenceForm):
+    def __init__(self, *args, **kwargs):
+        self.event = kwargs.pop("event")
+        super().__init__(*args, **kwargs)
+        self.fields["event_time_anchor"].queryset = models.EventTime.objects.filter(
+            Q(recurrence=None) | Q(recurrence_anchors__id__gt=0),
+            event=self.event,
+        )
+
+    event_time_anchor = forms.ModelChoiceField(
+        models.EventTime.objects.none(),
+        label=_("Starting day"),
+        help_text=_(
+            "Choose the occurrence that will be repeated. To select a newly created date and time, you need to save and re-visit this page."
+        ),
+    )
+
+    class Meta(EventRecurrenceForm.Meta):
+        fields = ("end", "event_time_anchor")
+
+
 class EventRecurrenceTimesForm(forms.ModelForm):
 
     start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
@@ -359,9 +438,49 @@ class EventRecurrenceTimesForm(forms.ModelForm):
         ),
     )
 
+    def clean_end(self):
+        start = self.cleaned_data.get("start")
+        end = self.cleaned_data.get("end")
+        if start and end and start >= end:
+            raise forms.ValidationError(gettext("End time has to be after start time."))
+        return end
+
     class Meta:
         model = models.EventTime
         fields = ["start", "end", "description", "is_cancelled"]
+
+
+class OpeningHoursForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance:
+            self.fields["interval_type"].initial = (
+                self.instance.recurrence_type
+                or models.Recurrence.RECURRENCE_TYPES[0][0]
+            )
+
+    interval_type = forms.ChoiceField(
+        choices=[("", "----")] + models.Recurrence.RECURRENCE_TYPES,
+        required=True,
+        initial=models.Recurrence.RECURRENCE_TYPES[0][0],
+    )
+
+    def save(self, commit=True):
+        recurrence = super().save(commit=commit)
+        for field_name, __ in models.Recurrence.RECURRENCE_TYPES:
+            setattr(recurrence, field_name, False)
+        setattr(recurrence, self.cleaned_data["interval_type"], True)
+        recurrence.save()
+        return recurrence
+
+    class Meta:
+        model = models.OpeningHours
+        fields = ["weekday", "opens", "closes"]
+        widgets = {
+            "opens": forms.TimeInput(attrs={"type": "time"}),
+            "closes": forms.TimeInput(attrs={"type": "time"}),
+        }
 
 
 EventTimeFormSet = inlineformset_factory(
@@ -390,13 +509,43 @@ EventImageFormSet = inlineformset_factory(
 EventLinkFormSet = inlineformset_factory(
     models.Event, models.EventLink, EventLinkForm, extra=5, max_num=5
 )
+
+# This formset is for creating recurrences in events that are created for the
+# first time (Event does not have EventTime relations)
 EventRecurrenceFormSet = inlineformset_factory(
-    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=2, max_num=2
+    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
 )
+
+
+class EventRecurrenceUpdateFormSetBase(BaseInlineFormSet):
+    def get_form_kwargs(self, index):
+        kwargs = super().get_form_kwargs(index)
+        kwargs["event"] = self.instance
+        return kwargs
+
+
+# This is for updating EventRecurrence objects when Event object already exists
+# and EventTime can be chosen for event_time_anchor
+EventRecurrenceUpdateFormSet = inlineformset_factory(
+    models.Event,
+    models.EventRecurrence,
+    EventRecurrenceUpdateForm,
+    formset=EventRecurrenceUpdateFormSetBase,
+    extra=1,
+)
+
 EventRecurrenceTimesFormSet = inlineformset_factory(
     models.Event,
     models.EventTime,
     EventRecurrenceTimesForm,
     extra=0,
-    can_delete=False,
+    can_delete=True,
+)
+
+OpeningHoursFormSet = inlineformset_factory(
+    Location,
+    models.OpeningHours,
+    OpeningHoursForm,
+    extra=7,
+    can_delete=True,
 )

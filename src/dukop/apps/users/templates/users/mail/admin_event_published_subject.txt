@@ -1,0 +1,1 @@
+{% load i18n %}{% trans "Duk Op: Event published" %} - {{ event.name }}

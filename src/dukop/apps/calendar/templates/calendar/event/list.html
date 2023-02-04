@@ -16,7 +16,7 @@
     <strong>{{ pivot_date_end }}</strong>
   </h1>
 
-  {% include "calendar/includes/list_pagination.html" %}
+  {% include "calendar/includes/event_list_pagination.html" %}
 
   <div class="table">
 
@@ -37,7 +37,7 @@
           {{ event_time.event.name }}
         </div>
         <div class="table__place">
-          {{ event_time.event.venue_name }}
+          {{ event_time.event.get_display_venue }}
         </div>
       </a>
     </div>
@@ -51,7 +51,7 @@
 
   </div>
 
-  {% include "calendar/includes/list_pagination.html" %}
+  {% include "calendar/includes/event_list_pagination.html" %}
 
 </div>
 

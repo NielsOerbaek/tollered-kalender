@@ -1,3 +1,6 @@
+.project
+.pydevproject
+.venv
 
 thumbnail_kvstore*
 dump*

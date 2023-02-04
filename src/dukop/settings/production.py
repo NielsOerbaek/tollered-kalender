@@ -2,7 +2,8 @@ from .base import *  # noqa
 
 MANAGERS = ADMINS = [("Main admin team", "lol@dukop.dk")]
 
-DEFAULT_FROM_EMAIL = "dukop@riseup.net"
+DEFAULT_FROM_EMAIL = "noreply@dukop.dk"
+SERVER_EMAIL = "noreply@dukop.dk"
 
 # For email, you wanna put something like this in production env's
 # settings.local:
@@ -14,3 +15,10 @@ EMAIL_HOST_PASSWORD = config.get('mail', 'password')
 EMAIL_USE_TLS = config.getboolean('mail', 'tls')
 EMAIL_USE_SSL = config.getboolean('mail', 'ssl')
 """
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "cache_dukop_default",
+    }
+}

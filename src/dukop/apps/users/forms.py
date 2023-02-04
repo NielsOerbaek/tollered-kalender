@@ -5,6 +5,7 @@ from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.tokens import default_token_generator
+from django.forms.models import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from . import models
@@ -22,9 +23,17 @@ class EmailLogin(forms.Form):
         widget=forms.EmailInput(attrs={"autofocus": True}),
     )
 
+    def clean_email(self):
+        email = self.cleaned_data.get("email")
+        if email:
+            return email.lower()
+
 
 class PasswordLogin(AuthenticationForm):
-    pass
+    def clean_username(self):
+        username = self.cleaned_data.get("username")
+        if username:
+            return username.lower()
 
 
 class TokenLogin(forms.Form):
@@ -34,15 +43,21 @@ class TokenLogin(forms.Form):
 
     token_passphrase = forms.CharField(
         label=_("1-time code"),
-        help_text=_("The code appears in the email you just received."),
+        help_text=_(
+            "The code appears in an email just sent. Type or copy-paste it here."
+        ),
         required=True,
     )
 
     def clean_token_passphrase(self):
         token_passphrase = self.cleaned_data.get("token_passphrase")
+        hashed_passphrase = models.User.get_token_uuid_hashed_with_passphrase(
+            self.token_uuid, token_passphrase
+        )
         try:
             self.user = models.User.objects.token_eligible().get(
-                token_uuid=self.token_uuid, token_passphrase=token_passphrase
+                token_uuid=self.token_uuid,
+                token_uuid_hashed_with_passphrase=hashed_passphrase,
             )
             return token_passphrase
         except models.User.DoesNotExist:
@@ -103,8 +118,16 @@ class SignupForm(forms.Form):
             return self.cleaned_data["no_bots"].lower()
         raise forms.ValidationError("Nah, you seem like a bot")
 
+    def clean_email(self):
+        email = self.cleaned_data.get("email")
+        if email:
+            return email.lower()
+
 
 class UpdateForm(SetPasswordForm, forms.ModelForm):
+
+    change_password = forms.BooleanField(required=False, initial=False)
+
     def clean_new_password2(self):
         password1 = self.cleaned_data.get("new_password1")
         password2 = self.cleaned_data.get("new_password2")
@@ -125,7 +148,7 @@ class UpdateForm(SetPasswordForm, forms.ModelForm):
 
     def save(self, commit=True):
         password = self.cleaned_data["new_password1"]
-        if password:
+        if password and self.cleaned_data.get("change_password"):
             self.user.set_password(password)
         if commit:
             self.user.save()
@@ -133,4 +156,59 @@ class UpdateForm(SetPasswordForm, forms.ModelForm):
 
     class Meta:
         model = models.User
-        fields = ("nick",)
+        fields = (
+            "nick",
+            "language_code",
+        )
+
+
+class LocationForm(forms.ModelForm):
+
+    update_events = forms.BooleanField(
+        initial=True,
+        required=False,
+        help_text=_(
+            "Update future events with new location details. If you change the name or address of the location, you should also choose to update future events. If you leave this unchecked, you can change events individually afterwards."
+        ),
+    )
+
+    opening_hours = forms.BooleanField(
+        initial=False,
+        required=False,
+    )
+
+    def save(self, commit=True):
+        location = super().save(commit=commit)
+        if self.cleaned_data["update_events"]:
+            location.events_here.future().update(
+                venue_name=location.name,
+                street=location.street,
+                city=location.city,
+                zip_code=location.zip_code,
+            )
+        return location
+
+    class Meta:
+        model = models.Location
+        fields = ("name", "description", "owner_email", "street", "city", "zip_code")
+
+
+class GroupForm(forms.ModelForm):
+    class Meta:
+        model = models.Group
+        fields = (
+            "name",
+            "description",
+            "owner_email",
+        )
+
+
+class GroupLinkForm(forms.ModelForm):
+    class Meta:
+        model = models.GroupLink
+        fields = ("link",)
+
+
+GroupLinkFormSet = inlineformset_factory(
+    models.Group, models.GroupLink, GroupLinkForm, extra=5, max_num=5
+)

@@ -6,9 +6,11 @@ from dukop.apps.calendar import utils
 
 
 @pytest.fixture
-def default_sphere(db):
+def default_sphere(db, single_user):
     models.Sphere._cached_default = None
-    return models.Sphere.get_default()
+    sphere = models.Sphere.get_default()
+    sphere.admins.add(single_user)
+    return sphere
 
 
 @pytest.fixture
@@ -32,6 +34,9 @@ def single_event(db, default_sphere):
 
 @pytest.fixture
 def single_event_3_weeks_past(db, default_sphere):
+    """
+    Creates an event that takes place 3 weeks in the past
+    """
     models.Sphere._cached_default = None
     start = utils.get_now() - timedelta(days=21)
     start = start.replace(hour=18, minute=0)

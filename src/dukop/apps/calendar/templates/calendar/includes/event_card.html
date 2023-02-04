@@ -2,8 +2,16 @@
 {% load calendar_tags sorl_thumbnail %}
 {% load l10n %}
 
+{% with event_time|default:event.times.future.first as next_occurrence %}
+{% with selected_time|default:next_occurrence as display_time %}
+
   <div class="card__layout {% if not event_truncate %} card__layout--full {% endif %} {% if event.is_cancelled %}card__cancelled{% endif %}">
-    <div class="card__media">
+    {% if event_truncate %}
+    <div class="read-more"><a href="{% url "calendar:event_detail" pk=event.pk time_pk=next_occurrence.pk %}" class="button" title="{% trans "Click to read more" %}">
+      <span class="icon icon__maximize2"></span>
+    </a></div>
+      {% endif %}
+    <div class="card__media{% if event_truncate %} card__media__truncate{% endif %}">
         {% if event_truncate %}
         {% with event.images.first as feature_image %}
             {% if feature_image.image %}
@@ -35,7 +43,9 @@
             {% if event.links.all %}
                 <h5>{% trans "More information" %}</h5>
                 {% for link in event.links.all %}
-                <p><a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a></p>
+                  {% if link.link %}
+                    <p><a href="{{ link.link }}" target="_blank">{{ link.link|url_alias }}</a></p>
+                  {% endif %}
                 {% endfor %}
             {% endif %}
         </div>
@@ -46,20 +56,25 @@
     <div class="card__text{% if event_truncate %} card__text__truncate{% endif %}">
         <div class="card__header">
           <div class="card__date">
-            {% with event_time|default:event.times.future.first as next_occurrence %}
-                {% if next_occurrence.start %}
-                    {{ next_occurrence.start|dukop_interval:next_occurrence.end }}
-                {% else %}
-                    {% with event.times.last as last_occurrence %}
-                        {% if last_occurrence.start %}
-                            {{ last_occurrence.start|dukop_interval:last_occurrence.end }}
-                        {% else %}
-                            <em class="muted">{% trans "No scheduled times" %}</em>
-                        {% endif %}
-                    {% endwith %}
-                {% endif %}
-            {% endwith %}
+            {% if display_time.start %}
+              <span{% if display_time.is_cancelled %} class="date-cancelled"{% endif %}>{{ display_time.start|dukop_interval_linebreak:display_time.end }}</span>
+            {% else %}
+                {% with event.times.last as last_occurrence %}
+                    {% if last_occurrence.start %}
+                        {{ last_occurrence.start|dukop_interval_linebreak:last_occurrence.end }}
+                    {% else %}
+                        <em class="muted">{% trans "No scheduled times" %}</em>
+                    {% endif %}
+                {% endwith %}
+            {% endif %}
             <br>
+            {% if display_all_times and event.times.future.count > 1 %}
+              {% for other_time in event.times.future|slice:"1:3" %}
+                <span class="card__date__not_next_but_upcoming {% if other_time.is_cancelled %} date-cancelled{% endif %}">+{{ other_time.start|dukop_interval:other_time.end }}</span>
+              {% if not forloop.last %}<br>{% endif %}
+              {% endfor %}
+              {% if event.times.future.count > 3 %}{% trans "+more times..." %}{% endif %}
+            {% endif %}
             {% if event.recurrences %}
             {% for recurrence in event.recurrences.all %}
                 <span class="muted">{% trans "Recurring" %} {{ recurrence.recurrence_name }}</span>
@@ -68,8 +83,12 @@
             {% endif %}
           </div>
           <div class="card__place card__link">
-            {% if event.host %}
+            {% if event.location %}
+                <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
+            {% elif event.host %}
                 <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host }}</a>
+            {% elif event.get_display_venue %}
+                {{ event.get_display_venue }}
             {% endif %}
           </div>
         </div>
@@ -82,7 +101,11 @@
         </h1>
 
         {% if not event_truncate %}
-
+            {% if event.host %}
+            <p><em>{% trans "by" context "owner of event" %} <a href="{% url "calendar:group_detail" pk=event.host.id %}">{{ event.host.name }}</a></em></p>
+            {% elif event.owner_user and event.display_owner_user and event.owner_user.nick %}
+            <p><em>{% trans "by" context "owner of event" %} {{ event.owner_user.get_display_name }}</em></p>
+            {% endif %}
             {% with selected_time.description|default:event.description as description %}
               {% if description %}
                   {{ description|linebreaks }}
@@ -93,13 +116,13 @@
 
 
             {% with event.times.future as future_times %}
-            {% if event.recurrences.all or future_times.count != 1 %}
+            {% if future_times.count > 1 or future_times.0.start != next_occurrence.start %}
             <h2>{% trans "Upcoming dates" %}</h2>
 
             <ul>
             {% for time in future_times|slice:10 %}
                 {% if time.start %}
-                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}">{{ time.start|dukop_interval:time.end }}</a></li>
+                <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}"{% if time.is_cancelled %} class="date-cancelled"{% endif %}>{{ time.start|dukop_interval:time.end }}</a></li>
                 {% endif %}
             {% empty %}
                 <li><em>{% trans "No upcoming times" %}</em>
@@ -140,9 +163,7 @@
             {% endif %}
 
         {% else %}
-        <div class="card__more__cut">
-            {{ event|event_description:100 }}
-        </div>
+          {{ event|event_description:100 }}
         {% endif %}
 
 
@@ -155,3 +176,6 @@
     </div>
 
   </div>
+
+{% endwith %}
+{% endwith %}
