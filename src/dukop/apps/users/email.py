@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.sites.shortcuts import get_current_site
 from django.core.mail.message import EmailMessage
 from django.template import loader
+from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 
@@ -39,7 +40,12 @@ class BaseEmail(EmailMessage):
         return c
 
     def get_body(self):
-        return loader.render_to_string(self.template, self.get_context_data())
+        if self.user and self.user.language_code:
+            with translation.override(self.user.language_code):
+                body = loader.render_to_string(self.template, self.get_context_data())
+        else:
+            body = loader.render_to_string(self.template, self.get_context_data())
+        return body
 
     def get_subject(self):
         if self.template_subject:
