@@ -48,11 +48,22 @@ class BaseEmail(EmailMessage):
         return body
 
     def get_subject(self):
-        if self.template_subject:
-            return loader.render_to_string(
-                self.template_subject, self.get_context_data()
-            ).strip()
-        return self.default_subject
+        if self.user and self.user.language_code:
+            with translation.override(self.user.language_code):
+                if self.template_subject:
+                    subject = loader.render_to_string(
+                        self.template_subject, self.get_context_data()
+                    ).strip()
+                else:
+                    subject = str(self.default_subject)
+        else:
+            if self.template_subject:
+                subject = loader.render_to_string(
+                    self.template_subject, self.get_context_data()
+                ).strip()
+            else:
+                subject = str(self.default_subject)
+        return subject
 
     def send_with_feedback(self, success_msg=None, no_message=False):
         if not success_msg:
