@@ -66,7 +66,8 @@ class IndexView(TemplateView):
                     )
                     .order_by("start")
                     .values("pk")[:1]
-                )
+                ),
+                next__start=Min("times__start"),
             )
             .values(
                 "event__name",
@@ -83,12 +84,16 @@ class IndexView(TemplateView):
                 "times__start__week_day",
                 # We want to list automatic and non-automatic recurrences
                 # separately, so we get the first next date of both
-                "times__recurrence_auto",
+                # Bug fix: This cannot be used since the FIRST occurrence in a
+                # series is always recurrence_auto=False.
+                # Note: But we probably don't need it since any kind of edit
+                # on the day or time will make it unique and appear anyway!
+                # "times__recurrence_auto",
                 # Selecting cancelled and non-cancelled recurrences like this
                 # will force the next cancelled recurring occurrence to show up
                 "times__is_cancelled",
                 "next_time",
-                next__start=Min("times__start"),
+                "next__start",
             )
             .order_by("times__start__week_day")
             .distinct()
