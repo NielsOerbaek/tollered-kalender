@@ -21,6 +21,10 @@ html {
   }
 }
 
+body.stick-nav-active {
+  padding-bottom: 200px;
+}
+
 .sphere-sticky-nav {
   ul.sticky-nav-list {
     @extend .container;
