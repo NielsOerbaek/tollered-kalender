@@ -6,8 +6,16 @@ document.addEventListener('DOMContentLoaded', function(){
   const menu_links = document.querySelectorAll(".sticky-scrollspy li");
 
   // functions to add and remove the active class from links as appropriate
-  const makeActive = (link) => menu_links[link].classList.add("active");
-  const removeActive = (link) => menu_links[link].classList.remove("active");
+  const makeActive = function(link) {
+    if (menu_links[link] != undefined) {
+      menu_links[link].classList.add("active");
+    }
+  }
+  const removeActive = function(link) {
+    if (menu_links[link] != undefined) {
+      menu_links[link].classList.remove("active");
+    }
+  }
   const removeAllActive = () => [...Array(sections.length).keys()].forEach((link) => removeActive(link));
 
   // change the active link a bit above the actual section
@@ -53,8 +61,8 @@ document.addEventListener('DOMContentLoaded', function(){
 }, false);
 
 
-// When the user scrolls the page, execute myFunction
-window.onscroll = function() {myFunction()};
+// When the user scrolls the page, execute stickyNavControl
+window.onscroll = function() {stickyNavControl()};
 
 // Get the navbar
 var navbar = document.getElementById("landing-page-sticky-navbar");
@@ -66,12 +74,14 @@ var sticky = navbar.offsetTop;
 var sticky_height = navbar.offsetHeight;
 
 // Add the sticky class to the navbar when you reach its scroll position. Remove "sticky" when you leave the scroll position
-function myFunction() {
+function stickyNavControl() {
   if (window.pageYOffset >= sticky) {
     navbar.classList.add("sticky");
+    document.querySelector("body").classList.add("stick-nav-active");
     navbar_placeholder.style.height = sticky_height + "px";
   } else {
     navbar.classList.remove("sticky");
+    document.querySelector("body").classList.remove("stick-nav-active");
     navbar_placeholder.style.height = 0;
   }
 }
