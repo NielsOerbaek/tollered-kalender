@@ -1351,10 +1351,8 @@ msgid ""
 msgstr "Det sker ikke ikke en skid i dag"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:182
-#, fuzzy
-#| msgid "<strong>Recurring</strong> events"
 msgid "<strong>Recently added</strong> events"
-msgstr "<strong>Gentagende</strong> begivenheder"
+msgstr "<strong>Seneste</strong> begivenheder"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:214
 #: src/dukop/apps/calendar/templates/calendar/index.html:261
