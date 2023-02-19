@@ -87,6 +87,13 @@
   text-align: right;
 }
 
+.table__time_interval {
+  @extend .table__time;
+  flex-basis: 180px;
+  flex-shrink: 1;
+  flex-grow: 0;
+}
+
 .table__title {
   padding: 10px;
   font-style: italic;
