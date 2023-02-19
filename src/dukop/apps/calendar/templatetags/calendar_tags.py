@@ -32,6 +32,7 @@ def get_event_times(  # noqa: max-complexity=12
     location=None,
     hide_recurring=False,
     display_all_times=False,
+    extra_lookup_to_avoid_duplicates=0,
 ):
     """
     :param display_all_times: will display other upcoming times inside the event, not just the single EventTime object that we are iterating over.
@@ -104,7 +105,7 @@ def get_event_times(  # noqa: max-complexity=12
         .select_related("event")
         .prefetch_related("event__images", "event__links")
         .order_by(*order_by)
-    ).distinct()[: (max_count * 2)]
+    ).distinct()[: (max_count + extra_lookup_to_avoid_duplicates)]
 
     # We need the result as a list, as it will be iterated many times in different
     # locations - and it needs to be re-sorted
@@ -122,7 +123,7 @@ def get_event_times(  # noqa: max-complexity=12
     # iterating over EventTime and not Event, we will have to trim the list
     # again.
     final_list_without_duplicate_events = []
-    if display_all_times:
+    if not display_all_times:
         seen_events = set()
         for item in final_list:
             if item.event.id not in seen_events:

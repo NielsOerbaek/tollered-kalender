@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-12 20:47+0100\n"
+"POT-Creation-Date: 2023-02-19 23:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1025,7 +1025,7 @@ msgstr ""
 "tilføje begivenheder til et sted."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:10
-#: src/dukop/apps/calendar/templates/calendar/index.html:50
+#: src/dukop/apps/calendar/templates/calendar/index.html:51
 msgid "Click to read more"
 msgstr ""
 
@@ -1296,74 +1296,78 @@ msgstr "Forrige"
 msgid "Next"
 msgstr "Næste"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:7
+#: src/dukop/apps/calendar/templates/calendar/index.html:8
 msgid "Start"
 msgstr "Start"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:37
+#: src/dukop/apps/calendar/templates/calendar/index.html:36
 msgid "Special events"
 msgstr "Specielle begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:38
+#: src/dukop/apps/calendar/templates/calendar/index.html:37
 msgid "Recurring events"
 msgstr "Gentagende begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:39
+#: src/dukop/apps/calendar/templates/calendar/index.html:38
 msgid "Happening today"
 msgstr "Sker i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:40
+#: src/dukop/apps/calendar/templates/calendar/index.html:39
 msgid "Newest events"
 msgstr "Nyeste begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:41
+#: src/dukop/apps/calendar/templates/calendar/index.html:40
 msgid "All events"
 msgstr "Alle begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:56
+#: src/dukop/apps/calendar/templates/calendar/index.html:57
 msgid "No events found in this period."
 msgstr "Ingen begivenheder i denne periode"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:66
+#: src/dukop/apps/calendar/templates/calendar/index.html:67
 msgid "<strong>Recurring</strong> events"
 msgstr "<strong>Gentagende</strong> begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:90
+#: src/dukop/apps/calendar/templates/calendar/index.html:91
 msgid "next:"
 msgstr "næste:"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:99
+#: src/dukop/apps/calendar/templates/calendar/index.html:100
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende begivenheder for denne periode."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:112
+#: src/dukop/apps/calendar/templates/calendar/index.html:113
 msgid "Happening"
 msgstr "Sker"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:112
+#: src/dukop/apps/calendar/templates/calendar/index.html:113
 msgid "today"
 msgstr "i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:124
+#: src/dukop/apps/calendar/templates/calendar/index.html:125
 msgid ""
 "Nothing planned today, this is your chance to do something! Gather your "
 "people!"
 msgstr "Det sker ikke ikke en skid i dag"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:182
-msgid "<strong>Recently added</strong> events"
+#: src/dukop/apps/calendar/templates/calendar/index.html:183
+msgid "<strong>Newest</strong> events"
 msgstr "<strong>Seneste</strong> begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:214
-#: src/dukop/apps/calendar/templates/calendar/index.html:261
+#: src/dukop/apps/calendar/templates/calendar/index.html:191
+msgid "Added"
+msgstr "Tilføjet for"
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:213
+#: src/dukop/apps/calendar/templates/calendar/index.html:260
 msgid "Browse events..."
 msgstr "Vis flere..."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:229
+#: src/dukop/apps/calendar/templates/calendar/index.html:228
 msgid "<strong>All</strong> special events"
 msgstr "<strong>Alle</strong> specielle begivenheder"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:271
+#: src/dukop/apps/calendar/templates/calendar/index.html:270
 msgid "Active locations"
 msgstr "Aktive steder"
 
@@ -2507,11 +2511,11 @@ msgstr ""
 msgid "Your profile updates were saved."
 msgstr "Din profil opdatering blev gemt."
 
-#: src/dukop/settings/base.py:109
+#: src/dukop/settings/base.py:110
 msgid "English"
 msgstr "Engelsk"
 
-#: src/dukop/settings/base.py:109
+#: src/dukop/settings/base.py:110
 msgid "Danish"
 msgstr "Dansk"
 

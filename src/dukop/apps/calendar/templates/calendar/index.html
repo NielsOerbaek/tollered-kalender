@@ -3,6 +3,7 @@
 {% load i18n %}
 {% load l10n %}
 {% load cache %}
+{% load humanize %}
 
 {% block dukop_title %}{% trans "Start" %}{% endblock %}
 
@@ -18,8 +19,6 @@
 {# cache the front page by a lot of different cache invalidators... cache invalidation is hard! #}
 {% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id %}
 
-
-{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=True as event_times %}
 
 {# This element will take up the same space as the stick navbar when it's attached to the bottom to avoid issues with scrolling #}
 <div id="landing-page-sticky-navbar-placeholder"></div>
@@ -44,6 +43,8 @@
 </div>
 
 <section id="special-events">
+{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
+
 {% for event_time in event_times %}
 <div class="card" data-hash="event-{{ event_time.event.pk }}" id="event-{{ event_time.event.pk }}">
   {% include "calendar/includes/event_card.html" with event_time=event_time event=event_time.event event_hide_share=True event_truncate=100 display_all_times=True %}
@@ -173,28 +174,26 @@
 </div>
 </section>
 
-{% get_event_times sphere=SPHERE hide_recurring=True latest_first=True max_count=10 as event_times %}
+{% get_event_times sphere=SPHERE hide_recurring=False latest_first=True max_count=10 extra_lookup_to_avoid_duplicates=100 as event_times %}
 
 <section id="latest-events">
 
 <div class="page-container">
 
-  <h1 class="title title--space">{% trans "<strong>Recently added</strong> events" %}</h1>
+  <h1 class="title title--space">{% trans "<strong>Newest</strong> events" %}</h1>
 
   <div class="table">
 
   {% for event_time in event_times %}
 
     <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
-      {% ifchanged event_time.start.date %}
       <div class="table__header">
-        {{ event_time.start.date|dukop_date }}
+        {% trans "Added" %} {{ event_time.event.published_on|naturaltime }}
       </div>
-      {% endifchanged %}
 
       <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
-        <div class="table__time">
-          {{ event_time.start|time:"H:i" }}
+        <div class="table__time_interval">
+          {{ event_time.start|dukop_interval:event_time.start }}
         </div>
         <div class="table__title">
           {{ event_time.event.name }}
