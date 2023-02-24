@@ -256,6 +256,10 @@ class Sphere(models.Model):
         symmetrical=False,
     )
 
+    priority = models.PositiveSmallIntegerField(
+        verbose_name=_("Sorting weight (higher=first)"), default=1
+    )
+
     MODERATION_OPEN = "00-open"
     MODERATION_SILENT = "50-silent"
     moderation = models.CharField(
@@ -271,7 +275,7 @@ class Sphere(models.Model):
         return self.moderation.split("-")[-1] if self.moderation else None
 
     class Meta:
-        ordering = ("-default", "name")
+        ordering = ("default", "-priority", "name")
         verbose_name = _("Sphere")
         verbose_name_plural = _("Spheres")
 
@@ -327,7 +331,7 @@ class Sphere(models.Model):
         """
         spheres = cache.get("dukop_all_spheres", None)
         if not spheres:
-            spheres = list(Sphere.objects.all().order_by("default"))
+            spheres = list(Sphere.objects.all())
             cache.set("dukop_all_spheres", spheres)
 
         return spheres
