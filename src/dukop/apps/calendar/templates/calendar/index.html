@@ -174,7 +174,7 @@
 </div>
 </section>
 
-{% get_event_times sphere=SPHERE hide_recurring=False latest_first=True max_count=10 extra_lookup_to_avoid_duplicates=100 as event_times %}
+{% get_event_times sphere=SPHERE hide_recurring=False latest_first=True max_count=5 extra_lookup_to_avoid_duplicates=100 as event_times %}
 
 <section id="latest-events">
 
@@ -187,13 +187,9 @@
   {% for event_time in event_times %}
 
     <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
-      <div class="table__header">
-        {% trans "Added" %} {{ event_time.event.published_on|naturaltime }}
-      </div>
-
       <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
-        <div class="table__time_interval">
-          {{ event_time.start|dukop_interval:event_time.start }}
+        <div class="table__time_added">
+          {% trans "Added" %} {{ event_time.event.published_on|naturaltime }}
         </div>
         <div class="table__title">
           {{ event_time.event.name }}
