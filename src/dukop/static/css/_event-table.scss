@@ -67,13 +67,6 @@
   padding: 10px;
 }
 
-.table__time_added {
-  @extend .table__time;
-  text-align: left !important;
-  white-space: nowrap;
-  flex-basis: 10%;
-}
-
 .table__recurrence__place {
   flex: 1;
   flex-shrink: 20;
@@ -92,6 +85,15 @@
   padding: 10px;
   border-right: 1px solid #ddd;
   text-align: right;
+}
+
+.table__time_added {
+  @extend .table__time;
+  text-align: left;
+  // white-space: nowrap;
+  flex-basis: 250px;
+  flex-shrink: 0.5;
+  flex-grow: 0.3;
 }
 
 .table__title {
