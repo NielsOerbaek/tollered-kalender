@@ -31,11 +31,11 @@
       {% endfor %}
     </ul>
   </nav>
-  <nav class="sphere-sticky-nav event-type-sticky-nav">
+  <nav class="event-type-sticky-nav">
     <ul class="sticky-nav-list sticky-scrollspy">
       <li><a href="#special-events">{% trans "Special events" %}</a></li>
       <li><a href="#recurring-events">{% trans "Recurring events" %}</a></li>
-      <li><a href="#happening-today">{% trans "Happening today" %}</a></li>
+      <li id="happening-today-nav-item"><a href="#happening-today">{% trans "Happening today" %}</a></li>
       <li><a href="#latest-events">{% trans "Newest events" %}</a></li>
       <li><a href="#all-events">{% trans "All events" %}</a></li>
     </ul>
