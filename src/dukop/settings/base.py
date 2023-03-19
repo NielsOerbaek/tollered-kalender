@@ -221,7 +221,7 @@ LOGOUT_URL = reverse_lazy("users:logout")
 
 # Necessary because of unsupported RGBA
 # See: https://github.com/jazzband/sorl-thumbnail/issues/564
-THUMBNAIL_PRESERVE_FORMAT = True
+# THUMBNAIL_PRESERVE_FORMAT = True
 
 CSP_STYLE_SRC = ["'self'", "'unsafe-inline'"]
 CSP_IMG_SRC = ["'self'", "data:"]
@@ -238,3 +238,7 @@ DUKOP_TOKEN_ALLOW_REDIRECT = True
 
 # Global moderation. Current options: "open" or "silent"
 DUKOP_GLOBAL_MODERATION = "open"
+
+# We need to overwrite the backend because of a bug
+# See: https://github.com/jazzband/sorl-thumbnail/issues/564
+THUMBNAIL_BACKEND = "dukop.apps.utils.sorl_thumbnail_backend.DukOpThumbnailBackend"

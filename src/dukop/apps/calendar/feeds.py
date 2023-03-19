@@ -6,14 +6,28 @@ from django.contrib.syndication.views import Feed
 from django.shortcuts import get_object_or_404
 from django.urls.base import reverse
 from django.utils import feedgenerator
+from django.utils.decorators import method_decorator
 from django.utils.feedgenerator import rfc2822_date
 from django.utils.translation import gettext as _
+from django.views.decorators.cache import cache_page
 from django_ical.views import ICalFeed
 
 from . import models
 
 
-class EventFeed(ICalFeed):
+class CachedICalFeed(ICalFeed):
+    @method_decorator(cache_page(60 * 15))
+    def __call__(self, request, *args, **kwargs):
+        return super().__call__(request, *args, **kwargs)
+
+
+class CachedFeed(Feed):
+    @method_decorator(cache_page(60 * 15))
+    def __call__(self, request, *args, **kwargs):
+        return super().__call__(request, *args, **kwargs)
+
+
+class EventFeed(CachedICalFeed):
     """
     A simple event calender
     """
@@ -47,7 +61,7 @@ class EventFeed(ICalFeed):
             return _("Duk Op future events")
 
     def items(self, obj):
-        event_times = models.EventTime.objects.active()
+        event_times = models.EventTime.objects.active().select_related("event")
         if obj:
             event_times = event_times.filter(event__spheres=obj)
         return event_times.future()
@@ -111,7 +125,7 @@ class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
         handler.addQuickElement("start_datetime", str(item["start_datetime"]))
 
 
-class RssFeed(Feed):
+class RssFeed(CachedFeed):
     """
     TODO: This feed should specify a Sphere using get_object etc.
     """
