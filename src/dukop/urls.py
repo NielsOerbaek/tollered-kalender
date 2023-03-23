@@ -22,9 +22,17 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include
 from django.urls import path
+from dukop.apps.calendar import views as calendar_views
 from dukop.apps.sync_old.views import RedirectOld
 
-urlpatterns = [path("events/<int:pk>", RedirectOld.as_view())] + i18n_patterns(
+urlpatterns = [
+    path(
+        "<int:pk>/",
+        calendar_views.EventDetailShortLink.as_view(),
+        name="event_detail_short",
+    ),
+    path("events/<int:pk>", RedirectOld.as_view()),
+] + i18n_patterns(
     path("admin/", admin.site.urls),
     path("news/", include("dukop.apps.news.urls")),
     path("users/", include("dukop.apps.users.urls")),
