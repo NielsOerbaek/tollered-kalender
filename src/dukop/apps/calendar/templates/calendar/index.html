@@ -76,7 +76,7 @@
 
   {% ifchanged recurrence.next__start|date:"l" %}
   <div class="table__recurrence__date table__header">
-    {{ recurrence.next__start|date:"l" }}
+    {{ recurrence.next__start|date:"l"|pluralize_weekday_name }}
   </div>
   {% endifchanged %}
 
