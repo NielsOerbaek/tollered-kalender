@@ -215,13 +215,13 @@
 
 </section>
 
-{% get_event_times sphere=SPHERE hide_recurring=True max_count=100 as event_times %}
+{% get_event_times sphere=SPHERE hide_recurring=False max_count=100 as event_times %}
 
 <section id="all-events">
 
 <div class="page-container">
 
-  <h1 class="title title--space">{% trans "<strong>All</strong> special events" %}</h1>
+  <h1 class="title title--space">{% trans "<strong>All</strong> events" %}</h1>
 
   <div class="table">
 
@@ -243,6 +243,7 @@
         </div>
         <div class="table__place">
           {{ event_time.event.venue_name }}
+          {% if event_time.event.recurring %}({% trans "recurring" %}){% endif %}
         </div>
       </a>
     </div>
