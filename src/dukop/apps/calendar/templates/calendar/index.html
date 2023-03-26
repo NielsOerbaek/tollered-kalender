@@ -203,14 +203,6 @@
 
   </div>
 
-  {% if event_times|length == 100 %}
-  {% with event_times|last as last_event %}
-  <ul class="pagination">
-    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
-  </ul>
-  {% endwith %}
-  {% endif %}
-
 </div>
 
 </section>
@@ -250,13 +242,13 @@
 
   </div>
 
-  {% if event_times|length == 100 %}
   {% with event_times|last as last_event %}
+  {% if last_event %}
   <ul class="pagination">
     <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
   </ul>
-  {% endwith %}
   {% endif %}
+  {% endwith %}
 
 </div>
 
