@@ -760,7 +760,12 @@ class EventListView(ListView):
         qs = qs.filter(start__gte=self.pivot_date, start__lte=self.pivot_date_end)
 
         if self.sphere:
-            qs = qs.filter(event__spheres=self.sphere)
+            qs = qs.filter(
+                Q(event__spheres=self.sphere)
+                | Q(event__spheres__metaspheres=self.sphere)
+            )
+
+        qs = qs.distinct()
 
         return qs
 
