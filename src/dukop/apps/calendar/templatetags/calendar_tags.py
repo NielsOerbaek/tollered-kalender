@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.html import linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.timezone import localtime
+from django.utils.translation import gettext as _
 
 from .. import models
 from .. import utils
@@ -275,3 +276,23 @@ def recurrence_interval(recurrence_like_obj):
 @register.filter
 def has_locations(user):
     return user.dukop_groups.all().exists()
+
+
+@register.filter
+def pluralize_weekday_name(weekday):
+    """This is necessary to translate weekday names in plural. Otherwise, weekday names exist only in singular."""
+
+    if weekday == _("Monday"):
+        return _("Mondays")
+    if weekday == _("Tuesday"):
+        return _("Tuesdays")
+    if weekday == _("Wednesday"):
+        return _("Wednesdays")
+    if weekday == _("Thursday"):
+        return _("Thursdays")
+    if weekday == _("Friday"):
+        return _("Fridays")
+    if weekday == _("Saturday"):
+        return _("Saturdays")
+    if weekday == _("Sunday"):
+        return _("Sundays")
