@@ -123,6 +123,7 @@ class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
     def add_item_elements(self, handler, item):
         super().add_item_elements(handler, item)
         handler.addQuickElement("start_datetime", str(item["start_datetime"]))
+        handler.addQuickElement("city", str(item["city"]))
 
 
 class RssFeed(CachedFeed):
@@ -156,6 +157,7 @@ class RssFeed(CachedFeed):
             "start_datetime": self.item_start_datetime(item),
             "end_datetime": self.item_end_datetime(item),
             "location": self.item_location(item),
+            "city": self.item_city(item)
         }
 
     def get_image_url(self, url):
@@ -232,6 +234,13 @@ class RssFeed(CachedFeed):
         if item.event.zip_code:
             location += " " + item.event.zip_code
         return location
+    
+    def item_city(self, item):
+        if item.event.city:
+            city = item.event.city
+        else:
+            city = ""
+        return city
 
     def item_author_name(self, item):
         return item.event.get_display_host()
