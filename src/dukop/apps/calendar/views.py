@@ -222,6 +222,12 @@ class EventDetailView(DetailView):
         return c
 
 
+class EventDetailShortLink(EventDetailView):
+    def get(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        return redirect(self.object.get_absolute_url())
+
+
 class EventProcessFormMixin:
     def get(self, request, *args, **kwargs):
         """Handle GET requests: instantiate a blank version of the form."""

@@ -564,7 +564,7 @@ class Event(models.Model):
         current_site = Site.objects.get_current()
         domain = current_site.domain
         return "https://{}{}".format(
-            domain, reverse("calendar:event_detail", kwargs={"pk": self.pk})
+            domain, reverse("event_detail_short", kwargs={"pk": self.pk})
         )
 
     def get_display_host(self):
