@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-24 00:19+0100\n"
+"POT-Creation-Date: 2023-04-04 23:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,11 +44,11 @@ msgstr ""
 "\n"
 "Læs mere: {}"
 
-#: src/dukop/apps/calendar/feeds.py:187
+#: src/dukop/apps/calendar/feeds.py:189
 msgid "Duk Op's next 30 events"
 msgstr "Duk Ops næste 30 events"
 
-#: src/dukop/apps/calendar/feeds.py:193
+#: src/dukop/apps/calendar/feeds.py:195
 msgid "RSS feed of the latest events on Duk Op"
 msgstr "RSS feed for de seneste events på Duk Op"
 
@@ -74,8 +74,7 @@ msgid ""
 "Choose an existing location and add this event to the location's list of "
 "events"
 msgstr ""
-"Vælg en eksisterende sted og tilføj denne event til stedets liste over "
-"events"
+"Vælg en eksisterende sted og tilføj denne event til stedets liste over events"
 
 #: src/dukop/apps/calendar/forms.py:80
 msgid "Save location"
@@ -161,8 +160,8 @@ msgid ""
 "Enter a unique description to be displayed in place of the general event "
 "description..."
 msgstr ""
-"Skriv en unik beskrivelse, som tilføjes i stedet for den overordnede "
-"events beskrivelse..."
+"Skriv en unik beskrivelse, som tilføjes i stedet for den overordnede events "
+"beskrivelse..."
 
 #: src/dukop/apps/calendar/migrations/0004_weekdays.py:6
 #: src/dukop/apps/calendar/templatetags/calendar_tags.py:285
@@ -268,8 +267,7 @@ msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/<slug>/"
 msgid ""
 "A group may host an event and be displayed as the author of the event text."
 msgstr ""
-"En gruppe kan eje en event og blive vist som forfattere til eventens "
-"tekst."
+"En gruppe kan eje en event og blive vist som forfattere til eventens tekst."
 
 #: src/dukop/apps/calendar/models.py:431
 msgid "The location (venue) of the event."
@@ -406,9 +404,9 @@ msgid ""
 "displayed together when a user navigates to this specific occurrence of the "
 "event."
 msgstr ""
-"Lad feltet forblive blankt for at benytte den generelle events "
-"beskrivelse. Hvis dette felt udfyldes, bliver beskrivelsen vist, når læseren "
-"navigerer til denne forekomst."
+"Lad feltet forblive blankt for at benytte den generelle events beskrivelse. "
+"Hvis dette felt udfyldes, bliver beskrivelsen vist, når læseren navigerer "
+"til denne forekomst."
 
 #: src/dukop/apps/calendar/models.py:676
 msgid "Event time"
@@ -521,17 +519,17 @@ msgid ""
 "that the event has been cancelled. If you want to completely remove the "
 "event, you can also delete and unpublish it."
 msgstr ""
-"Når du aflyser en event, vil den stadig være synlig. Folk kan have "
-"brug for at vide at det er aflyst. Hvis du vil fjerne det helt, kan du "
-"slette eller afpublicér den."
+"Når du aflyser en event, vil den stadig være synlig. Folk kan have brug for "
+"at vide at det er aflyst. Hvis du vil fjerne det helt, kan du slette eller "
+"afpublicér den."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:19
 msgid ""
 "Your event occurs at several different times. If you want to cancel only "
 "specific times, you should <a href={{ edit_event_url }}>edit the event</a>."
 msgstr ""
-"Din event forekommer flere gange. Hvis du blot vil aflyse en "
-"forekomst, skal du <a href={{ edit_event_url }}>redigere eventen</a>."
+"Din event forekommer flere gange. Hvis du blot vil aflyse en forekomst, skal "
+"du <a href={{ edit_event_url }}>redigere eventen</a>."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:33
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:31
@@ -571,8 +569,8 @@ msgid ""
 "After creating the event, it's possible to edit it further. You will have to "
 "finally publish the event when it's ready."
 msgstr ""
-"Det er muligt at redigere din event, efter du har oprettet det. Når "
-"eventen er klar, markerer du den 'publiceret'."
+"Det er muligt at redigere din event, efter du har oprettet det. Når eventen "
+"er klar, markerer du den 'publiceret'."
 
 #: src/dukop/apps/calendar/templates/calendar/event/create.html:33
 msgid "Create event and go to next step"
@@ -594,10 +592,10 @@ msgid ""
 "invisible to the public (after 30 days), then expire and be deleted from "
 "your view (after 180 days)."
 msgstr ""
-"Nedenfor vises de events, som du har oprettet eller en af dine grupper "
-"har oprettet. Bemærk, at events uden datoer i fremtiden automatisk "
-"bliver usynlige for offentligheden (30 dage efter afslutning), og at de "
-"automatisk udløber og fjernes fra din egen visning (180 dage efter slut)."
+"Nedenfor vises de events, som du har oprettet eller en af dine grupper har "
+"oprettet. Bemærk, at events uden datoer i fremtiden automatisk bliver "
+"usynlige for offentligheden (30 dage efter afslutning), og at de automatisk "
+"udløber og fjernes fra din egen visning (180 dage efter slut)."
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:23
 #: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:57
@@ -648,9 +646,9 @@ msgid ""
 "completely. By deleting the event, it will completely disappear. You can "
 "also unpublish or cancel events."
 msgstr ""
-"Slet en event, som blev oprettet ved en fejl eller som skal fjernes "
-"helt. Ved at slettet en event, kan den ikke ses længere. Du kan også "
-"afpublicere eller aflyse events."
+"Slet en event, som blev oprettet ved en fejl eller som skal fjernes helt. "
+"Ved at slettet en event, kan den ikke ses længere. Du kan også afpublicere "
+"eller aflyse events."
 
 #: src/dukop/apps/calendar/templates/calendar/event/delete.html:18
 msgid "Unpublish event"
@@ -669,8 +667,8 @@ msgid ""
 "View your event below as it appears to everyone else. Once you think it's "
 "ready, you should publish it and share it with your audience."
 msgstr ""
-"Se din event nedenfor, som det ser ud for alle ande. Når du synes det "
-"er færdigt, bør du publicere det."
+"Se din event nedenfor, som det ser ud for alle ande. Når du synes det er "
+"færdigt, bør du publicere det."
 
 #: src/dukop/apps/calendar/templates/calendar/event/detail.html:38
 msgid ""
@@ -678,9 +676,9 @@ msgid ""
 "we really recommend adding an illustration to improve appearance on Dup Op "
 "and other sites where it's shared."
 msgstr ""
-"<strong>Din event har ikke noget billede.</strong> Du kan droppe at "
-"have et billede, men vi anbefaler kraftigt at tilføje en illustration til "
-"forbedre udseendet på Duk Op og andres steder du vil dele eventen."
+"<strong>Din event har ikke noget billede.</strong> Du kan droppe at have et "
+"billede, men vi anbefaler kraftigt at tilføje en illustration til forbedre "
+"udseendet på Duk Op og andres steder du vil dele eventen."
 
 #: src/dukop/apps/calendar/templates/calendar/event/detail.html:40
 msgid "Add images"
@@ -721,8 +719,8 @@ msgid ""
 "You can publish and unpublish an event. You can keep the event unpublished "
 "while you work on its contents and then finally publish it."
 msgstr ""
-"Du kan publicere og afpublicere en event. Du kan beholde eventen "
-"som afpubliceret mens du udarbejder indhold og så publicere den bagefter."
+"Du kan publicere og afpublicere en event. Du kan beholde eventen som "
+"afpubliceret mens du udarbejder indhold og så publicere den bagefter."
 
 #: src/dukop/apps/calendar/templates/calendar/event/publish.html:20
 #: src/dukop/apps/calendar/templates/calendar/event/publish.html:23
@@ -860,8 +858,8 @@ msgid ""
 "By subscribing to feeds, you will see Duk Op events directly in your "
 "calendar as a layer that can be switched on and off."
 msgstr ""
-"Ved at tilmelde dig et feed kommer du til at se Duk Op events direkte "
-"i din egen kalender."
+"Ved at tilmelde dig et feed kommer du til at se Duk Op events direkte i din "
+"egen kalender."
 
 #: src/dukop/apps/calendar/templates/calendar/feeds/instructions.html:30
 msgid ""
@@ -917,9 +915,9 @@ msgid ""
 "strong>, which you can also in the same way give others access to manage."
 msgstr ""
 "Du kan være del af en gruppe og invitere andre til at deltage i gruppen og "
-"dermed give dem adgang til at styre events. Nogle grupper er "
-"tilknyttet et fysisk sted og derfor er de et <strong>Sted</strong>, hvilket "
-"du også kan give andre adgang til at styre events for."
+"dermed give dem adgang til at styre events. Nogle grupper er tilknyttet et "
+"fysisk sted og derfor er de et <strong>Sted</strong>, hvilket du også kan "
+"give andre adgang til at styre events for."
 
 #: src/dukop/apps/calendar/templates/calendar/group/dashboard.html:24
 msgid ""
@@ -1058,8 +1056,8 @@ msgid ""
 "the email and be able to add it to their calendar."
 msgstr ""
 "Download en .ICS-fil og åben den i en kalender. Alternativt kan du også "
-"vedhæfte den til emails og så kan folk se eventen i deres mail-program "
-"og tilføje den direkte i deres kalender."
+"vedhæfte den til emails og så kan folk se eventen i deres mail-program og "
+"tilføje den direkte i deres kalender."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:36
 msgid "Import to calendar (download .ics file)"
@@ -1157,8 +1155,8 @@ msgid ""
 "Your event will appear as TBA - you can edit the event later and add a "
 "location."
 msgstr ""
-"Din events lokation vil fremgå som TBA (To Be Announced) - du kan "
-"redigere eventen senere og tilføje en lokation."
+"Din events lokation vil fremgå som TBA (To Be Announced) - du kan redigere "
+"eventen senere og tilføje en lokation."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:66
 msgid "Online only / no location"
@@ -1182,10 +1180,10 @@ msgid ""
 "other events. You can add details about the group later. They can have their "
 "own listing of events. You can even invite other people to the group."
 msgstr ""
-"Fortæl folk om den gruppe, der er arrangør for eventen. Gruppen kan "
-"også arrangere andre events. Du kan tilføje flere detaljer om gruppen "
-"på et senere tidspunkt. Gruppen kan have sin egen visning af events og "
-"du kan invitere andre til at være medlemmer i gruppen."
+"Fortæl folk om den gruppe, der er arrangør for eventen. Gruppen kan også "
+"arrangere andre events. Du kan tilføje flere detaljer om gruppen på et "
+"senere tidspunkt. Gruppen kan have sin egen visning af events og du kan "
+"invitere andre til at være medlemmer i gruppen."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:86
 msgid "Display my user as host"
@@ -1221,16 +1219,16 @@ msgid ""
 "Most events just had a single start and finish time. But if your event spans "
 "several days, you can add additional start and finish times."
 msgstr ""
-"De fleste events har blot et start og slut tidspunt. Men kan du "
-"tilføje flere, hvis din event strækker sig over flere dage."
+"De fleste events har blot et start og slut tidspunt. Men kan du tilføje "
+"flere, hvis din event strækker sig over flere dage."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:134
 msgid ""
 "If this event recurs on a regular basis, you can indicate this further down "
 "this page."
 msgstr ""
-"Hvis denne event gentager sig regelmæssigt, kan du indikere dette "
-"længere nede."
+"Hvis denne event gentager sig regelmæssigt, kan du indikere dette længere "
+"nede."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:147
 msgid ""
@@ -1285,11 +1283,11 @@ msgstr ""
 "Du kan tilrette individuelle gentagelser. Dette vil fjerne dem fra de "
 "automatisk vedligeholdte dele af serien."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:14
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:13
 msgid "Previous week"
 msgstr "Sidste uge"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:19
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:18
 msgid "Next week"
 msgstr "Næste uge"
 
@@ -1322,15 +1320,17 @@ msgid "Start"
 msgstr "Start"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:36
-msgid "Special events"
-msgstr "Specielle events"
+#| msgid "Upcoming dates"
+msgid "Upcoming"
+msgstr "Sker snart"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:37
 msgid "Recurring events"
 msgstr "Gentagende events"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:38
-msgid "Happening today"
+#: src/dukop/apps/calendar/templates/calendar/index.html:113
+msgid "Today's events"
 msgstr "Sker i dag"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:39
@@ -1357,14 +1357,6 @@ msgstr "næste:"
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende events for denne periode."
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:113
-msgid "Happening"
-msgstr "Sker"
-
-#: src/dukop/apps/calendar/templates/calendar/index.html:113
-msgid "today"
-msgstr "i dag"
-
 #: src/dukop/apps/calendar/templates/calendar/index.html:125
 msgid ""
 "Nothing planned today, this is your chance to do something! Gather your "
@@ -1379,16 +1371,15 @@ msgstr "<strong>Seneste</strong> events"
 msgid "Added"
 msgstr "Tilføjet for"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:209
-#: src/dukop/apps/calendar/templates/calendar/index.html:256
-msgid "Browse events..."
-msgstr "Vis flere..."
-
-#: src/dukop/apps/calendar/templates/calendar/index.html:224
+#: src/dukop/apps/calendar/templates/calendar/index.html:216
 msgid "<strong>All</strong> events"
 msgstr "<strong>Alle</strong> events"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:266
+#: src/dukop/apps/calendar/templates/calendar/index.html:248
+msgid "Browse events..."
+msgstr "Vis flere..."
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:258
 msgid "Active locations"
 msgstr "Aktive steder"
 
@@ -1459,66 +1450,66 @@ msgstr "{start_date} kl. {start_time} - {end_time}"
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr "{start_date} kl. {start_time}{br} til {end_date} kl. {end_time}"
 
-#: src/dukop/apps/calendar/views.py:464
+#: src/dukop/apps/calendar/views.py:470
 #, python-brace-format
 msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
 "add images."
 msgstr ""
-"Eventen '{event_name}' blev oprettet men er ikke publiceret. Det næste "
-"trin er at tilføje billeder."
+"Eventen '{event_name}' blev oprettet men er ikke publiceret. Det næste trin "
+"er at tilføje billeder."
 
-#: src/dukop/apps/calendar/views.py:489
+#: src/dukop/apps/calendar/views.py:495
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
 msgstr "Eventen '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:568
+#: src/dukop/apps/calendar/views.py:574
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
 msgstr "Billeder for '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:576
+#: src/dukop/apps/calendar/views.py:582
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
 msgstr "Du har nu oprettet '{event_name}', gennemse nedenfor."
 
-#: src/dukop/apps/calendar/views.py:605
+#: src/dukop/apps/calendar/views.py:611
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
 msgstr "Eventen '{event_name}' er aflyst."
 
-#: src/dukop/apps/calendar/views.py:612
+#: src/dukop/apps/calendar/views.py:618
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
 msgstr "Eventen '{event_name}' er af-aflyst (dvs. er aktiv)."
 
-#: src/dukop/apps/calendar/views.py:649
+#: src/dukop/apps/calendar/views.py:655
 #, python-brace-format
 msgid "Event '{event_name}' was published."
 msgstr "Eventen '{event_name}' er publiceret."
 
-#: src/dukop/apps/calendar/views.py:656
+#: src/dukop/apps/calendar/views.py:662
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
 msgstr "Eventen '{event_name}' er afpubliceret (skjult)."
 
-#: src/dukop/apps/calendar/views.py:693
+#: src/dukop/apps/calendar/views.py:699
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
 msgstr "Eventen '{event_name}' er slettet."
 
-#: src/dukop/apps/calendar/views.py:701
+#: src/dukop/apps/calendar/views.py:707
 #, python-brace-format
 msgid "Event '{event_name}' was kept, you did not confirm to delete it."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:912
+#: src/dukop/apps/calendar/views.py:923
 #, python-brace-format
 msgid "Group '{name}' was updated."
 msgstr "Gruppen '{name}' blev opdateret."
 
-#: src/dukop/apps/calendar/views.py:939
+#: src/dukop/apps/calendar/views.py:950
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
 msgstr "Lokationen '{location_name}' blev opdateret."
@@ -1638,9 +1629,9 @@ msgstr ""
 "ikke selv arrangementer op på kalenderen, så Duk Op er helt afhængig af, at "
 "vi alle bidrager med vores arrangementer!</p>\n"
 "\n"
-"<p>Crewet bag hjemmesiden opretter ikke selv events. På den måde er "
-"Duk Op afhængig af, at du og din gruppe bidrager med jeres events og "
-"aktiviteter!</p>\n"
+"<p>Crewet bag hjemmesiden opretter ikke selv events. På den måde er Duk Op "
+"afhængig af, at du og din gruppe bidrager med jeres events og aktiviteter!</"
+"p>\n"
 "\n"
 "<p>Duk Op er et politisk projekt. Vi ønsker en anden og bedre verden. En "
 "verden baseret på principper om frihed, lighed og selvforvaltning og uden "
@@ -1648,15 +1639,15 @@ msgstr ""
 "aktivisme, selvorganisering og initiativer og kulturelle arrangementer, der "
 "handler om andet end CV og profit. Vi ønsker at støtte op om steder, grupper "
 "og personer, som deler disse værdier: Derfor er kalenderen som udgangspunkt "
-"for grupper og steder som arbejder med en flad struktur. Events, som "
-"har et parlamentarisk sigte eller som skaber profit til et kommercielt "
-"formål, er ikke velkomne.</p>\n"
+"for grupper og steder som arbejder med en flad struktur. Events, som har et "
+"parlamentarisk sigte eller som skaber profit til et kommercielt formål, er "
+"ikke velkomne.</p>\n"
 "\n"
 "<p>I en bred forstand har Duk Op som mål at betjene åbne arrangementer. Vi "
-"ser dog behovet for undtagelser, fx med separatistiske events, der "
-"fokuserer på køn. Til gengæld er lukkede, medlemskabsbaserede events "
-"ikke velkommen i kalenderen, men hører til organisationens eller gruppens "
-"egne kommunikationskanaler (f.eks. nyhedsbreve).</p>\n"
+"ser dog behovet for undtagelser, fx med separatistiske events, der fokuserer "
+"på køn. Til gengæld er lukkede, medlemskabsbaserede events ikke velkommen i "
+"kalenderen, men hører til organisationens eller gruppens egne "
+"kommunikationskanaler (f.eks. nyhedsbreve).</p>\n"
 "\n"
 "<p>Vi håber, at Duk Op kan fungere som mobiliseringsplatform, gøre det "
 "nemmere at blive involveret, involvere andre og give inspiration og gejst "
@@ -1950,12 +1941,12 @@ msgstr ""
 "bruge det når du opretter anonyme begiveneheder (stærkt anbefalet!). Kun på "
 "den måde kan du være sikker på, at der ikke er andre, der læser den "
 "kommunikation der foregår mellem din computer og vores server, når du "
-"opretter en event. Det betyder i praksis at du åbner TOR, skriver dukop."
-"dk i adressefeltet på TOR-browseren, og opretter dine anonyme events derfra."
-"</li><li>Den anden måde er at bruge TOR til at oprette en ny mail account, "
-"som du bruger for at oprette en bruger på Duk Op. Ved at oprette en ny mail "
-"og ved at ALDRIG logge ind på den uden at bruge TOR, er der ikke nogen, der "
-"kan se, hvem den person der sidder bag den e-mail adresse er. Efter du har "
+"opretter en event. Det betyder i praksis at du åbner TOR, skriver dukop.dk i "
+"adressefeltet på TOR-browseren, og opretter dine anonyme events derfra.</"
+"li><li>Den anden måde er at bruge TOR til at oprette en ny mail account, som "
+"du bruger for at oprette en bruger på Duk Op. Ved at oprette en ny mail og "
+"ved at ALDRIG logge ind på den uden at bruge TOR, er der ikke nogen, der kan "
+"se, hvem den person der sidder bag den e-mail adresse er. Efter du har "
 "oprettet din ny mail adresse, kan du bruge den til at oprette en Duk Op "
 "bruger. Bagefter, ved at logge ind på Duk Op via TOR-browseren, kan du "
 "benytte dig af alle de funktioner, registrerede bruger har adgang til, uden "
@@ -2073,11 +2064,11 @@ msgstr "engang passphrase"
 
 #: src/dukop/apps/users/models.py:107
 msgid "Preferred language"
-msgstr ""
+msgstr "Foretrukket sprog"
 
 #: src/dukop/apps/users/models.py:108
 msgid "Communication from the site will be sent to you in this language"
-msgstr ""
+msgstr "Beskeder fra Duk Op bliver sendt på dette sprog"
 
 #: src/dukop/apps/users/models.py:119
 msgid "Unnamed user"
@@ -2691,6 +2682,18 @@ msgstr "Seneste nyt"
 msgid "No news is good news?"
 msgstr "Ingen nyheder"
 
+#~ msgid "Special events"
+#~ msgstr "Specielle events"
+
+#~ msgid "Happening today"
+#~ msgstr "Sker i dag"
+
+#~ msgid "Happening"
+#~ msgstr "Sker"
+
+#~ msgid "today"
+#~ msgstr "i dag"
+
 #~ msgid "recurring"
 #~ msgstr "gentagende"
 
@@ -2698,8 +2701,8 @@ msgstr "Ingen nyheder"
 #~ "Below is the list of events that you have created or which a group you're "
 #~ "in has created."
 #~ msgstr ""
-#~ "Nedenfor kan du finde en liste af de events, du har oprettet, eller "
-#~ "som en gruppe, du er en del af, har oprettet"
+#~ "Nedenfor kan du finde en liste af de events, du har oprettet, eller som "
+#~ "en gruppe, du er en del af, har oprettet"
 
 #~ msgctxt "time"
 #~ msgid "at"
@@ -2716,9 +2719,6 @@ msgstr "Ingen nyheder"
 
 #~ msgid "No locations found"
 #~ msgstr "Ingen lokationer fundet"
-
-#~ msgid "My events"
-#~ msgstr "Mine events"
 
 #~ msgid "Profile and events"
 #~ msgstr "Profil og events"
