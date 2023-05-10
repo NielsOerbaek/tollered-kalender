@@ -124,6 +124,7 @@ class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
         super().add_item_elements(handler, item)
         handler.addQuickElement("start_datetime", str(item["start_datetime"]))
         handler.addQuickElement("city", str(item["city"]))
+        handler.addQuickElement("is_cancelled", str(item["is_cancelled"]))
 
 
 class RssFeed(CachedFeed):
@@ -157,7 +158,8 @@ class RssFeed(CachedFeed):
             "start_datetime": self.item_start_datetime(item),
             "end_datetime": self.item_end_datetime(item),
             "location": self.item_location(item),
-            "city": self.item_city(item)
+            "city": self.item_city(item),
+            "is_cancelled": self.item_is_cancelled(item)
         }
 
     def get_image_url(self, url):
@@ -234,6 +236,9 @@ class RssFeed(CachedFeed):
         if item.event.zip_code:
             location += " " + item.event.zip_code
         return location
+    
+    def item_is_cancelled(self, item):
+        return item.event.is_cancelled
     
     def item_city(self, item):
         if item.event.city:
