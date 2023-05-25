@@ -431,7 +431,15 @@ class Event(models.Model):
         help_text=_("The location (venue) of the event."),
     )
 
-    featured = models.BooleanField(default=False)
+    featured = models.BooleanField(
+        default=False, help_text=_("Force an event to be part of featured events.")
+    )
+    not_featured = models.BooleanField(
+        default=False,
+        help_text=_(
+            "Suppress an event from automatically showing up in the featured events list."
+        ),
+    )
     published = models.BooleanField(default=True)
     deleted = models.BooleanField(default=False)
     unlisted = models.BooleanField(

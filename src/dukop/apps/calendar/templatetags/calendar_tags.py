@@ -24,7 +24,6 @@ def get_event_times(  # noqa: max-complexity=12
     to_date=None,
     days=None,
     max_count=100,
-    featured_first=False,
     latest_first=False,
     featured=None,
     has_image=None,
@@ -64,7 +63,8 @@ def get_event_times(  # noqa: max-complexity=12
         lookups.append(Q(start__lte=to_date))
 
     if featured is not None:
-        lookups.append(Q(event__featured=bool(featured)))
+        if featured:
+            lookups.append(Q(event__featured=True) | Q(event__not_featured=False))
 
     if host is not None:
         lookups.append(Q(event__host=host))
@@ -82,7 +82,7 @@ def get_event_times(  # noqa: max-complexity=12
             lookups.append(Q(event__images=None))
 
     reorder_at_the_end = False
-    if featured_first:
+    if featured:
         order_by = ["-event__featured", "start", "end"]
         reorder_at_the_end = True
     elif latest_first:

@@ -43,7 +43,7 @@
 </div>
 
 <section id="special-events">
-{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured_first=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
+{% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
 
 {% for event_time in event_times %}
 <div class="card" data-hash="event-{{ event_time.event.pk }}" id="event-{{ event_time.event.pk }}">
