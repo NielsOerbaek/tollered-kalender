@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "sekizai",
     "sorl.thumbnail",
     "markdownfield",
+    "ninja",
 ]
 
 MIDDLEWARE = [
@@ -228,7 +229,7 @@ CSP_IMG_SRC = ["'self'", "data:"]
 
 # This sucks
 # https://code.djangoproject.com/ticket/15727
-CSP_EXCLUDE_URL_PREFIXES = ("/en/admin",)
+CSP_EXCLUDE_URL_PREFIXES = ("/en/admin", "/api/v1/docs")
 
 # We can have quite long forms when people submit event recurrences
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 2000  # higher than the count of fields

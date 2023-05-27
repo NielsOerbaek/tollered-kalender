@@ -20,6 +20,7 @@ from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.formats import date_format
 from django.utils.text import slugify
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar.utils import display_datetime
 from dukop.apps.calendar.utils import display_time
@@ -95,6 +96,18 @@ class EventQuerySet(models.QuerySet):
             Q(times__start__lt=now) & (Q(times__end__lt=now) | Q(times__end=None))
         ).distinct()
 
+    def owned_by_user(self, user):
+        """
+        Filters events that the user can edit.
+
+        Superusers: can edit everything.
+        Sphere admins: can edit everything in a sphere (TODO)
+        Everyone: Can edit things they own or that is owned by a group they are in.
+        """
+        if user.is_superuser:
+            return self.all()
+        return self.filter(Q(owner_user=user) | Q(owner_group__members=user))
+
 
 class EventManager(models.Manager):
     def get_queryset(self):
@@ -103,15 +116,6 @@ class EventManager(models.Manager):
             .prefetch_related("times")
             .prefetch_related("images")
         )
-
-    def active(self, unlisted_except_owner=None):
-        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
-
-    def future(self):
-        return self.get_queryset().future()
-
-    def past(self):
-        return self.get_queryset().past()
 
 
 class EventTimeQuerySet(models.QuerySet):
@@ -157,15 +161,6 @@ class EventTimeManager(models.Manager):
     def get_queryset(self):
         return EventTimeQuerySet(self.model, using=self._db)
 
-    def future(self, truncate_time_today=True):
-        return self.get_queryset().future(truncate_time_today=truncate_time_today)
-
-    def past(self, truncate_time_today=True):
-        return self.get_queryset().past(truncate_time_today=truncate_time_today)
-
-    def active(self, unlisted_except_owner=None):
-        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
-
 
 class EventRecurrenceQuerySet(models.QuerySet):
     def future(self, truncate_time_today=True):
@@ -209,15 +204,6 @@ class EventRecurrenceQuerySet(models.QuerySet):
 class EventRecurrenceManager(models.Manager):
     def get_queryset(self):
         return EventRecurrenceQuerySet(self.model, using=self._db)
-
-    def future(self, truncate_time_today=True):
-        return self.get_queryset().future(truncate_time_today=truncate_time_today)
-
-    def past(self, truncate_time_today=True):
-        return self.get_queryset().past(truncate_time_today=truncate_time_today)
-
-    def active(self, unlisted_except_owner=None):
-        return self.get_queryset().active(unlisted_except_owner=unlisted_except_owner)
 
 
 class Sphere(models.Model):
@@ -524,6 +510,7 @@ class Event(models.Model):
         verbose_name=_("Displays username of owner"),
     )
 
+    # TODO: This is not used, delete?
     edit_secret = models.CharField(
         max_length=255,
         verbose_name=_("edit secret"),
@@ -532,6 +519,7 @@ class Event(models.Model):
         editable=False,
     )
 
+    # TODO: This is not used, delete?
     view_secret = models.CharField(
         max_length=255,
         verbose_name=_("view secret"),
@@ -540,7 +528,7 @@ class Event(models.Model):
         editable=False,
     )
 
-    objects = EventManager()
+    objects = EventManager.from_queryset(EventQuerySet)()
 
     class Meta:
         verbose_name = _("Event")
@@ -580,7 +568,7 @@ class Event(models.Model):
             return self.host.name
         if self.owner_user and self.display_owner_user:
             return self.owner_user.get_display_name()
-        return _("Unspecified host")
+        return gettext("Unspecified host")
 
     def get_display_venue(self):
         if self.venue_name:
@@ -589,7 +577,7 @@ class Event(models.Model):
             return self.location.name
         if self.location_tba:
             return _("TBA (To Be Announced)")
-        return _("Unspecified location")
+        return gettext("Unspecified location")
 
     def get_short_description(self):
         """
@@ -605,7 +593,7 @@ class Event(models.Model):
             return self.host.name
         elif self.venue_name:
             return self.venue_name
-        return _("Unspecified")
+        return gettext("Unspecified")
 
     def can_edit(self, user):
         if user.is_superuser:
@@ -669,7 +657,7 @@ class EventTime(models.Model):
         ),
     )
 
-    objects = EventTimeManager()
+    objects = EventTimeManager.from_queryset(EventTimeQuerySet)()
 
     #: An exception to the event's general description in case there are several EventTime instances for the same Event
     description = models.TextField(
@@ -979,7 +967,7 @@ class EventRecurrence(Recurrence):
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
 
-    objects = EventRecurrenceManager()
+    objects = EventRecurrenceManager.from_queryset(EventRecurrenceQuerySet)()
 
     @property
     def recurrence_name(self):

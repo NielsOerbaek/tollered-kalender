@@ -39,6 +39,11 @@ class LocationAdmin(admin.ModelAdmin):
         return instance.events.all().count()
 
 
+class UserApiTokenInline(admin.TabularInline):
+    model = models.UserApiToken
+    readonly_fields = ["api_token"]
+
+
 @admin.register(models.User)
 class UserAdmin(admin.ModelAdmin):
     search_fields = (
@@ -53,3 +58,4 @@ class UserAdmin(admin.ModelAdmin):
         "is_staff",
         "is_superuser",
     )
+    inlines = [UserApiTokenInline]

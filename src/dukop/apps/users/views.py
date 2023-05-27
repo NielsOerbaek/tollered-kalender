@@ -10,10 +10,14 @@ from django.contrib.auth.views import SuccessURLAllowedHostsMixin
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import redirect
 from django.shortcuts import resolve_url
+from django.urls import reverse
 from django.urls.base import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.http import is_safe_url
 from django.utils.translation import gettext as _
+from django.views.generic import CreateView
+from django.views.generic import DetailView
+from django.views.generic import ListView
 from django.views.generic.base import RedirectView
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import FormView
@@ -317,3 +321,63 @@ class UserUpdate(UpdateView):
             _("Your profile updates were saved."),
         )
         return redirect("users:update")
+
+
+class TokenListView(ListView):
+
+    model = models.UserApiToken
+    template_name = "users/token_list.html"
+    context_object_name = "tokens"
+
+    def get_queryset(self):
+        return self.request.user.tokens.all().order_by("-revoked", "created")
+
+
+class TokenCreateView(CreateView):
+
+    template_name = "users/token_create.html"
+    form_class = forms.UserTokenForm
+
+    def form_valid(self, form):
+        """If the form is valid, save the associated model."""
+        self.object = form.save(commit=False)
+        self.object.user = self.request.user
+        self.object.save()
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse("users:token_detail", kwargs={"pk": self.object.pk})
+
+
+class TokenDetailView(DetailView):
+    model = models.UserApiToken
+    template_name = "users/token_detail.html"
+    context_object_name = "token"
+
+    def get_queryset(self):
+        return self.request.user.tokens.all()
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        token = c["token"]
+        c["can_view"] = not token.viewed
+        if c["can_view"]:
+            token.viewed = True
+            token.save()
+        return c
+
+
+class TokenRevokeView(DetailView):
+    model = models.UserApiToken
+    template_name = "users/token_revoked.html"
+    context_object_name = "token"
+
+    def get_queryset(self):
+        return self.request.user.tokens.all()
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        token = c["token"]
+        token.revoked = True
+        token.save()
+        return c

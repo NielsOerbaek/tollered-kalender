@@ -98,3 +98,33 @@ command:
 mkdir src/dukop/apps/<name>
 python manage.py startapp name src/dukop/apps/<name>
 ```
+
+## API
+
+On `https://dukop.dk/api/v1/`, you'll find Duk Op's API endpoints.
+It's very basic and needs requests from users of the API to improve.
+
+You can access API docs here:
+
+https://dukop.dk/api/v1/docs
+
+**In order to test the API, please always create unpublished events**.
+
+All endpoints are private, so you need to generate a user token to access them.
+
+Tokens are created on `/users/tokens/`.
+
+The API is intended for *creating* events.
+
+* Create an event with times
+* Upload an image to an event
+* Edit an event (but not the times)
+
+**It is strongly suggested that users go to the website, check all auto-created events and publish them manually**.
+
+We can probably add more, but it's pretty minimal for now.
+
+* Edit event times
+* Create/edit recurring series
+
+However, these are pretty advanced uses, which are probably better for users to do manually on the site.

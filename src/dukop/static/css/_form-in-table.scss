@@ -41,12 +41,18 @@
       height: 100px;
   }
 
-    .spheres {
-        ul {list-style: none; padding: 0}
-    }
+  .spheres {
+      ul {list-style: none; padding: 0}
+  }
 
-    .formset-add-remove-buttons
-    {
-        margin: 20px 0;
-    }
+  .formset-add-remove-buttons
+  {
+      margin: 20px 0;
+  }
+
+  .form-help-text {
+    color: #999;
+    font-size: 90%;
+  }
+
 }

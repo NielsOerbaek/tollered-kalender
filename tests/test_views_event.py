@@ -81,7 +81,7 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
     data["venue_name"] = "Test venue"
-    data["spheres"] = models.Sphere.objects.get(slug="cph").id
+    data["spheres"] = default_sphere.id
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
     response = client.post(reverse("calendar:event_create"), data=data)

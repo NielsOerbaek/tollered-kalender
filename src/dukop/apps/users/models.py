@@ -8,6 +8,7 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractBaseUser
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -50,16 +51,9 @@ class GroupQuerySet(models.QuerySet):
         """Returns queryset of active events"""
         return self.filter(location=None)
 
-
-class GroupManager(models.Manager):
-    def get_queryset(self):
-        return GroupQuerySet(self.model, using=self._db)
-
-    def locations(self):
-        return self.get_queryset().locations()
-
-    def groups_only(self):
-        return self.get_queryset().groups_only()
+    def user_can_add_event(self, user):
+        """Returns all groups/locations that user can add events for"""
+        return self.filter(Q(is_restricted=False) | Q(members=user), deactivated=False)
 
 
 class User(PermissionsMixin, AbstractBaseUser):
@@ -125,6 +119,8 @@ class User(PermissionsMixin, AbstractBaseUser):
         """
         A caution: A user can be inactive or banned, do not expect that calling
         this function should change state/permissions of a user.
+
+        Not to be confused with API tokens!
         """
         # Set this only in memory
         token_passphrase = str(random.randint(0, 100000000)).zfill(8)
@@ -148,7 +144,9 @@ class User(PermissionsMixin, AbstractBaseUser):
 
     def use_token(self):
         """
-        When logging in, mark a token as used
+        When logging in, mark a token as used.
+
+        Not to be confused with API tokens!
         """
         self.token_uuid = None
         self.token_uuid_hashed_with_passphrase
@@ -207,7 +205,7 @@ class Group(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
 
-    objects = GroupManager()
+    objects = GroupQuerySet.as_manager()
 
     class Meta:
         verbose_name = _("Group")
@@ -246,3 +244,20 @@ class GroupLink(models.Model):
 
     class Meta:
         ordering = ("priority",)
+
+
+class UserApiToken(models.Model):
+
+    user = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, related_name="tokens"
+    )
+    api_token = models.UUIDField(default=uuid.uuid4, editable=False, null=True)
+    expiry = models.DateTimeField(null=True, blank=True)
+    revoked = models.BooleanField(default=False)
+    comment = models.CharField(max_length=512, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    modified = models.DateTimeField(auto_now=True)
+    viewed = models.BooleanField(
+        default=False,
+        help_text="A token should be viewed once by the user. Then it will be impossible to view it again.",
+    )

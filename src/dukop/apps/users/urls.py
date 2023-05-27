@@ -32,6 +32,26 @@ urlpatterns = [
         ),
         name="password_change_done",
     ),
+    path(
+        "tokens/",
+        views.TokenListView.as_view(),
+        name="token_list",
+    ),
+    path(
+        "tokens/create/",
+        views.TokenCreateView.as_view(),
+        name="token_create",
+    ),
+    path(
+        "tokens/<int:pk>/",
+        views.TokenDetailView.as_view(),
+        name="token_detail",
+    ),
+    path(
+        "tokens/<int:pk>/revoke/",
+        views.TokenRevokeView.as_view(),
+        name="token_revoke",
+    ),
     # Password reset is disabled for now, as the current 1-time login
     # procedure replaces normal password reset
     # If re-enabled, these views should have ratelimit

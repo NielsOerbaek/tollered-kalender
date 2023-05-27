@@ -14,7 +14,7 @@ def default_sphere(db, single_user):
 
 
 @pytest.fixture
-def single_event(db, default_sphere):
+def single_event(db, default_sphere, single_user):
     start = utils.get_now() + timedelta(days=14)
     end = start + timedelta(hours=2)
     event = models.Event.objects.create(
@@ -22,6 +22,7 @@ def single_event(db, default_sphere):
         short_description="A short description",
         description="A longer description",
         venue_name="The Place",
+        owner_user=single_user,
     )
     event.spheres.add(default_sphere)
     models.EventTime.objects.create(

@@ -5,10 +5,12 @@ from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.tokens import default_token_generator
+from django.forms import SplitDateTimeField
 from django.forms.models import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from . import models
+from ..calendar.widgets import SplitDateTimeWidget
 
 
 def get_confirm_code(email):
@@ -212,3 +214,19 @@ class GroupLinkForm(forms.ModelForm):
 GroupLinkFormSet = inlineformset_factory(
     models.Group, models.GroupLink, GroupLinkForm, extra=5, max_num=5
 )
+
+
+class UserTokenForm(forms.ModelForm):
+
+    expiry = SplitDateTimeField(
+        widget=SplitDateTimeWidget(),
+        required=False,
+        help_text="Set a date when the token should expire. You can leave this empty if the token shouldn't expire.",
+    )
+
+    class Meta:
+        model = models.UserApiToken
+        fields = ["expiry", "comment"]
+        help_texts = {
+            "comment": "It's a good idea to write a comment about where the token is used so it's easy to revoke later. For instance 'test token' or 'shared with devs'.",
+        }

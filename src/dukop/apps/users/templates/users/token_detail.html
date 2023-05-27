@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load dukop_utils %}
+
+{% block dukop_title %}{% trans "User tokens" %}{% endblock %}
+
+{% block content %}
+
+  <h1>{% trans "View token (warning! you can only do this once!)" %}</h1>
+
+  {% if can_view %}
+    <p>{% trans "Here is your token. You can only view this once. Please save it somewhere else." %}</p>
+    <p>Token: <code>{{ token.api_token }}</code></p>
+  {% else %}
+    <p>
+      Token: {% trans "Already viewed. Revoke tokens that you lost control of." %}
+    </p>
+  {% endif %}
+
+  <ul>
+    <li>{% trans "Expiry" %}: {{ token.expiry }}</li>
+    <li>{% trans "Comment" %}: {{ token.comment }}</li>
+    <li>{% trans "Created" %}: {{ token.created }}</li>
+    <li>{% trans "Revoked" %}: {{ token.revoked|yesno }}</li>
+  </ul>
+
+  <p><a href="{% url "users:token_list" %}">{% trans "Back to token list" %}</a></p>
+
+{% endblock %}

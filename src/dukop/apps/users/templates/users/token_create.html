@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load dukop_utils %}
+
+{% block dukop_title %}{% trans "User tokens" %}{% endblock %}
+
+{% block content %}
+
+  <h1>{% trans "Create a user token" %}</h1>
+
+  <form method="POST" class="dukop-table-form event__form" >
+    {% csrf_token %}
+    <table>
+      {% include "includes/forms/formfield_tr.html" with field=form.expiry special_tr_field_class="event_form_datetime" %}
+      {% include "includes/forms/formfield_tr.html" with field=form.comment %}
+    <tr>
+      <th><br></th>
+      <td>
+          <p>{% trans "The token will be displayed on the next page. ONCE. Then you need to copy it." %}</p>
+          <button type="submit" class="button-big">{% trans "Create token" %} »</button>
+      </td>
+    </tr>
+    </table>
+  </form>
+
+{% endblock %}
