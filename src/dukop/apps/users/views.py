@@ -329,6 +329,10 @@ class TokenListView(ListView):
     template_name = "users/token_list.html"
     context_object_name = "tokens"
 
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     def get_queryset(self):
         return self.request.user.tokens.all().order_by("-revoked", "created")
 
@@ -337,6 +341,18 @@ class TokenCreateView(CreateView):
 
     template_name = "users/token_create.html"
     form_class = forms.UserTokenForm
+
+    @method_decorator(
+        ratelimit(
+            group="dukop_noauth", key="ip", rate="10/d", method="POST", block=True
+        )
+    )
+    @method_decorator(
+        ratelimit(group="dukop_noauth", key="ip", rate="5/h", method="POST", block=True)
+    )
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         """If the form is valid, save the associated model."""
@@ -353,6 +369,10 @@ class TokenDetailView(DetailView):
     model = models.UserApiToken
     template_name = "users/token_detail.html"
     context_object_name = "token"
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         return self.request.user.tokens.all()
@@ -371,6 +391,10 @@ class TokenRevokeView(DetailView):
     model = models.UserApiToken
     template_name = "users/token_revoked.html"
     context_object_name = "token"
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         return self.request.user.tokens.all()
