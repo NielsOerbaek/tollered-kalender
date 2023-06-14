@@ -206,6 +206,14 @@ class EventRecurrenceManager(models.Manager):
         return EventRecurrenceQuerySet(self.model, using=self._db)
 
 
+class SphereQuerySet(models.QuerySet):
+    def active(
+        self,
+    ):
+        """Returns active spheres"""
+        return self.filter(hidden=False)
+
+
 class Sphere(models.Model):
     """
     Spheres are local versions of a site containing sets of events. Over time,
@@ -222,6 +230,11 @@ class Sphere(models.Model):
     )
 
     default = models.BooleanField(default=False)
+    hidden = models.BooleanField(
+        default=False,
+        verbose_name=_("hidden"),
+        help_text=_("Hides the sphere so it cannot be selected"),
+    )
 
     admins = models.ManyToManyField(
         "users.User",
@@ -279,6 +292,8 @@ class Sphere(models.Model):
                     "Cannot delete the default Sphere since there's no other default!"
                 )
 
+    objects = SphereQuerySet.as_manager()
+
     def __str__(self):
         return self.name
 
@@ -315,7 +330,7 @@ class Sphere(models.Model):
         """
         spheres = cache.get("dukop_all_spheres", None)
         if not spheres:
-            spheres = list(Sphere.objects.all())
+            spheres = list(Sphere.objects.active())
             cache.set("dukop_all_spheres", spheres)
 
         return spheres

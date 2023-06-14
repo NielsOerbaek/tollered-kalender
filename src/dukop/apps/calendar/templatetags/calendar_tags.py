@@ -42,7 +42,10 @@ def get_event_times(  # noqa: max-complexity=12
 
     if sphere:
         lookups.append(
-            Q(Q(event__spheres=sphere) | Q(event__spheres__metaspheres=sphere))
+            Q(
+                Q(event__spheres=sphere)
+                | Q(event__spheres__metaspheres=sphere, event__spheres__hidden=False)
+            )
         )
 
     if from_date == "today_from_08":

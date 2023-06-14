@@ -818,7 +818,7 @@ class EventDashboardView(ListView):
 
 
 def set_sphere_session(request, pk):
-    get_object_or_404(models.Sphere, pk=pk)
+    get_object_or_404(models.Sphere.objects.active(), pk=pk)
     request.session["dukop_sphere"] = pk
 
     next_url = request.GET.get("next")
