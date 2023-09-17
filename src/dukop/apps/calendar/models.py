@@ -98,15 +98,39 @@ class EventQuerySet(models.QuerySet):
 
     def owned_by_user(self, user):
         """
+        Filters events that the user owns.
+
+        Superusers: can edit everything.
+        Sphere admins: can edit everything in a sphere
+        Everyone: Can edit things they own or that is owned by a group they are in.
+        """
+        if not user.is_authenticated:
+            return self.none()
+        if user.is_superuser:
+            return self.all()
+        return self.filter(
+            Q(owner_user=user) | Q(owner_group__members=user) | Q(spheres__admins=user)
+        )
+
+    def editable_by_user(self, user):
+        """
         Filters events that the user can edit.
 
         Superusers: can edit everything.
-        Sphere admins: can edit everything in a sphere (TODO)
+        Sphere admins: can edit everything in a sphere
         Everyone: Can edit things they own or that is owned by a group they are in.
         """
+        if not user.is_authenticated:
+            return self.none()
         if user.is_superuser:
             return self.all()
-        return self.filter(Q(owner_user=user) | Q(owner_group__members=user))
+        return self.filter(
+            Q(owner_user=user)
+            | Q(owner_group__members=user)
+            | Q(spheres__admins=user)
+            | Q(location__members=user)
+            | Q(host__members=user)
+        )
 
 
 class EventManager(models.Manager):
@@ -611,9 +635,14 @@ class Event(models.Model):
         return gettext("Unspecified")
 
     def can_edit(self, user):
+        if not user.is_authenticated:
+            return False
         if user.is_superuser:
             return True
         if self.owner_user == user:
+            return True
+        # Finally, we're gonna do a lookup on the related sphere's admins
+        if self.spheres.filter(admins__pk=user.pk).exists():
             return True
         return False
 

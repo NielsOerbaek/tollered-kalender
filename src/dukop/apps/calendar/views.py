@@ -497,14 +497,12 @@ class EventUpdateView(EventProcessFormMixin, UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deleted=False)
-        if not self.request.user.is_superuser:
-            qs = qs.filter(
-                Q(owner_user=self.request.user)
-                | Q(owner_group__members=self.request.user)
-                | Q(location__members=self.request.user)
-                | Q(host__members=self.request.user)
-            ).distinct()
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .editable_by_user(self.request.user)
+        )
         return qs
 
     def get_times_form_class(self):
@@ -525,12 +523,12 @@ class EventImagesUpdateView(UpdateView):
         return super().dispatch(*args, **kwargs)
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deleted=False)
-        if not self.request.user.is_superuser:
-            qs = qs.filter(
-                Q(owner_user=self.request.user)
-                | Q(owner_group__members=self.request.user)
-            ).distinct()
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .editable_by_user(self.request.user)
+        )
         return qs
 
     def get(self, request, *args, **kwargs):
@@ -622,12 +620,12 @@ class EventCancelView(UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deleted=False)
-        if not self.request.user.is_superuser:
-            qs = qs.filter(
-                Q(owner_user=self.request.user)
-                | Q(owner_group__members=self.request.user)
-            ).distinct()
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .editable_by_user(self.request.user)
+        )
         return qs
 
 
@@ -666,12 +664,12 @@ class EventPublishView(UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deleted=False)
-        if not self.request.user.is_superuser:
-            qs = qs.filter(
-                Q(owner_user=self.request.user)
-                | Q(owner_group__members=self.request.user)
-            ).distinct()
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .editable_by_user(self.request.user)
+        )
         return qs
 
 
@@ -710,12 +708,12 @@ class EventDeleteView(UpdateView):
         return redirect("calendar:event_dashboard")
 
     def get_queryset(self):
-        qs = super().get_queryset().filter(deleted=False)
-        if not self.request.user.is_superuser:
-            qs = qs.filter(
-                Q(owner_user=self.request.user)
-                | Q(owner_group__members=self.request.user)
-            ).distinct()
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .owned_by_user(self.request.user)
+        )
         return qs
 
 

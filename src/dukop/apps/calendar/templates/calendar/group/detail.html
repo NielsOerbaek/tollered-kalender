@@ -8,7 +8,12 @@
 
 {% block content %}
 
-    <h1>{{ group.name }}</h1>
+    <h1 class="card__title">
+      {{ group.name }}
+      {% if group|group_can_edit:request.user %}
+        <a href="{% url "calendar:group_update" pk=group.pk %}" title="Edit" class="headline-action">{% trans "Update" %} <div class="icon icon__tool"></div></a>
+      {% endif %}
+    </h1>
 
     {{ group.description|default:"No description written"|linebreaks }}
 
@@ -64,12 +69,6 @@
   <p><em>{% trans "Nothing to see in this period." %}</em></p>
 
 {% endfor %}
-
-  {% if group|group_can_edit:request.user %}
-    <h2>{% trans "Group actions" %}</h2>
-    {% include "calendar/includes/group_owner_buttons.html" %}
-  {% endif %}
-
 
 </div>
 

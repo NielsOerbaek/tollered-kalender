@@ -8,11 +8,12 @@
 
 {% block content %}
 
-    <h1>{{ location.name }}</h1>
-
-    {% if location|location_can_edit:user %}
-      <p><a href="{% url "calendar:location_detail" pk=location.id %}">{% trans "Edit" %}</a></p>
-    {% endif %}
+    <h1 class="card__title">
+      {{ location.name }}
+      {% if location|location_can_edit:request.user %}
+        <a href="{% url "calendar:location_update" pk=location.pk %}" title="Edit" class="headline-action">{% trans "Update" %} <div class="icon icon__tool"></div></a>
+      {% endif %}
+    </h1>
 
     {{ location.description|default:"No description written"|linebreaks }}
 
@@ -96,13 +97,6 @@
   <p><em>{% trans "Nothing to see in this period." %}</em></p>
 
 {% endfor %}
-
-
-{% if location|group_can_edit:request.user %}
-  <h2>{% trans "Group actions" %}</h2>
-  {% include "calendar/includes/location_owner_buttons.html" %}
-{% endif %}
-
 
 </div>
 

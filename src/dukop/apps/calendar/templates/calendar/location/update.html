@@ -12,7 +12,9 @@
 
 <div class="create-event">
 
-  <h1 class="card__title">{{ location.name }}</h1>
+  <h1 class="card__title">
+    {{ location.name }}
+  </h1>
 
   <form method="POST" action="" class="dukop-table-form">
     {% csrf_token %}

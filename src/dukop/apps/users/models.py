@@ -216,7 +216,11 @@ class Group(models.Model):
         return self.name
 
     def can_edit(self, user):
-        return user in self.members.all() or user.is_superuser
+        if not user.is_authenticated:
+            return False
+        if user.is_superuser:
+            return True
+        return self.members.filter(pk=user.pk).exists()
 
 
 class Location(Group):

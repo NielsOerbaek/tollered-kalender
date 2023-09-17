@@ -32,6 +32,12 @@ h1 {
     font-weight: bold;
 }
 
+h1 {
+  .headline-action {
+    font-size: 0.4em;
+  }
+}
+
 a {
   color: #3C8E8C;
 }
