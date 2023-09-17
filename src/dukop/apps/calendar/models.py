@@ -110,7 +110,7 @@ class EventQuerySet(models.QuerySet):
             return self.all()
         return self.filter(
             Q(owner_user=user) | Q(owner_group__members=user) | Q(spheres__admins=user)
-        )
+        ).distinct()
 
     def editable_by_user(self, user):
         """
@@ -130,7 +130,7 @@ class EventQuerySet(models.QuerySet):
             | Q(spheres__admins=user)
             | Q(location__members=user)
             | Q(host__members=user)
-        )
+        ).distinct()
 
 
 class EventManager(models.Manager):
