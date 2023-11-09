@@ -13,7 +13,7 @@ def analytics_middleware(get_response):  # noqa: max-complexity=11
         # analytics, we just record an anonymous visit no more explicit than
         # a session ID that's generated. We hash the session ID in a hopefully
         # irreversible way.
-        if True or not request.META.get("HTTP_DNT", "0") == "1":
+        if True or not request.headers.get("dnt", "0") == "1":
 
             if not request.session or not request.session.session_key:
                 request.session.save()

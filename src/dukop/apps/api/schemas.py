@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 
 from django.contrib.sites.shortcuts import get_current_site
 from django.urls import reverse
@@ -9,9 +10,9 @@ class GroupOut(Schema):
     id: int
     name: str
     description: str
-    street: str = None
-    city: str = None
-    zip_code: str = None
+    street: Optional[str] = None
+    city: Optional[str] = None
+    zip_code: Optional[str] = None
 
 
 class LocationOut(GroupOut):
@@ -19,8 +20,8 @@ class LocationOut(GroupOut):
 
 
 class EventTimeIn(Schema):
-    start: datetime = None
-    end: datetime = None
+    start: Optional[datetime] = None
+    end: Optional[datetime] = None
     description: str = ""
     is_cancelled: bool = False
 
@@ -35,19 +36,19 @@ class EventOut(Schema):
     short_description: str
     description: str
     slug: str
-    host: GroupOut = None
-    location: LocationOut = None
-    get_display_host: str = None
+    host: Optional[GroupOut] = None
+    location: Optional[LocationOut] = None
+    get_display_host: Optional[str] = None
     published: bool = False
     online: bool
     location_tba: bool
     is_cancelled: bool
-    venue_name: str = None
-    street: str = None
-    city: str = None
-    zip_code: str = None
+    venue_name: Optional[str] = None
+    street: Optional[str] = None
+    city: Optional[str] = None
+    zip_code: Optional[str] = None
     display_owner_user: bool = False
-    edit_link: str = None
+    edit_link: Optional[str] = None
 
     def set_edit_link(self, request):
         site = get_current_site(request)

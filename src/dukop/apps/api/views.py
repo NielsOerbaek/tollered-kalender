@@ -22,7 +22,7 @@ from PIL import Image
 from . import schemas
 
 
-api = NinjaAPI(version="1.0.0")
+api = NinjaAPI(version="1.0.0", urls_namespace="dukop-api")
 
 
 class InvalidToken(Exception):

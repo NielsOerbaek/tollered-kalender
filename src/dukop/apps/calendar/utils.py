@@ -76,10 +76,9 @@ def timedelta_fixed_time(dtm1, **kwargs):
     # to keep the time() of the original timestamp, regardless of the DST changes
     # that can occur in the interval that the date is pushed.
     localized_dtm1 = timezone.localtime(dtm1, tz)
-    return tz.localize(
-        (
-            datetime.combine(
-                localized_dtm1.date() + timedelta(**kwargs), localized_dtm1.time()
-            )
-        )
+    return datetime.replace(
+        datetime.combine(
+            localized_dtm1.date() + timedelta(**kwargs), localized_dtm1.time()
+        ),
+        tzinfo=tz,
     )

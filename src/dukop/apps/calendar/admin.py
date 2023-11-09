@@ -51,27 +51,24 @@ class EventAdmin(admin.ModelAdmin):
         "venue_name",
     )
 
+    @admin.display(description=_("short description"))
     def short_description_truncated(self, instance):
         return truncatewords(instance.short_description, 100)
 
-    short_description_truncated.short_description = _("short description")
-
+    @admin.display(description=_("time(s)"))
     def show_times(self, instance):
         html = SafeText("<br>".join(str(time) for time in instance.times.all()))
         if not html:
             html = "None"
         return html
 
-    show_times.short_description = _("time(s)")
-
+    @admin.display(description="Photo")
     def event_image(self, instance):
         image = instance.images.first()
         if image:
             return SafeText(
                 """<img src="{}" alt="Event image" />""".format(image.thumb().url)
             )
-
-    event_image.short_description = "Photo"
 
 
 @admin.register(models.EventRecurrence)

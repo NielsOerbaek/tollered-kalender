@@ -1034,17 +1034,25 @@ class EventRecurrence(Recurrence):
         Creates the necessary EventTime objects for an Event.
         That is to say: Given a "main" or "prototype" event, populate a series
         of copied EventTime for some maximum, respecting
+
+        :param create_old_times: Specifies that we should also create EventTime objects in the past.
         """
         if create_old_times:
             start = self.event_time_anchor.start
         else:
+            # Returns a ZoneInfo object
             tz = timezone.get_current_timezone()
+
+            # Set the start to the maximum date of two possible:
+            # The anchor (may be in the future!)
+            # "Now" (today's date with the same time as the anchor)
             start = max(
-                tz.localize(
+                datetime.replace(
                     datetime.combine(
                         utils.get_now().date(),
                         timezone.localtime(self.event_time_anchor.start).time(),
-                    )
+                    ),
+                    tzinfo=tz,
                 ),
                 self.event_time_anchor.start,
             )

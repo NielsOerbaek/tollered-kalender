@@ -1,7 +1,7 @@
-from django.contrib.auth.views import SuccessURLAllowedHostsMixin
+from django.contrib.auth.views import RedirectURLMixin
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
-from django.utils.http import is_safe_url
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic.base import RedirectView
 from django.views.generic.base import TemplateView
 from django.views.generic.detail import DetailView
@@ -21,7 +21,7 @@ class NewsStoryView(DetailView):
     context_object_name = "story"
 
 
-class NewsDismissBanner(RedirectView, SuccessURLAllowedHostsMixin):
+class NewsDismissBanner(RedirectView, RedirectURLMixin):
     def get_redirect_url(self, *args, **kwargs):
         news = get_object_or_404(
             models.NewsStory.objects.filter(published=True), pk=kwargs.get("pk")
@@ -31,7 +31,7 @@ class NewsDismissBanner(RedirectView, SuccessURLAllowedHostsMixin):
             self.request.session.get("banner_news_dismissed", "") + str(news.id) + ";"
         )
         if next_url:
-            url_is_safe = is_safe_url(
+            url_is_safe = url_has_allowed_host_and_scheme(
                 url=next_url,
                 allowed_hosts=self.get_success_url_allowed_hosts(),
                 require_https=self.request.is_secure(),

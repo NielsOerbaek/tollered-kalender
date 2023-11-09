@@ -6,14 +6,14 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.views import SuccessURLAllowedHostsMixin
+from django.contrib.auth.views import RedirectURLMixin
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import redirect
 from django.shortcuts import resolve_url
 from django.urls import reverse
 from django.urls.base import reverse_lazy
 from django.utils.decorators import method_decorator
-from django.utils.http import is_safe_url
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.generic import CreateView
 from django.views.generic import DetailView
@@ -47,7 +47,7 @@ class PasswordChangeView(auth_views.PasswordChangeView):
     success_url = reverse_lazy("users:password_change_done")
 
 
-class LoginView(FormView, SuccessURLAllowedHostsMixin):
+class LoginView(FormView, RedirectURLMixin):
 
     template_name = "users/login.html"
     form_class = forms.EmailLogin
@@ -104,7 +104,7 @@ class LoginView(FormView, SuccessURLAllowedHostsMixin):
             return redirect("users:login_token_sent")
 
 
-class LoginPasswordView(FormView, SuccessURLAllowedHostsMixin):
+class LoginPasswordView(FormView, RedirectURLMixin):
 
     template_name = "users/login_password.html"
     form_class = forms.PasswordLogin
@@ -134,7 +134,7 @@ class LoginPasswordView(FormView, SuccessURLAllowedHostsMixin):
         redirect_to = self.request.POST.get(
             self.redirect_field_name, self.request.GET.get(self.redirect_field_name, "")
         )
-        url_is_safe = is_safe_url(
+        url_is_safe = url_has_allowed_host_and_scheme(
             url=redirect_to,
             allowed_hosts=self.get_success_url_allowed_hosts(),
             require_https=self.request.is_secure(),
@@ -152,7 +152,7 @@ class LoginTokenSentView(TemplateView):
         return c
 
 
-class LoginTokenView(FormView, SuccessURLAllowedHostsMixin):
+class LoginTokenView(FormView, RedirectURLMixin):
 
     template_name = "users/login_token.html"
     form_class = forms.TokenLogin
@@ -199,7 +199,7 @@ class LoginTokenView(FormView, SuccessURLAllowedHostsMixin):
         redirect_to = self.request.POST.get(
             self.redirect_field_name, self.request.GET.get(self.redirect_field_name, "")
         )
-        url_is_safe = is_safe_url(
+        url_is_safe = url_has_allowed_host_and_scheme(
             url=redirect_to,
             allowed_hosts=self.get_success_url_allowed_hosts(),
             require_https=self.request.is_secure(),
