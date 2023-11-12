@@ -42,6 +42,64 @@
   </nav>
 </div>
 
+{% get_sphere_feature_tags SPHERE as feature_tags %}
+
+{% for feature_tag in feature_tags %}
+
+  {% get_event_times tags=feature_tag.tags.all max_count=300 as event_times %}
+
+  {% if event_times %}
+  <section class="feature-tags">
+    <div class="page-container">
+      {% url 'calendar:index' as url_calendar_index %}
+      <h1 class="title">
+        <strong>{{ feature_tag.feature_headline }}</strong>
+      </h1>
+
+      <div class="table">
+
+      {% for event_time in event_times %}
+
+        <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
+          {% ifchanged event_time.start.date %}
+          <div class="table__header">
+            {{ event_time.start.date|dukop_date }}
+          </div>
+          {% endifchanged %}
+
+          <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
+            <div class="table__time">
+              {{ event_time.start|time:"H:i" }}
+            </div>
+            <div class="table__title">
+              {{ event_time.event.name }}
+            </div>
+            <div class="table__place">
+              {{ event_time.event.venue_name }}
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+
+      </div>
+
+      <!-- expand element
+      <ul class="pagination">
+        <li>
+          <a href="#" class="button" title="{% trans "Expand this block" %}">
+            {% trans "Expand" %}
+            <span class="icon icon__maximize2"></span>
+          </a>
+        </li>
+      </ul>
+      -->
+
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
+
+
 <section id="special-events">
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
 

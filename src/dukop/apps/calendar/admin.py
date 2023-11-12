@@ -6,9 +6,13 @@ from django.utils.translation import gettext_lazy as _
 from . import models
 
 
+class TagPropertyInlineAdmin(admin.TabularInline):
+    model = models.TagProperty
+
+
 @admin.register(models.Sphere)
 class SphereAdmin(admin.ModelAdmin):
-    pass
+    inlines = [TagPropertyInlineAdmin]
 
 
 class EventTimeInline(admin.TabularInline):
@@ -37,8 +41,15 @@ class EventAdmin(admin.ModelAdmin):
         "venue_name",
         "short_description_truncated",
         "event_image",
+        "tag_list",
     )
-    list_filter = ("featured", "published", "deleted", "is_cancelled", "times__start")
+    list_filter = (
+        "featured",
+        "published",
+        "deleted",
+        "is_cancelled",
+        "times__start",
+    )
     raw_id_fields = ("host",)
     inlines = [
         EventTimeInline,
@@ -70,6 +81,13 @@ class EventAdmin(admin.ModelAdmin):
                 """<img src="{}" alt="Event image" />""".format(image.thumb().url)
             )
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related("tags")
+
+    @admin.display(description="tags")
+    def tag_list(self, obj):
+        return ", ".join(o.name for o in obj.tags.all())
+
 
 @admin.register(models.EventRecurrence)
 class EventRecurrenceAdmin(admin.ModelAdmin):
@@ -77,3 +95,8 @@ class EventRecurrenceAdmin(admin.ModelAdmin):
     list_display = ("event", "end")
     list_filter = ("end",)
     search_fields = ("event__name",)
+
+
+@admin.register(models.TagProperty)
+class TagPropertyAdmin(admin.ModelAdmin):
+    pass

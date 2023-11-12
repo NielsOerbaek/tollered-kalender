@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "sorl.thumbnail",
     "markdownfield",
     "ninja",
+    "taggit",
 ]
 
 MIDDLEWARE = [

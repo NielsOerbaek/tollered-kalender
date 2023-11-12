@@ -26,6 +26,7 @@ from dukop.apps.calendar.utils import display_datetime
 from dukop.apps.calendar.utils import display_time
 from dukop.apps.calendar.utils import timedelta_fixed_time
 from sorl.thumbnail import get_thumbnail
+from taggit.managers import TaggableManager
 
 from . import utils
 
@@ -238,6 +239,43 @@ class SphereQuerySet(models.QuerySet):
         return self.filter(hidden=False)
 
 
+class TagProperty(models.Model):
+    """
+    Adds properties to a set of tags in order to display translation-aware
+    information about the tags.
+
+    This can be used to display a feature element for all objects with the specified
+    tag.
+    """
+
+    sphere = models.ForeignKey("Sphere", on_delete=models.CASCADE)
+
+    tags = TaggableManager()
+
+    locale = models.CharField(
+        max_length=8,
+        choices=settings.LANGUAGES,
+        verbose_name=_("Language"),
+        help_text=_("Events tagged with this are featured in this language."),
+    )
+
+    feature_headline = models.CharField(null=True, blank=False, max_length=512)
+
+    feature_image = models.ImageField(null=True, blank=True, upload_to="tags/")
+
+    enabled = models.BooleanField(default=False)
+
+    def future_events(self):
+        return Event.objects.future().filter(tags__in=self.tags.all())
+
+    def __str__(self):
+        return f"{self.feature_headline} ({self.locale})"
+
+    class Meta:
+        verbose_name = _("Tag property")
+        verbose_name_plural = _("Tag properties")
+
+
 class Sphere(models.Model):
     """
     Spheres are local versions of a site containing sets of events. Over time,
@@ -263,6 +301,7 @@ class Sphere(models.Model):
     admins = models.ManyToManyField(
         "users.User",
         limit_choices_to={"is_staff": True},
+        blank=True,
     )
 
     sub_spheres = models.ManyToManyField(
@@ -568,6 +607,7 @@ class Event(models.Model):
     )
 
     objects = EventManager.from_queryset(EventQuerySet)()
+    tags = TaggableManager()
 
     class Meta:
         verbose_name = _("Event")

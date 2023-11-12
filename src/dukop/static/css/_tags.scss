@@ -25,3 +25,12 @@
         height: 20px;
     }
 }
+
+section.feature-tags {
+    background: darken(rgba(93, 93, 87, 0.1), 10%);
+    padding: 20px 0 20px 0;
+    margin: 20px 0;
+    h1.title {
+        margin-top: 0;
+    }
+}

@@ -33,6 +33,7 @@ def get_event_times(  # noqa: max-complexity=12
     hide_recurring=False,
     display_all_times=False,
     extra_lookup_to_avoid_duplicates=0,
+    tags=None,
 ):
     """
     :param display_all_times: will display other upcoming times inside the event, not just the single EventTime object that we are iterating over.
@@ -83,6 +84,9 @@ def get_event_times(  # noqa: max-complexity=12
             lookups.append(Q(event__images__id__gte=0))
         else:
             lookups.append(Q(event__images=None))
+
+    if tags is not None:
+        lookups.append(Q(event__tags__in=tags))
 
     reorder_at_the_end = False
     if featured:
@@ -180,6 +184,11 @@ def event_timeline_properties(event_time, now=None):
         "x_end_pct": x_end_pct,
         "width_pct": width_pct,
     }
+
+
+@register.simple_tag(takes_context=True)
+def get_sphere_feature_tags(context, sphere):
+    return sphere.tagproperty_set.filter(locale=context["LANGUAGE_CODE"])
 
 
 @register.filter_function
