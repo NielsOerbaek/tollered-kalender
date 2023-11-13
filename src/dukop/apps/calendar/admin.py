@@ -50,7 +50,7 @@ class EventAdmin(admin.ModelAdmin):
         "is_cancelled",
         "times__start",
     )
-    raw_id_fields = ("host",)
+    raw_id_fields = ("host", "location", "owner_user", "owner_group")
     inlines = [
         EventTimeInline,
         EventRecurrenceInlineAdmin,
