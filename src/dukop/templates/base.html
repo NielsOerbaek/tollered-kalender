@@ -43,9 +43,40 @@
     <header>
         <div class="page-container">
             <div class="header-wrapper">
-                <div id="language" class="language">
-                    <a href="/en/" hreflang="en"><abbr lang="en" title="English">en</abbr></a>
-                    <a href="/da/" hreflang="da"><abbr lang="da" title="Dansk">da</abbr></a>
+                <div class="mobile-nav mobile-menu">
+                  <input type="checkbox" class="mobile-menu-toggle" id="mobileMenuTrigger" name="mobileMenuTrigger">
+                  <label for="mobileMenuTrigger" class="button mobile-menu-toggle-button">
+                    <span class="icon icon__menu"></span>
+                  </label>
+                  <div class="mobile-menu-inner">
+                    <p class="menu-heading" role="heading"><strong>{% trans "Language" %}:</strong></p>
+                    <ul>
+                      <li><a href="/en/" hreflang="en" class="button"><abbr lang="en" title="English">English</abbr></a></li>
+                      <li><a href="/da/" hreflang="da" class="button"><abbr lang="da" title="Dansk">Dansk</abbr></a></li>
+                    </ul>
+                    <p class="menu-heading" role="heading"><strong>{% trans "Sphere" %}:</strong></p>
+                    <ul>
+                      {% for sphere in SPHERES %}
+                      <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="button">{{ sphere.name }}</a></li>
+                      {% endfor %}
+                    </ul>
+
+                    <p class="menu-heading" role="heading"><strong>{% trans "Menu" %}:</strong></p>
+                    <ul>
+                      {% if user.is_authenticated %}
+                          <li><a class="button" href="{% url "calendar:event_create" %}">{% trans "Create event" %}</a></li>
+                          <li><a class="button" href="{% url "calendar:event_dashboard" %}">{% trans "Events" %}</a></li>
+                          {% if user.is_superuser or user|has_locations %}
+                          <li><a class="button" href="{% url "calendar:group_dashboard" %}">{% trans "Groups & locations" %}</a></li>
+                          {% endif %}
+                          <li><a class="button" href="{% url "users:update" %}">{% trans "Profile" %}</a></li>
+                          <li><a class="button" href="{% url "users:logout" %}">{% trans "Log out" %}</a></li>
+                      {% else %}
+                          <li><a class="button" href="{% url "calendar:event_create" %}">{% trans "Create event" %}</a></li>
+                          <li><a class="button" href="{% url "users:login" %}">{% trans "Log in" %}</a></li>
+                      {% endif %}
+                    </ul>
+                  </div>
                 </div>
                 <nav class="header">
                     <div class="header__logo">
@@ -54,8 +85,11 @@
 
                         </a>
                     </div>
-                    <nav class="header__menu">
-
+                    <nav class="header__menu desktop-menu">
+                        <div id="language" class="language">
+                            <a href="/en/" hreflang="en"><abbr lang="en" title="English">en</abbr></a>
+                            <a href="/da/" hreflang="da"><abbr lang="da" title="Dansk">da</abbr></a>
+                        </div>
                         {% if user.is_authenticated %}
                             <a class="header__link" href="{% url "calendar:event_create" %}">{% trans "Create event" %}</a>
                             <a class="header__link header__link__small" href="{% url "calendar:event_dashboard" %}">{% trans "Events" %}</a>
@@ -111,7 +145,7 @@
 {% endif %}
 
 {% block content_wrapper %}
-
+<main>
 <div class="card card--static">
   <div class="card__text">
     {% block content %}
@@ -119,8 +153,7 @@
     {% endblock %}
   </div>
 </div>
-
-
+</main>
 {% endblock %}
 
     <footer>

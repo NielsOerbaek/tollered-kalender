@@ -37,7 +37,7 @@ body.stick-nav-active {
   ul.sticky-nav-list {
     @extend .container;
     max-width: unset;
-    margin: 0 auto;
+    margin: 0 auto 5px auto;
     list-style: none;
     text-align: center;
     padding: 0; // overrides inherited rules
@@ -45,15 +45,14 @@ body.stick-nav-active {
       display: inline-block;
     }
     li > a {
+      padding-bottom: 0 !important;;
+      margin-bottom: 0 !important;
       @extend .title;
       font-size: 1em;
       white-space: nowrap;
     }
     li.active a {
       font-weight: bold;
-    }
-    a.sphere-link {
-      @extend .title;
     }
     a.sphere-link-chosen {
       font-weight: bold !important;
@@ -100,4 +99,16 @@ body.stick-nav-active {
       padding: 5px 0;
     }
   }
+}
+
+
+a.sphere-link {
+  display: inline-block;
+  padding: 0 3px;
+  text-decoration: underline;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+a.sphere-link-chosen {
+  font-weight: bold;
 }

@@ -52,28 +52,30 @@ img {
   height: auto;
 }
 
-p, ul, ol, pre {
+main {
+  p, ul, ol, pre {
     max-width: 600px;
-}
+  }
 
-ol, ul {
+  ol, ul {
     margin: 0 0 0.7em 0;
+  }
 }
 
 ol.footnotes li {
-    counter-increment: OrderedList;
-    list-style: none;
+  counter-increment: OrderedList;
+  list-style: none;
 }
 
 ol.footnotes li:before {
-    content: "[" counter(OrderedList) "] ";
+  content: "[" counter(OrderedList) "] ";
 
-    position: absolute;
-    left: 55px;
+  position: absolute;
+  left: 55px;
 }
 
 form {
-    margin: 0 0 0.7em 0;
+  margin: 0 0 0.7em 0;
 }
 
 textarea {
@@ -81,19 +83,19 @@ textarea {
 }
 
 pre, code {
-    background-color: #eee;
-    border: 1px solid #ccc;
-    padding: 4px 6px;
-    border-radius: 3px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 4px 6px;
+  border-radius: 3px;
 }
 
 hr
 {
-    border: 0;
-    padding: 0;
-    background: transparent;
-    border-top: 2px solid #ccc;
-    width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-top: 2px solid #ccc;
+  width: 100%;
 }
 
 .hide, .hidden {
@@ -107,8 +109,8 @@ hr
 }
 
 .muted {
-    color: #777;
+  color: #777;
 }
 .highlight, .success {
-    color: #3c8e56;
+  color: #3c8e56;
 }

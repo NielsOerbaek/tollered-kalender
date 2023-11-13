@@ -24,7 +24,7 @@
 <div id="landing-page-sticky-navbar-placeholder"></div>
 
 <div id="landing-page-sticky-navbar">
-  <nav class="sphere-sticky-nav">
+  <nav class="desktop-menu sphere-sticky-nav">
     <ul class="sticky-nav-list">
       {% for sphere in SPHERES %}
       <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="sphere-link{% if sphere.pk == SPHERE.id %} sphere-link-chosen{% endif %}">{{ sphere.name }}</a></li>
