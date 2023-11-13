@@ -31,6 +31,12 @@ $base-url: "/static/img/remixicons";
     &__check-circle{
         background-image: url($base-url + "/check-circle.svg");
     }
+    &__chevron-down{
+        background-image: url($base-url + "/chevron-down.svg");
+    }
+    &__chevron-up{
+        background-image: url($base-url + "/chevron-up.svg");
+    }
     &__circle{
         background-image: url($base-url + "/circle.svg");
     }
@@ -52,8 +58,14 @@ $base-url: "/static/img/remixicons";
     &__menu{
         background-image: url($base-url + "/menu.svg");
     }
+    &__maximize{
+        background-image: url($base-url + "/maximize.svg");
+    }
     &__maximize2{
         background-image: url($base-url + "/maximize-2.svg");
+    }
+    &__minimize2{
+        background-image: url($base-url + "/minimize-2.svg");
     }
     &__monitor{
         background-image: url($base-url + "/monitor.svg");

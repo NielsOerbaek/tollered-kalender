@@ -28,9 +28,32 @@
 
 section.feature-tags {
     background: darken(rgba(93, 93, 87, 0.1), 10%);
-    padding: 20px 0 20px 0;
+    padding: 20px 0 1px 0;
     margin: 20px 0;
     h1.title {
         margin-top: 0;
     }
+
+    .pagination {
+        margin-top: -10px;
+    }
+
+    .toggle-collapsed-table-rows,
+    .table__collapsed-row,
+    .toggle-collapse-button {
+        display: none;
+    }
+
+    .toggle-collapsed-table-rows:checked {
+        & ~ .table .table__collapsed-row {
+            display: block;
+        }
+        & ~ .pagination .toggle-decollapse-button {
+            display: none;
+        }
+        & ~ .pagination .toggle-collapse-button {
+            display: block;
+        }
+    }
+
 }

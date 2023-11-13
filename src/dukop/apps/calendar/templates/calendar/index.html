@@ -9,6 +9,8 @@
 
 {% block content_wrapper %}
 
+<main>
+
 {% addtoblock "js" %}
 <script type="text/javascript" src="{% static 'calendar/js/calendar.js' %}"></script>
 <script type="text/javascript" src="{% static 'calendar/js/scrollspy.js' %}"></script>
@@ -56,11 +58,14 @@
         <strong>{{ feature_tag.feature_headline }}</strong>
       </h1>
 
+
+      <input type="checkbox" class="toggle-collapsed-table-rows" id="toggleTableRows{{ feature_tag.id }}">
+
       <div class="table">
 
       {% for event_time in event_times %}
 
-        <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
+        <div class="table__day {% if forloop.counter > 4 %}table__collapsed-row {% endif %}{% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
           {% ifchanged event_time.start.date %}
           <div class="table__header">
             {{ event_time.start.date|dukop_date }}
@@ -80,19 +85,25 @@
           </a>
         </div>
       {% endfor %}
-
+      {% if event_times|length > 4 %}
+        <br>
+      {% endif %}
       </div>
 
-      <!-- expand element
+      {% if event_times|length > 4 %}
       <ul class="pagination">
         <li>
-          <a href="#" class="button" title="{% trans "Expand this block" %}">
+          <label for="toggleTableRows{{ feature_tag.id }}" class="button button-solid toggle-decollapse-button">
             {% trans "Expand" %}
-            <span class="icon icon__maximize2"></span>
-          </a>
+            <span class="icon icon__chevron-down"></span>
+          </label>
+          <label for="toggleTableRows{{ feature_tag.id }}" class="button button-solid toggle-collapse-button">
+            {% trans "Hide" %}
+            <span class="icon icon__chevron-up"></span>
+          </label>
         </li>
       </ul>
-      -->
+      {% endif %}
 
     </div>
   </section>
@@ -327,5 +338,7 @@
 <div class="overlay" id="js-overlay"></div>
 
 {% endcache %}
+
+</main>
 
 {% endblock %}

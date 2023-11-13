@@ -10,6 +10,11 @@
     border-radius: 5px;
     border: 1px solid rgba(177, 196, 181,.5);
     text-decoration: none;
+    cursor: pointer;
+}
+
+.button-solid {
+    background: rgba(255, 255, 255,1);
 }
 
 .button-menu {
