@@ -66,9 +66,12 @@
       {% for event_time in event_times %}
 
         <div class="table__day {% if forloop.counter > 4 %}table__collapsed-row {% endif %}{% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
-          {% ifchanged event_time.start.date %}
+          {% ifchanged %}
           <div class="table__header">
             {{ event_time.start.date|dukop_date }}
+            {% if event_time.end and event_time.start.date != event_time.end.date %}
+              - {{ event_time.end.date|dukop_date }}
+            {% endif %}
           </div>
           {% endifchanged %}
 
