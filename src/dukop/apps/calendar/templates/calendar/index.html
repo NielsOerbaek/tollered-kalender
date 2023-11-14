@@ -80,7 +80,7 @@
               {{ event_time.event.name }}
             </div>
             <div class="table__place">
-              {{ event_time.event.venue_name }}
+              {{ event_time.event.venue_name|default:"" }}
             </div>
           </a>
         </div>

@@ -32,8 +32,8 @@
     <h2>{% trans "Location" %}</h2>
 
     <strong>{{ group.venue_name }}</strong><br>
-    {{ group.street }}<br>
-    {{ group.zip_code }} {{ group.city }}
+    {{ group.street|default:"" }}<br>
+    {{ group.zip_code|default:"" }} {{ group.city|default:"" }}
 
 
 <h2>{% trans "Upcoming events" %}</h2>
