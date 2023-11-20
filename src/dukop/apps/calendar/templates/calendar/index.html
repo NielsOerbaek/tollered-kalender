@@ -14,12 +14,13 @@
 {% addtoblock "js" %}
 <script type="text/javascript" src="{% static 'calendar/js/calendar.js' %}"></script>
 <script type="text/javascript" src="{% static 'calendar/js/scrollspy.js' %}"></script>
+<script type="text/javascript" src="{% static 'calendar/js/index.js' %}"></script>
 {% endaddtoblock %}
 
 {% now "H" as current_hour %}
 
 {# cache the front page by a lot of different cache invalidators... cache invalidation is hard! #}
-{% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id %}
+{% cache 300 calendar_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id feature_tag_sphere_current %}
 
 
 {# This element will take up the same space as the stick navbar when it's attached to the bottom to avoid issues with scrolling #}
@@ -48,16 +49,20 @@
 
 {% for feature_tag in feature_tags %}
 
-  {% get_event_times tags=feature_tag.tags.all max_count=300 as event_times %}
+  {% if feature_tag_sphere_current %}
+    {% get_event_times tags=feature_tag.tags.all max_count=300 sphere=SPHERE as event_times %}
+  {% else %}
+    {% get_event_times tags=feature_tag.tags.all max_count=300 as event_times %}
+  {% endif %}
 
-  {% if event_times %}
+  {# There are a few controls of this box that can be submitted and saved as sessions #}
+  <form method="GET">
   <section class="feature-tags">
     <div class="page-container">
       {% url 'calendar:index' as url_calendar_index %}
       <h1 class="title">
         <strong>{{ feature_tag.feature_headline }}</strong>
       </h1>
-
 
       <input type="checkbox" class="toggle-collapsed-table-rows" id="toggleTableRows{{ feature_tag.id }}">
 
@@ -87,30 +92,41 @@
             </div>
           </a>
         </div>
+      {% empty %}
+        <p><em>{% trans "No events found in this period." %}</em></p>
+
       {% endfor %}
       {% if event_times|length > 4 %}
         <br>
       {% endif %}
       </div>
 
-      {% if event_times|length > 4 %}
       <ul class="pagination">
-        <li>
-          <label for="toggleTableRows{{ feature_tag.id }}" class="button button-solid toggle-decollapse-button">
+        {% if event_times|length > 4 %}
+        <li class="button button-solid">
+          <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-decollapse-button">
             {% trans "Expand" %}
-            <span class="icon icon__chevron-down"></span>
+            <span class="icon icon__maximize2"></span>
           </label>
-          <label for="toggleTableRows{{ feature_tag.id }}" class="button button-solid toggle-collapse-button">
+          <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-collapse-button">
             {% trans "Hide" %}
-            <span class="icon icon__chevron-up"></span>
+            <span class="icon icon__minimize2"></span>
+          </label>
+        </li>
+        {% endif %}
+        <li class="button button-solid">
+          <label class="toggle">
+            <input class="toggle-checkbox toggle-checkbox-autosubmit" type="checkbox"{% if feature_tag_sphere_current %} checked{% endif %}>
+            <div class="toggle-switch"></div>
+            <span class="toggle-label">{% trans "Only show" %} {{ SPHERE.name }}</span>
           </label>
         </li>
       </ul>
-      {% endif %}
 
     </div>
   </section>
-  {% endif %}
+  <input type="hidden" name="feature_tag_sphere_toggle" value="1">
+  </form>
 {% endfor %}
 
 

@@ -38,12 +38,28 @@ class IndexView(TemplateView):
 
     template_name = "calendar/index.html"
 
+    def get(self, request, *args, **kwargs):
+        # A very minimal interface for storing user's preference in a session
+        if request.GET.get("feature_tag_sphere_toggle"):
+            if not request.session.get("feature_tag_sphere_current"):
+                request.session["feature_tag_sphere_current"] = True
+            elif "feature_tag_sphere_current" in self.request.session:
+                del request.session["feature_tag_sphere_current"]
+            return redirect("calendar:index")
+
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         if self.request.user.is_authenticated:
             user = self.request.user
         else:
             user = None
+
+        c["feature_tag_sphere_current"] = self.request.session.get(
+            "feature_tag_sphere_current"
+        )
+
         c["event_recurrences"] = (
             models.EventRecurrence.objects.active(unlisted_except_owner=user)
             .future()
