@@ -114,6 +114,7 @@
           </label>
         </li>
         {% endif %}
+        {% if SPHERE.metaspheres.all.exists %}
         <li class="button button-solid">
           <label class="toggle">
             <noscript><a href="?feature_tag_sphere_toggle=1" class="link-no-style"></noscript>
@@ -123,6 +124,7 @@
             <noscript></a></noscript>
           </label>
         </li>
+        {% endif %}
       </ul>
 
     </div>
