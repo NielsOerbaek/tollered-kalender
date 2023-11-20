@@ -116,9 +116,11 @@
         {% endif %}
         <li class="button button-solid">
           <label class="toggle">
+            <noscript><a href="?feature_tag_sphere_toggle=1" class="link-no-style"></noscript>
             <input class="toggle-checkbox toggle-checkbox-autosubmit" type="checkbox"{% if feature_tag_sphere_current %} checked{% endif %}>
             <div class="toggle-switch"></div>
             <span class="toggle-label">{% trans "Only show" %} {{ SPHERE.name }}</span>
+            <noscript></a></noscript>
           </label>
         </li>
       </ul>
