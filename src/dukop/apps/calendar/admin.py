@@ -95,8 +95,3 @@ class EventRecurrenceAdmin(admin.ModelAdmin):
     list_display = ("event", "end")
     list_filter = ("end",)
     search_fields = ("event__name",)
-
-
-@admin.register(models.TagProperty)
-class TagPropertyAdmin(admin.ModelAdmin):
-    pass

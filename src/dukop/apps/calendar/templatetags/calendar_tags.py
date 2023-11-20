@@ -90,13 +90,13 @@ def get_event_times(  # noqa: max-complexity=12
 
     reorder_at_the_end = False
     if featured:
-        order_by = ["-event__featured", "start", "end"]
+        order_by = ["-event__featured", "start__date", "end__date", "start", "end"]
         reorder_at_the_end = True
     elif latest_first:
         order_by = ["-event__id"]
         reorder_at_the_end = False
     else:
-        order_by = ["start", "end"]
+        order_by = ["start__date", "end__date", "start", "end"]
 
     user = context.get("user")
     if user and user.is_authenticated:
