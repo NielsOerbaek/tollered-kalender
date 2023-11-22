@@ -240,12 +240,12 @@ class CreateEventForm(EventForm):
 
         if host_choice == self.HOST_USER:
             instance.display_owner_user = True
-        if host_choice == self.HOST_NEW:
+        elif host_choice == self.HOST_NEW:
             host = Group.objects.create(name=self.cleaned_data["new_host"])
             host.members.add(self.user)
-            self.host = host
+            instance.host = host
         elif host_choice == self.HOST_NONE:
-            self.host = None
+            instance.host = None
 
         if commit:
             instance.save()
