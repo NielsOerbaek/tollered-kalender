@@ -31,7 +31,7 @@
 
     <h2>{% trans "Location" %}</h2>
 
-    <strong>{{ group.venue_name }}</strong><br>
+    <strong>{{ group.get_display_venue }}</strong><br>
     {{ group.street|default:"" }}<br>
     {{ group.zip_code|default:"" }} {{ group.city|default:"" }}
 

@@ -4,9 +4,9 @@
 {% load calendar_tags sorl_thumbnail %}
 {% load l10n %}
 
-{% block title %}{{ event.name }} - {{ event.venue_name }}{% endblock %}
-{% block og_title %}{{ event.name }} - {{ event.venue_name }}{% endblock %}
-{% block twitter_title %}{{ event.name }} - {{ event.venue_name }}{% endblock %}
+{% block title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% block og_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% block twitter_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
 
 {% block description %}{{ event|event_description:100|striptags }}{% endblock %}
 {% block twitter_description %}{{ event|event_description:100|striptags }}{% endblock %}
@@ -20,7 +20,7 @@
 {% block og_image_height %}{% with event.images.first as feature_image %}{% if feature_image %}630{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 
 
-{% block dukop_title %}{{ event.name }} - {{ event.venue_name }}{% endblock %}
+{% block dukop_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
 
 {% block content_wrapper %}
 
