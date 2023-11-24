@@ -43,6 +43,9 @@ $base-url: "/static/img/remixicons";
     &__copy{
         background-image: url($base-url + "/copy.svg");
     }
+    &__database{
+        background-image: url($base-url + "/database.svg");
+    }
     &__delete{
         background-image: url($base-url + "/delete.svg");
     }

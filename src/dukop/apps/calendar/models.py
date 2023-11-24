@@ -449,6 +449,23 @@ class Event(models.Model):
     spheres = models.ManyToManyField(
         Sphere,
         blank=True,
+        verbose_name=_("spheres"),
+        help_text=_(
+            "These are the spheres in which the event should be relevant for. "
+            "A sphere may have a meta-sphere, this does not need inclusion here."
+        ),
+    )
+
+    origin_sphere = models.ForeignKey(
+        Sphere,
+        on_delete=models.PROTECT,
+        verbose_name=_("origin sphere"),
+        help_text=_(
+            "Out of the set of spheres, the origin sphere is where the event is anchored "
+            "which can be displayed to users. It also has significance since moderation "
+            "is delegated to the moderators/admins of the origin sphere."
+        ),
+        related_name="origin_events",
     )
 
     name = models.CharField(
@@ -607,7 +624,7 @@ class Event(models.Model):
     )
 
     objects = EventManager.from_queryset(EventQuerySet)()
-    tags = TaggableManager()
+    tags = TaggableManager(blank=True)
 
     class Meta:
         verbose_name = _("Event")

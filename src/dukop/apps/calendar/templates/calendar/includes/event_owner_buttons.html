@@ -11,4 +11,7 @@
       {% trans "Publish" %}<br><div class="icon icon__eye"></div>
   {% endif %}
   </a></li>
+  {% if user.is_staff %}
+  <li><a href="{% url "admin:calendar_event_change" event.pk %}" title="Backend" class="button">{% trans "Backend" %}<br><div class="icon icon__database"></div></a></li>
+  {% endif %}
 </ul>
