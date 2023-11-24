@@ -67,6 +67,7 @@ class EventIn(Schema):
     name: str
     short_description: str
     description: str
+    origin_sphere_id: int
     host_id: int = None
     location_id: int = None
     online: bool

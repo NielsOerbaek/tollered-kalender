@@ -173,6 +173,7 @@ def create_event(offset=0):
         venue_name=location.name,
         host=group,
         location=location,
+        origin_sphere=models.Sphere.get_default_cached(),
     )
     event_time = models.EventTime.objects.create(
         event=event,
@@ -181,7 +182,7 @@ def create_event(offset=0):
         comment="This is a randomly generated time",
     )
 
-    event.spheres.add(models.Sphere.get_default())
+    event.spheres.add(models.Sphere.get_default_cached())
 
     if random.choice([True, False]):
         image_data = random_image(use_local=False)

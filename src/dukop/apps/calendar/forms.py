@@ -247,6 +247,15 @@ class CreateEventForm(EventForm):
         elif host_choice == self.HOST_NONE:
             instance.host = None
 
+        # Sets the origin sphere to the least specific sphere selected
+        if not instance.origin_sphere_id:
+            least_specific_sphere = self.cleaned_data["spheres"][0]
+            for sphere in self.cleaned_data["spheres"]:
+                if not sphere.sub_spheres.exists():
+                    continue
+                least_specific_sphere = sphere
+            instance.origin_sphere = least_specific_sphere
+
         if commit:
             instance.save()
 

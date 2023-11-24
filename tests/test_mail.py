@@ -21,6 +21,7 @@ def test_simple_event(default_sphere, single_user):  # noqa
         venue_name="The Place",
         owner_user=single_user,
         published=False,
+        origin_sphere=default_sphere,
     )
     event.spheres.add(default_sphere)
     models.EventTime.objects.create(
@@ -60,6 +61,7 @@ def test_unlisted(default_sphere, single_user):  # noqa
         venue_name="The Place",
         owner_user=single_user,
         published=False,
+        origin_sphere=default_sphere,
     )
     default_sphere.moderation = models.Sphere.MODERATION_SILENT
     default_sphere.save()
@@ -107,6 +109,7 @@ def test_past_event_no_reminder(default_sphere, single_user):  # noqa
         venue_name="The Place",
         owner_user=single_user,
         published=False,
+        origin_sphere=default_sphere,
     )
     event.spheres.add(default_sphere)
     models.EventTime.objects.create(
