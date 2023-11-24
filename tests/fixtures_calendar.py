@@ -23,6 +23,7 @@ def single_event(db, default_sphere, single_user):
         description="A longer description",
         venue_name="The Place",
         owner_user=single_user,
+        origin_sphere=default_sphere,
     )
     event.spheres.add(default_sphere)
     models.EventTime.objects.create(
@@ -47,6 +48,7 @@ def single_event_3_weeks_past(db, default_sphere):
         short_description="A short description",
         description="A longer description",
         venue_name="The Place",
+        origin_sphere=default_sphere,
     )
     event.spheres.add(default_sphere)
     models.EventTime.objects.create(

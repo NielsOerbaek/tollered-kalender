@@ -43,6 +43,7 @@ def test_create_event(
             "name": "test",
             "short_description": "",
             "description": "test",
+            "origin_sphere_id": default_sphere.id,
             "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
             "location_id": single_user_api_token.user.dukop_groups.all()
             .locations()[0]
@@ -98,6 +99,7 @@ def test_create_event_with_image(
             "name": "test",
             "short_description": "",
             "description": "test",
+            "origin_sphere_id": default_sphere.id,
             "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
             "location_id": single_user_api_token.user.dukop_groups.all()
             .locations()[0]
@@ -154,6 +156,7 @@ def test_edit_event(
             "name": "test",
             "short_description": "",
             "description": "test",
+            "origin_sphere_id": default_sphere.id,
             "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
             "location_id": single_user_api_token.user.dukop_groups.all()
             .locations()[0]

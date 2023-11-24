@@ -8,6 +8,7 @@ from django.utils import timezone
 from dukop.apps.calendar.models import Event
 from dukop.apps.calendar.models import EventImage
 from dukop.apps.calendar.models import EventTime
+from dukop.apps.calendar.models import Sphere
 from dukop.apps.users.models import Group
 from dukop.apps.users.models import Location
 from dukop.apps.users.models import UserApiToken
@@ -100,6 +101,10 @@ def update_event(request, event_pk: int, event: schemas.EventIn):
 
     event = get_object_or_404(event_qs, pk=event_pk)
 
+    if updated_fields["origin_sphere_id"]:
+        if event.origin_sphere_id != updated_fields["origin_sphere_id"]:
+            raise ValidationError("Not allowed to change origin sphere currently.")
+
     if updated_fields["location_id"]:
         try:
             location = Location.objects.user_can_add_event(token.user).get(
@@ -148,7 +153,7 @@ def get_event(request, event_pk: int):
 
 @api.post("/event/", auth=AuthBearer())
 @transaction.atomic
-def create_event(
+def create_event(  # noqa: max-complexity=12
     request, event: schemas.EventIn, times: List[schemas.EventTimeIn] = []
 ):
 
@@ -172,12 +177,21 @@ def create_event(
         except Group.DoesNotExist:
             raise ValidationError("Invalid host_id")
 
+    if event.origin_sphere_id:
+        try:
+            sphere = Sphere.objects.get(id=event.origin_sphere_id)
+        except Sphere.DoesNotExist:
+            raise ValidationError("Invalid origin_sphere_id")
+
     event_fields = event.dict()
+    event_fields["origin_sphere"] = sphere
     event_fields["owner_user"] = token.user
     event_fields["host"] = host
     event_fields["location"] = location
 
     event = Event.objects.create(**event_fields)
+
+    event.spheres.add(sphere)
 
     for time in times:
         EventTime.objects.create(

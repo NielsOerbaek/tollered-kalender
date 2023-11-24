@@ -8,7 +8,7 @@ def set_main_sphere(apps, schema_editor):
     Sphere = apps.get_model('calendar', 'Sphere')
 
     for event in Event.objects.filter(origin_sphere=None):
-        spheres = event.spheres.all().order_by("-metaspheres__id")
+        spheres = event.spheres.all().order_by("metaspheres__id")
 
         if not spheres:
             event.origin_sphere = Sphere.objects.filter(is_default=True).first()
