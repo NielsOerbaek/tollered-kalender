@@ -11,7 +11,7 @@ def set_main_sphere(apps, schema_editor):
         spheres = event.spheres.all().order_by("metaspheres__id")
 
         if not spheres:
-            event.origin_sphere = Sphere.objects.filter(is_default=True).first()
+            event.origin_sphere = Sphere.objects.filter(default=True).first()
         else:
             event.origin_sphere = spheres[0]
             print(f"setting sphere origin to {event.origin_sphere.name}")
