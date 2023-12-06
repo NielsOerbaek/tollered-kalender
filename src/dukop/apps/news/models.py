@@ -45,3 +45,13 @@ class NewsStory(models.Model):
         ordering = ("-created",)
         verbose_name = _("News story")
         verbose_name_plural = _("News stories")
+
+
+class NewsImage(models.Model):
+    news_story = models.ForeignKey(
+        NewsStory,
+        on_delete=models.CASCADE,
+    )
+    image = models.ImageField(upload_to="news/")
+    created = models.DateTimeField(auto_now_add=True)
+    modified = models.DateTimeField(auto_now=True)
