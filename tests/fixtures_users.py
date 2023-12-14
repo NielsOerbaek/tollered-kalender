@@ -7,7 +7,7 @@ SINGLE_USER_PASSWORD = "lalalalalalalala"
 
 @pytest.fixture
 def single_user(db):
-    user = models.User.objects.create(email="test@example.org")
+    user = models.User.objects.create(email="test@example.org", is_staff=True)
     user.set_password(SINGLE_USER_PASSWORD)
     user.save()
     location = models.Location.objects.create(name="Test")

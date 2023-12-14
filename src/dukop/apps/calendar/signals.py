@@ -28,6 +28,7 @@ def event_published(**kwargs):
                 ),
                 target_object=event,
                 url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
+                filter_exclude={"settings__user__is_staff": False},
             )
             for notification in notifications_created:
                 models.EventNotification.objects.create(
@@ -54,6 +55,7 @@ def event_unlisted(**kwargs):
                 ),
                 target_object=event,
                 url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
+                filter_exclude={"settings__user__is_staff": False},
             )
             for notification in notifications_created:
                 models.EventNotification.objects.create(

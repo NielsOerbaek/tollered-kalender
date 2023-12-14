@@ -2,21 +2,35 @@
 
 from django.db import migrations
 
+from dukop.apps.calendar.notifications import NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED, \
+    NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED
+
 
 def create_user_settings(apps, schema_editor):
-    User = apps.get_model('users', 'User')
+    Sphere = apps.get_model('calendar', 'Sphere')
+    from django_nyt.models import Settings
+    from django_nyt import utils
 
-    for user in User.objects.all():
-        user.email = user.email.lower()
-        user.save()
-
+    for sphere in Sphere.objects.all():
+        for admin in sphere.admins.all():
+            user_settings = Settings.objects.create(user_id=admin.id, is_default=True)
+            utils.subscribe(
+                user_settings,
+                NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(sphere_id=sphere.id)
+            )
+            utils.subscribe(
+                user_settings,
+                NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(sphere_id=sphere.id)
+            )
 
 
 class Migration(migrations.Migration):
 
     dependencies = [
         ('users', '0016_userapitoken'),
+        ('django_nyt', '0009_alter_notification_subscription_and_more'),
     ]
 
     operations = [
+        migrations.RunPython(create_user_settings, reverse_code=migrations.RunPython.noop)
     ]

@@ -259,3 +259,4 @@ NYT_EMAIL_TEMPLATE_NAMES = OrderedDict(
         ("event/sphere/**", "notifications/emails/admin_event.txt"),
     ]
 )
+NYT_ENABLE_ADMIN = True
