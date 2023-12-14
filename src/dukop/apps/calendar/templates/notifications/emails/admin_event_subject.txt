@@ -1,0 +1,1 @@
+{% load i18n %}{% trans "Duk Op: Event moderation required" %} - {% for notification in notifications|slice:3 %}{{ notification.message|truncatechars:100 }}{% if not forloop.last %}, {% endif %}{% endfor %}

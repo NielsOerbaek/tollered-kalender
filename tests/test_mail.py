@@ -1,17 +1,22 @@
+import re
 from datetime import timedelta
 
 import pytest
 from django.core import mail
 from django.core.management import call_command
+from django.urls import reverse
 from dukop.apps.calendar import models
 from dukop.apps.calendar import utils
 
 from .fixtures_calendar import default_sphere  # noqa
+from .fixtures_calendar import default_sphere_notifications  # noqa
 from .fixtures_users import single_user  # noqa
 
 
 @pytest.mark.django_db()
-def test_simple_event(default_sphere, single_user):  # noqa
+def test_simple_event(
+    default_sphere, single_user, default_sphere_notifications  # noqa
+):
     start = utils.get_now() + timedelta(days=14)
     end = start + timedelta(hours=2)
     event = models.Event.objects.create(
@@ -39,8 +44,11 @@ def test_simple_event(default_sphere, single_user):  # noqa
 
     mail.outbox = []
 
+    # Check that a notification to the sphere admin is sent
     event.published = True
     event.save()
+
+    call_command("notifymail", "--cron", "--no-sys-exit")
 
     first_message = mail.outbox[0]
     assert "Event published" in first_message.subject
@@ -48,10 +56,13 @@ def test_simple_event(default_sphere, single_user):  # noqa
     mail.outbox = []
     call_command("reminder_publish")
     assert len(mail.outbox) == 0
+    mail.outbox = []
+    call_command("notifymail", "--cron", "--no-sys-exit")
+    assert len(mail.outbox) == 0
 
 
 @pytest.mark.django_db()
-def test_unlisted(default_sphere, single_user):  # noqa
+def test_unlisted(default_sphere, single_user, default_sphere_notifications):  # noqa
     start = utils.get_now() + timedelta(days=14)
     end = start + timedelta(hours=2)
     event = models.Event.objects.create(
@@ -75,10 +86,48 @@ def test_unlisted(default_sphere, single_user):  # noqa
     # Assert that we get notifications
     event.reset_moderation()
     event.refresh_from_db()
-    first_message = mail.outbox[0]
-    assert "unlisted" in first_message.subject.lower()
 
+    assert event.unlisted
+
+    call_command("notifymail", "--cron", "--no-sys-exit")
+    first_message = mail.outbox[0]
+    assert "moderation required" in first_message.subject.lower()
+
+    assert (
+        reverse("calendar:event_detail", kwargs={"pk": event.id}) in first_message.body
+    )
+
+    expected_email = f"""Dear user,
+
+A new event has been published!
+
+View:
+https://example.com/en/event/{event.id}/
+
+Title: {event.name}
+Created: (.+)
+
+Occurences:
+\\* (.+)
+
+
+Regards,
+Duk Op
+
+https://example.com
+"""
+
+    # print(expected_email)
+    # print(first_message.body)
+
+    expected_re = re.compile(expected_email)
+
+    assert expected_re.match(first_message.body)
+
+    # Check there are no double-sends
     mail.outbox = []
+    call_command("notifymail", "--cron", "--no-sys-exit")
+    assert len(mail.outbox) == 0
 
     # Assert that we also don't get notifications if open moderation
     default_sphere.moderation = models.Sphere.MODERATION_OPEN

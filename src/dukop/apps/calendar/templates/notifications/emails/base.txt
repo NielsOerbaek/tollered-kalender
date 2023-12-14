@@ -1,0 +1,9 @@
+{% load i18n %}{% block greeting %}{% blocktrans with user=user.nick|default:_("user") %}Dear {{ user }},{% endblocktrans %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+
+Regards,
+Duk Op
+
+{{ http_scheme }}://{{ domain }}

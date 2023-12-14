@@ -1275,6 +1275,19 @@ class OpeningHours(Recurrence):
         ordering = ("weekday__number", "opens")
 
 
+class EventNotification(models.Model):
+    notification = models.OneToOneField(
+        "django_nyt.Notification",
+        on_delete=models.CASCADE,
+        related_name="event_notification",
+    )
+    event = models.ForeignKey(
+        Event,
+        on_delete=models.CASCADE,
+        related_name="event_notifications",
+    )
+
+
 class OldEventSync(models.Model):
 
     event = models.ForeignKey(Event, on_delete=models.CASCADE)

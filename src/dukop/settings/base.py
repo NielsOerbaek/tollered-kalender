@@ -4,6 +4,7 @@ Django settings for dukop project.
 # https://docs.djangoproject.com/en/2.1/ref/settings/
 """
 import pathlib
+from collections import OrderedDict
 
 from django.urls.base import reverse_lazy
 from django.utils.translation import gettext_lazy as _
@@ -35,6 +36,7 @@ INSTALLED_APPS = [
     "markdownfield",
     "ninja",
     "taggit",
+    "django_nyt",
 ]
 
 MIDDLEWARE = [
@@ -243,3 +245,17 @@ DUKOP_GLOBAL_MODERATION = "open"
 # We need to overwrite the backend because of a bug
 # See: https://github.com/jazzband/sorl-thumbnail/issues/564
 THUMBNAIL_BACKEND = "dukop.apps.utils.sorl_thumbnail_backend.DukOpThumbnailBackend"
+
+NYT_EMAIL_TEMPLATE_DEFAULT = "notifications/emails/default.txt"
+NYT_EMAIL_SUBJECT_TEMPLATE_DEFAULT = "notifications/emails/default_subject.txt"
+
+NYT_EMAIL_SUBJECT_TEMPLATE_NAMES = OrderedDict(
+    [
+        ("event/sphere/**", "notifications/emails/admin_event_subject.txt"),
+    ]
+)
+NYT_EMAIL_TEMPLATE_NAMES = OrderedDict(
+    [
+        ("event/sphere/**", "notifications/emails/admin_event.txt"),
+    ]
+)
