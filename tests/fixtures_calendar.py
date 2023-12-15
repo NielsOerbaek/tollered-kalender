@@ -1,10 +1,7 @@
 from datetime import timedelta
 
 import pytest
-from django_nyt.models import Settings
-from django_nyt.utils import subscribe
 from dukop.apps.calendar import models
-from dukop.apps.calendar import notifications
 from dukop.apps.calendar import utils
 
 
@@ -12,25 +9,14 @@ from dukop.apps.calendar import utils
 def default_sphere(db, single_user):
     models.Sphere._cached_default = None
     sphere = models.Sphere.get_default()
-    sphere.admins.add(single_user)
-    return sphere
+    yield sphere
 
 
 @pytest.fixture
-def default_sphere_notifications(db, default_sphere):
-    for admin in default_sphere.admins.all():
-        subscribe(
-            Settings.get_default_settings(admin),
-            key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
-                sphere_id=default_sphere.id
-            ),
-        )
-        subscribe(
-            Settings.get_default_settings(admin),
-            key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
-                sphere_id=default_sphere.id
-            ),
-        )
+def default_sphere_notifications(db, single_user, default_sphere):
+    default_sphere.admins.add(single_user)
+    yield
+    default_sphere.admins.remove(single_user)
 
 
 @pytest.fixture
