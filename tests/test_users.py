@@ -1,8 +1,11 @@
 import pytest
 from django.conf import settings
 from django.core import mail
+from django.db.models import Q
 from django.shortcuts import resolve_url
 from django.urls.base import reverse
+from django_nyt.models import Subscription
+from dukop.apps.calendar import notifications
 from dukop.apps.users import models
 
 from .fixtures_calendar import default_sphere  # noqa
@@ -119,3 +122,25 @@ def test_user_inactive(client, default_sphere, single_user):  # noqa
     response = client.post(reverse("users:login"), data=data)
     assert response.status_code == 302
     assert len(mail.outbox) == 1
+
+
+@pytest.mark.django_db()
+def test_sphere_admin_notifications_added(client, default_sphere, single_user):  # noqa
+    default_sphere.admins.remove(single_user)
+
+    qs = Subscription.objects.filter(
+        Q(
+            notification_type__key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
+                sphere_id=default_sphere.id
+            )
+        )
+        | Q(
+            notification_type__key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
+                sphere_id=default_sphere.id
+            )
+        ),
+    )
+    assert qs.count() == 0
+
+    default_sphere.admins.add(single_user)
+    assert qs.all().count() == 2

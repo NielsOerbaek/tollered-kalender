@@ -1,13 +1,19 @@
+from django.db.models.signals import m2m_changed
 from django.db.models.signals import post_delete
 from django.db.models.signals import post_save
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 from django.urls import reverse
+from django_nyt.models import Settings
 from django_nyt.utils import notify
+from django_nyt.utils import subscribe
+from django_nyt.utils import unsubscribe
 
 from . import models
 from . import notifications
+from ..users.models import User
 from .models import EventImage
+from .models import Sphere
 
 
 @receiver(post_save, sender=models.Event)
@@ -88,3 +94,63 @@ def pre_save_image(sender, instance, *args, **kwargs):
 
         if os.path.exists(old_img):
             os.remove(old_img)
+
+
+@receiver(m2m_changed, sender=Sphere.admins.through)
+def create_sphere_admin(sender, instance, action, *arg, **kwargs):
+    """
+    https://docs.djangoproject.com/en/dev/ref/signals/#m2m-changed
+
+    "instance" is a Sphere object
+    """
+
+    if not action == "post_add":
+        return
+
+    pk_set = kwargs.get("pk_set")
+
+    # Add default notifications for users
+    for user_id in pk_set:
+        user_setting = Settings.get_default_settings(User.objects.get(id=user_id))
+        subscribe(
+            user_setting,
+            notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
+                sphere_id=instance.id
+            ),
+        )
+        subscribe(
+            user_setting,
+            notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
+                sphere_id=instance.id
+            ),
+        )
+
+
+@receiver(m2m_changed, sender=Sphere.admins.through)
+def delete_sphere_admin(sender, instance, action, *arg, **kwargs):
+    """
+    https://docs.djangoproject.com/en/dev/ref/signals/#m2m-changed
+
+    "instance" is a Sphere object
+    """
+
+    if not action == "post_remove":
+        return
+
+    pk_set = kwargs.get("pk_set")
+
+    # Add default notifications for users
+    for user_id in pk_set:
+        # Remove notifications from this user
+        unsubscribe(
+            notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
+                sphere_id=instance.id
+            ),
+            user=user_id,
+        )
+        unsubscribe(
+            notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
+                sphere_id=instance.id
+            ),
+            user=user_id,
+        )
