@@ -9,8 +9,14 @@ from dukop.apps.calendar import utils
 def default_sphere(db, single_user):
     models.Sphere._cached_default = None
     sphere = models.Sphere.get_default()
-    sphere.admins.add(single_user)
-    return sphere
+    yield sphere
+
+
+@pytest.fixture
+def default_sphere_notifications(db, single_user, default_sphere):
+    default_sphere.admins.add(single_user)
+    yield
+    default_sphere.admins.remove(single_user)
 
 
 @pytest.fixture

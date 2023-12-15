@@ -1,0 +1,14 @@
+{% extends "notifications/emails/base.txt" %}{% load i18n %}{% load calendar_tags %}
+
+{% block content %}A new event has been published!
+{% for notification in notifications %}
+View:
+{% if "://" not in notification.url %}{{ http_scheme }}://{{ domain }}{{ notification.url }}{% else %}{{ notification.url }}{% endif %}
+
+Title: {{ notification.event_notification.event.name }}
+Created: {{ notification.event_notification.event.created }}
+
+Occurences:{% with notification.event_notification.event.times.future as future_times %}{% for time in future_times|slice:10 %}
+* {{ time.start|dukop_interval:time.end }}{% empty %}
+* {% trans "No upcoming times" %}
+{% endfor %}{% endwith %}{% endfor %}{% endblock %}
