@@ -260,3 +260,5 @@ NYT_EMAIL_TEMPLATE_NAMES = OrderedDict(
     ]
 )
 NYT_ENABLE_ADMIN = True
+
+NYT_EMAIL_SENDER = "noreply@dukop.dk"
