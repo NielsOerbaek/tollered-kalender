@@ -40,7 +40,7 @@ def test_simple_event(
     call_command("reminder_publish")
 
     first_message = mail.outbox[0]
-    assert "Remember to publish" in first_message.subject
+    assert first_message.subject == "Duk Op: Remember to publish"
 
     mail.outbox = []
 
@@ -51,7 +51,7 @@ def test_simple_event(
     call_command("notifymail", "--cron", "--no-sys-exit")
 
     first_message = mail.outbox[0]
-    assert "Event published" in first_message.subject
+    assert first_message.subject == "Duk Op: Event published: Test event"
 
     mail.outbox = []
     call_command("reminder_publish")
@@ -91,7 +91,7 @@ def test_unlisted(default_sphere, single_user, default_sphere_notifications):  #
 
     call_command("notifymail", "--cron", "--no-sys-exit")
     first_message = mail.outbox[0]
-    assert "moderation required" in first_message.subject.lower()
+    assert first_message.subject == "Duk Op: Event unlisted: Test event"
 
     assert (
         reverse("calendar:event_detail", kwargs={"pk": event.id}) in first_message.body

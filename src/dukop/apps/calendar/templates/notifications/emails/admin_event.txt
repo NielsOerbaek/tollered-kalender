@@ -5,7 +5,7 @@
 View:
 {% if "://" not in notification.url %}{{ http_scheme }}://{{ domain }}{{ notification.url }}{% else %}{{ notification.url }}{% endif %}
 
-Title: {{ notification.event_notification.event.name }}
+Title: {{ notification.event_notification.event.name|safe }}
 Created: {{ notification.event_notification.event.created }}
 
 Occurences:{% with notification.event_notification.event.times.future as future_times %}{% for time in future_times|slice:10 %}
