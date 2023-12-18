@@ -3,9 +3,11 @@ from datetime import timedelta
 from django import template
 from django.contrib.sites.models import Site
 from django.db.models import Q
+from django.template.base import Node
 from django.template.defaultfilters import truncatechars
 from django.urls.base import reverse
 from django.utils import timezone
+from django.utils.functional import keep_lazy
 from django.utils.html import linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.timezone import localtime
@@ -308,3 +310,19 @@ def pluralize_weekday_name(weekday):
         return _("Saturdays")
     if weekday == _("Sunday"):
         return _("Sundays")
+
+
+@register.tag
+def linebreakless(parser, token):
+    nodelist = parser.parse(("endlinebreakless",))
+    parser.delete_first_token()
+    return LinebreaklessNode(nodelist)
+
+
+class LinebreaklessNode(Node):
+    def __init__(self, nodelist):
+        self.nodelist = nodelist
+
+    def render(self, context):
+        strip_line_breaks = keep_lazy(str)(lambda x: x.replace("\n", ""))
+        return strip_line_breaks(self.nodelist.render(context).strip())

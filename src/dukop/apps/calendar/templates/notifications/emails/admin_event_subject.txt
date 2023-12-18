@@ -1,1 +1,7 @@
-{% load i18n %}{% trans "Duk Op: Event moderation required" %} - {% for notification in notifications|slice:3 %}{{ notification.message|truncatechars:100 }}{% if not forloop.last %}, {% endif %}{% endfor %}
+{% load i18n calendar_tags %}{% linebreakless %}
+{% trans "Duk Op:" %}
+{% if notifications|length == 1 %}
+ {{ notifications.0.message }}
+{% else %}
+ {% trans "Several moderation actions required" %}
+{% endif %}{% endlinebreakless %}

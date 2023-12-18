@@ -28,7 +28,7 @@ def event_published(**kwargs):
 
         for sphere in event.spheres.all():
             notifications_created = notify(
-                "Event published",
+                f"Event published: {event.name}",
                 key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
                     sphere_id=sphere.id
                 ),
