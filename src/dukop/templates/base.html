@@ -56,7 +56,7 @@
                     </ul>
                     <p class="menu-heading" role="heading"><strong>{% trans "Sphere" %}:</strong></p>
                     <ul>
-                      {% for sphere in SPHERES %}
+                      {% for sphere in SPHERES.display_in_menu %}
                       <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="button">{{ sphere.name }}</a></li>
                       {% endfor %}
                     </ul>
@@ -82,7 +82,6 @@
                     <div class="header__logo">
                         <a href="{% url "calendar:index" %}">
                             <img src="{% static 'img/moon_logo.png' %}" alt="Moon logo" />
-
                         </a>
                     </div>
                     <nav class="header__menu desktop-menu">

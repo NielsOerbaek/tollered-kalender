@@ -232,11 +232,12 @@ class EventRecurrenceManager(models.Manager):
 
 
 class SphereQuerySet(models.QuerySet):
-    def active(
-        self,
-    ):
+    def active(self):
         """Returns active spheres"""
         return self.filter(hidden=False)
+
+    def display_in_menu(self):
+        return self.filter(hidden_menu=False)
 
 
 class TagProperty(models.Model):
@@ -288,7 +289,9 @@ class Sphere(models.Model):
         null=True,
         blank=True,
         verbose_name=_("slug"),
-        help_text=_("The part of a URL that is displayed in dukop.dk/sphere/<slug>/"),
+        help_text=_(
+            "The part of a URL that is displayed in dukop.dk/sphere/&lt;slug&gt;/"
+        ),
     )
 
     default = models.BooleanField(default=False)
@@ -296,6 +299,13 @@ class Sphere(models.Model):
         default=False,
         verbose_name=_("hidden"),
         help_text=_("Hides the sphere so it cannot be selected"),
+    )
+    hidden_menu = models.BooleanField(
+        default=False,
+        verbose_name=_("hidden in menus"),
+        help_text=_(
+            "Sphere can be selected but isn't displayed in menu. This is useful for bootstrapping a new sphere."
+        ),
     )
 
     admins = models.ManyToManyField(
