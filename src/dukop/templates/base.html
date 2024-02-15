@@ -57,7 +57,7 @@
                     <p class="menu-heading" role="heading"><strong>{% trans "Sphere" %}:</strong></p>
                     <ul>
                       {% for sphere in SPHERES %}
-                      <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="button">{{ sphere.name }}</a></li>
+                      <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="button {% if sphere.pk == SPHERE.id %} mobile-nav-active{% endif %}">{{ sphere.name }}</a></li>
                       {% endfor %}
                     </ul>
 
@@ -166,7 +166,7 @@
                         <a href="{% url "news:about" %}">{% trans "Read more" %}</a><br>
                         <a href="{% url "news:about" %}#contact">{% trans "Contact us" %}</a>
                       </p>
-                      <h2 class="title title--footer">{% trans "Activate sphere" %}</h2>
+                      <h2 class="title title--footer" id="footer-change-sphere">{% trans "Activate sphere" %}</h2>
                       <p>{% trans "Events can take place in different spheres that may or may not overlap. Duk Op is available in the following spheres. By changing the active sphere, you'll get a different view of the site:" %}</p>
                       <p>
                       {% for sphere in SPHERES %}
