@@ -1,9 +1,15 @@
 import hashlib
+from datetime import datetime
 
 from django.conf import settings
+from django.utils import timezone
 from dukop.apps.calendar.models import Sphere
 
 from . import models
+
+
+# We count a new visit after this threshold, even if it's the same session.
+COUNT_NEW_VISIT_THRESHOLD = 24 * 60 * 60
 
 
 def analytics_middleware(get_response):  # noqa: max-complexity=11
@@ -35,10 +41,25 @@ def analytics_middleware(get_response):  # noqa: max-complexity=11
                 ):
                     ignore = True
 
+            if not request.session.get("visit_from"):
+                request.session["visit_from"] = timezone.now().isoformat()
+                visit_pagination = 0
+            else:
+                visit_pagination = (
+                    int(
+                        (
+                            timezone.now()
+                            - datetime.fromisoformat(request.session["visit_from"])
+                        ).total_seconds()
+                    )
+                    // COUNT_NEW_VISIT_THRESHOLD
+                )
+
             visitor_hash = hashlib.sha256(
                 str(
                     request.session._get_or_create_session_key()
                     + settings.SECRET_KEY
+                    + str(visit_pagination)
                     + getattr(
                         settings, "DUKOP_ANALYTICS_SALT", "should_have_been_random"
                     )

@@ -148,15 +148,15 @@ MEDIA_ROOT = str(BASE_DIR.parent.parent / "media")
 
 SITE_ID = 1
 
-# SESSION AGE 24 hours
-# This makes analytics fairly accurate, but it can be expanded if it's too
-# annoying
-SESSION_COOKIE_AGE = 60 * 60 * 24
+# SESSION AGE 2 WEEKS
+# This was previously very short in order to use sessions to generate analytics where
+# a visitor was counted every 24 hours.
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 
 # This is an annoying setting for django-markdownfield
 # Would be ideal if it could be replaced with something using django.contrib.sites
 # Avoid using it elsewhere.
-SITE_URL = "https://beta.dukop.dk"
+SITE_URL = "https://dukop.dk"
 
 LOGGING = {
     "version": 1,
