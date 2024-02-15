@@ -56,7 +56,7 @@
                     </ul>
                     <p class="menu-heading" role="heading"><strong>{% trans "Sphere" %}:</strong></p>
                     <ul>
-                      {% for sphere in SPHERES.display_in_menu %}
+                      {% for sphere in SPHERES %}
                       <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}" class="button">{{ sphere.name }}</a></li>
                       {% endfor %}
                     </ul>
