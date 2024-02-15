@@ -55,8 +55,14 @@ $base-url: "/static/img/remixicons";
     &__eye-off{
         background-image: url($base-url + "/eye-off.svg");
     }
+    &__globe{
+        background-image: url($base-url + "/globe.svg");
+    }
     &__image{
         background-image: url($base-url + "/image.svg");
+    }
+    &__map{
+        background-image: url($base-url + "/map.svg");
     }
     &__menu{
         background-image: url($base-url + "/menu.svg");
@@ -72,6 +78,9 @@ $base-url: "/static/img/remixicons";
     }
     &__monitor{
         background-image: url($base-url + "/monitor.svg");
+    }
+    &__navigation{
+        background-image: url($base-url + "/navigation.svg");
     }
     &__tool{
         background-image: url($base-url + "/tool.svg");

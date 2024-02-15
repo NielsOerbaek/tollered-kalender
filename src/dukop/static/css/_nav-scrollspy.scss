@@ -98,6 +98,12 @@ body.stick-nav-active {
     .event-type-sticky-nav {
       padding: 5px 0;
     }
+    .event-type-sticky-nav:first-child {
+      padding-bottom: 0;
+    }
+    .event-type-sticky-nav:last-child {
+      padding-top: 0;
+    }
   }
 }
 
