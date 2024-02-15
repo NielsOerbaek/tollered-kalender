@@ -403,7 +403,7 @@ class Sphere(models.Model):
         """
         spheres = cache.get("dukop_all_spheres", None)
         if not spheres:
-            spheres = list(Sphere.objects.active())
+            spheres = list(Sphere.objects.active().display_in_menu())
             cache.set("dukop_all_spheres", spheres)
 
         return spheres
