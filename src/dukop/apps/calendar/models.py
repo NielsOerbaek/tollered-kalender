@@ -1104,25 +1104,20 @@ class EventRecurrence(Recurrence):
 
         :param create_old_times: Specifies that we should also create EventTime objects in the past.
         """
+        now = utils.get_now()
         if create_old_times:
             start = self.event_time_anchor.start
+        elif self.event_time_anchor.start >= now:
+            start = self.event_time_anchor.start
         else:
-            # Returns a ZoneInfo object
-            tz = timezone.get_current_timezone()
-
-            # Set the start to the maximum date of two possible:
-            # The anchor (may be in the future!)
-            # "Now" (today's date with the same time as the anchor)
-            start = max(
-                datetime.replace(
-                    datetime.combine(
-                        utils.get_now().date(),
-                        timezone.localtime(self.event_time_anchor.start).time(),
-                    ),
-                    tzinfo=tz,
-                ),
-                self.event_time_anchor.start,
-            )
+            # Fast-forward to the first occurrence in the future
+            lookahead = timedelta_fixed_time(now, days=32)
+            for pivot, __ in self.datetime_recurrence_generator(
+                self.event_time_anchor.start, lookahead, None
+            ):
+                if pivot >= now:
+                    start = pivot
+                    break
 
         existing_times = {
             et.start.date(): et
@@ -1141,9 +1136,7 @@ class EventRecurrence(Recurrence):
                 print("Deleting blah")
                 et.delete()
 
-    def event_time_generator(  # noqa: max-complexity: 16
-        self, start, maximum, existing_times
-    ):
+    def event_time_generator(self, start, maximum, existing_times):
         """A generator that yields new EventTime objects (unsaved)"""
         assert self.event_time_anchor, "Needs event_time_anchor (the first occurrence)"
 
@@ -1173,52 +1166,52 @@ class EventRecurrence(Recurrence):
         else:
             duration = None
 
+        for event_time_start, event_time_end in self.datetime_recurrence_generator(
+            start, end, duration
+        ):
+            yield self.update_or_add_to_recurrence(
+                existing_times, event_time_start, event_time_end
+            )
+
+    def datetime_recurrence_generator(  # noqa: max-complexity=13
+        self, start, end, duration
+    ):
+        """Generates start and end datetime objects"""
+
         if self.every_week:
             for event_time_start, event_time_end in self._every_week_generator(
                 start, end, duration
             ):
-                yield self.update_or_add_to_recurrence(
-                    existing_times, event_time_start, event_time_end
-                )
+                yield event_time_start, event_time_end
 
         else:
             if self.biweekly_even or self.biweekly_odd:
                 for event_time_start, event_time_end in self._biweekly_generator(
                     start, end, duration, even_not_odd=self.biweekly_even
                 ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
+                    yield event_time_start, event_time_end
 
             if self.first_week_of_month:
                 for event_time_start, event_time_end in self._monthly_generator(
                     start, end, duration, offset_weeks=0
                 ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
+                    yield event_time_start, event_time_end
             if self.second_week_of_month:
                 for event_time_start, event_time_end in self._monthly_generator(
                     start, end, duration, offset_weeks=1
                 ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
+                    yield event_time_start, event_time_end
             if self.third_week_of_month:
                 for event_time_start, event_time_end in self._monthly_generator(
                     start, end, duration, offset_weeks=2
                 ):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
+                    yield event_time_start, event_time_end
             if self.last_week_of_month:
                 for (
                     event_time_start,
                     event_time_end,
                 ) in self._last_day_of_month_generator(start, end, duration):
-                    yield self.update_or_add_to_recurrence(
-                        existing_times, event_time_start, event_time_end
-                    )
+                    yield event_time_start, event_time_end
 
     def update_or_add_to_recurrence(
         self,
