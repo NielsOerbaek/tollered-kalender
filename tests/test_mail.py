@@ -5,6 +5,7 @@ import pytest
 from django.core import mail
 from django.core.management import call_command
 from django.urls import reverse
+from django.utils import timezone
 from dukop.apps.calendar import models
 from dukop.apps.calendar import utils
 
@@ -37,6 +38,12 @@ def test_simple_event(
 
     event.refresh_from_db()
 
+    call_command("reminder_publish")
+
+    assert len(mail.outbox) == 0
+
+    event.created = timezone.now() - timedelta(minutes=61)
+    event.save()
     call_command("reminder_publish")
 
     first_message = mail.outbox[0]
