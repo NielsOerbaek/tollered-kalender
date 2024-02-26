@@ -10,10 +10,8 @@ from .fixtures_calendar import default_sphere  # noqa
 from .fixtures_calendar import single_event  # noqa
 from .fixtures_calendar import single_event_3_weeks_past  # noqa
 from .fixtures_users import single_user  # noqa
-
-
-# Number of days that an event recurs when no end date is given
-default_length_days = 180
+from .helpers.recurrence import default_length_days
+from .helpers.recurrence import do_recurrence_edit_in_past
 
 
 @pytest.mark.django_db()
@@ -227,6 +225,36 @@ def test_edit_weekly_recurrence(single_event):  # noqa
         assert event_time.start == timedelta_fixed_time(
             new_anchor_start_time, days=7 * i
         )
+
+
+@pytest.mark.django_db()
+def test_edit_weekly_recurrence_past_start(single_event):  # noqa
+    """
+    Create and test weekly recurrence.
+    The start time is created in the past.
+    The event is populated and then the anchor (start time) is edited.
+    """
+    do_recurrence_edit_in_past(single_event, weekly=True)
+
+
+@pytest.mark.django_db()
+def test_edit_biweekly_recurrence_past_start(single_event):  # noqa
+    """
+    Create and test weekly recurrence.
+    The start time is created in the past.
+    The event is populated and then the anchor (start time) is edited.
+    """
+    do_recurrence_edit_in_past(single_event, biweekly_odd=True)
+
+
+@pytest.mark.django_db()
+def test_edit_first_week_of_month_recurrence_past_start(single_event):  # noqa
+    """
+    Create and test weekly recurrence.
+    The start time is created in the past.
+    The event is populated and then the anchor (start time) is edited.
+    """
+    do_recurrence_edit_in_past(single_event, first_week_of_month=True)
 
 
 @pytest.mark.django_db()
