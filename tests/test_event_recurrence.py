@@ -263,22 +263,34 @@ def test_edit_weekly_recurrence_past_start(single_event):  # noqa
 
     new_weekday = new_anchor_start_time.weekday()
 
+    # Make sure the weekday shifted by 1 day.
     assert new_weekday - 1 == old_weekday or new_weekday == 0
 
     # Push the anchor event 1 day and save
     recurrence.event_time_anchor.start = new_anchor_start_time
     recurrence.event_time_anchor.end = timedelta_fixed_time(
-        recurrence.event_time_anchor.end, days=1
+        recurrence.event_time_anchor.start, days=1
     )
     recurrence.event_time_anchor.save()
     recurrence.sync()
+    assert (
+        int(
+            (
+                recurrence.event_time_anchor.end - recurrence.event_time_anchor.start
+            ).total_seconds()
+        )
+        == 60 * 60 * 24
+    )
 
     # Since this is a weekly occurrence, we expect the first one to happen within the
     # next 7 days
     assert (recurrence.times.all().first().start - get_now()).days <= 7
 
-    for i, event_time in enumerate(recurrence.times.all()):
+    for i, event_time in enumerate(recurrence.times.future()):
+        # Ensure that the weekday is correct
         assert event_time.start.weekday() == new_weekday
+        # Ensure that the duration is correct
+        assert int((event_time.end - event_time.start).total_seconds()) == 60 * 60 * 24
 
 
 @pytest.mark.django_db()
