@@ -26,11 +26,11 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         mock_send = options["mock_send"]
-        reminder_threshold = 14
-        threshold = timezone.now() - timedelta(days=reminder_threshold)
+        reminder_threshold = 60
+        threshold = timezone.now() - timedelta(minutes=reminder_threshold)
         to_remind = models.Event.objects.filter(
             deleted=False,
-            created__gte=threshold,
+            created__lte=threshold,
             published=False,
             times__start__gte=timezone.now(),
         ).exclude(

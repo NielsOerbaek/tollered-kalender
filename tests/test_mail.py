@@ -5,6 +5,7 @@ import pytest
 from django.core import mail
 from django.core.management import call_command
 from django.urls import reverse
+from django.utils import timezone
 from dukop.apps.calendar import models
 from dukop.apps.calendar import utils
 
@@ -39,10 +40,20 @@ def test_simple_event(
 
     call_command("reminder_publish")
 
+    assert len(mail.outbox) == 0
+
+    event.created = timezone.now() - timedelta(minutes=61)
+    event.save()
+    call_command("reminder_publish")
+
     first_message = mail.outbox[0]
     assert first_message.subject == "Duk Op: Remember to publish"
 
     mail.outbox = []
+
+    # Assert it's not sent twice
+    call_command("reminder_publish")
+    assert len(mail.outbox) == 0
 
     # Check that a notification to the sphere admin is sent
     event.published = True
