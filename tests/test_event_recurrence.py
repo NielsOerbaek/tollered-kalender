@@ -234,7 +234,17 @@ def test_edit_weekly_recurrence_past_start(single_event):  # noqa
     The start time is created in the past.
     The event is populated and then the anchor (start time) is edited.
     """
-    do_recurrence_edit_in_past(single_event)
+    do_recurrence_edit_in_past(single_event, weekly=True)
+
+
+@pytest.mark.django_db()
+def test_edit_biweekly_recurrence_past_start(single_event):  # noqa
+    """
+    Create and test weekly recurrence.
+    The start time is created in the past.
+    The event is populated and then the anchor (start time) is edited.
+    """
+    do_recurrence_edit_in_past(single_event, biweekly_odd=True, weekly=False)
 
 
 @pytest.mark.django_db()

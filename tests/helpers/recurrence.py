@@ -9,7 +9,7 @@ from dukop.apps.calendar.utils import timedelta_fixed_time
 default_length_days = 180
 
 
-def do_recurrence_edit_in_past(single_event):
+def do_recurrence_edit_in_past(single_event, weekly=False, biweekly_odd=False):
     """
     Create and test weekly recurrence.
     The start time is created in the past.
@@ -24,11 +24,16 @@ def do_recurrence_edit_in_past(single_event):
     recurrence = models.EventRecurrence.objects.create(
         event=single_event,
         event_time_anchor=anchor_time,
-        every_week=True,
+        every_week=weekly,
+        biweekly_odd=biweekly_odd,
     )
     recurrence.sync()
 
-    expected_count = default_length_days // 7
+    if weekly:
+        expected_count = default_length_days // 7
+    elif biweekly_odd:
+        expected_count = default_length_days // 14
+
     assert recurrence.times.all().count() == expected_count
     # The anchor time is 2 weeks in the past on the same weekday as "now", but we do NOT expect
     # the today's date to be part of the generated set since it's already in the past.
@@ -60,9 +65,14 @@ def do_recurrence_edit_in_past(single_event):
         == 60 * 60 * 24
     )
 
-    # Since this is a weekly occurrence, we expect the first one to happen within the
-    # next 7 days
-    assert (recurrence.times.all().first().start - get_now()).days <= 7
+    if weekly:
+        # Since this is a weekly occurrence, we expect the first one to happen within the
+        # next 7 days
+        assert (recurrence.times.all().first().start - get_now()).days <= 7
+    elif biweekly_odd:
+        # Since this is a biweekly occurrence, we expect the first one to happen within the
+        # next 14 days
+        assert (recurrence.times.all().first().start - get_now()).days <= 14
 
     for i, event_time in enumerate(recurrence.times.future()):
         # Ensure that the weekday is correct
