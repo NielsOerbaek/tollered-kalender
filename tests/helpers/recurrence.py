@@ -9,7 +9,9 @@ from dukop.apps.calendar.utils import timedelta_fixed_time
 default_length_days = 180
 
 
-def do_recurrence_edit_in_past(single_event, weekly=False, biweekly_odd=False):
+def do_recurrence_edit_in_past(
+    single_event, weekly=False, biweekly_odd=False, first_week_of_month=False
+):
     """
     Create and test weekly recurrence.
     The start time is created in the past.
@@ -26,15 +28,20 @@ def do_recurrence_edit_in_past(single_event, weekly=False, biweekly_odd=False):
         event_time_anchor=anchor_time,
         every_week=weekly,
         biweekly_odd=biweekly_odd,
+        first_week_of_month=first_week_of_month,
     )
     recurrence.sync()
 
     if weekly:
-        expected_count = default_length_days // 7
+        expected_counts = [default_length_days // 7]
     elif biweekly_odd:
-        expected_count = default_length_days // 14
+        expected_counts = [default_length_days // 14]
+    elif first_week_of_month:
+        base_cnt = default_length_days // 30
+        # The amount of months that fit in 180 days depends
+        expected_counts = [base_cnt - 1, base_cnt]
 
-    assert recurrence.times.all().count() == expected_count
+    assert recurrence.times.all().count() in expected_counts
     # The anchor time is 2 weeks in the past on the same weekday as "now", but we do NOT expect
     # the today's date to be part of the generated set since it's already in the past.
     assert recurrence.times.all().first().start.date() != get_now().date()
@@ -73,6 +80,11 @@ def do_recurrence_edit_in_past(single_event, weekly=False, biweekly_odd=False):
         # Since this is a biweekly occurrence, we expect the first one to happen within the
         # next 14 days
         assert (recurrence.times.all().first().start - get_now()).days <= 14
+    elif first_week_of_month:
+        # Since this is a biweekly occurrence, we expect the first one to happen within the
+        # next 31 days + 7
+        assert (recurrence.times.all().first().start - get_now()).days <= 38
+        assert recurrence.times.all().first().start.day < 7
 
     for i, event_time in enumerate(recurrence.times.future()):
         # Ensure that the weekday is correct
