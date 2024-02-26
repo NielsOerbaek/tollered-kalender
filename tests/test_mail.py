@@ -51,6 +51,10 @@ def test_simple_event(
 
     mail.outbox = []
 
+    # Assert it's not sent twice
+    call_command("reminder_publish")
+    assert len(mail.outbox) == 0
+
     # Check that a notification to the sphere admin is sent
     event.published = True
     event.save()
