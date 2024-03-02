@@ -84,7 +84,7 @@ def do_recurrence_edit_in_past(
         # Since this is a biweekly occurrence, we expect the first one to happen within the
         # next 31 days + 7
         assert (recurrence.times.all().first().start - get_now()).days <= 38
-        assert recurrence.times.all().first().start.day < 7
+        assert recurrence.times.all().first().start.day <= 7
 
     for i, event_time in enumerate(recurrence.times.future()):
         # Ensure that the weekday is correct
