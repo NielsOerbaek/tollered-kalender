@@ -110,7 +110,7 @@ def test_unlisted(default_sphere, single_user, default_sphere_notifications):  #
 
     expected_email = f"""Dear user,
 
-A new event has been published!
+A new event has been published.
 
 View:
 https://example.com/en/event/{event.id}/

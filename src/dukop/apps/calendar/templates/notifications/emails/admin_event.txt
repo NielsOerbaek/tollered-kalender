@@ -1,7 +1,7 @@
 {% extends "notifications/emails/base.txt" %}{% load i18n %}{% load calendar_tags %}
 
-{% block content %}A new event has been published!
-{% for notification in notifications %}
+{% block content %}{% if notifications|length == 1 %}A new event has been published.{% else %}Several events have been published.{% endif %}{% for notification in notifications %}
+
 View:
 {% if "://" not in notification.url %}{{ http_scheme }}://{{ domain }}{{ notification.url }}{% else %}{{ notification.url }}{% endif %}
 
