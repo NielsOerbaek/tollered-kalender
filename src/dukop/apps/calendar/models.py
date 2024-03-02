@@ -1080,6 +1080,11 @@ class EventRecurrence(Recurrence):
 
     objects = EventRecurrenceManager.from_queryset(EventRecurrenceQuerySet)()
 
+    def __str__(self):
+        return (
+            f"{self.event.name}: {self.recurrence_name} since {self.event_time_anchor}"
+        )
+
     @property
     def recurrence_name(self):
         if self.event_time_anchor:
@@ -1105,19 +1110,29 @@ class EventRecurrence(Recurrence):
         :param create_old_times: Specifies that we should also create EventTime objects in the past.
         """
         now = utils.get_now()
+        start = None
         if create_old_times:
             start = self.event_time_anchor.start
         elif self.event_time_anchor.start >= now:
             start = self.event_time_anchor.start
         else:
             # Fast-forward to the first occurrence in the future
-            lookahead = timedelta_fixed_time(now, days=32)
+            lookahead = timedelta_fixed_time(now, days=39)
             for pivot, __ in self.datetime_recurrence_generator(
                 self.event_time_anchor.start, lookahead, None
             ):
                 if pivot >= now:
                     start = pivot
                     break
+
+            # It's possible that nothing is found
+            if not start:
+                raise RuntimeError(
+                    "EventRecurrence.sync called with anchor in the past and not able to generate a future start date "
+                    "from where the syncing should begin.\n\n"
+                    f"Current anchor start: {self.event_time_anchor.start}\n"
+                    f"Recurrence: {self.__str__()}"
+                )
 
         existing_times = {
             et.start.date(): et
