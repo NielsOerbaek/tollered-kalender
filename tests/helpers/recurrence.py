@@ -32,10 +32,11 @@ def do_recurrence_edit_in_past(
     )
     recurrence.sync()
 
+    weeks_in_interval = default_length_days // 7
     if weekly:
-        expected_counts = [default_length_days // 7]
+        expected_counts = [weeks_in_interval, weeks_in_interval + 1]
     elif biweekly_odd:
-        expected_counts = [default_length_days // 14]
+        expected_counts = [weeks_in_interval // 2, weeks_in_interval // 2 + 1]
     elif first_week_of_month:
         base_cnt = default_length_days // 30
         # The amount of months that fit in 180 days depends
