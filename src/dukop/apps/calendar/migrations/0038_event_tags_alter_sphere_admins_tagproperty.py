@@ -29,7 +29,7 @@ class Migration(migrations.Migration):
             name='TagProperty',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('locale', models.CharField(choices=[('en', 'English'), ('da', 'Danish')], help_text='Events tagged with this are featured in this language.', max_length=8, verbose_name='Language')),
+                ('locale', models.CharField(choices=settings.LANGUAGES, help_text='Events tagged with this are featured in this language.', max_length=8, verbose_name='Language')),
                 ('feature_headline', models.CharField(max_length=512, null=True)),
                 ('feature_image', models.ImageField(blank=True, null=True, upload_to='tags/')),
                 ('enabled', models.BooleanField(default=False)),
