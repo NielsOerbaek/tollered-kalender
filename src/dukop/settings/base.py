@@ -111,7 +111,7 @@ LOGIN_URL = "users:login"
 # Internationalization
 # https://docs.djangoproject.com/en/2.1/topics/i18n/
 
-LANGUAGES = [("en", _("English")), ("da", _("Danish"))]
+LANGUAGES = [("en", _("English")), ("da", _("Danish")), ("fo", _("Faroese"))]
 LANGUAGE_CODE = "da"
 
 LOCALE_PATHS = [str(BASE_DIR / "locale")]
