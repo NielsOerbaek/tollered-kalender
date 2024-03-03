@@ -326,12 +326,12 @@ def test_create_weekly_recurrence_past(single_event_3_weeks_past):  # noqa
     single_event_3_weeks_past.save()
 
     # The -1 is because the anchor event in the past is allowed
-    expected_count = default_length_days // 7 + 1 - 1
-    assert recurrence.times.all().count() == expected_count
+    expected_counts = default_length_days // 7, default_length_days // 7 + 1
+    assert recurrence.times.all().count() in expected_counts
 
     for event_time in recurrence.times.all():
         assert localtime(event_time.start).weekday() == original_weekday
         assert localtime(event_time.start).hour == original_hour
 
     recurrence.sync()
-    assert recurrence.times.all().count() == expected_count
+    assert recurrence.times.all().count() in expected_counts

@@ -1111,6 +1111,7 @@ class EventRecurrence(Recurrence):
         """
         now = utils.get_now()
         start = None
+        include_start_date = False
         if create_old_times:
             start = self.event_time_anchor.start
         elif self.event_time_anchor.start >= now:
@@ -1118,6 +1119,9 @@ class EventRecurrence(Recurrence):
         else:
             # Fast-forward to the first occurrence in the future
             lookahead = timedelta_fixed_time(now, days=39)
+            # We now know that the start date isn't the same as the anchor date and
+            # that we're going to calculate the first start date.
+            include_start_date = True
             for pivot, __ in self.datetime_recurrence_generator(
                 self.event_time_anchor.start, lookahead, None
             ):
@@ -1141,7 +1145,9 @@ class EventRecurrence(Recurrence):
             )
         }
         updated_times = []
-        for event_time in self.event_time_generator(start, maximum, existing_times):
+        for event_time in self.event_time_generator(
+            start, maximum, existing_times, include_start_date=include_start_date
+        ):
             event_time.save()
             updated_times.append(event_time)
 
@@ -1151,7 +1157,7 @@ class EventRecurrence(Recurrence):
                 # print(f"Deleting {et}")
                 et.delete()
 
-    def event_time_generator(self, start, maximum, existing_times):
+    def event_time_generator(self, start, maximum, existing_times, include_start_date):
         """A generator that yields new EventTime objects (unsaved)"""
         assert self.event_time_anchor, "Needs event_time_anchor (the first occurrence)"
 
@@ -1180,6 +1186,13 @@ class EventRecurrence(Recurrence):
             duration = self.event_time_anchor.end - self.event_time_anchor.start
         else:
             duration = None
+
+        if include_start_date:
+            if duration:
+                event_time_end = start + duration
+            yield self.update_or_add_to_recurrence(
+                existing_times, start, event_time_end
+            )
 
         for event_time_start, event_time_end in self.datetime_recurrence_generator(
             start, end, duration
