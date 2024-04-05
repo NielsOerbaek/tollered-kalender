@@ -23,6 +23,8 @@ def do_recurrence_edit_in_past(
 
     old_weekday = anchor_time.start.weekday()
 
+    assert anchor_time.start.weekday() == old_weekday
+
     recurrence = models.EventRecurrence.objects.create(
         event=single_event,
         event_time_anchor=anchor_time,

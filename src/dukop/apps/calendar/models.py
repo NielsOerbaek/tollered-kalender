@@ -1111,17 +1111,21 @@ class EventRecurrence(Recurrence):
         """
         now = utils.get_now()
         start = None
+        existing_times_to_update_or_delete_from = None
         include_start_date = False
         if create_old_times:
             start = self.event_time_anchor.start
+            existing_times_to_update_or_delete_from = start
         elif self.event_time_anchor.start >= now:
             start = self.event_time_anchor.start
+            existing_times_to_update_or_delete_from = now
         else:
             # Fast-forward to the first occurrence in the future
             lookahead = timedelta_fixed_time(now, days=39)
             # We now know that the start date isn't the same as the anchor date and
             # that we're going to calculate the first start date.
             include_start_date = True
+            existing_times_to_update_or_delete_from = now
             for pivot, __ in self.datetime_recurrence_generator(
                 self.event_time_anchor.start, lookahead, None
             ):
@@ -1141,7 +1145,8 @@ class EventRecurrence(Recurrence):
         existing_times = {
             et.start.date(): et
             for et in self.times.filter(
-                recurrence_auto=True, start__date__gte=start.date()
+                recurrence_auto=True,
+                start__date__gte=existing_times_to_update_or_delete_from.date(),
             )
         }
         updated_times = []
