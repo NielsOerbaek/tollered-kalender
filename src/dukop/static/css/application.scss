@@ -172,7 +172,20 @@ h5 {
   }
 }
 
+.only-desktop {
+  display: none !important;
+}
+.only-desktop-inline {
+  display: none !important;
+}
+
 @media (min-width: 700px) {
+  .only-desktop {
+    display: block !important;
+  }
+  .only-desktop-inline {
+    display: inline-block !important;
+  }
   body {
     background: linear-gradient(
         -180deg,

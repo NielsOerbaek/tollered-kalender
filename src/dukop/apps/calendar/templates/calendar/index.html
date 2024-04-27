@@ -41,7 +41,7 @@
     <ul class="sticky-nav-list sticky-scrollspy">
       <li><a href="#special-events">{% trans "Upcoming" %}</a></li>
       <li><a href="#recurring-events">{% trans "Recurring events" %}</a></li>
-      <li id="happening-today-nav-item"><a href="#happening-today">{% trans "Today's events" %}</a></li>
+      <li id="happening-today-nav-item" class="only-desktop-inline"><a href="#happening-today">{% trans "Today's events" %}</a></li>
       <li><a href="#latest-events">{% trans "Newest events" %}</a></li>
       <li><a href="#all-events">{% trans "All events" %}</a></li>
     </ul>
@@ -203,7 +203,7 @@
 
 {% get_event_times from_date="today_from_08" max_count=30 sphere=SPHERE as todays_events %}
 
-<section id="happening-today">
+<section id="happening-today" class="only-desktop">
 <div class="page-container">
   <h1 class="title title--space"><strong>{% trans "Today's events" %}</strong></h1>
   <div class="timeline">
