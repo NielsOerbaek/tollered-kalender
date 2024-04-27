@@ -190,7 +190,9 @@ def event_timeline_properties(event_time, now=None):
 
 @register.simple_tag(takes_context=True)
 def get_sphere_feature_tags(context, sphere):
-    return sphere.tagproperty_set.filter(enabled=True, locale=context["LANGUAGE_CODE"])
+    return sphere.tagproperty_set.filter(
+        enabled=True, locale=context["LANGUAGE_CODE"]
+    ).order_by("feature_headline")
 
 
 @register.filter_function
