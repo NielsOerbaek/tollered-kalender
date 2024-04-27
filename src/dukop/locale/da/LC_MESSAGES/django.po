@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-02 19:18+0100\n"
+"POT-Creation-Date: 2024-04-27 19:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -296,7 +296,7 @@ msgid ""
 "is delegated to the moderators/admins of the origin sphere."
 msgstr ""
 
-#: src/dukop/apps/calendar/models.py:483 src/dukop/apps/calendar/models.py:1245
+#: src/dukop/apps/calendar/models.py:483 src/dukop/apps/calendar/models.py:1278
 #: src/dukop/apps/users/models.py:164
 msgid "name"
 msgstr "navn"
@@ -1145,6 +1145,7 @@ msgid "+more times..."
 msgstr "+flere tider"
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:80
+#: src/dukop/apps/calendar/templates/calendar/index.html:43
 msgid "Recurring"
 msgstr "Gentagende"
 
@@ -1393,22 +1394,17 @@ msgstr "Start"
 msgid "Upcoming"
 msgstr "Sker snart"
 
-#: src/dukop/apps/calendar/templates/calendar/index.html:43
-msgid "Recurring events"
-msgstr "Gentagende events"
-
 #: src/dukop/apps/calendar/templates/calendar/index.html:44
-#: src/dukop/apps/calendar/templates/calendar/index.html:208
-msgid "Today's events"
-msgstr "Sker i dag"
+msgid "Today"
+msgstr "I dag"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:45
-msgid "Newest events"
-msgstr "Nyeste events"
+msgid "Newest"
+msgstr "Nyeste"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:46
-msgid "All events"
-msgstr "Alle events"
+msgid "ALL"
+msgstr "ALLE"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:99
 #: src/dukop/apps/calendar/templates/calendar/index.html:152
@@ -1438,6 +1434,10 @@ msgstr "næste:"
 #: src/dukop/apps/calendar/templates/calendar/index.html:195
 msgid "No recurring events found in this period."
 msgstr "Ingen gentagende events for denne periode."
+
+#: src/dukop/apps/calendar/templates/calendar/index.html:208
+msgid "Today's events"
+msgstr "Sker i dag"
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:220
 msgid ""
@@ -1475,10 +1475,8 @@ msgid "Address missing"
 msgstr "Adresse mangler"
 
 #: src/dukop/apps/calendar/templates/notifications/emails/admin_event_subject.txt:2
-#, fuzzy
-#| msgid "Duk Op!"
 msgid "Duk Op:"
-msgstr "Duk Op!"
+msgstr "Duk Op:"
 
 #: src/dukop/apps/calendar/templates/notifications/emails/admin_event_subject.txt:6
 msgid "Several moderation actions required"
@@ -1486,13 +1484,12 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/notifications/emails/base.txt:1
 msgid "user"
-msgstr ""
+msgstr "bruger"
 
 #: src/dukop/apps/calendar/templates/notifications/emails/base.txt:1
-#, fuzzy, python-format
-#| msgid "owner (user)"
+#, python-format
 msgid "Dear %(user)s,"
-msgstr "ejer (bruger)"
+msgstr "Kære %(user)s"
 
 #: src/dukop/apps/calendar/templates/notifications/emails/default.txt:3
 #, python-format
@@ -2641,16 +2638,12 @@ msgstr ""
 #: src/dukop/apps/users/templates/users/token_list.html:5
 #: src/dukop/apps/users/templates/users/token_list.html:9
 #: src/dukop/apps/users/templates/users/token_revoked.html:5
-#, fuzzy
-#| msgid "Users"
 msgid "User tokens"
-msgstr "Brugere"
+msgstr "Bruger-tokens"
 
 #: src/dukop/apps/users/templates/users/token_create.html:9
-#, fuzzy
-#| msgid "Create event"
 msgid "Create a user token"
-msgstr "Opret event"
+msgstr "Opret bruger-token"
 
 #: src/dukop/apps/users/templates/users/token_create.html:19
 msgid ""
@@ -2658,10 +2651,8 @@ msgid ""
 msgstr ""
 
 #: src/dukop/apps/users/templates/users/token_create.html:20
-#, fuzzy
-#| msgid "Create event"
 msgid "Create token"
-msgstr "Opret event"
+msgstr "Opret token"
 
 #: src/dukop/apps/users/templates/users/token_detail.html:9
 msgid "View token (warning! you can only do this once!)"
@@ -2680,21 +2671,19 @@ msgstr ""
 #: src/dukop/apps/users/templates/users/token_detail.html:21
 #: src/dukop/apps/users/templates/users/token_list.html:18
 msgid "Expiry"
-msgstr ""
+msgstr "Udløb"
 
 #: src/dukop/apps/users/templates/users/token_detail.html:22
 #: src/dukop/apps/users/templates/users/token_list.html:19
-#, fuzzy
 #| msgid "comment"
 msgid "Comment"
-msgstr "kommentar"
+msgstr "Kommentar"
 
 #: src/dukop/apps/users/templates/users/token_detail.html:23
 #: src/dukop/apps/users/templates/users/token_list.html:17
-#, fuzzy
 #| msgid "Create"
 msgid "Created"
-msgstr "Opret"
+msgstr "Oprettet"
 
 #: src/dukop/apps/users/templates/users/token_detail.html:24
 #: src/dukop/apps/users/templates/users/token_revoked.html:9
@@ -2778,29 +2767,27 @@ msgstr ""
 msgid "Your profile updates were saved."
 msgstr "Din profil opdatering blev gemt."
 
-#: src/dukop/settings/base.py:114
+#: src/dukop/settings/base.py:114 src/dukop/settings/local.py:5
 msgid "English"
 msgstr "Engelsk"
 
-#: src/dukop/settings/base.py:114
+#: src/dukop/settings/base.py:114 src/dukop/settings/local.py:5
 msgid "Danish"
 msgstr "Dansk"
+
+#: src/dukop/settings/base.py:114 src/dukop/settings/local.py:5
+msgid "Faroese"
+msgstr ""
 
 #: src/dukop/templates/404.html:4
 msgid "404 - File not found"
 msgstr "404 - File not found"
 
 #: src/dukop/templates/404.html:6
-msgid "You might have clicked an event that expired or got completely deleted."
+#| msgid ""
+msgid "You might have clicked an event that expired or got removed."
 msgstr ""
-"Du måske klikket på et link til et event, som er udløbet eller blevet slettet"
-
-#: src/dukop/templates/404.html:8
-msgid ""
-"On April 8th 2022, we launched Duk Op 2.0. If you have followed an old URL, "
-"that can also be the issue."
-msgstr ""
-"Den 8. april 2022 startede Duk Op 2.0, så måske har du brugt en gammel URL?"
+"Du måske klikket på et link til et event, som er udløbet eller blevet slettet."
 
 #: src/dukop/templates/500.html:4
 msgid "500 - Server error"
@@ -2925,6 +2912,19 @@ msgstr "Seneste nyt"
 msgid "No news is good news?"
 msgstr "Ingen nyheder"
 
+#~ msgid "Recurring events"
+#~ msgstr "Gentagende events"
+
+#~ msgid "All events"
+#~ msgstr "Alle events"
+
+#~ msgid ""
+#~ "On April 8th 2022, we launched Duk Op 2.0. If you have followed an old "
+#~ "URL, that can also be the issue."
+#~ msgstr ""
+#~ "Den 8. april 2022 startede Duk Op 2.0, så måske har du brugt en gammel "
+#~ "URL?"
+
 #~ msgid "Duk Op: Unlisted event"
 #~ msgstr "Duk Op: Skjult event"
 
@@ -2978,9 +2978,6 @@ msgstr "Ingen nyheder"
 
 #~ msgid "Happening"
 #~ msgstr "Sker"
-
-#~ msgid "today"
-#~ msgstr "i dag"
 
 #~ msgid "recurring"
 #~ msgstr "gentagende"
