@@ -40,12 +40,12 @@ def create_form_data(response):
                 value = current_form[field_name].value()
                 if isinstance(current_form.fields[field_name], SplitDateTimeField):
                     if value:
-                        data[
-                            "%s-%s_0" % (current_form.prefix, field_name)
-                        ] = value.date()
-                        data[
-                            "%s-%s_1" % (current_form.prefix, field_name)
-                        ] = value.strftime("%H:%M")
+                        data["%s-%s_0" % (current_form.prefix, field_name)] = (
+                            value.date()
+                        )
+                        data["%s-%s_1" % (current_form.prefix, field_name)] = (
+                            value.strftime("%H:%M")
+                        )
                 else:
                     data["%s-%s" % (current_form.prefix, field_name)] = (
                         value if value is not None else ""
@@ -120,9 +120,9 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
     end_datetime = timezone.now() + timedelta(days=100)
 
     data["%s-%s" % (first_recurrences_form.prefix, "end")] = end_datetime.date()
-    data[
-        "%s-%s" % (first_recurrences_form.prefix, "interval_type")
-    ] = models.EventRecurrence.RECURRENCE_TYPES[0][0]
+    data["%s-%s" % (first_recurrences_form.prefix, "interval_type")] = (
+        models.EventRecurrence.RECURRENCE_TYPES[0][0]
+    )
 
     event_name = f"Test event {random.randint(10000, 99999)}"
 
@@ -190,6 +190,30 @@ def test_event_list_view(single_event, client):  # noqa
 
     response = client.get(
         reverse("calendar:event_list"),
+    )
+
+    assert response.status_code == 200
+
+
+def test_event_detail_view(single_event, client):  # noqa
+
+    response = client.get(
+        reverse("calendar:event_detail", kwargs={"pk": single_event.pk}),
+    )
+
+    assert response.status_code == 200
+
+
+def test_event_detail_special_things(single_event, client):  # noqa
+    """
+    Render an event with some special properties to check that template rendering works.
+    """
+
+    single_event.description += "\n\nhttps://example.com"
+    single_event.save()
+
+    response = client.get(
+        reverse("calendar:event_detail", kwargs={"pk": single_event.pk}),
     )
 
     assert response.status_code == 200

@@ -108,7 +108,7 @@
             {% endif %}
             {% with selected_time.description|default:event.description as description %}
               {% if description %}
-                  {{ description|linebreaks }}
+                  {{ description|urlizetrunc:50|linebreaks }}
               {% else %}
                   {{ event.short_description|default:_("The event has no description")|linebreaks }}
               {% endif %}
