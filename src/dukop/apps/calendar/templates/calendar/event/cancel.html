@@ -16,7 +16,7 @@
   {% if event.times.count > 1 %}
   <p>
     {% url "calendar:event_update" pk=event.pk as edit_event_url %}
-    {% trans "Your event occurs at several different times. If you want to cancel only specific times, you should <a href={{ edit_event_url }}>edit the event</a>." %}
+    {% blocktrans %}Your event occurs at several different times. If you want to cancel only specific times, you should <a href="{{ edit_event_url }}">edit the event</a>.{% endblocktrans %}
   </p>
   {% endif %}
 
