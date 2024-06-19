@@ -11,17 +11,20 @@ from django.utils.feedgenerator import rfc2822_date
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import cache_page
 from django_ical.views import ICalFeed
+from ratelimit.decorators import ratelimit
 
 from . import models
 
 
 class CachedICalFeed(ICalFeed):
+    @method_decorator(ratelimit(key="ip", rate="12/h", method="ALL"))
     @method_decorator(cache_page(60 * 15))
     def __call__(self, request, *args, **kwargs):
         return super().__call__(request, *args, **kwargs)
 
 
 class CachedFeed(Feed):
+    @method_decorator(ratelimit(key="ip", rate="12/h", method="ALL"))
     @method_decorator(cache_page(60 * 15))
     def __call__(self, request, *args, **kwargs):
         return super().__call__(request, *args, **kwargs)
@@ -34,7 +37,6 @@ class EventFeed(CachedICalFeed):
 
     product_id = "-//dukop.dk//Kalender"
     timezone = "UTC"
-    file_name = "dukop.ics"
 
     def get_object(self, request, *args, **kwargs):
         """
@@ -53,6 +55,7 @@ class EventFeed(CachedICalFeed):
     def file_name(self, obj):
         if obj:
             return "{}.ics".format(obj.slug)
+        return "dukop.ics"
 
     def title(self, obj):
         if obj:
@@ -159,7 +162,7 @@ class RssFeed(CachedFeed):
             "end_datetime": self.item_end_datetime(item),
             "location": self.item_location(item),
             "city": self.item_city(item),
-            "is_cancelled": self.item_is_cancelled(item)
+            "is_cancelled": self.item_is_cancelled(item),
         }
 
     def get_image_url(self, url):
@@ -236,10 +239,10 @@ class RssFeed(CachedFeed):
         if item.event.zip_code:
             location += " " + item.event.zip_code
         return location
-    
+
     def item_is_cancelled(self, item):
         return item.event.is_cancelled
-    
+
     def item_city(self, item):
         if item.event.city:
             city = item.event.city
