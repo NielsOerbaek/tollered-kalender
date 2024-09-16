@@ -3,14 +3,9 @@ from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic.base import RedirectView
-from django.views.generic.base import TemplateView
 from django.views.generic.detail import DetailView
 
 from . import models
-
-
-class AboutView(TemplateView):
-    template_name = "news/about.html"
 
 
 class NewsStoryView(DetailView):

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n static compress sekizai_tags news_tags %}
+
+{% block dukop_title %}{% trans "Content guidelines" %}{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Content guidelines" %}</h1>
+
+{# Notice that if you change the English original, the Danish translation will not be matched #}
+{# You have to run makemessages and compilemessages #}
+{% blocktrans %}
+  <ul>
+    <li>
+      <strong>CREATE EVENTS YOURSELF:</strong> Duk Op is what we make it together. The volunteer Duk Op activists unfortunately don't have the time to create events, so the platform relies entirely on organizers creating their own events.
+    </li>
+    <li>
+      <strong>POLITICAL RELEVANCE:</strong> Events should be relevant to our values of freedom, equality, and autonomy. We support local, self-organized initiatives, but do not welcome profit-driven or parliamentary events.
+    </li>
+    <li>
+      <strong>NO DISCRIMINATION:</strong> All events on Duk Op must have zero tolerance for class discrimination, racism, transphobia, homophobia, ableism, fatphobia, islamophobia, sexism, body shaming, or any other form of discrimination.
+    </li>
+    <li>
+      <strong>FREE, DONATION-BASED, OR TRANSPARENT PRICING:</strong> Events on Duk Op are generally free. If your event costs money, it must be described precisely and in detail WHAT the cost is and WHY your event is associated with money. Events that are profitable for individuals without a politically relevant purpose are considered profit-driven. Duk Op is not for commercial purposes.
+    </li>
+    <li>
+      <strong>CHOOSE THE RIGHT SPHERE:</strong> Select the sphere closest to where the event is held.
+  Choose the “Everywhere” sphere if your event is not near any other spheres - or become
+  a volunteer at Duk Op if you think we’re missing a sphere in your area!
+    </li>
+  </ul>
+  <p>
+    <em>If your event doesn’t comply with these guidelines, it will be temporarily removed by our
+    volunteer moderators until the issues are resolved.</em>
+  </p>
+{% endblocktrans %}
+
+<p><strong>{% trans "About Duk Op:" %}</p></strong>
+{% include "news/includes/about_menu.html" with selected="guidelines" %}
+
+{% endblock %}
