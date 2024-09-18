@@ -57,9 +57,11 @@ class EventForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             # Ensure that previously chosen tags are not removed if somehow the featured tag isnt available
             # anymore.
-            for tag in self.instance.tags:
+            previous_tags = self.instance.tags.all()
+            for tag in previous_tags:
                 if tag not in tags:
                     self.fields["tags"].choices += (tag, tag)
+                kwargs["initial"]["tags"] = previous_tags
 
     spheres = forms.ModelMultipleChoiceField(
         widget=forms.CheckboxSelectMultiple,
@@ -188,6 +190,8 @@ class EventForm(forms.ModelForm):
 
         if commit:
             instance.save()
+            instance.tags.set(self.cleaned_data["tags"], clear=True)
+
         return instance
 
 
@@ -285,6 +289,7 @@ class CreateEventForm(EventForm):
 
         if commit:
             instance.save()
+            instance.tags.set(self.cleaned_data["tags"], clear=True)
 
         return instance
 
