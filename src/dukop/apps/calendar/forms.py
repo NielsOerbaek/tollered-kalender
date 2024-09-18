@@ -3,6 +3,7 @@ from django.db.models import Q
 from django.forms.models import BaseInlineFormSet
 from django.forms.models import inlineformset_factory
 from django.utils import timezone
+from django.utils import translation
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from dukop.apps.calendar import widgets
@@ -18,7 +19,7 @@ class EventForm(forms.ModelForm):
 
     (LOCATION_EXISTING, LOCATION_NEW, LOCATION_TBA, LOCATION_ONLINE_ONLY) = range(4)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs):  # noqa: max-complexity=13
         self.user = kwargs.pop("user", None)
         initial = kwargs.get("initial", {})
         instance = kwargs.get("instance", None)
@@ -42,6 +43,23 @@ class EventForm(forms.ModelForm):
 
         kwargs["initial"] = initial
         super().__init__(*args, **kwargs)
+        tag_properties = models.TagProperty.objects.filter(
+            enabled=True, locale=translation.get_language()
+        )
+        tags = []
+        tag_labels = {}
+        for item in tag_properties:
+            tags_of_property = list(item.tags.all())
+            tags += tags_of_property
+            for tag in tags_of_property:
+                tag_labels[tag] = item.feature_headline
+        self.fields["tags"].choices = [(t, tag_labels[t]) for t in set(tags)]
+        if self.instance and self.instance.pk:
+            # Ensure that previously chosen tags are not removed if somehow the featured tag isnt available
+            # anymore.
+            for tag in self.instance.tags:
+                if tag not in tags:
+                    self.fields["tags"].choices += (tag, tag)
 
     spheres = forms.ModelMultipleChoiceField(
         widget=forms.CheckboxSelectMultiple,
@@ -86,6 +104,15 @@ class EventForm(forms.ModelForm):
         widget=forms.RadioSelect(),
         required=False,
         initial=False,
+    )
+
+    tags = forms.TypedMultipleChoiceField(
+        choices=[],
+        required=False,
+        label=_("Tags"),
+        help_text=_("Choose among featured tags"),
+        coerce=lambda val: str(val),
+        widget=forms.CheckboxSelectMultiple(),
     )
 
     def clean(self):
