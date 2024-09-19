@@ -1368,8 +1368,7 @@ msgid ""
 "You may add your event to the following special feature(s), if applicable. "
 "These features can appear on each sphere's main page."
 msgstr ""
-"Du kan få fremhævet din begivend i følgende særlige kategorier. "
-"Fremhævelsen sker på forsiden."
+"Du kan pt. få fremhævet din begivenhed i følgende særlige kategorier. Fremhævelsen sker på forsiden."
 
 #: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:13
 msgid "Previous week"
