@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-16 23:21+0200\n"
+"POT-Creation-Date: 2024-09-19 10:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,15 +52,15 @@ msgstr "Duk Ops næste 30 events"
 msgid "RSS feed of the latest events on Duk Op"
 msgstr "RSS feed for de seneste events på Duk Op"
 
-#: src/dukop/apps/calendar/forms.py:49
+#: src/dukop/apps/calendar/forms.py:69
 msgid "Calendars"
 msgstr "Kalendere"
 
-#: src/dukop/apps/calendar/forms.py:51
+#: src/dukop/apps/calendar/forms.py:71
 msgid "Select which versions of calendar spheres this event is relevant for."
 msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 
-#: src/dukop/apps/calendar/forms.py:61
+#: src/dukop/apps/calendar/forms.py:81
 #: src/dukop/apps/calendar/templates/calendar/group/detail.html:32
 #: src/dukop/apps/calendar/templates/calendar/includes/event_card.html:135
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:15
@@ -69,43 +69,51 @@ msgstr "Vælg hvilken version af kalenders-sfærer er eventet relevent for."
 msgid "Location"
 msgstr "Sted"
 
-#: src/dukop/apps/calendar/forms.py:63
+#: src/dukop/apps/calendar/forms.py:83
 msgid ""
 "Choose an existing location and add this event to the location's list of "
 "events"
 msgstr ""
 "Vælg en eksisterende sted og tilføj denne event til stedets liste over events"
 
-#: src/dukop/apps/calendar/forms.py:80
+#: src/dukop/apps/calendar/forms.py:100
 msgid "Save location"
 msgstr "Gem sted"
 
-#: src/dukop/apps/calendar/forms.py:81
+#: src/dukop/apps/calendar/forms.py:101
 msgid "Make the location available for other events later"
 msgstr "Gør stedet genanvendeligt for andre events i fremtiden"
 
-#: src/dukop/apps/calendar/forms.py:96
+#: src/dukop/apps/calendar/forms.py:114
+msgid "Tags"
+msgstr ""
+
+#: src/dukop/apps/calendar/forms.py:115
+msgid "Choose among featured tags"
+msgstr "Vælg mellem fremhævede tags"
+
+#: src/dukop/apps/calendar/forms.py:125
 msgid "You should supply a name of the location"
 msgstr "Du skal give et navn til stedet"
 
-#: src/dukop/apps/calendar/forms.py:198
+#: src/dukop/apps/calendar/forms.py:229
 msgid "Host group"
 msgstr "Vært (gruppe)"
 
-#: src/dukop/apps/calendar/forms.py:199
+#: src/dukop/apps/calendar/forms.py:230
 msgid "Choose one of your existing groups or create a new one"
 msgstr "Vælg en af dine eksisterende grupper eller opret en ny"
 
-#: src/dukop/apps/calendar/forms.py:203
+#: src/dukop/apps/calendar/forms.py:234
 #: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:110
 msgid "New group"
 msgstr "Ny gruppe"
 
-#: src/dukop/apps/calendar/forms.py:205
+#: src/dukop/apps/calendar/forms.py:236
 msgid "Name of the new group, for instance 'Marxist Book Reading Circle'"
 msgstr "Navn på den nye gruppe, f.eks. 'Marxist Book Reading Circle'"
 
-#: src/dukop/apps/calendar/forms.py:228
+#: src/dukop/apps/calendar/forms.py:259
 msgid ""
 "A group may host an event and be displayed as the author of the event text. "
 "You can only choose an existing group if you have been allowed membership of "
@@ -115,23 +123,23 @@ msgstr ""
 "af en event-tekst. Du kan kun vælge en \"ejer\" hvis du er medlem af en "
 "gruppe."
 
-#: src/dukop/apps/calendar/forms.py:300
+#: src/dukop/apps/calendar/forms.py:332
 msgid "Confirm to permanently remove this event"
 msgstr "Bekræft permanent sletning af denne event."
 
-#: src/dukop/apps/calendar/forms.py:320
+#: src/dukop/apps/calendar/forms.py:352
 msgid "Start cannot be in the past."
 msgstr "Starten kan ikke være i fortiden"
 
-#: src/dukop/apps/calendar/forms.py:327 src/dukop/apps/calendar/forms.py:454
+#: src/dukop/apps/calendar/forms.py:359 src/dukop/apps/calendar/forms.py:486
 msgid "End time has to be after start time."
 msgstr "Slut tid skal være efter start tiden."
 
-#: src/dukop/apps/calendar/forms.py:370
+#: src/dukop/apps/calendar/forms.py:402
 msgid "Image file"
 msgstr "Billedfil"
 
-#: src/dukop/apps/calendar/forms.py:372
+#: src/dukop/apps/calendar/forms.py:404
 msgid ""
 "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels "
 "wide). "
@@ -139,11 +147,11 @@ msgstr ""
 "Tilladte formater: JPEG; PNG; GIF. Upload gerne i høj opløsning (>1000 "
 "pixels bred). "
 
-#: src/dukop/apps/calendar/forms.py:423
+#: src/dukop/apps/calendar/forms.py:455
 msgid "Starting day"
 msgstr "Startdag"
 
-#: src/dukop/apps/calendar/forms.py:425
+#: src/dukop/apps/calendar/forms.py:457
 msgid ""
 "Choose the occurrence that will be repeated. To select a newly created date "
 "and time, you need to save and re-visit this page."
@@ -151,11 +159,11 @@ msgstr ""
 "Vælg den forekomst, der skal gentages. For at vælge en ny tilføjelse af dato "
 "og tid, skal du først gemme op dernæst vælge denne."
 
-#: src/dukop/apps/calendar/forms.py:439
+#: src/dukop/apps/calendar/forms.py:471
 msgid "Unique description"
 msgstr "Unik beskrivelse"
 
-#: src/dukop/apps/calendar/forms.py:443
+#: src/dukop/apps/calendar/forms.py:475
 msgid ""
 "Enter a unique description to be displayed in place of the general event "
 "description..."
@@ -274,7 +282,6 @@ msgid "Spheres"
 msgstr "Sfærer"
 
 #: src/dukop/apps/calendar/models.py:462
-#| msgid "Spheres"
 msgid "spheres"
 msgstr "sfærer"
 
@@ -591,17 +598,13 @@ msgstr ""
 "afpublicér den."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:19
-#, fuzzy, python-format
-#| msgid ""
-#| "Your event occurs at several different times. If you want to cancel only "
-#| "specific times, you should <a href={{ edit_event_url }}>edit the event</"
-#| "a>."
+#, python-format
 msgid ""
 "Your event occurs at several different times. If you want to cancel only "
 "specific times, you should <a href=\"%(edit_event_url)s\">edit the event</a>."
 msgstr ""
 "Din event forekommer flere gange. Hvis du blot vil aflyse en forekomst, skal "
-"du <a href={{ edit_event_url }}>redigere eventen</a>."
+"du <a href=\"%(edit_event_url)s\">redigere eventen</a>."
 
 #: src/dukop/apps/calendar/templates/calendar/event/cancel.html:33
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:31
@@ -1356,6 +1359,18 @@ msgstr ""
 "Du kan tilrette individuelle gentagelser. Dette vil fjerne dem fra de "
 "automatisk vedligeholdte dele af serien."
 
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:334
+msgid "Featured event"
+msgstr "Fremhævet event"
+
+#: src/dukop/apps/calendar/templates/calendar/includes/event_form.html:335
+msgid ""
+"You may add your event to the following special feature(s), if applicable. "
+"These features can appear on each sphere's main page."
+msgstr ""
+"Du kan få fremhævet din begivend i følgende særlige kategorier. "
+"Fremhævelsen sker på forsiden."
+
 #: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:13
 msgid "Previous week"
 msgstr "Sidste uge"
@@ -1814,14 +1829,12 @@ msgstr ""
 #: src/dukop/apps/news/templates/news/about/details.html:57
 #: src/dukop/apps/news/templates/news/about/guidelines.html:38
 #: src/dukop/apps/news/templates/news/about/tips.html:48
-#| msgid "About Duk Op"
 msgid "About Duk Op:"
 msgstr "Om Duk Op:"
 
 #: src/dukop/apps/news/templates/news/about/guidelines.html:4
 #: src/dukop/apps/news/templates/news/about/guidelines.html:8
 #: src/dukop/apps/news/templates/news/includes/about_menu.html:3
-#| msgid "Guidelines"
 msgid "Content guidelines"
 msgstr "Retningslinjer for indhold"
 
@@ -1871,23 +1884,42 @@ msgstr ""
 "\n"
 "  <ul>\n"
 "    <li>\n"
-"      <strong>OPRET SELV BEGIVENHEDER:</strong> Duk Op er hvad vi sammen gør det til. De frivillige Duk Op aktivister har desværre ikke tid til at oprette begivenheder, så siden er helt afhængig af, at arrangører opretter dem selv.\n"
+"      <strong>OPRET SELV BEGIVENHEDER:</strong> Duk Op er hvad vi sammen gør "
+"det til. De frivillige Duk Op aktivister har desværre ikke tid til at "
+"oprette begivenheder, så siden er helt afhængig af, at arrangører opretter "
+"dem selv.\n"
 "    </li>\n"
 "    <li>\n"
-"      <strong>POLITISK RELEVANS:</strong> Begivenheder skal have relevans ift. vores værdier om frihed, lighed og autonomi. Vi støtter lokale, selvorganiserede initiativer, men frabeder os profitdrevne og parlamentariske begivenheder.\n"
+"      <strong>POLITISK RELEVANS:</strong> Begivenheder skal have relevans "
+"ift. vores værdier om frihed, lighed og autonomi. Vi støtter lokale, "
+"selvorganiserede initiativer, men frabeder os profitdrevne og "
+"parlamentariske begivenheder.\n"
 "    </li>\n"
 "    <li>\n"
-"      <strong>INGEN DISKRIMINATION:</strong> Alle begivenheder på Duk Op skal have nul tolerance for klassediskrimination, racisme, transfobi, homofobi, ableisme, tykfobi, islamofobi, sexisme, bodyshaming eller anden diskrimination.\n"
+"      <strong>INGEN DISKRIMINATION:</strong> Alle begivenheder på Duk Op "
+"skal have nul tolerance for klassediskrimination, racisme, transfobi, "
+"homofobi, ableisme, tykfobi, islamofobi, sexisme, bodyshaming eller anden "
+"diskrimination.\n"
 "    </li>\n"
 "    <li>\n"
-"      <strong>GRATIS, DONATIONS-BASERET ELLER TRANSPARENT PRIS:</strong> Begivenheder på Duk Op er som udgangspunkt gratis. Hvis din begivenhed koster penge, skal det fremgå præcist og detaljeret HVAD og HVORFOR der er penge relateret til begivenheden. Begivenheder der er profitable for enkeltpersoner, uden et politisk relevant formål anses som profitdrevne. Duk Op er ikke til kommercielle formål.\n"
+"      <strong>GRATIS, DONATIONS-BASERET ELLER TRANSPARENT PRIS:</strong> "
+"Begivenheder på Duk Op er som udgangspunkt gratis. Hvis din begivenhed "
+"koster penge, skal det fremgå præcist og detaljeret HVAD og HVORFOR der er "
+"penge relateret til begivenheden. Begivenheder der er profitable for "
+"enkeltpersoner, uden et politisk relevant formål anses som profitdrevne. Duk "
+"Op er ikke til kommercielle formål.\n"
 "    </li>\n"
 "    <li>\n"
-"      <strong>VÆLG DEN RIGTIGE SFÆRE:</strong> Vælg den sfære som er tættest på, hvor eventet afholdes. Vælg sfæren \"Everywhere\" hvis dit arrangement ikke er i nærheden af nogle af de andre sfærer - eller bliv frivillig hos Duk Op, hvis du mener vi mangler en sfære i dit område!\n"
+"      <strong>VÆLG DEN RIGTIGE SFÆRE:</strong> Vælg den sfære som er tættest "
+"på, hvor eventet afholdes. Vælg sfæren \"Everywhere\" hvis dit arrangement "
+"ikke er i nærheden af nogle af de andre sfærer - eller bliv frivillig hos "
+"Duk Op, hvis du mener vi mangler en sfære i dit område!\n"
 "    </li>\n"
 "  </ul>\n"
 "  <p>\n"
-"    <em>Overholder dit event ikke disse retningslinjer, vil det blive midlertidigt fjernet af vores frivillige moderatorer, indtil fejl er rettet.</em>\n"
+"    <em>Overholder dit event ikke disse retningslinjer, vil det blive "
+"midlertidigt fjernet af vores frivillige moderatorer, indtil fejl er rettet."
+"</em>\n"
 "  </p>\n"
 
 #: src/dukop/apps/news/templates/news/about/index.html:10
@@ -1904,7 +1936,10 @@ msgid ""
 msgstr ""
 "\n"
 "  <p>\n"
-"    Duk Op er en online kalender for aktivistiske begivenheder. Find eller opret dine egne arrangementer. Platformens mål er at fremme fællesskab og organisering uden indflydelse fra store tech-firmaer, med fokus på brugernes magt og ejerskab.\n"
+"    Duk Op er en online kalender for aktivistiske begivenheder. Find eller "
+"opret dine egne arrangementer. Platformens mål er at fremme fællesskab og "
+"organisering uden indflydelse fra store tech-firmaer, med fokus på brugernes "
+"magt og ejerskab.\n"
 "  </p>\n"
 "  <p>Har kan du læse om:</p>\n"
 "  "
@@ -2021,7 +2056,6 @@ msgid "you are here"
 msgstr "du er her"
 
 #: src/dukop/apps/news/templates/news/includes/about_menu.html:5
-#| msgid "About Duk Op"
 msgid "More about Duk Op"
 msgstr "Mere om Duk Op"
 
@@ -2569,7 +2603,6 @@ msgid "Revoked?"
 msgstr ""
 
 #: src/dukop/apps/users/templates/users/token_list.html:21
-#| msgid "Locations"
 msgid "Actions"
 msgstr "Handlinger"
 
@@ -2710,7 +2743,9 @@ msgid ""
 "demonstrations, community kitchens, and concerts. Duk Op is made for "
 "activists, by activists!"
 msgstr ""
-"Duk Op er din aktivistiske eventkalender. Find eller opret begivenheder som demonstrationer, folkekøkkener og koncerter. Duk Op er lavet for aktivister, af aktivister!"
+"Duk Op er din aktivistiske eventkalender. Find eller opret begivenheder som "
+"demonstrationer, folkekøkkener og koncerter. Duk Op er lavet for aktivister, "
+"af aktivister!"
 
 #: src/dukop/templates/base.html:167
 msgid "Contact us"
