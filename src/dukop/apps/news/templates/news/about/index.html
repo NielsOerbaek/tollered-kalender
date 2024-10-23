@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n static compress sekizai_tags news_tags %}
+
+{% block dukop_title %}{% trans "About Duk Op" %}{% endblock %}
+
+{% block content %}
+
+  <h1>{% trans "About Duk Op" %}</h1>
+
+  {% blocktrans %}
+  <p>
+    Duk Op is an online calendar for activist events. Find or create your own events. The platform’s goal is to promote community and organization without the influence of big tech companies, with a focus on user power and ownership.
+  </p>
+  <p>Here you can read about:</p>
+  {% endblocktrans %}
+  {% include "news/includes/about_menu.html" %}
+
+{% endblock %}
