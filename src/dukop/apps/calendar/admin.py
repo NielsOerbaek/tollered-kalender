@@ -49,6 +49,7 @@ class EventAdmin(admin.ModelAdmin):
         "deleted",
         "is_cancelled",
         "times__start",
+        "tags",
     )
     raw_id_fields = ("host", "location", "owner_user", "owner_group")
     inlines = [
