@@ -61,7 +61,7 @@ class EventForm(forms.ModelForm):
             self.fields["tags"].initial = []
             for tag in previous_tags:
                 if tag not in tags:
-                    self.fields["tags"].choices += (tag, tag)
+                    self.fields["tags"].choices.append(tag, tag)
                 self.fields["tags"].initial.append(tag)
 
     spheres = forms.ModelMultipleChoiceField(
