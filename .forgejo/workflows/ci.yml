@@ -1,0 +1,36 @@
+name: CI for Duk Op
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    -
+        name: Checkout
+        uses: actions/checkout@v4
+    -
+        name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+    -
+        run: pip install pre-commit
+        shell: bash
+    -
+        run: pip freeze --local
+        shell: bash
+    -
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-3|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
+    -
+        # Add --from={{ target }} something
+        run: pre-commit run --show-diff-on-failure --color=always --all-files
+        shell: bash
+
