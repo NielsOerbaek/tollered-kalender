@@ -148,7 +148,6 @@ def create_event_link(old_event, attach_to_event):
 
 
 def create_event(old_event, location, from_event_series=False):
-
     created = False
 
     try:
@@ -293,9 +292,7 @@ def import_event_series(series, import_base_dir):
     event_series_map[series.id] = event
 
 
-def import_event(  # noqa: max-complexity=12
-    event, import_base_dir, from_event_series=False
-):
+def import_event(event, import_base_dir, from_event_series=False):
     """
     Imports an Event or EventSeries
     """

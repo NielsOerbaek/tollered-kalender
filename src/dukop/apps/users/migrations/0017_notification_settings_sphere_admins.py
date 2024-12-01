@@ -2,12 +2,14 @@
 
 from django.db import migrations
 
-from dukop.apps.calendar.notifications import NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED, \
-    NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED
+from dukop.apps.calendar.notifications import (
+    NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED,
+    NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED,
+)
 
 
 def create_user_settings(apps, schema_editor):
-    Sphere = apps.get_model('calendar', 'Sphere')
+    Sphere = apps.get_model("calendar", "Sphere")
     from django_nyt.models import Settings
     from django_nyt import utils
 
@@ -16,21 +18,22 @@ def create_user_settings(apps, schema_editor):
             user_settings = Settings.objects.create(user_id=admin.id, is_default=True)
             utils.subscribe(
                 user_settings,
-                NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(sphere_id=sphere.id)
+                NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(sphere_id=sphere.id),
             )
             utils.subscribe(
                 user_settings,
-                NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(sphere_id=sphere.id)
+                NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(sphere_id=sphere.id),
             )
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0016_userapitoken'),
-        ('django_nyt', '0009_alter_notification_subscription_and_more'),
+        ("users", "0016_userapitoken"),
+        ("django_nyt", "0009_alter_notification_subscription_and_more"),
     ]
 
     operations = [
-        migrations.RunPython(create_user_settings, reverse_code=migrations.RunPython.noop)
+        migrations.RunPython(
+            create_user_settings, reverse_code=migrations.RunPython.noop
+        )
     ]

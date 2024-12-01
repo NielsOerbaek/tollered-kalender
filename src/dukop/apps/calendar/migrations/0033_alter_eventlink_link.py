@@ -3,8 +3,9 @@
 from django.db import migrations, models
 from django.db.models import Q
 
+
 def remove_empty_links(apps, schema_editor):
-    EventLink = apps.get_model('calendar', 'EventLink')
+    EventLink = apps.get_model("calendar", "EventLink")
 
     for el in EventLink.objects.filter(Q(link=None) | Q(link="")):
         print(f"Removing empty link {el.id}")
@@ -12,16 +13,19 @@ def remove_empty_links(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0032_sphere_moderation'),
+        ("calendar", "0032_sphere_moderation"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='eventlink',
-            name='link',
-            field=models.URLField(help_text="Must begin with 'https://' or 'http://'", max_length=2048, null=True),
+            model_name="eventlink",
+            name="link",
+            field=models.URLField(
+                help_text="Must begin with 'https://' or 'http://'",
+                max_length=2048,
+                null=True,
+            ),
         ),
         migrations.RunPython(remove_empty_links),
     ]

@@ -1,4 +1,5 @@
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from django.test.client import MULTIPART_CONTENT
@@ -6,16 +7,13 @@ from django.utils import timezone
 from dukop.apps.calendar.models import Event
 from ninja import UploadedFile
 
-from .fixtures_calendar import default_sphere  # noqa
-from .fixtures_calendar import single_event  # noqa
-from .fixtures_users import ninja_client  # noqa
-from .fixtures_users import single_user  # noqa
-from .fixtures_users import single_user_api_token  # noqa
-
 
 @pytest.mark.django_db(transaction=True)
 def test_invalid_token(
-    single_user_api_token, default_sphere, single_event, client  # noqa
+    single_user_api_token,
+    default_sphere,
+    single_event,
+    client,  # noqa
 ):
     r = client.get("/api/v1/event/1/")
     assert r.status_code == 401
@@ -23,7 +21,10 @@ def test_invalid_token(
 
 @pytest.mark.django_db(transaction=True)
 def test_get_event(
-    single_user_api_token, default_sphere, single_event, ninja_client  # noqa
+    single_user_api_token,
+    default_sphere,
+    single_event,
+    ninja_client,  # noqa
 ):
     assert single_event.owner_user == single_user_api_token.user
     r = ninja_client.get(
@@ -36,7 +37,10 @@ def test_get_event(
 
 @pytest.mark.django_db(transaction=True)
 def test_create_event(
-    single_user_api_token, default_sphere, single_event, ninja_client  # noqa
+    single_user_api_token,
+    default_sphere,
+    single_event,
+    ninja_client,  # noqa
 ):
     data = {
         "event": {
@@ -92,7 +96,10 @@ def test_create_event(
 
 @pytest.mark.django_db(transaction=True)
 def test_create_event_with_image(
-    single_user_api_token, default_sphere, single_event, ninja_client  # noqa
+    single_user_api_token,
+    default_sphere,
+    single_event,
+    ninja_client,  # noqa
 ):
     data = {
         "event": {
@@ -135,10 +142,12 @@ def test_create_event_with_image(
 
     event = Event.objects.get(id=event_created["id"])
 
+    file_object = open(Path(__file__).parent / Path("data/test.png"), "rb")
+
     r = ninja_client.post(
         f"event_image/{event.id}/",
         FILES={
-            "image": UploadedFile(open("tests/data/test.png", "rb"), "test.png"),
+            "image": UploadedFile(file_object, "test.png"),
         },
         content_type=MULTIPART_CONTENT,
         headers={"AUTHORIZATION": f"Bearer {single_user_api_token.api_token}"},
@@ -149,7 +158,10 @@ def test_create_event_with_image(
 
 @pytest.mark.django_db(transaction=True)
 def test_edit_event(
-    single_user_api_token, default_sphere, single_event, ninja_client  # noqa
+    single_user_api_token,
+    default_sphere,
+    single_event,
+    ninja_client,  # noqa
 ):
     data = {
         "event": {

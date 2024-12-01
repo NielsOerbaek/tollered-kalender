@@ -4,8 +4,6 @@ import pytest
 from django.core.cache import cache
 from django.urls.base import reverse
 
-from .fixtures_users import single_user  # noqa
-
 
 def clear_cache(test_func):
     @wraps(test_func)

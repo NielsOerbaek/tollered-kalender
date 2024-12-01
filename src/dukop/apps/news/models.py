@@ -8,7 +8,6 @@ from markdownfield.validators import VALIDATOR_STANDARD
 
 
 class NewsStory(models.Model):
-
     headline = models.CharField(max_length=512)
     short_story = models.TextField()
 

@@ -17,7 +17,6 @@ def dukop_form(context, form_obj):
 
 @register.filter()
 def dukop_render_field(field, extra_class=""):
-
     return field.as_widget(attrs={"class": "form-control " + extra_class})
 
 

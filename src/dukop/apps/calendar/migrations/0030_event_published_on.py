@@ -4,7 +4,7 @@ from django.db import migrations, models
 
 
 def initiate_published_on(apps, schema_editor):
-    Event = apps.get_model('calendar', 'Event')
+    Event = apps.get_model("calendar", "Event")
 
     for event in Event.objects.filter(published=True):
         event.published_on = event.created
@@ -12,21 +12,28 @@ def initiate_published_on(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0029_event_display_owner_user'),
+        ("calendar", "0029_event_display_owner_user"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='published_on',
-            field=models.DateTimeField(blank=True, help_text='When an event got published, automatically filled first time that the event is published.', null=True),
+            model_name="event",
+            name="published_on",
+            field=models.DateTimeField(
+                blank=True,
+                help_text="When an event got published, automatically filled first time that the event is published.",
+                null=True,
+            ),
         ),
         migrations.AddField(
-            model_name='event',
-            name='publish_reminders_sent',
-            field=models.IntegerField(editable=False, null=True, verbose_name='Publish reminders sent'),
+            model_name="event",
+            name="publish_reminders_sent",
+            field=models.IntegerField(
+                editable=False, null=True, verbose_name="Publish reminders sent"
+            ),
         ),
-        migrations.RunPython(initiate_published_on, reverse_code=migrations.RunPython.noop),
+        migrations.RunPython(
+            initiate_published_on, reverse_code=migrations.RunPython.noop
+        ),
     ]

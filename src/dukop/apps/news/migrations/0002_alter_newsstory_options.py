@@ -4,14 +4,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('news', '0001_initial'),
+        ("news", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='newsstory',
-            options={'ordering': ('-created',), 'verbose_name': 'News story', 'verbose_name_plural': 'News stories'},
+            name="newsstory",
+            options={
+                "ordering": ("-created",),
+                "verbose_name": "News story",
+                "verbose_name_plural": "News stories",
+            },
         ),
     ]

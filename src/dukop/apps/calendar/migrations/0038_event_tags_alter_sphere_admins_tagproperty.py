@@ -7,38 +7,82 @@ import taggit.managers
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('taggit', '0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx'),
+        (
+            "taggit",
+            "0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx",
+        ),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ('calendar', '0037_sphere_hidden'),
+        ("calendar", "0037_sphere_hidden"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='tags',
-            field=taggit.managers.TaggableManager(help_text='A comma-separated list of tags.', through='taggit.TaggedItem', to='taggit.Tag', verbose_name='Tags'),
+            model_name="event",
+            name="tags",
+            field=taggit.managers.TaggableManager(
+                help_text="A comma-separated list of tags.",
+                through="taggit.TaggedItem",
+                to="taggit.Tag",
+                verbose_name="Tags",
+            ),
         ),
         migrations.AlterField(
-            model_name='sphere',
-            name='admins',
-            field=models.ManyToManyField(blank=True, limit_choices_to={'is_staff': True}, to=settings.AUTH_USER_MODEL),
+            model_name="sphere",
+            name="admins",
+            field=models.ManyToManyField(
+                blank=True,
+                limit_choices_to={"is_staff": True},
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.CreateModel(
-            name='TagProperty',
+            name="TagProperty",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('locale', models.CharField(choices=settings.LANGUAGES, help_text='Events tagged with this are featured in this language.', max_length=8, verbose_name='Language')),
-                ('feature_headline', models.CharField(max_length=512, null=True)),
-                ('feature_image', models.ImageField(blank=True, null=True, upload_to='tags/')),
-                ('enabled', models.BooleanField(default=False)),
-                ('sphere', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='calendar.sphere')),
-                ('tags', taggit.managers.TaggableManager(help_text='A comma-separated list of tags.', through='taggit.TaggedItem', to='taggit.Tag', verbose_name='Tags')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "locale",
+                    models.CharField(
+                        choices=settings.LANGUAGES,
+                        help_text="Events tagged with this are featured in this language.",
+                        max_length=8,
+                        verbose_name="Language",
+                    ),
+                ),
+                ("feature_headline", models.CharField(max_length=512, null=True)),
+                (
+                    "feature_image",
+                    models.ImageField(blank=True, null=True, upload_to="tags/"),
+                ),
+                ("enabled", models.BooleanField(default=False)),
+                (
+                    "sphere",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="calendar.sphere",
+                    ),
+                ),
+                (
+                    "tags",
+                    taggit.managers.TaggableManager(
+                        help_text="A comma-separated list of tags.",
+                        through="taggit.TaggedItem",
+                        to="taggit.Tag",
+                        verbose_name="Tags",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Tag property',
-                'verbose_name_plural': 'Tag properties',
+                "verbose_name": "Tag property",
+                "verbose_name_plural": "Tag properties",
             },
         ),
     ]

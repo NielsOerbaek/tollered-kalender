@@ -5,16 +5,17 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ('calendar', '0016_spheres_defaults'),
+        ("calendar", "0016_spheres_defaults"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='sphere',
-            name='admins',
-            field=models.ManyToManyField(limit_choices_to={'is_staff': True}, to=settings.AUTH_USER_MODEL),
+            model_name="sphere",
+            name="admins",
+            field=models.ManyToManyField(
+                limit_choices_to={"is_staff": True}, to=settings.AUTH_USER_MODEL
+            ),
         ),
     ]

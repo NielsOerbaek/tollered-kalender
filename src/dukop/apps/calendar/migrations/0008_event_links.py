@@ -5,49 +5,65 @@ from django.db import models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0007_end_null'),
+        ("calendar", "0007_end_null"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='EventLink',
+            name="EventLink",
             fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('link', models.URLField(blank=True, null=True)),
-                ('priority', models.PositiveSmallIntegerField(default=0, help_text='0=first, 1=second etc.')),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('modified', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.AutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("link", models.URLField(blank=True, null=True)),
+                (
+                    "priority",
+                    models.PositiveSmallIntegerField(
+                        default=0, help_text="0=first, 1=second etc."
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("modified", models.DateTimeField(auto_now=True)),
             ],
         ),
         migrations.AlterModelOptions(
-            name='eventupdate',
-            options={'ordering': ('created',), 'verbose_name': 'Event update'},
+            name="eventupdate",
+            options={"ordering": ("created",), "verbose_name": "Event update"},
         ),
         migrations.RemoveField(
-            model_name='event',
-            name='link1',
+            model_name="event",
+            name="link1",
         ),
         migrations.RemoveField(
-            model_name='event',
-            name='link2',
+            model_name="event",
+            name="link2",
         ),
         migrations.RemoveField(
-            model_name='event',
-            name='link3',
+            model_name="event",
+            name="link3",
         ),
         migrations.RemoveField(
-            model_name='event',
-            name='link4',
+            model_name="event",
+            name="link4",
         ),
         migrations.RemoveField(
-            model_name='event',
-            name='link5',
+            model_name="event",
+            name="link5",
         ),
         migrations.AddField(
-            model_name='eventlink',
-            name='event',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='links', to='calendar.Event'),
+            model_name="eventlink",
+            name="event",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="links",
+                to="calendar.Event",
+            ),
         ),
     ]

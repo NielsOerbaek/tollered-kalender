@@ -222,7 +222,6 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-
         no_days = options["days"]
         max_per_day = options["max_per_day"]
 
@@ -230,7 +229,6 @@ class Command(BaseCommand):
             self.stdout.write("Starting to create random events")
 
             for n in range(no_days):
-
                 for __ in range(random.choice(range(1, max_per_day))):
                     event, event_time = create_event(offset=n)
 

@@ -5,20 +5,25 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('news', '0003_newsstory_modified'),
+        ("news", "0003_newsstory_modified"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='newsstory',
-            name='display_as_banner',
-            field=models.BooleanField(default=False, help_text='Displays the headline as a dismissable banner at the top of all pages.', verbose_name='Display as banner'),
+            model_name="newsstory",
+            name="display_as_banner",
+            field=models.BooleanField(
+                default=False,
+                help_text="Displays the headline as a dismissable banner at the top of all pages.",
+                verbose_name="Display as banner",
+            ),
         ),
         migrations.AddField(
-            model_name='newsstory',
-            name='language_code',
-            field=models.CharField(choices=settings.LANGUAGES, default='da', max_length=5),
+            model_name="newsstory",
+            name="language_code",
+            field=models.CharField(
+                choices=settings.LANGUAGES, default="da", max_length=5
+            ),
         ),
     ]

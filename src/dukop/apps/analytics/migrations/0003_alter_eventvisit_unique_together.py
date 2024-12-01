@@ -4,28 +4,31 @@ from django.db import migrations
 
 
 def remove_duplicates(apps, schema_editor):
-    EventVisit = apps.get_model('analytics', 'EventVisit')
+    EventVisit = apps.get_model("analytics", "EventVisit")
 
     print(EventVisit.objects.all().count())
     total_cnt = 0
     for ev in EventVisit.objects.all():
-        cnt, __ = EventVisit.objects.filter(visit=ev.visit, event=ev.event).exclude(id=ev.id).delete()
+        cnt, __ = (
+            EventVisit.objects.filter(visit=ev.visit, event=ev.event)
+            .exclude(id=ev.id)
+            .delete()
+        )
         total_cnt += cnt
 
     print(f"Total objects deleted: {total_cnt}")
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0032_sphere_moderation'),
-        ('analytics', '0002_alter_visit_visitor_hash'),
+        ("calendar", "0032_sphere_moderation"),
+        ("analytics", "0002_alter_visit_visitor_hash"),
     ]
 
     operations = [
         migrations.RunPython(remove_duplicates),
         migrations.AlterUniqueTogether(
-            name='eventvisit',
-            unique_together={('event', 'visit')},
+            name="eventvisit",
+            unique_together={("event", "visit")},
         ),
     ]

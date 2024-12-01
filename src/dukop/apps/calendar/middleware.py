@@ -7,7 +7,6 @@ def sphere_middleware(get_response):
     """
 
     def middleware(request):
-
         request.sphere = models.Sphere.get_by_id_or_default_cached(
             sphere_id=request.session.get("dukop_sphere", None)
         )

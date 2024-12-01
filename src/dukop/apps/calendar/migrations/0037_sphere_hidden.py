@@ -4,15 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0036_not_featured'),
+        ("calendar", "0036_not_featured"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='sphere',
-            name='hidden',
-            field=models.BooleanField(default=False, help_text='Hides the sphere so it cannot be selected', verbose_name='hidden'),
+            model_name="sphere",
+            name="hidden",
+            field=models.BooleanField(
+                default=False,
+                help_text="Hides the sphere so it cannot be selected",
+                verbose_name="hidden",
+            ),
         ),
     ]

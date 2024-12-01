@@ -4,19 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0034_alter_eventlink_link'),
+        ("calendar", "0034_alter_eventlink_link"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='sphere',
-            options={'ordering': ('default', '-priority', 'name'), 'verbose_name': 'Sphere', 'verbose_name_plural': 'Spheres'},
+            name="sphere",
+            options={
+                "ordering": ("default", "-priority", "name"),
+                "verbose_name": "Sphere",
+                "verbose_name_plural": "Spheres",
+            },
         ),
         migrations.AddField(
-            model_name='sphere',
-            name='priority',
-            field=models.PositiveSmallIntegerField(default=1, verbose_name='Sorting weight (higher=first)'),
+            model_name="sphere",
+            name="priority",
+            field=models.PositiveSmallIntegerField(
+                default=1, verbose_name="Sorting weight (higher=first)"
+            ),
         ),
     ]

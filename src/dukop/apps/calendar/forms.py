@@ -16,7 +16,6 @@ from . import models
 
 
 class EventForm(forms.ModelForm):
-
     (LOCATION_EXISTING, LOCATION_NEW, LOCATION_TBA, LOCATION_ONLINE_ONLY) = range(4)
 
     def __init__(self, *args, **kwargs):  # noqa: max-complexity=13
@@ -197,7 +196,6 @@ class EventForm(forms.ModelForm):
 
 
 class CreateEventForm(EventForm):
-
     HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
 
     def __init__(self, *args, **kwargs):
@@ -262,7 +260,6 @@ class CreateEventForm(EventForm):
         }
 
     def save(self, commit=True):
-
         instance = super().save(commit=False)
 
         # We have default published=False for new instances
@@ -302,7 +299,6 @@ class EventCancelForm(forms.ModelForm):
 
 
 class EventPublishForm(forms.ModelForm):
-
     change_published = forms.CharField(required=False)
     change_unpublished = forms.CharField(required=False)
 
@@ -397,7 +393,6 @@ class EventUpdateImageForm(forms.ModelForm):
 
 
 class EventImageForm(forms.ModelForm):
-
     image = forms.ImageField(
         widget=ImageInput,
         label=_("Image file"),
@@ -464,7 +459,6 @@ class EventRecurrenceUpdateForm(EventRecurrenceForm):
 
 
 class EventRecurrenceTimesForm(forms.ModelForm):
-
     start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
     end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
     description = forms.CharField(

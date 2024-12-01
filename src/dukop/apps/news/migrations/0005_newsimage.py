@@ -5,20 +5,32 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('news', '0004_news_add_language_code_display_as_banner'),
+        ("news", "0004_news_add_language_code_display_as_banner"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='NewsImage',
+            name="NewsImage",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('image', models.ImageField(upload_to='news/')),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('modified', models.DateTimeField(auto_now=True)),
-                ('news_story', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='news.newsstory')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("image", models.ImageField(upload_to="news/")),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("modified", models.DateTimeField(auto_now=True)),
+                (
+                    "news_story",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="news.newsstory"
+                    ),
+                ),
             ],
         ),
     ]

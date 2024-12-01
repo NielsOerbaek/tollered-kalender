@@ -9,14 +9,12 @@ from django.utils import timezone
 from dukop.apps.calendar import models
 from dukop.apps.calendar import utils
 
-from .fixtures_calendar import default_sphere  # noqa
-from .fixtures_calendar import default_sphere_notifications  # noqa
-from .fixtures_users import single_user  # noqa
-
 
 @pytest.mark.django_db()
 def test_simple_event(
-    default_sphere, single_user, default_sphere_notifications  # noqa
+    default_sphere,
+    single_user,
+    default_sphere_notifications,  # noqa
 ):
     start = utils.get_now() + timedelta(days=14)
     end = start + timedelta(hours=2)

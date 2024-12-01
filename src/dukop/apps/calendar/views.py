@@ -35,7 +35,6 @@ from . import models
 
 
 class IndexView(TemplateView):
-
     template_name = "calendar/index.html"
 
     def get(self, request, *args, **kwargs):
@@ -165,7 +164,6 @@ class FeedInstructionView(TemplateView):
 
 
 class EventDetailView(DetailView):
-
     template_name = "calendar/event/detail.html"
     model = models.Event
     context_object_name = "event"
@@ -362,9 +360,7 @@ class EventProcessFormMixin:
             form_to_delete.instance.delete()
 
         if form.cleaned_data["recurrence_choice"]:
-
             for cnt, recurrence_form in enumerate(self.recurrences_form):
-
                 if not recurrence_form.is_valid():
                     # At this point, we are actually a bit confused if this
                     # form is not valid...
@@ -469,13 +465,11 @@ class EventProcessFormMixin:
 
 
 class EventCreateView(EventProcessFormMixin, CreateView):
-
     template_name = "calendar/event/create.html"
     model = models.Event
     form_class = forms.CreateEventForm
 
     def get_success_url(self):
-
         # This should be moved somewhere else, currently we just execute
         # moderation steps on creation of new events
         self.object.reset_moderation()
@@ -495,7 +489,6 @@ class EventCreateView(EventProcessFormMixin, CreateView):
 
 
 class EventUpdateView(EventProcessFormMixin, UpdateView):
-
     template_name = "calendar/event/update.html"
     model = models.Event
     form_class = forms.EventForm
@@ -607,7 +600,6 @@ class EventImagesUpdateView(UpdateView):
 
 
 class EventCancelView(UpdateView):
-
     template_name = "calendar/event/cancel.html"
     model = models.Event
     form_class = forms.EventCancelForm
@@ -646,7 +638,6 @@ class EventCancelView(UpdateView):
 
 
 class EventPublishView(UpdateView):
-
     template_name = "calendar/event/publish.html"
     model = models.Event
     form_class = forms.EventPublishForm
@@ -690,7 +681,6 @@ class EventPublishView(UpdateView):
 
 
 class EventDeleteView(UpdateView):
-
     template_name = "calendar/event/delete.html"
     model = models.Event
     form_class = forms.EventDeleteForm
@@ -842,7 +832,6 @@ def set_sphere_session(request, pk):
 
 
 class GroupDetailView(DetailView):
-
     template_name = "calendar/group/detail.html"
 
     def get_queryset(self):
@@ -878,7 +867,6 @@ class GroupDashboardView(ListView):
 
 
 class LocationDetailView(DetailView):
-
     template_name = "calendar/location/detail.html"
     context_object_name = "location"
 
@@ -905,7 +893,6 @@ class GroupUpdateMixin:
 
 
 class GroupUpdateView(GroupUpdateMixin, UpdateView):
-
     template_name = "calendar/group/update.html"
     context_object_name = "group"
     model = Group
@@ -940,7 +927,6 @@ class GroupUpdateView(GroupUpdateMixin, UpdateView):
 
 
 class LocationUpdateView(GroupUpdateMixin, UpdateView):
-
     template_name = "calendar/location/update.html"
     context_object_name = "location"
     model = Location

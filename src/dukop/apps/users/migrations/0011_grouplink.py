@@ -5,8 +5,8 @@ import django.db.models.deletion
 
 
 def migrate_links(apps, schema_editor):
-    Group = apps.get_model('users', 'Group')
-    GroupLink = apps.get_model('users', 'GroupLink')
+    Group = apps.get_model("users", "Group")
+    GroupLink = apps.get_model("users", "GroupLink")
 
     for group in Group.objects.all():
         if group.link1:
@@ -14,21 +14,38 @@ def migrate_links(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0010_alter_group_description'),
+        ("users", "0010_alter_group_description"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='GroupLink',
+            name="GroupLink",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('link', models.URLField(blank=True, max_length=2048, null=True)),
-                ('priority', models.PositiveSmallIntegerField(default=0, help_text='0=first, 1=second etc.')),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('modified', models.DateTimeField(auto_now=True)),
-                ('group', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='users.group')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("link", models.URLField(blank=True, max_length=2048, null=True)),
+                (
+                    "priority",
+                    models.PositiveSmallIntegerField(
+                        default=0, help_text="0=first, 1=second etc."
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("modified", models.DateTimeField(auto_now=True)),
+                (
+                    "group",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="users.group"
+                    ),
+                ),
             ],
         ),
         migrations.RunPython(migrate_links, reverse_code=lambda *_: None),

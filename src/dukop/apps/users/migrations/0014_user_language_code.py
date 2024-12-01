@@ -5,15 +5,21 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0013_token_uuid_hashed_with_passphrase'),
+        ("users", "0013_token_uuid_hashed_with_passphrase"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='language_code',
-            field=models.CharField(choices=settings.LANGUAGES, default=None, help_text='Communication from the site will be sent to you in this language', max_length=8, null=True, verbose_name='Preferred language'),
+            model_name="user",
+            name="language_code",
+            field=models.CharField(
+                choices=settings.LANGUAGES,
+                default=None,
+                help_text="Communication from the site will be sent to you in this language",
+                max_length=8,
+                null=True,
+                verbose_name="Preferred language",
+            ),
         ),
     ]

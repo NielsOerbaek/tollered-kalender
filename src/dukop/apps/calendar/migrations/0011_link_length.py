@@ -5,20 +5,26 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0010_intervals'),
+        ("calendar", "0010_intervals"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='event',
-            name='host',
-            field=models.ForeignKey(blank=True, help_text='A group may host an event and be displayed as the author of the event text.', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='events', to='users.Group'),
+            model_name="event",
+            name="host",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="A group may host an event and be displayed as the author of the event text.",
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="events",
+                to="users.Group",
+            ),
         ),
         migrations.AlterField(
-            model_name='eventlink',
-            name='link',
+            model_name="eventlink",
+            name="link",
             field=models.URLField(blank=True, max_length=2048, null=True),
         ),
     ]

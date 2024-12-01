@@ -81,7 +81,6 @@ class EventIn(Schema):
 
 
 class EventImageIn(Schema):
-
     event_id: int
 
 

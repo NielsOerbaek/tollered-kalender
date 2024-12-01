@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0028_opening_hours'),
+        ("calendar", "0028_opening_hours"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='display_owner_user',
-            field=models.BooleanField(default=False, verbose_name='Displays username of owner'),
+            model_name="event",
+            name="display_owner_user",
+            field=models.BooleanField(
+                default=False, verbose_name="Displays username of owner"
+            ),
         ),
     ]
