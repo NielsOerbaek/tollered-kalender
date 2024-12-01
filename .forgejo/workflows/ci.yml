@@ -9,6 +9,8 @@ on:
 jobs:
   lint:
     runs-on: docker
+    container:
+      image: debian:bookworm
     steps:
     -
         name: Checkout
@@ -17,7 +19,7 @@ jobs:
         name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.7"
     -
         run: pip install pre-commit
         shell: bash
