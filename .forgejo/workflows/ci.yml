@@ -20,9 +20,6 @@ jobs:
         run: pip install pre-commit
         shell: bash
     -
-        run: pip freeze --local
-        shell: bash
-    -
         uses: actions/cache@v4
         with:
           path: ~/.cache/pre-commit
@@ -36,6 +33,7 @@ jobs:
           key: ${{ runner.os }}-pip-${{ hashFiles('setup.cfg') }}
           restore-keys: |
             ${{ runner.os }}-pip-
+    -
         # Add --from={{ target }} something
         run: pre-commit run --show-diff-on-failure --color=always --all-files
         shell: bash
