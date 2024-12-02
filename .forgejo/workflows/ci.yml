@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  lint:
+  ci:
     runs-on: docker
     steps:
     -
@@ -31,12 +31,8 @@ jobs:
         # Add --from={{ target }} something
         run: pre-commit run --show-diff-on-failure --color=always --all-files
         shell: bash
-
-  build-and-test:
-    runs-on: docker
-    steps:
     -
-        name: Install dependencies
+        name: Install project's Python dependencies
         run: pip install -e ".[dev]"
     -
         name: Check for missing Django migrations
