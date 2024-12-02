@@ -37,8 +37,8 @@ jobs:
     -
         name: Check for missing Django migrations
         run: |
-          python manage.py makemigrations --dry-run --check || true  # Expect the first one to fail because local.py is empty, need better alternative
-          python manage.py makemigrations --dry-run --check
+          python3 manage.py makemigrations --dry-run --check || true  # Expect the first one to fail because local.py is empty, need better alternative
+          python3 manage.py makemigrations --dry-run --check
     -
         name: Verify translations (makemessages)
         run: |
