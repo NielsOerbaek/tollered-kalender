@@ -2,6 +2,8 @@ import calendar
 
 import pytest
 from django.utils.timezone import localtime
+from freezegun import freeze_time
+
 from dukop.apps.calendar import models
 from dukop.apps.calendar.utils import get_now
 from dukop.apps.calendar.utils import timedelta_fixed_time
@@ -225,6 +227,17 @@ def test_edit_weekly_recurrence(single_event):  # noqa
 
 @pytest.mark.django_db()
 def test_edit_weekly_recurrence_past_start(single_event):  # noqa
+    """
+    Create and test weekly recurrence.
+    The start time is created in the past.
+    The event is populated and then the anchor (start time) is edited.
+    """
+    do_recurrence_edit_in_past(single_event, weekly=True)
+
+
+@pytest.mark.django_db()
+@freeze_time("2024-12-02 00:01:00")
+def test_edit_weekly_recurrence_past_start_sunday_after_midnight(single_event):  # noqa
     """
     Create and test weekly recurrence.
     The start time is created in the past.
