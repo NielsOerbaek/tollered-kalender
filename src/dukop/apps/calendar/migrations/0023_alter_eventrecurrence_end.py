@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0022_online_tba'),
+        ("calendar", "0022_online_tba"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='eventrecurrence',
-            name='end',
-            field=models.DateField(blank=True, null=True, verbose_name='End of series'),
+            model_name="eventrecurrence",
+            name="end",
+            field=models.DateField(blank=True, null=True, verbose_name="End of series"),
         ),
     ]

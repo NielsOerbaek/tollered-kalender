@@ -4,20 +4,28 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0042_eventnotification'),
+        ("calendar", "0042_eventnotification"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='sphere',
-            name='hidden_menu',
-            field=models.BooleanField(default=False, help_text="Sphere can be selected but isn't displayed in menu. This is useful for bootstrapping a new sphere.", verbose_name='hidden in menus'),
+            model_name="sphere",
+            name="hidden_menu",
+            field=models.BooleanField(
+                default=False,
+                help_text="Sphere can be selected but isn't displayed in menu. This is useful for bootstrapping a new sphere.",
+                verbose_name="hidden in menus",
+            ),
         ),
         migrations.AlterField(
-            model_name='sphere',
-            name='slug',
-            field=models.SlugField(blank=True, help_text='The part of a URL that is displayed in dukop.dk/sphere/&lt;slug&gt;/', null=True, verbose_name='slug'),
+            model_name="sphere",
+            name="slug",
+            field=models.SlugField(
+                blank=True,
+                help_text="The part of a URL that is displayed in dukop.dk/sphere/&lt;slug&gt;/",
+                null=True,
+                verbose_name="slug",
+            ),
         ),
     ]

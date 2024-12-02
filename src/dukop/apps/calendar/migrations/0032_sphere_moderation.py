@@ -4,15 +4,21 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0031_event_unlisted'),
+        ("calendar", "0031_event_unlisted"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='sphere',
-            name='moderation',
-            field=models.CharField(choices=[('00-open', 'Open (no moderation)'), ('50-silent', 'Silent (lockdown against abuse)')], default='00-open', max_length=16),
+            model_name="sphere",
+            name="moderation",
+            field=models.CharField(
+                choices=[
+                    ("00-open", "Open (no moderation)"),
+                    ("50-silent", "Silent (lockdown against abuse)"),
+                ],
+                default="00-open",
+                max_length=16,
+            ),
         ),
     ]

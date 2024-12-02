@@ -4,19 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0013_oldeventsync'),
+        ("calendar", "0013_oldeventsync"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='event',
-            name='show_nb',
+            model_name="event",
+            name="show_nb",
         ),
         migrations.AlterField(
-            model_name='event',
-            name='published',
+            model_name="event",
+            name="published",
             field=models.BooleanField(default=True),
         ),
     ]

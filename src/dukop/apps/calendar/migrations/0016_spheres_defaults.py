@@ -3,7 +3,7 @@ from django.db import migrations
 
 
 def create_spheres(apps, schema_editor):
-    Sphere = apps.get_model('calendar', 'Sphere')
+    Sphere = apps.get_model("calendar", "Sphere")
 
     if not Sphere.objects.filter(default=True).exists():
         Sphere.objects.get_or_create(
@@ -24,9 +24,8 @@ def create_spheres(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0015_autofield_sphere_admins'),
+        ("calendar", "0015_autofield_sphere_admins"),
     ]
 
     operations = [

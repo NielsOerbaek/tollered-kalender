@@ -5,31 +5,34 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0011_grouplink'),
+        ("users", "0011_grouplink"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='grouplink',
-            options={'ordering': ('priority',)},
+            name="grouplink",
+            options={"ordering": ("priority",)},
         ),
         migrations.RemoveField(
-            model_name='group',
-            name='link1',
+            model_name="group",
+            name="link1",
         ),
         migrations.RemoveField(
-            model_name='group',
-            name='link2',
+            model_name="group",
+            name="link2",
         ),
         migrations.RemoveField(
-            model_name='group',
-            name='link3',
+            model_name="group",
+            name="link3",
         ),
         migrations.AlterField(
-            model_name='grouplink',
-            name='group',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='links', to='users.group'),
+            model_name="grouplink",
+            name="group",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="links",
+                to="users.group",
+            ),
         ),
     ]

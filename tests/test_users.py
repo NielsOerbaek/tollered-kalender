@@ -8,9 +8,6 @@ from django_nyt.models import Subscription
 from dukop.apps.calendar import notifications
 from dukop.apps.users import models
 
-from .fixtures_calendar import default_sphere  # noqa
-from .fixtures_users import single_user  # noqa
-
 
 @pytest.mark.django_db()
 def test_user_login_email(client, default_sphere, single_user):  # noqa

@@ -5,22 +5,34 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0012_spheres'),
+        ("calendar", "0012_spheres"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='OldEventSync',
+            name="OldEventSync",
             fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('old_fk', models.PositiveIntegerField()),
-                ('is_series', models.BooleanField()),
-                ('event', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='calendar.Event')),
+                (
+                    "id",
+                    models.AutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("old_fk", models.PositiveIntegerField()),
+                ("is_series", models.BooleanField()),
+                (
+                    "event",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="calendar.Event"
+                    ),
+                ),
             ],
             options={
-                'unique_together': {('old_fk', 'is_series')},
+                "unique_together": {("old_fk", "is_series")},
             },
         ),
     ]

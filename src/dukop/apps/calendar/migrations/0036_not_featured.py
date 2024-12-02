@@ -4,20 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0035_spheres_sorting'),
+        ("calendar", "0035_spheres_sorting"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='not_featured',
-            field=models.BooleanField(default=False, help_text='Suppress an event from automatically showing up in the featured events list.'),
+            model_name="event",
+            name="not_featured",
+            field=models.BooleanField(
+                default=False,
+                help_text="Suppress an event from automatically showing up in the featured events list.",
+            ),
         ),
         migrations.AlterField(
-            model_name='event',
-            name='featured',
-            field=models.BooleanField(default=False, help_text='Force an event to be part of featured events.'),
+            model_name="event",
+            name="featured",
+            field=models.BooleanField(
+                default=False, help_text="Force an event to be part of featured events."
+            ),
         ),
     ]

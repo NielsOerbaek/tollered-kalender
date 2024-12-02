@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('news', '0002_alter_newsstory_options'),
+        ("news", "0002_alter_newsstory_options"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='newsstory',
-            name='modified',
+            model_name="newsstory",
+            name="modified",
             field=models.DateTimeField(auto_now=True),
         ),
     ]

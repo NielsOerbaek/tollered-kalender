@@ -3,6 +3,7 @@ Django settings for dukop project.
 
 # https://docs.djangoproject.com/en/2.1/ref/settings/
 """
+
 import pathlib
 from collections import OrderedDict
 

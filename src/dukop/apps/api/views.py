@@ -156,7 +156,6 @@ def get_event(request, event_pk: int):
 def create_event(  # noqa: max-complexity=12
     request, event: schemas.EventIn, times: List[schemas.EventTimeIn] = []
 ):
-
     token = request.auth
 
     validate_times(times)
@@ -214,7 +213,6 @@ def create_event_image(
     event_id: int,
     image: UploadedFile = File(...),
 ):
-
     token = request.auth
 
     event = get_object_or_404(Event.objects.owned_by_user(token.user), id=event_id)

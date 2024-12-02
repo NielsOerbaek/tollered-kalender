@@ -4,7 +4,7 @@ from django.db import migrations
 
 
 def migrate_users(apps, schema_editor):
-    User = apps.get_model('users', 'User')
+    User = apps.get_model("users", "User")
 
     for user in User.objects.all():
         user.email = user.email.lower()
@@ -12,9 +12,8 @@ def migrate_users(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0014_user_language_code'),
+        ("users", "0014_user_language_code"),
     ]
 
     operations = [

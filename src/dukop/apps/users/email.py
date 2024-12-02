@@ -7,7 +7,6 @@ from django.utils.translation import gettext_lazy as _
 
 
 class BaseEmail(EmailMessage):
-
     template = "users/mail/base.txt"
     # Optional: Set to a template path for subject
     template_subject = None
@@ -79,7 +78,6 @@ class BaseEmail(EmailMessage):
 
 
 class UserConfirm(BaseEmail):
-
     template = "users/mail/new_account_token_login.txt"
     default_subject = _("Duk Op: New account")
 
@@ -96,7 +94,6 @@ class UserConfirm(BaseEmail):
 
 
 class UserToken(BaseEmail):
-
     template = "users/mail/token_login.txt"
     default_subject = _("Duk Op: 1-time login")
 
@@ -113,7 +110,6 @@ class UserToken(BaseEmail):
 
 
 class UserEventPublishReminder(BaseEmail):
-
     template = "users/mail/event_publish_reminder.txt"
     default_subject = _("Duk Op: Remember to publish")
 

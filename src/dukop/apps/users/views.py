@@ -48,7 +48,6 @@ class PasswordChangeView(auth_views.PasswordChangeView):
 
 
 class LoginView(FormView, RedirectURLMixin):
-
     template_name = "users/login.html"
     form_class = forms.EmailLogin
     redirect_field_name = "next"
@@ -105,7 +104,6 @@ class LoginView(FormView, RedirectURLMixin):
 
 
 class LoginPasswordView(FormView, RedirectURLMixin):
-
     template_name = "users/login_password.html"
     form_class = forms.PasswordLogin
     redirect_field_name = "next"
@@ -143,7 +141,6 @@ class LoginPasswordView(FormView, RedirectURLMixin):
 
 
 class LoginTokenSentView(TemplateView):
-
     template_name = "users/login_token_sent.html"
 
     def get_context_data(self, **kwargs):
@@ -153,7 +150,6 @@ class LoginTokenSentView(TemplateView):
 
 
 class LoginTokenView(FormView, RedirectURLMixin):
-
     template_name = "users/login_token.html"
     form_class = forms.TokenLogin
     redirect_field_name = "next"
@@ -208,7 +204,6 @@ class LoginTokenView(FormView, RedirectURLMixin):
 
 
 class SignupView(FormView):
-
     template_name = "users/signup.html"
     form_class = forms.SignupForm
     redirect_field_name = "next"
@@ -232,7 +227,6 @@ class SignupView(FormView):
         return c
 
     def form_valid(self, form):
-
         next_url = self.request.POST.get("next", "")
         try:
             user = models.User.objects.get(email=form.cleaned_data["email"])
@@ -288,7 +282,6 @@ class SignupConfirmRedirectView(RedirectView):
 
 
 class UserUpdate(UpdateView):
-
     template_name = "users/update.html"
     form_class = forms.UpdateForm
 
@@ -324,7 +317,6 @@ class UserUpdate(UpdateView):
 
 
 class TokenListView(ListView):
-
     model = models.UserApiToken
     template_name = "users/token_list.html"
     context_object_name = "tokens"
@@ -338,7 +330,6 @@ class TokenListView(ListView):
 
 
 class TokenCreateView(CreateView):
-
     template_name = "users/token_create.html"
     form_class = forms.UserTokenForm
 

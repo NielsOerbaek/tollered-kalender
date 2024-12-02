@@ -8,9 +8,6 @@ from django.utils import timezone
 from dukop.apps.calendar import forms
 from dukop.apps.calendar import models
 
-from .fixtures_calendar import default_sphere  # noqa
-from .fixtures_calendar import single_event  # noqa
-from .fixtures_users import single_user  # noqa
 from .fixtures_users import SINGLE_USER_PASSWORD
 
 
@@ -187,7 +184,6 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
 
 
 def test_event_list_view(single_event, client):  # noqa
-
     response = client.get(
         reverse("calendar:event_list"),
     )
@@ -196,7 +192,6 @@ def test_event_list_view(single_event, client):  # noqa
 
 
 def test_event_detail_view(single_event, client):  # noqa
-
     response = client.get(
         reverse("calendar:event_detail", kwargs={"pk": single_event.pk}),
     )

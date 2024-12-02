@@ -7,24 +7,48 @@ import uuid
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0015_lowercase_emails'),
+        ("users", "0015_lowercase_emails"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='UserApiToken',
+            name="UserApiToken",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('api_token', models.UUIDField(default=uuid.uuid4, editable=False, null=True)),
-                ('expiry', models.DateTimeField(blank=True, null=True)),
-                ('revoked', models.BooleanField(default=False)),
-                ('comment', models.CharField(blank=True, max_length=512)),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('modified', models.DateTimeField(auto_now=True)),
-                ('viewed', models.BooleanField(default=False, help_text='A token should be viewed once by the user. Then it will be impossible to view it again.')),
-                ('user', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='tokens', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "api_token",
+                    models.UUIDField(default=uuid.uuid4, editable=False, null=True),
+                ),
+                ("expiry", models.DateTimeField(blank=True, null=True)),
+                ("revoked", models.BooleanField(default=False)),
+                ("comment", models.CharField(blank=True, max_length=512)),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("modified", models.DateTimeField(auto_now=True)),
+                (
+                    "viewed",
+                    models.BooleanField(
+                        default=False,
+                        help_text="A token should be viewed once by the user. Then it will be impossible to view it again.",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="tokens",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
     ]

@@ -821,7 +821,6 @@ class EventUpdate(models.Model):
 
 
 class EventImage(models.Model):
-
     event = models.ForeignKey(Event, related_name="images", on_delete=models.CASCADE)
     image = models.ImageField(
         verbose_name=_("image"),
@@ -1046,7 +1045,6 @@ class Recurrence(models.Model):
 
 
 class EventRecurrence(Recurrence):
-
     #: A series is based on an event and an anchored EventTime, which is then
     #: repeated in the recurrence. This means that we have the flexibility to
     #: have several recurrences for the same event.
@@ -1272,7 +1270,6 @@ class EventRecurrence(Recurrence):
 
 
 class Weekday(models.Model):
-
     name = models.CharField(
         max_length=255,
         verbose_name=_("name"),
@@ -1325,7 +1322,6 @@ class EventNotification(models.Model):
 
 
 class OldEventSync(models.Model):
-
     event = models.ForeignKey(Event, on_delete=models.CASCADE)
     old_fk = models.PositiveIntegerField()
     is_series = models.BooleanField()

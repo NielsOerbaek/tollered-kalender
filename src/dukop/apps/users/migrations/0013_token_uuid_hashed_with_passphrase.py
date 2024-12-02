@@ -4,19 +4,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0012_remove_link1_link2_link3'),
+        ("users", "0012_remove_link1_link2_link3"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='user',
-            name='token_passphrase',
+            model_name="user",
+            name="token_passphrase",
         ),
         migrations.AddField(
-            model_name='user',
-            name='token_uuid_hashed_with_passphrase',
-            field=models.CharField(blank=True, help_text='One time passphrase', max_length=128, null=True),
+            model_name="user",
+            name="token_uuid_hashed_with_passphrase",
+            field=models.CharField(
+                blank=True, help_text="One time passphrase", max_length=128, null=True
+            ),
         ),
     ]

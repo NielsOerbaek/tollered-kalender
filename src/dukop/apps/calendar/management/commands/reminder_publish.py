@@ -1,6 +1,7 @@
 """
 Remind owners that have an unpublished future event
 """
+
 from datetime import timedelta
 
 from django.conf import settings

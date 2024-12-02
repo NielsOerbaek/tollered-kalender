@@ -18,7 +18,6 @@ def get_confirm_code(email):
 
 
 class EmailLogin(forms.Form):
-
     email = forms.EmailField(
         label=_("Email"),
         required=True,
@@ -127,7 +126,6 @@ class SignupForm(forms.Form):
 
 
 class UpdateForm(SetPasswordForm, forms.ModelForm):
-
     change_password = forms.BooleanField(required=False, initial=False)
 
     def clean_new_password2(self):
@@ -165,7 +163,6 @@ class UpdateForm(SetPasswordForm, forms.ModelForm):
 
 
 class LocationForm(forms.ModelForm):
-
     update_events = forms.BooleanField(
         initial=True,
         required=False,
@@ -217,7 +214,6 @@ GroupLinkFormSet = inlineformset_factory(
 
 
 class UserTokenForm(forms.ModelForm):
-
     expiry = SplitDateTimeField(
         widget=SplitDateTimeWidget(),
         required=False,

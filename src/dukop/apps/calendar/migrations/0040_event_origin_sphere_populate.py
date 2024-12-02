@@ -4,8 +4,8 @@ from django.db import migrations
 
 
 def set_main_sphere(apps, schema_editor):
-    Event = apps.get_model('calendar', 'Event')
-    Sphere = apps.get_model('calendar', 'Sphere')
+    Event = apps.get_model("calendar", "Event")
+    Sphere = apps.get_model("calendar", "Sphere")
 
     for event in Event.objects.filter(origin_sphere=None):
         spheres = event.spheres.all().order_by("metaspheres__id")
@@ -20,11 +20,8 @@ def set_main_sphere(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0039_event_origin_sphere_alter_event_spheres'),
+        ("calendar", "0039_event_origin_sphere_alter_event_spheres"),
     ]
 
-    operations = [
-        migrations.RunPython(set_main_sphere, reverse_code=lambda *x:None)
-    ]
+    operations = [migrations.RunPython(set_main_sphere, reverse_code=lambda *x: None)]

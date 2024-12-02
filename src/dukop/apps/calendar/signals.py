@@ -22,7 +22,6 @@ def event_published(**kwargs):
     original_values = getattr(event, "original_values", {})
 
     if event.published_on != original_values.get("published_on"):
-
         if hasattr(event, "skip_admin_notifications"):
             return
 
@@ -49,7 +48,6 @@ def event_unlisted(**kwargs):
     original_values = getattr(event, "original_values", {})
 
     if event.unlisted and not original_values.get("unlisted"):
-
         if hasattr(event, "skip_admin_notifications"):
             return
 

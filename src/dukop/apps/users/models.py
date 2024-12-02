@@ -57,7 +57,6 @@ class GroupQuerySet(models.QuerySet):
 
 
 class User(PermissionsMixin, AbstractBaseUser):
-
     EMAIL_FIELD = "email"
     USERNAME_FIELD = "email"
 
@@ -158,7 +157,6 @@ class User(PermissionsMixin, AbstractBaseUser):
 
 
 class Group(models.Model):
-
     name = models.CharField(
         max_length=255,
         verbose_name=_("name"),
@@ -251,7 +249,6 @@ class GroupLink(models.Model):
 
 
 class UserApiToken(models.Model):
-
     user = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True, related_name="tokens"
     )

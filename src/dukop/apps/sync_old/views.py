@@ -8,11 +8,9 @@ from dukop.apps.calendar.models import OldEventSync
 
 
 class RedirectOld(RedirectView):
-
     permanent = True
 
     def get_redirect_url(self, pk=0):
-
         try:
             event_sync = OldEventSync.objects.get(old_fk=pk)
         except OldEventSync.DoesNotExist:

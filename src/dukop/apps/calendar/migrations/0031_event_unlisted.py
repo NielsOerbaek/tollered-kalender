@@ -4,15 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0030_event_published_on'),
+        ("calendar", "0030_event_published_on"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='unlisted',
-            field=models.BooleanField(default=False, help_text='Event does not show up anywhere on lists but may otherwise seem active.', verbose_name='unlisted'),
+            model_name="event",
+            name="unlisted",
+            field=models.BooleanField(
+                default=False,
+                help_text="Event does not show up anywhere on lists but may otherwise seem active.",
+                verbose_name="unlisted",
+            ),
         ),
     ]

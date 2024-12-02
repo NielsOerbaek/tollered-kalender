@@ -14,7 +14,7 @@ weekdays = {
 
 
 def create_weekdays(apps, schema_editor):
-    Weekday = apps.get_model('calendar', 'Weekday')
+    Weekday = apps.get_model("calendar", "Weekday")
 
     for k, v in weekdays.items():
         print(f"Create weekday {k} {v}")
@@ -22,9 +22,8 @@ def create_weekdays(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0003_weekday_number'),
+        ("calendar", "0003_weekday_number"),
     ]
 
     operations = [

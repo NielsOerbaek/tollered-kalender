@@ -4,15 +4,14 @@ from django.db import models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0002_auto_20190511_1831'),
+        ("calendar", "0002_auto_20190511_1831"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='weekday',
-            name='number',
+            model_name="weekday",
+            name="number",
             field=models.PositiveSmallIntegerField(default=0, unique=True),
         ),
     ]

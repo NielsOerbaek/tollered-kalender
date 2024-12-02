@@ -6,21 +6,35 @@ import taggit.managers
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('taggit', '0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx'),
-        ('calendar', '0040_event_origin_sphere_populate'),
+        (
+            "taggit",
+            "0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx",
+        ),
+        ("calendar", "0040_event_origin_sphere_populate"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='event',
-            name='origin_sphere',
-            field=models.ForeignKey(help_text='Out of the set of spheres, the origin sphere is where the event is anchored which can be displayed to users. It also has significance since moderation is delegated to the moderators/admins of the origin sphere.', on_delete=django.db.models.deletion.PROTECT, related_name='origin_events', to='calendar.sphere', verbose_name='origin sphere'),
+            model_name="event",
+            name="origin_sphere",
+            field=models.ForeignKey(
+                help_text="Out of the set of spheres, the origin sphere is where the event is anchored which can be displayed to users. It also has significance since moderation is delegated to the moderators/admins of the origin sphere.",
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="origin_events",
+                to="calendar.sphere",
+                verbose_name="origin sphere",
+            ),
         ),
         migrations.AlterField(
-            model_name='event',
-            name='tags',
-            field=taggit.managers.TaggableManager(blank=True, help_text='A comma-separated list of tags.', through='taggit.TaggedItem', to='taggit.Tag', verbose_name='Tags'),
+            model_name="event",
+            name="tags",
+            field=taggit.managers.TaggableManager(
+                blank=True,
+                help_text="A comma-separated list of tags.",
+                through="taggit.TaggedItem",
+                to="taggit.Tag",
+                verbose_name="Tags",
+            ),
         ),
     ]

@@ -5,24 +5,33 @@ import markdownfield.models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='NewsStory',
+            name="NewsStory",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('headline', models.CharField(max_length=512)),
-                ('short_story', models.TextField()),
-                ('text', markdownfield.models.MarkdownField(rendered_field='text_rendered')),
-                ('text_rendered', markdownfield.models.RenderedMarkdownField()),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('published', models.BooleanField(default=False)),
-                ('url', models.URLField(blank=True, null=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("headline", models.CharField(max_length=512)),
+                ("short_story", models.TextField()),
+                (
+                    "text",
+                    markdownfield.models.MarkdownField(rendered_field="text_rendered"),
+                ),
+                ("text_rendered", markdownfield.models.RenderedMarkdownField()),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("published", models.BooleanField(default=False)),
+                ("url", models.URLField(blank=True, null=True)),
             ],
         ),
     ]
