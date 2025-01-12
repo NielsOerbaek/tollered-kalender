@@ -1,4 +1,7 @@
 from django.contrib import admin
+from django.db.models import Count, Q
+from django.utils import timezone
+
 from dukop.apps.calendar.models import OpeningHours
 from dukop.apps.calendar.models import Recurrence
 
@@ -21,8 +24,45 @@ class GroupAdmin(admin.ModelAdmin):
     )
     search_fields = ("name",)
 
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        now = timezone.now()
+        qs = qs.annotate(
+            active_hosts=Count(
+                "events",
+                filter=Q(events__published=True)
+                & (Q(events__times__start__gte=now) | Q(events__times__end__gte=now)),
+                distinct=True,
+            ),
+            active_locations=Count(
+                "location__events_here",
+                filter=Q(location__events_here__published=True)
+                & (
+                    Q(location__events_here__times__start__gte=now)
+                    | Q(location__events_here__times__end__gte=now)
+                ),
+                distinct=True,
+            ),
+            group_owned_events=Count(
+                "owned_events",
+                filter=Q(owned_events__published=True)
+                & (
+                    Q(owned_events__times__start__gte=now)
+                    | Q(owned_events__times__end__gte=now)
+                ),
+                distinct=True,
+            ),
+        )
+
+        return qs
+
+    @admin.display(description="Upcoming published events")
     def event_count(self, instance):
-        return instance.events.all().count()
+        return (
+            instance.active_hosts
+            + instance.active_locations
+            + instance.group_owned_events
+        )
 
 
 @admin.register(models.Location)
@@ -35,8 +75,26 @@ class LocationAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     inlines = [OpeningHoursInline]
 
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        now = timezone.now()
+        qs = qs.annotate(
+            active_locations=Count(
+                "events_here",
+                filter=Q(events_here__published=True)
+                & (
+                    Q(events_here__times__start__gte=now)
+                    | Q(events_here__times__end__gte=now)
+                ),
+                distinct=True,
+            ),
+        )
+
+        return qs
+
+    @admin.display(description="Upcoming published events")
     def event_count(self, instance):
-        return instance.events.all().count()
+        return instance.active_locations
 
 
 class UserApiTokenInline(admin.TabularInline):
