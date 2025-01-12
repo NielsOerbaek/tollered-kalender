@@ -177,6 +177,7 @@ def test_last_day_of_month_recurrence(single_event):  # noqa
 
     assert recurrence.times.all().first() == anchor_event_time
     for event_time in recurrence.times.all():
+        print(f"{event_time} - {event_time.start.weekday()}")
         assert event_time.start.weekday() == original_weekday
         if event_time != anchor_event_time:
             __, last_day = calendar.monthrange(
@@ -184,10 +185,18 @@ def test_last_day_of_month_recurrence(single_event):  # noqa
             )
             assert event_time.start.day > last_day - 7
 
-    # Removed "default_length_days // 30 + 1" - we have 180 days maximum default
-    # span, so if the start is on 1st of the month, then last week of month can
-    # be in 29 days, 59 days, 89 days, 119 days, 149 days = 5 times
-    expected_counts = [default_length_days // 30 - 1, default_length_days // 30]
+    # There are 30 days average in a month.
+    # But if we are already on the last day of the month, and the upcoming months (for instance 31/12+180 days)
+    # then we can fit (last day of december) => 29/6 (where the last weekday can already have occurred)
+    # = 7 occurrences. However, we might also have 5 occurrences.
+    # This is not so sensitive: We just wanna guarantee really that this is fairly predictable and doesn't result
+    # in some unexpectedly long or short series.
+    months_in_default_days = default_length_days // 30
+    expected_counts = [
+        months_in_default_days - 1,
+        months_in_default_days,
+        months_in_default_days + 1,
+    ]
     assert recurrence.times.all().count() in expected_counts
     recurrence.sync()
     assert recurrence.times.all().count() in expected_counts
@@ -236,7 +245,7 @@ def test_edit_weekly_recurrence_past_start(single_event):  # noqa
 
 
 @pytest.mark.django_db()
-@freeze_time("2024-12-02 00:01:00")
+@freeze_time("2024-12-02 00:01:00", tz_offset=1)
 def test_edit_weekly_recurrence_past_start_sunday_after_midnight(single_event):  # noqa
     """
     Create and test weekly recurrence.

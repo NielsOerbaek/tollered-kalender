@@ -43,6 +43,8 @@ def do_recurrence_edit_in_past(
         base_cnt = default_length_days // 30
         # The amount of months that fit in 180 days depends
         expected_counts = [base_cnt - 1, base_cnt]
+    else:
+        expected_counts = []
 
     assert recurrence.times.all().count() in expected_counts
     # The anchor time is 2 weeks in the past on the same weekday as "now", but we do NOT expect
@@ -91,6 +93,7 @@ def do_recurrence_edit_in_past(
 
     for i, event_time in enumerate(recurrence.times.future()):
         # Ensure that the weekday is correct
+        print(f"comparing {i} {event_time.start} - weekday should be {new_weekday}")
         assert event_time.start.weekday() == new_weekday
         # Ensure that the duration is correct
         assert int((event_time.end - event_time.start).total_seconds()) == 60 * 60 * 24
