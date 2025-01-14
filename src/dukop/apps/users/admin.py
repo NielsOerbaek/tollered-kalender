@@ -1,6 +1,7 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.db.models import Count, Q
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from dukop.apps.calendar.models import OpeningHours
 from dukop.apps.calendar.models import Recurrence
@@ -23,6 +24,20 @@ class GroupAdmin(admin.ModelAdmin):
         "deactivated",
     )
     search_fields = ("name",)
+
+    actions = ["set_deactivated", "set_activated"]
+
+    @admin.action(description="Deactivate selected groups")
+    def set_deactivated(self, request, queryset):
+        result = queryset.update(deactivated=True)
+        messages.success(
+            request, _("{result} groups deactivated").format(result=result)
+        )
+
+    @admin.action(description="Activate selected groups")
+    def set_activated(self, request, queryset):
+        result = queryset.update(deactivated=False)
+        messages.success(request, _("{result} groups activated").format(result=result))
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
@@ -74,6 +89,22 @@ class LocationAdmin(admin.ModelAdmin):
     )
     search_fields = ("name",)
     inlines = [OpeningHoursInline]
+
+    actions = ["set_deactivated", "set_activated"]
+
+    @admin.action(description="Deactivate selected locations")
+    def set_deactivated(self, request, queryset):
+        result = queryset.update(deactivated=True)
+        messages.success(
+            request, _("{result} locations deactivated").format(result=result)
+        )
+
+    @admin.action(description="Activate selected groups")
+    def set_activated(self, request, queryset):
+        result = queryset.update(deactivated=False)
+        messages.success(
+            request, _("{result} locations activated").format(result=result)
+        )
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
