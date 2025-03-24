@@ -11,7 +11,7 @@ class Visit(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     last_visit = models.DateTimeField(auto_now=True)
     language_code = models.CharField(max_length=6)
-    sphere = models.ForeignKey("calendar.Sphere", on_delete=models.PROTECT)
+    sphere = models.ForeignKey("calendar.Sphere", on_delete=models.CASCADE)
 
 
 class EventVisit(models.Model):
