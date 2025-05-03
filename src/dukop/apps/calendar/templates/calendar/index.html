@@ -137,7 +137,7 @@
 {% endfor %}
 
 
-<section id="special-events">
+<section id="special-events" class="attach-scrollspy">
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
 
 {% for event_time in event_times %}
@@ -158,7 +158,7 @@
 
 {% get_event_times sphere=SPHERE hide_recurring=True max_count=300 as event_times %}
 
-<section id="all-events">
+<section id="all-events" class="attach-scrollspy">
 
 <div class="page-container">
 
@@ -203,7 +203,7 @@
 
 </section>
 
-<section id="recurring-events">
+<section id="recurring-events" class="attach-scrollspy">
 <div class="page-container">
   {% url 'calendar:index' as url_calendar_index %}
   <h1 class="title" id="recurring">
@@ -251,7 +251,7 @@
 {% comment %}
 {% get_event_times from_date="today_from_08" max_count=30 sphere=SPHERE as todays_events %}
 
-<section id="happening-today" class="only-desktop">
+<section id="happening-today" class="only-desktop attach-scrollspy">
 <div class="page-container">
   <h1 class="title title--space"><strong>{% trans "Today's events" %}</strong></h1>
   <div class="timeline">
@@ -320,7 +320,7 @@
 
 {% get_event_times sphere=SPHERE hide_recurring=False latest_first=True max_count=5 extra_lookup_to_avoid_duplicates=100 as event_times %}
 
-<section id="latest-events">
+<section id="latest-events" class="attach-scrollspy">
 
 <div class="page-container">
 
