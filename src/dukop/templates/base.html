@@ -158,7 +158,7 @@
 {% endblock %}
 </div>
 
-    <footer>
+    <footer hx-boost="true" hx-target="#main" hx-swap="outerHTML" hx-push-url="true">
         <div class="page-container">
             <div class="footer">
                 <div class="footer__content">
@@ -168,7 +168,7 @@
                       <p>
                         <a href="{% url "news:about" %}">{% trans "Read more" %}</a><br>
                         <a href="https://opencollective.com/dukop">{% trans "Support us on OpenCollective" %}</a><br>
-                        <a href="{% url "news:about" %}#contact">{% trans "Contact us" %}</a>
+                        <a href="{% url "news:about_details" %}#contact">{% trans "Contact us" %}</a>
                       </p>
                       <h2 class="title title--footer" id="footer-change-sphere">{% trans "Activate sphere" %}</h2>
                       <p>{% trans "Events can take place in different spheres that may or may not overlap. Duk Op is available in the following spheres. By changing the active sphere, you'll get a different view of the site:" %}</p>
@@ -198,7 +198,7 @@
                         {% get_short_news as latest_news %}
                         {% for story in latest_news %}
                         <div class="news">
-                                <a href="{{ story.url_read_more }}" class="news__link" hx-get="{{ story.url_read_more }}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true">
+                                <a href="{{ story.url_read_more }}" class="news__link">
                                 <div class="news__date">
                                     {{ story.created|date }}
                                 </div>
