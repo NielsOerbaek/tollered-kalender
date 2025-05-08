@@ -1,4 +1,4 @@
-{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils %}<!DOCTYPE html>
+{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils django_htmx %}<!DOCTYPE html>
 <html lang="{{ request.LANGUAGE_CODE }}">
 <head>
     <title>{% block dukop_title %}{% endblock %} (Duk Op)</title>
@@ -34,10 +34,11 @@
     {% compress css %}
         <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
     {% endcompress %}
+    {% htmx_script %}
     <link rel="alternate" type="application/rss+xml" title="Upcoming 30 events on Duk Op" href="{% feed_link 'calendar:feed_rss' %}" />
 
 </head>
-<body>
+<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
 <div class="lock-body" id="js-lock-body">
 
     <header>
@@ -143,6 +144,7 @@
 
 {% endif %}
 
+<div id="main">
 {% block content_wrapper %}
 <main>
 <div class="card card--static">
@@ -154,6 +156,7 @@
 </div>
 </main>
 {% endblock %}
+</div>
 
     <footer>
         <div class="page-container">
@@ -195,7 +198,7 @@
                         {% get_short_news as latest_news %}
                         {% for story in latest_news %}
                         <div class="news">
-                                <a href="{{ story.url_read_more }}" class="news__link">
+                                <a href="{{ story.url_read_more }}" class="news__link" hx-get="{{ story.url_read_more }}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true">
                                 <div class="news__date">
                                     {{ story.created|date }}
                                 </div>

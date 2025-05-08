@@ -15,6 +15,15 @@ class NewsStoryView(DetailView):
 
     context_object_name = "story"
 
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            print("It's an HTMX request")
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
+
 
 class NewsDismissBanner(RedirectView, RedirectURLMixin):
     def get_redirect_url(self, *args, **kwargs):
