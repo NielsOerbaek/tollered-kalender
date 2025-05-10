@@ -1,6 +1,6 @@
 {% load i18n %}
 
-<ul class="pagination">
+<ul class="pagination" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
   <li>
     {% if sphere.id %}
       {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_previous as previous_url %}
