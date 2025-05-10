@@ -1,4 +1,4 @@
-{% extends base_template_name %}
+{% extends "base.html" %}
 
 {% load i18n sekizai_tags static %}
 {% load calendar_tags sorl_thumbnail %}
@@ -66,7 +66,7 @@
 
 <h2>{% trans "Upcoming events" %}</h2>
 
-<div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+<div class="table">
 
 {% get_event_times from_date=future location=location as future_events %}
 

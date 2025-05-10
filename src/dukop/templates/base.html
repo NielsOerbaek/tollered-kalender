@@ -1,4 +1,4 @@
-{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils django_htmx %}<!DOCTYPE html>
+{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils %}<!DOCTYPE html>
 <html lang="{{ request.LANGUAGE_CODE }}">
 <head>
     <title>{% block dukop_title %}{% endblock %} (Duk Op)</title>
@@ -34,11 +34,10 @@
     {% compress css %}
         <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
     {% endcompress %}
-    {% htmx_script %}
     <link rel="alternate" type="application/rss+xml" title="Upcoming 30 events on Duk Op" href="{% feed_link 'calendar:feed_rss' %}" />
 
 </head>
-<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+<body>
 <div class="lock-body" id="js-lock-body">
 
     <header>
@@ -144,7 +143,6 @@
 
 {% endif %}
 
-<div id="main">
 {% block content_wrapper %}
 <main>
 <div class="card card--static">
@@ -156,9 +154,8 @@
 </div>
 </main>
 {% endblock %}
-</div>
 
-    <footer hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+    <footer>
         <div class="page-container">
             <div class="footer">
                 <div class="footer__content">
@@ -168,7 +165,7 @@
                       <p>
                         <a href="{% url "news:about" %}">{% trans "Read more" %}</a><br>
                         <a href="https://opencollective.com/dukop">{% trans "Support us on OpenCollective" %}</a><br>
-                        <a href="{% url "news:about_details" %}#contact">{% trans "Contact us" %}</a>
+                        <a href="{% url "news:about" %}#contact">{% trans "Contact us" %}</a>
                       </p>
                       <h2 class="title title--footer" id="footer-change-sphere">{% trans "Activate sphere" %}</h2>
                       <p>{% trans "Events can take place in different spheres that may or may not overlap. Duk Op is available in the following spheres. By changing the active sphere, you'll get a different view of the site:" %}</p>
