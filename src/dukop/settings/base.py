@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "ninja",
     "taggit",
     "django_nyt",
+    "django_htmx",
 ]
 
 MIDDLEWARE = [
@@ -48,6 +49,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",  # Uses sessions
     "django.middleware.clickjacking.XFrameOptionsMiddleware",  # Protects against clickjacking
     "django.middleware.locale.LocaleMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",  # Modifies/sets CSP headers
     "dukop.apps.calendar.middleware.sphere_middleware",
     "dukop.apps.analytics.middleware.analytics_middleware",

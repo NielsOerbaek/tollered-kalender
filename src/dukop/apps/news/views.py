@@ -2,6 +2,7 @@ from django.contrib.auth.views import RedirectURLMixin
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.generic import TemplateView
 from django.views.generic.base import RedirectView
 from django.views.generic.detail import DetailView
 
@@ -14,6 +15,24 @@ class NewsStoryView(DetailView):
     queryset = models.NewsStory.objects.filter(published=True)
 
     context_object_name = "story"
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
+
+
+class NewsTemplateView(TemplateView):
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
 
 
 class NewsDismissBanner(RedirectView, RedirectURLMixin):

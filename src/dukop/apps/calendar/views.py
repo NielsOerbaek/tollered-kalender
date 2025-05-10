@@ -151,6 +151,10 @@ class IndexView(TemplateView):
             latest_event_time.get("modified") if latest_event_time else some_old_time,
             latest_event.get("modified") if latest_event else some_old_time,
         )
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
         return c
 
 
@@ -227,6 +231,10 @@ class EventDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
         if self.kwargs.get("time_pk", None):
             c["selected_time"] = get_object_or_404(
                 models.EventTime.objects.future(),
@@ -786,6 +794,10 @@ class EventListView(ListView):
         c["pivot_date_next"] = self.pivot_date_end
         c["pivot_date_previous"] = self.pivot_date - timedelta(days=7)
         c["sphere"] = self.sphere
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
         return c
 
 
@@ -834,6 +846,14 @@ def set_sphere_session(request, pk):
 class GroupDetailView(DetailView):
     template_name = "calendar/group/detail.html"
 
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
+
     def get_queryset(self):
         return Group.objects.filter(deactivated=False)
 
@@ -869,6 +889,14 @@ class GroupDashboardView(ListView):
 class LocationDetailView(DetailView):
     template_name = "calendar/location/detail.html"
     context_object_name = "location"
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
 
     def get_queryset(self):
         return Location.objects.filter(deactivated=False)
