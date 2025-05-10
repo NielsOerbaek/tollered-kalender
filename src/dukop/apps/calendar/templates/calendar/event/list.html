@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends base_template_name %}
 {% load i18n sekizai_tags static %}
 {% load calendar_tags sorl_thumbnail %}
 {% load l10n %}
@@ -18,7 +18,7 @@
 
   {% include "calendar/includes/event_list_pagination.html" %}
 
-  <div class="table">
+  <div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
 
   {% for event_time in event_times %}
 
