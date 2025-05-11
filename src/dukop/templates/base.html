@@ -160,11 +160,11 @@
 {% endblock %}
 </div>
 
-    <footer hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+    <footer>
         <div class="page-container">
             <div class="footer">
                 <div class="footer__content">
-                    <div class="footer__about">
+                    <div class="footer__about" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
                       <h2 class="title title--footer">{% trans "About us" %}</h2>
                       <p>{% trans "Duk Op is your activist event calendar. Find and create events like demonstrations, community kitchens, and concerts. Duk Op is made for activists, by activists!" %}</p>
                       <p>
@@ -199,8 +199,8 @@
                         <h2 class="title title--footer">{% trans "Latest news" %}</h2>
                         {% get_short_news as latest_news %}
                         {% for story in latest_news %}
-                        <div class="news">
-                                <a href="{{ story.url_read_more }}" class="news__link">
+                        <div class="news" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+                            <a href="{{ story.url_read_more }}" class="news__link">
                                 <div class="news__date">
                                     {{ story.created|date }}
                                 </div>
