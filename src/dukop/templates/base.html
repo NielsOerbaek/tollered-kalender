@@ -31,6 +31,8 @@
     <meta name="twitter:description" content="{% block twitter_description %}{% trans "DukOp is our shared guide to whatever is happening in your sphere, whether you are looking for demos, concerts, parties, meetings, community kitchens, garden days workshops, art, movie screenings and what not." %}{% endblock %}">
     <meta name="twitter:image" content="https://{{ request.site.domain }}{% block twitter_image %}{% static "img/social_media.jpg" %}{% endblock %}">
 
+    <meta name="htmx-config" content='{"scrollBehavior":"smooth"}'>
+
     {% compress css %}
         <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
     {% endcompress %}
