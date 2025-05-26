@@ -38,10 +38,13 @@ function ready(event) {
   addEventListenerList(listJsToggle, 'click', toggleActive);
 
 
+  // For the now removed "now" widget on front page
+  /*
   var now = new Date();
   var nowElement = document.getElementById('timeline__now');
   var timeAsNumber = now.getHours() + (now.getMinutes() / 60);
   nowElement.style.marginLeft = (timeAsNumber - 8) * 6.25 + '%';
+  */
 
   // clean up event binding
   window.removeEventListener('DOMContentLoaded', ready);
