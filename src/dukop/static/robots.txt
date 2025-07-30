@@ -1,3 +1,7 @@
+# Manually added
+User-agent: BLEXBot
+
+# https://github.com/ai-robots-txt/ai.robots.txt
 User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
 User-agent: aiHitBot
