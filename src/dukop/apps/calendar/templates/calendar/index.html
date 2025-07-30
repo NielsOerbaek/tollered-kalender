@@ -9,7 +9,7 @@
 
 {% block content_wrapper %}
 
-<main hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+<main hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
 
 {% addtoblock "js" %}
 <script type="text/javascript" src="{% static 'calendar/js/calendar.js' %}"></script>
@@ -47,6 +47,8 @@
     </ul>
   </nav>
 </div>
+
+<div hx-boost="true">
 
 {% get_sphere_feature_tags SPHERE as feature_tags %}
 
@@ -362,6 +364,7 @@
 
 </div>
 
+</div> <!-- end of hx-boost div -->
 
 <div class="overlay" id="js-overlay"></div>
 
