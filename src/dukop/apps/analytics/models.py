@@ -28,4 +28,11 @@ class EventVisit(models.Model):
         unique_together = ("event", "visit")
 
 
-# TODO: Create a digest to replace all the garbage analytics created in EventVisit
+class EventSummary(models.Model):
+    event = models.ForeignKey("calendar.Event", on_delete=models.CASCADE)
+    total_visits = models.PositiveSmallIntegerField(default=0)
+
+
+class SphereSummary(models.Model):
+    sphere = models.ForeignKey("calendar.Sphere", on_delete=models.CASCADE)
+    total_visits = models.PositiveSmallIntegerField(default=0)
