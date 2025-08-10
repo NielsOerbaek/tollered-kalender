@@ -49,14 +49,11 @@ class EventVisit(models.Model):
     @staticmethod
     def summarize(event: "Event", from_date: datetime.date, to_date: datetime.date):
         visits = (
-            EventVisit.objects.filter(
-                event=event, created__date__gte=from_date, created__date__lte=to_date
-            )
+            EventVisit.objects.values("event_id", date=TruncDate("created"))
             .annotate(
-                date=TruncDate("created"),
-                visits_count=models.Count("visit"),
+                visit_count=models.Count("visit"),
             )
-            .values("event_id", "date", "visits_count")
+            .filter(event=event, date__gte=from_date, date__lte=to_date)
         )
         return visits
 

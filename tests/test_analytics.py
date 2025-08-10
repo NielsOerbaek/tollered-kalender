@@ -1,10 +1,69 @@
 import uuid
 from datetime import timedelta
+from unittest.mock import MagicMock
 
 import pytest
+from django.contrib.auth.models import AnonymousUser
+from django.urls import reverse
 from django.utils import timezone
+from freezegun import freeze_time
 
+from dukop.apps.calendar.views import EventDetailView
 from dukop.apps.analytics.models import EventVisit, Visit
+from dukop.apps.analytics.middleware import analytics_middleware
+
+
+class SessionMock(dict):
+    def save(self):
+        pass
+
+    def _get_or_create_session_key(self):
+        return uuid.uuid4().hex
+
+
+@pytest.mark.django_db()
+def test_analytics_middleware(rf, single_event, default_sphere):  # noqa
+    def visit_event():
+        request = rf.get(
+            reverse("calendar:event_detail", kwargs={"pk": single_event.pk}),
+        )
+        # Moch the Sphere middleware
+        request.sphere = default_sphere
+        # Mock the session middleware
+        request.session = SessionMock()
+        # Mock auth middleware
+        request.user = AnonymousUser()
+        # Mock htmx middleware
+        request.htmx = MagicMock()
+
+        def get_response(request):
+            return EventDetailView.as_view()(request, slug=single_event.slug)
+
+        response = analytics_middleware(get_response)(request)
+        assert response.status_code == 200
+
+        visit = Visit.objects.last()
+        assert visit.created.date() == timezone.now().date()
+        assert visit.language_code == "en"
+        assert visit.sphere == default_sphere
+        return visit
+
+    # Visit an event
+    with freeze_time("2025-01-01"):
+        visit1 = visit_event()
+        assert EventVisit.objects.filter(event=single_event, visit=visit1).count() == 1
+    # Come back the next day, assert that it's NOT the same visit that's counted
+    with freeze_time("2025-01-02"):
+        visit2 = visit_event()
+        assert visit1.id != visit2.id
+        assert EventVisit.objects.filter(event=single_event).count() == 2
+        assert EventVisit.objects.filter(event=single_event, visit=visit2).count() == 1
+        assert (
+            EventVisit.objects.filter(
+                event=single_event, created__date=timezone.now().date()
+            ).count()
+            == 1
+        )
 
 
 @pytest.mark.django_db()
@@ -22,11 +81,14 @@ def test_summarize_visits(single_event, default_sphere):  # noqa
             )
         )
 
-    EventVisit.objects.create(event=single_event, created=today, visit=visits[0])
-    EventVisit.objects.create(event=single_event, created=yesterday, visit=visits[1])
+    # Create 3 distinct visits
+    with freeze_time(today):
+        EventVisit.objects.create(event=single_event, visit=visits[0])
+    with freeze_time(yesterday):
+        EventVisit.objects.create(event=single_event, visit=visits[1])
+        EventVisit.objects.create(event=single_event, visit=visits[2])
 
     visits = EventVisit.summarize(single_event, from_date=yesterday, to_date=today)
 
-    print(visits)
-
-    assert False
+    assert len(visits) == 2
+    assert visits[0]["visit_count"] == 2
