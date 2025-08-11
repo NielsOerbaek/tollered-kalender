@@ -9,7 +9,7 @@ from django.utils import timezone
 from freezegun import freeze_time
 
 from dukop.apps.calendar.views import EventDetailView
-from dukop.apps.analytics.models import EventVisit, Visit
+from dukop.apps.analytics.models import EventVisit, Visit, EventDailySummary
 from dukop.apps.analytics.middleware import analytics_middleware
 
 
@@ -36,8 +36,8 @@ def test_analytics_middleware(rf, single_event, default_sphere):  # noqa
         # Mock htmx middleware
         request.htmx = MagicMock()
 
-        def get_response(request):
-            return EventDetailView.as_view()(request, slug=single_event.slug)
+        def get_response(_request):
+            return EventDetailView.as_view()(_request, slug=single_event.slug)
 
         response = analytics_middleware(get_response)(request)
         assert response.status_code == 200
@@ -88,7 +88,11 @@ def test_summarize_visits(single_event, default_sphere):  # noqa
         EventVisit.objects.create(event=single_event, visit=visits[1])
         EventVisit.objects.create(event=single_event, visit=visits[2])
 
-    visits = EventVisit.summarize(single_event, from_date=yesterday, to_date=today)
+    visits = EventVisit.summarize(from_date=yesterday, to_date=today)
 
     assert len(visits) == 2
     assert visits[0]["visit_count"] == 2
+
+    EventVisit.summary_to_daily(from_date=yesterday, to_date=today)
+
+    assert EventDailySummary.objects.all().count() == 2

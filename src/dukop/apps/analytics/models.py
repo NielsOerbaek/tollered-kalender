@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 if typing.TYPE_CHECKING:
-    from dukop.apps.calendar.models import Event
+    pass
 
 
 class EventVistQuerySet(models.QuerySet):
@@ -47,15 +47,27 @@ class EventVisit(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
     @staticmethod
-    def summarize(event: "Event", from_date: datetime.date, to_date: datetime.date):
+    def summarize(from_date: datetime.date, to_date: datetime.date):
         visits = (
             EventVisit.objects.values("event_id", date=TruncDate("created"))
             .annotate(
                 visit_count=models.Count("visit"),
             )
-            .filter(event=event, date__gte=from_date, date__lte=to_date)
+            .filter(date__gte=from_date, date__lte=to_date)
         )
         return visits
+
+    @staticmethod
+    def summary_to_daily(from_date: datetime.date, to_date: datetime.date):
+        summaries = EventVisit.summarize(from_date, to_date)
+        for summary in summaries:
+            EventDailySummary.objects.update_or_create(
+                event_id=summary["event_id"],
+                date=summary["date"],
+                defaults={
+                    "total_visits": summary["visit_count"],
+                },
+            )
 
     class Meta:
         unique_together = ("event", "visit")
