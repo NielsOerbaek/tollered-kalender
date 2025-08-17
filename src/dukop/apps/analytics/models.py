@@ -58,9 +58,15 @@ class EventVisit(models.Model):
         return visits
 
     @staticmethod
-    def summary_to_daily(from_date: datetime.date, to_date: datetime.date):
+    def summary_to_daily(
+        from_date: datetime.date, to_date: datetime.date, verbose=False
+    ):
         summaries = EventVisit.summarize(from_date, to_date)
         for summary in summaries:
+            if verbose:
+                print(
+                    f"Daily summary of Event ID {summary['event_id']} on summary['date']"
+                )
             EventDailySummary.objects.update_or_create(
                 event_id=summary["event_id"],
                 date=summary["date"],
