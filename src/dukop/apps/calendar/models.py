@@ -380,7 +380,10 @@ class Sphere(models.Model):
             return Sphere.objects.get(default=True)
         except Sphere.DoesNotExist:
             return Sphere.objects.create(
-                name="Auto-created sphere", slug="auto", default=True
+                name="Auto-created sphere",
+                slug="auto",
+                default=True,
+                hidden=False,
             )
 
     @staticmethod

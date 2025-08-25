@@ -3,7 +3,7 @@ from django.core.management import call_command
 
 
 @pytest.mark.django_db()
-def test_landing_page(client):
+def test_landing_page(client, default_sphere):
     response = client.get("/en/")
     assert response.status_code == 200
     response = client.get("/", follow=True)
@@ -16,6 +16,9 @@ def test_about_page(client):
     assert response.status_code == 200
 
 
+@pytest.mark.skip(
+    "Wikipedia robot policy disallowing this, but we did set the user-agent: https://wikitech.wikimedia.org/wiki/Robot_policy"
+)
 @pytest.mark.django_db()
 def test_fixtures(client):
     """

@@ -134,7 +134,7 @@ def random_image(use_local=False):
         ][0]["thumburl"]
         print(image_url)
         user_agent = {
-            "User-agent": "DukOp/CalendarFixtures (https://github.com/dukop/django-dukop/; dukop@riseup.net) django-dukop/0.0"
+            "User-agent": "DukOp/CalendarFixtures (https://codeberg.org/dukop/django-dukop; dukop@riseup.net) django-dukop/0.0"
         }
         r = requests.get(image_url, headers=user_agent)
         image_data = r.content
