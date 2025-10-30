@@ -11,7 +11,7 @@ from dukop.apps.calendar import models
 from .fixtures_users import SINGLE_USER_PASSWORD
 
 
-def create_form_data(response):
+def create_form_data(response, default_sphere):
     """
     A utility function that generates the data for an integration test of EventForm
     """
@@ -47,7 +47,7 @@ def create_form_data(response):
                     data["%s-%s" % (current_form.prefix, field_name)] = (
                         value if value is not None else ""
                     )
-    data["spheres"] = models.Sphere.get_default().pk
+    data["spheres"] = default_sphere.pk
 
     return data
 
@@ -63,14 +63,17 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
 
     assert response.status_code == 200
 
-    data = create_form_data(response)
+    data = create_form_data(response, default_sphere)
 
     first_times_form = response.context["times"].forms[0]
     start_datetime = timezone.now() + timedelta(days=1)
+    end_datetime = start_datetime + timedelta(hours=2)
     data["%s-%s_0" % (first_times_form.prefix, "start")] = start_datetime.date()
     data["%s-%s_1" % (first_times_form.prefix, "start")] = start_datetime.strftime(
         "%H:%M"
     )
+    data["%s-%s_0" % (first_times_form.prefix, "end")] = end_datetime.date()
+    data["%s-%s_1" % (first_times_form.prefix, "end")] = end_datetime.strftime("%H:%M")
 
     event_name = f"Test event {random.randint(10000, 99999)}"
 
@@ -83,6 +86,7 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
 
     response = client.post(reverse("calendar:event_create"), data=data)
 
+    print(response.content)
     assert response.status_code == 302
 
     event = models.Event.objects.all().latest("id")
@@ -104,7 +108,7 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
     response = client.get(reverse("calendar:event_create"))
     assert response.status_code == 200
 
-    data = create_form_data(response)
+    data = create_form_data(response, default_sphere)
 
     first_times_form = response.context["times"].forms[0]
     start_datetime = timezone.now() + timedelta(days=1)
@@ -145,7 +149,7 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
 
 
 @pytest.mark.django_db(transaction=True)
-def test_update_event(single_user, single_event, client, settings):  # noqa
+def test_update_event(single_user, single_event, default_sphere, client, settings):  # noqa
     """
     Test basic event creation
     """
@@ -158,7 +162,7 @@ def test_update_event(single_user, single_event, client, settings):  # noqa
     )
     assert response.status_code == 200
 
-    data = create_form_data(response)
+    data = create_form_data(response, default_sphere)
 
     first_times_form = response.context["times"].forms[0]
     start_datetime = timezone.now() + timedelta(days=1)
