@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function(){
+document.addEventListener('htmx:load', function(){
 
   // grab the sections (targets) and menu_links (triggers)
   // for menu items to apply active link styles to
