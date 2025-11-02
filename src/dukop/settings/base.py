@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",  # Security first
+    "dukop.middleware.reverse_proxy",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",  # Set some sensible defaults, now, before responses are modified
     "django.contrib.auth.middleware.AuthenticationMiddleware",  # Uses sessions
