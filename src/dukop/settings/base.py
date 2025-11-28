@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",  # Security first
+    "dukop.middleware.reverse_proxy",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",  # Set some sensible defaults, now, before responses are modified
     "django.contrib.auth.middleware.AuthenticationMiddleware",  # Uses sessions
@@ -52,7 +53,7 @@ MIDDLEWARE = [
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",  # Modifies/sets CSP headers
     "dukop.apps.calendar.middleware.sphere_middleware",
-    "dukop.apps.analytics.middleware.analytics_middleware",
+    # "dukop.apps.analytics.middleware.analytics_middleware",
     "django.contrib.sites.middleware.CurrentSiteMiddleware",
 ]
 
