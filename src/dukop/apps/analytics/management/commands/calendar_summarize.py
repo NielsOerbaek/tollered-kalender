@@ -23,15 +23,16 @@ class Command(BaseCommand):
             help="Number of days to go backwards.",
         )
         parser.add_argument(
-            "--trim-old-visits-older-than",
-            type=int,
+            "--trim-visits",
+            action="store_true",
             help="Trim visits older than (days).",
         )
 
     @transaction.atomic
     def handle(self, *args, **options):
-        print("Starting calendar summary job")
+        print("Starting calendar summary job...")
         lookback_days = options["lookback_days"]
+        trim_visits = options["trim_visits"]
 
         yesterday = timezone.now().date() - timedelta(days=1)
         from_date = yesterday - timedelta(days=lookback_days)
@@ -53,6 +54,10 @@ class Command(BaseCommand):
 
         # Finally, purge the visits
         # This is not possible to skip, since it would be re-counting these objects again later.
-        EventVisit.objects.filter(
-            created__date__gte=from_date, created__date__lte=yesterday
-        ).delete()
+        if trim_visits:
+            print("Deleting visits that were summarized.")
+            EventVisit.objects.filter(
+                created__date__gte=from_date, created__date__lte=yesterday
+            ).delete()
+
+        print("Summary job done.")

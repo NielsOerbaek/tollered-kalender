@@ -127,15 +127,20 @@ def random_image(use_local=False):
     print(url)
 
     if len(IMAGES) < 10:
-        r = requests.get(url)
+        user_agent = {
+            "User-agent": "DukOp/CalendarFixtures (https://codeberg.org/dukop/django-dukop; dukop@riseup.net) django-dukop/0.0"
+        }
+        r = requests.get(url, headers=user_agent)
+        if not r.status_code == 200:
+            print("Failed to get image from", url)
+            print(f"{r.content}")
+            raise Exception("Failed to get image from")
+
         data = json.loads(r.content)
         image_url = data["query"]["pages"][list(data["query"]["pages"].keys())[0]][
             "imageinfo"
         ][0]["thumburl"]
         print(image_url)
-        user_agent = {
-            "User-agent": "DukOp/CalendarFixtures (https://codeberg.org/dukop/django-dukop; dukop@riseup.net) django-dukop/0.0"
-        }
         r = requests.get(image_url, headers=user_agent)
         image_data = r.content
         if b"Wikimedia Error" in image_data:
