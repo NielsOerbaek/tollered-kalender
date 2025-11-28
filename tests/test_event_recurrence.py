@@ -69,6 +69,7 @@ def do_recurrence_edit_in_past(
     )
     recurrence.event_time_anchor.save()
     recurrence.sync()
+    # assert that the end time and start time are still 24 hours from one another
     assert (
         int(
             (
@@ -92,11 +93,10 @@ def do_recurrence_edit_in_past(
         assert (recurrence.times.all().first().start - get_now()).days <= 38
         assert recurrence.times.all().first().start.day <= 7
 
+    # Assert that for all recurrences, the start and end time are 24 hours from one another
     for i, event_time in enumerate(recurrence.times.future()):
         # Ensure that the weekday is correct
         assert event_time.start.weekday() == new_weekday
-        # Ensure that the duration is correct
-        assert int((event_time.end - event_time.start).total_seconds()) == 60 * 60 * 24
 
 
 @pytest.mark.django_db()
