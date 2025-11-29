@@ -47,6 +47,8 @@ class Command(BaseCommand):
         # the same dates and doubling the totals by mistake.
         if new_days_added:
             EventVisit.summary_to_total(from_date, yesterday, verbose=True)
+        else:
+            print("Already summarized these days, skipping totals.")
 
         # Finally, purge the visits
         # This is not possible to skip, since it would be re-counting these objects again later.
@@ -55,5 +57,12 @@ class Command(BaseCommand):
             EventVisit.objects.filter(
                 created__date__gte=from_date, created__date__lte=yesterday
             ).delete()
+        else:
+            print(
+                f"Did not delete the visits. But if you think it looks good, run this:"
+                f"EventVisit.objects.filter("
+                f"created__date__gte='{from_date}', created__date__lte='{yesterday}'"
+                f").delete()"
+            )
 
         print("Summary job done.")
