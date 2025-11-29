@@ -1,9 +1,11 @@
 import typing
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
+from django.conf import settings
 from django.db import models
 from django.db.models.functions import TruncDate
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 
@@ -32,6 +34,14 @@ class Visit(models.Model):
     last_visit = models.DateTimeField(auto_now=True)
     language_code = models.CharField(max_length=6)
     sphere = models.ForeignKey("calendar.Sphere", on_delete=models.CASCADE)
+
+    @staticmethod
+    def clear_old_visits():
+        """Clear all visits older than the threshold"""
+        Visit.objects.filter(
+            created__lte=timezone.now()
+            - timedelta(seconds=settings.COUNT_NEW_VISIT_THRESHOLD)
+        ).delete()
 
 
 class EventVisit(models.Model):

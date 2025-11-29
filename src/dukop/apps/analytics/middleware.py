@@ -8,10 +8,6 @@ from dukop.apps.calendar.models import Sphere
 from . import models
 
 
-# We count a new visit after this threshold, even if it's the same session.
-COUNT_NEW_VISIT_THRESHOLD = 24 * 60 * 60
-
-
 def analytics_middleware(get_response):  # noqa: max-complexity=11
     def middleware(request):
         # Currently, ignore DNT headers as we are not tracking stuff in these
@@ -50,7 +46,7 @@ def analytics_middleware(get_response):  # noqa: max-complexity=11
                             - datetime.fromisoformat(request.session["visit_from"])
                         ).total_seconds()
                     )
-                    // COUNT_NEW_VISIT_THRESHOLD
+                    // settings.COUNT_NEW_VISIT_THRESHOLD
                 )
 
             visitor_hash = hashlib.sha256(
