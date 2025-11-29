@@ -4,7 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from dukop.apps.analytics.models import EventVisit, EventSummary
+from dukop.apps.analytics.models import EventVisit
 
 
 class Command(BaseCommand):
@@ -30,27 +30,23 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        print("Starting calendar summary job...")
         lookback_days = options["lookback_days"]
         trim_visits = options["trim_visits"]
 
         yesterday = timezone.now().date() - timedelta(days=1)
         from_date = yesterday - timedelta(days=lookback_days)
 
+        print(f"Starting calendar summary job from {from_date} to {yesterday}")
+
         # Daily stats
-        EventVisit.summary_to_daily(
+        new_days_added = EventVisit.summary_to_daily(
             from_date=from_date, to_date=yesterday, verbose=True
         )
 
-        # Total stats
-        summaries = EventVisit.summarize(from_date, yesterday)
-        for event_summary in summaries:
-            print(f"Summarizing Event ID {event_summary['event_id']}")
-            summary, __ = EventSummary.objects.get_or_create(
-                event_id=event_summary["event_id"]
-            )
-            summary.total_visits += event_summary["visit_count"]
-            summary.save()
+        # Total stats: This is not exact, just prevents us from running the command twice on
+        # the same dates and doubling the totals by mistake.
+        if new_days_added:
+            EventVisit.summary_to_total(from_date, yesterday, verbose=True)
 
         # Finally, purge the visits
         # This is not possible to skip, since it would be re-counting these objects again later.
