@@ -53,7 +53,7 @@ MIDDLEWARE = [
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",  # Modifies/sets CSP headers
     "dukop.apps.calendar.middleware.sphere_middleware",
-    # "dukop.apps.analytics.middleware.analytics_middleware",
+    "dukop.apps.analytics.middleware.analytics_middleware",
     "django.contrib.sites.middleware.CurrentSiteMiddleware",
 ]
 
