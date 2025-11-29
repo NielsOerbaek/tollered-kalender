@@ -66,7 +66,7 @@ class EventVisit(models.Model):
         for summary in summaries:
             if verbose:
                 print(
-                    f"Daily summary of Event ID {summary['event_id']} on summary['date']"
+                    f"Daily summary of Event ID {summary['event_id']} on {summary['date']}"
                 )
             __, created = EventDailySummary.objects.update_or_create(
                 event_id=summary["event_id"],
