@@ -157,6 +157,10 @@ SITE_ID = 1
 # a visitor was counted every 24 hours.
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 
+# We count a new visit after this threshold, even if it's the same session.
+COUNT_NEW_VISIT_THRESHOLD = 24 * 60 * 60
+
+
 # This is an annoying setting for django-markdownfield
 # Would be ideal if it could be replaced with something using django.contrib.sites
 # Avoid using it elsewhere.

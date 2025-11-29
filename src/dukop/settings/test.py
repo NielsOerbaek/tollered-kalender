@@ -30,3 +30,6 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 THUMBNAIL_KVSTORE = "sorl.thumbnail.kvstores.dbm_kvstore.KVStore"
 
 LANGUAGE_CODE = "en"
+
+# Fix a problem with default spheres in the analytics middleware
+IS_CI_TEST = True
