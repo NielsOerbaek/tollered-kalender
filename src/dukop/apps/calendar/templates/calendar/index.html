@@ -54,88 +54,111 @@
 
 {% for feature_tag in feature_tags %}
 
-  {% if feature_tag_sphere_current %}
-    {% get_event_times tags=feature_tag.tags.all max_count=300 sphere=SPHERE as event_times %}
-  {% else %}
-    {% get_event_times tags=feature_tag.tags.all max_count=300 as event_times %}
-  {% endif %}
+  {% if feature_tag.show_as_total_summary %}
 
-  {# There are a few controls of this box that can be submitted and saved as sessions #}
-  <form method="GET">
   <section class="feature-tags">
     <div class="page-container">
-      {% url 'calendar:index' as url_calendar_index %}
-      <h1 class="title">
+        <h1 class="title">
         <strong>{{ feature_tag.feature_headline }}</strong>
-      </h1>
-
-      <input type="checkbox" class="toggle-collapsed-table-rows" id="toggleTableRows{{ feature_tag.id }}">
-
-      <div class="table">
-
-      {% for event_time in event_times %}
-
-        <div class="table__day {% if forloop.counter > 4 %}table__collapsed-row {% endif %}{% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
-          {% ifchanged %}
-          <div class="table__header">
-            {{ event_time.start.date|dukop_date }}
-            {% if event_time.end and event_time.start.date != event_time.end.date %}
-              - {{ event_time.end.date|dukop_date }}
-            {% endif %}
-          </div>
-          {% endifchanged %}
-
-          <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
-            <div class="table__time">
-              {{ event_time.start|time:"H:i" }}
-            </div>
-            <div class="table__title">
-              {{ event_time.event.name }}
-            </div>
-            <div class="table__place">
-              {{ event_time.event.get_display_venue }}
-            </div>
-          </a>
+        </h1>
+        <div class="counter-card">
+            Total<br>
+            80
         </div>
-      {% empty %}
-        <p><em>{% trans "No events found in this period." %}</em></p>
-
-      {% endfor %}
-      {% if event_times|length > 4 %}
-        <br>
-      {% endif %}
-      </div>
-
-      <ul class="pagination">
-        {% if event_times|length > 4 %}
-        <li class="button button-solid">
-          <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-decollapse-button">
-            {% trans "Expand" %}
-            <span class="icon icon__maximize2"></span>
-          </label>
-          <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-collapse-button">
-            {% trans "Hide" %}
-            <span class="icon icon__minimize2"></span>
-          </label>
-        </li>
-        {% endif %}
-        {% if SPHERE.metaspheres.all.exists %}
-        <li class="button button-solid">
-          <label class="toggle">
-            <noscript><a href="?feature_tag_sphere_toggle=1" class="link-no-style"></noscript>
-            <input class="toggle-checkbox toggle-checkbox-autosubmit" type="checkbox"{% if feature_tag_sphere_current %} checked{% endif %}>
-            <div class="toggle-switch"></div>
-            <span class="toggle-label">{% trans "Only show" %} {{ SPHERE.name }}</span>
-            <noscript></a></noscript>
-          </label>
-        </li>
-        {% endif %}
-      </ul>
-
+        <div class="counter-card">
+            Upcoming<br>
+            2
+        </div>
     </div>
   </section>
-  <input type="hidden" name="feature_tag_sphere_toggle" value="1">
-  </form>
+
+  {% else %}
+
+      {% if feature_tag_sphere_current %}
+        {% get_event_times tags=feature_tag.tags.all max_count=300 sphere=SPHERE as event_times %}
+      {% else %}
+        {% get_event_times tags=feature_tag.tags.all max_count=300 as event_times %}
+      {% endif %}
+
+      {# There are a few controls of this box that can be submitted and saved as sessions #}
+      <form method="GET">
+      <section class="feature-tags">
+        <div class="page-container">
+          {% url 'calendar:index' as url_calendar_index %}
+          <h1 class="title">
+            <strong>{{ feature_tag.feature_headline }}</strong>
+          </h1>
+
+          <input type="checkbox" class="toggle-collapsed-table-rows" id="toggleTableRows{{ feature_tag.id }}">
+
+          <div class="table">
+
+          {% for event_time in event_times %}
+
+            <div class="table__day {% if forloop.counter > 4 %}table__collapsed-row {% endif %}{% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
+              {% ifchanged %}
+              <div class="table__header">
+                {{ event_time.start.date|dukop_date }}
+                {% if event_time.end and event_time.start.date != event_time.end.date %}
+                  - {{ event_time.end.date|dukop_date }}
+                {% endif %}
+              </div>
+              {% endifchanged %}
+
+              <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
+                <div class="table__time">
+                  {{ event_time.start|time:"H:i" }}
+                </div>
+                <div class="table__title">
+                  {{ event_time.event.name }}
+                </div>
+                <div class="table__place">
+                  {{ event_time.event.get_display_venue }}
+                </div>
+              </a>
+            </div>
+          {% empty %}
+            <p><em>{% trans "No events found in this period." %}</em></p>
+
+          {% endfor %}
+          {% if event_times|length > 4 %}
+            <br>
+          {% endif %}
+          </div>
+
+          <ul class="pagination">
+            {% if event_times|length > 4 %}
+            <li class="button button-solid">
+              <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-decollapse-button">
+                {% trans "Expand" %}
+                <span class="icon icon__maximize2"></span>
+              </label>
+              <label for="toggleTableRows{{ feature_tag.id }}" class="toggle-collapse-button">
+                {% trans "Hide" %}
+                <span class="icon icon__minimize2"></span>
+              </label>
+            </li>
+            {% endif %}
+            {% if SPHERE.metaspheres.all.exists %}
+            <li class="button button-solid">
+              <label class="toggle">
+                <noscript><a href="?feature_tag_sphere_toggle=1" class="link-no-style"></noscript>
+                <input class="toggle-checkbox toggle-checkbox-autosubmit" type="checkbox"{% if feature_tag_sphere_current %} checked{% endif %}>
+                <div class="toggle-switch"></div>
+                <span class="toggle-label">{% trans "Only show" %} {{ SPHERE.name }}</span>
+                <noscript></a></noscript>
+              </label>
+            </li>
+            {% endif %}
+          </ul>
+
+        </div>
+      </section>
+      <input type="hidden" name="feature_tag_sphere_toggle" value="1">
+      </form>
+
+    {% endif %}
+
 {% endfor %}
 
 
