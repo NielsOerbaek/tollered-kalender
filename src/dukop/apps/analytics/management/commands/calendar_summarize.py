@@ -4,7 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from dukop.apps.analytics.models import EventVisit
+from dukop.apps.analytics.models import EventVisit, Visit
 
 
 class Command(BaseCommand):
@@ -57,6 +57,7 @@ class Command(BaseCommand):
             EventVisit.objects.filter(
                 created__date__gte=from_date, created__date__lte=yesterday
             ).delete()
+            Visit.clear_old_visits()
         else:
             print(
                 f"Did not delete the visits. But if you think it looks good, run this:"
