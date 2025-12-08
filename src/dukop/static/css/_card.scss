@@ -204,10 +204,9 @@ upcoming event time.
 }
 
 .counter-card {
-  display: inline-block;
   max-width: 120px;
   color: #444;
-  border-radius: 5px;
+  border-radius: 0px;
   padding: 10px;
   font-size: 150%;
   text-decoration: none;
@@ -216,5 +215,4 @@ upcoming event time.
   background: #FFFFFF;
   box-shadow: 0 2px 4px 0 rgba(0,0,0,0.50);
   transition: transform .5s;
-
 }

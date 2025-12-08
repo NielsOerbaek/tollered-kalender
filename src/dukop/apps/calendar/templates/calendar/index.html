@@ -52,26 +52,37 @@
 
 {% get_sphere_feature_tags SPHERE as feature_tags %}
 
+{% if feature_tags %}<section class="feature-tags">{% endif %}
 {% for feature_tag in feature_tags %}
 
   {% if feature_tag.show_as_total_summary %}
 
-  <section class="feature-tags">
-    <div class="page-container">
-        <h1 class="title">
+    <div class="page-container feature-tags-summary">
+        <h1 class="feature-tags-summary-tag-name title">
         <strong>{{ feature_tag.feature_headline }}</strong>
         </h1>
-        <div class="counter-card">
+        <div class="feature-tags-summary-counter counter-card">
             Total<br>
-            80
+            <a href="" class="nobr">503 »</a>
         </div>
-        <div class="counter-card">
+        <div class="feature-tags-summary-counter counter-card">
             Upcoming<br>
-            2
+            <a href="" class="nobr">2 »</a>
         </div>
     </div>
-  </section>
-
+    <div class="page-container feature-tags-summary">
+        <h1 class="feature-tags-summary-tag-name title">
+        <strong>Radical Inclusion 🏳️‍⚧️</strong>
+        </h1>
+        <div class="feature-tags-summary-counter counter-card">
+            Total<br>
+            <a href="" class="nobr">15 »</a>
+        </div>
+        <div class="feature-tags-summary-counter counter-card">
+            Upcoming<br>
+            <a href="" class="nobr">2 »</a>
+        </div>
+    </div>
   {% else %}
 
       {% if feature_tag_sphere_current %}
@@ -160,6 +171,8 @@
     {% endif %}
 
 {% endfor %}
+
+{% if feature_tags %}</section>{% endif %}
 
 
 <section id="special-events" class="attach-scrollspy">
