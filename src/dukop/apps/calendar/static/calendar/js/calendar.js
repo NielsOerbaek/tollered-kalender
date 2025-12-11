@@ -13,6 +13,23 @@ function closeAll() {
 }
 
 function ready(event) {
+  $("input.share-text-input").focus(select_all);
+  $("input.share-text-input").click(select_all);
+
+  function select_all() {
+     $(this).select();
+     $(this).attr("readonly", true);
+  }
+
+  function copy() {
+     var copyText = document.querySelector("input.share-text-input");
+     copyText.select();
+     document.execCommand("copy");
+   }
+
+  if (document.querySelector(".js-copy")) {
+     document.querySelector(".js-copy").addEventListener("click", copy);
+  }
 
   paginator_select = document.getElementById('paginator');
   if (paginator_select) {
@@ -38,17 +55,20 @@ function ready(event) {
   addEventListenerList(listJsToggle, 'click', toggleActive);
 
 
+  // For the now removed "now" widget on front page
+  /*
   var now = new Date();
   var nowElement = document.getElementById('timeline__now');
   var timeAsNumber = now.getHours() + (now.getMinutes() / 60);
   nowElement.style.marginLeft = (timeAsNumber - 8) * 6.25 + '%';
+  */
 
   // clean up event binding
-  window.removeEventListener('DOMContentLoaded', ready);
+  window.removeEventListener('htmx:load', ready);
 }
 
 // bind to the load event
-window.addEventListener('DOMContentLoaded', ready);
+document.body.addEventListener('htmx:load', ready);
 
 /*
 document.onkeydown = function (evt) {

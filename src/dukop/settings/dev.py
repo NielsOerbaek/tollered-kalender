@@ -12,11 +12,11 @@ ALLOWED_HOSTS = []
 
 ADMINS = [("x", "lala@localhost")]
 
-# INSTALLED_APPS += ("debug_toolbar",)  # noqa
+INSTALLED_APPS += ("debug_toolbar",)  # noqa
 
 COMPRESS_ENABLED = False
 
-# MIDDLEWARE = ["debug_toolbar.middleware.DebugToolbarMiddleware"] + MIDDLEWARE  # noqa
+MIDDLEWARE = ["debug_toolbar.middleware.DebugToolbarMiddleware"] + MIDDLEWARE  # noqa
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 

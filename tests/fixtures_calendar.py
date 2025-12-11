@@ -6,21 +6,26 @@ from dukop.apps.calendar import utils
 
 
 @pytest.fixture
-def default_sphere(db, single_user):
+def default_sphere(transactional_db, single_user):
     models.Sphere._cached_default = None
+    models.Sphere.objects.create(
+        default=True,
+        hidden=False,
+        name="Test Sphere",
+    )
     sphere = models.Sphere.get_default()
     yield sphere
 
 
 @pytest.fixture
-def default_sphere_notifications(db, single_user, default_sphere):
+def default_sphere_notifications(transactional_db, single_user, default_sphere):
     default_sphere.admins.add(single_user)
     yield
     default_sphere.admins.remove(single_user)
 
 
 @pytest.fixture
-def single_event(db, default_sphere, single_user):
+def single_event(transactional_db, default_sphere, single_user):
     start = utils.get_now() + timedelta(days=14)
     end = start + timedelta(hours=2)
     event = models.Event.objects.create(
@@ -41,7 +46,7 @@ def single_event(db, default_sphere, single_user):
 
 
 @pytest.fixture
-def single_event_3_weeks_past(db, default_sphere):
+def single_event_3_weeks_past(transactional_db, default_sphere):
     """
     Creates an event that takes place 3 weeks in the past
     """

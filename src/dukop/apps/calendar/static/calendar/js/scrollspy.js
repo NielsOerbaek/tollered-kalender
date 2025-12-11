@@ -1,8 +1,8 @@
-document.addEventListener('DOMContentLoaded', function(){
+document.addEventListener('htmx:load', function(){
 
   // grab the sections (targets) and menu_links (triggers)
   // for menu items to apply active link styles to
-  const sections = document.querySelectorAll("section");
+  const sections = document.querySelectorAll("section.attach-scrollspy");
   const menu_links = document.querySelectorAll(".sticky-scrollspy li");
 
   // functions to add and remove the active class from links as appropriate

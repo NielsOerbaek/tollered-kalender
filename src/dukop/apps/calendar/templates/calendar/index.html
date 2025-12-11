@@ -9,7 +9,7 @@
 
 {% block content_wrapper %}
 
-<main>
+<main hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
 
 {% addtoblock "js" %}
 <script type="text/javascript" src="{% static 'calendar/js/calendar.js' %}"></script>
@@ -40,13 +40,15 @@
   <nav class="event-type-sticky-nav">
     <ul class="sticky-nav-list sticky-scrollspy">
       <li><a href="#special-events">{% trans "Upcoming" %}</a></li>
-      <li><a href="#recurring-events">{% trans "Recurring" %}</a></li>
-      <li id="happening-today-nav-item" class="only-desktop-inline"><a href="#happening-today">{% trans "Today" %}</a></li>
-      <li><a href="#latest-events">{% trans "Newest" %}</a></li>
       <li><a href="#all-events">{% trans "ALL" %}</a></li>
+      <li><a href="#recurring-events">{% trans "Recurring" %}</a></li>
+      {# <li id="happening-today-nav-item" class="only-desktop-inline"><a href="#happening-today">{% trans "Today" %}</a></li> #}
+      <li><a href="#latest-events">{% trans "Newest" %}</a></li>
     </ul>
   </nav>
 </div>
+
+<div hx-boost="true">
 
 {% get_sphere_feature_tags SPHERE as feature_tags %}
 
@@ -137,7 +139,7 @@
 {% endfor %}
 
 
-<section id="special-events">
+<section id="special-events" class="attach-scrollspy">
 {% get_event_times from_date="future" max_count=8 has_image=True sphere=SPHERE hide_recurring=True featured=True display_all_times=False extra_lookup_to_avoid_duplicates=10 as event_times %}
 
 {% for event_time in event_times %}
@@ -155,7 +157,55 @@
 {% endfor %}
 </section>
 
-<section id="recurring-events">
+
+{% get_event_times sphere=SPHERE hide_recurring=True max_count=300 as event_times %}
+
+<section id="all-events" class="attach-scrollspy">
+
+<div class="page-container">
+
+  <h1 class="title title--space">{% trans "<strong>All</strong> events" %}</h1>
+
+  <div class="table">
+
+  {% for event_time in event_times %}
+
+    <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
+      {% ifchanged event_time.start.date %}
+      <div class="table__header">
+        {{ event_time.start.date|dukop_date }}
+      </div>
+      {% endifchanged %}
+
+      <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
+        <div class="table__time">
+          {{ event_time.start|time:"H:i" }}
+        </div>
+        <div class="table__title">
+          {{ event_time.event.name }}
+        </div>
+        <div class="table__place">
+          {{ event_time.event.get_display_venue }}
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+
+  </div>
+
+  {% with event_times|last as last_event %}
+  {% if last_event %}
+  <ul class="pagination">
+    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
+  </ul>
+  {% endif %}
+  {% endwith %}
+
+</div>
+
+</section>
+
+<section id="recurring-events" class="attach-scrollspy">
 <div class="page-container">
   {% url 'calendar:index' as url_calendar_index %}
   <h1 class="title" id="recurring">
@@ -200,10 +250,10 @@
 </div>
 </section>
 
-
+{% comment %}
 {% get_event_times from_date="today_from_08" max_count=30 sphere=SPHERE as todays_events %}
 
-<section id="happening-today" class="only-desktop">
+<section id="happening-today" class="only-desktop attach-scrollspy">
 <div class="page-container">
   <h1 class="title title--space"><strong>{% trans "Today's events" %}</strong></h1>
   <div class="timeline">
@@ -268,10 +318,11 @@
 
 </div>
 </section>
+{% endcomment %}
 
 {% get_event_times sphere=SPHERE hide_recurring=False latest_first=True max_count=5 extra_lookup_to_avoid_duplicates=100 as event_times %}
 
-<section id="latest-events">
+<section id="latest-events" class="attach-scrollspy">
 
 <div class="page-container">
 
@@ -302,53 +353,6 @@
 
 </section>
 
-{% get_event_times sphere=SPHERE hide_recurring=True max_count=300 as event_times %}
-
-<section id="all-events">
-
-<div class="page-container">
-
-  <h1 class="title title--space">{% trans "<strong>All</strong> events" %}</h1>
-
-  <div class="table">
-
-  {% for event_time in event_times %}
-
-    <div class="table__day {% if event_time.is_cancelled or event_time.event.is_cancelled %}table__day__cancelled{% endif %}">
-      {% ifchanged event_time.start.date %}
-      <div class="table__header">
-        {{ event_time.start.date|dukop_date }}
-      </div>
-      {% endifchanged %}
-
-      <a href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}" class="table__event">
-        <div class="table__time">
-          {{ event_time.start|time:"H:i" }}
-        </div>
-        <div class="table__title">
-          {{ event_time.event.name }}
-        </div>
-        <div class="table__place">
-          {{ event_time.event.get_display_venue }}
-        </div>
-      </a>
-    </div>
-  {% endfor %}
-
-  </div>
-
-  {% with event_times|last as last_event %}
-  {% if last_event %}
-  <ul class="pagination">
-    <li><a href="{% url "calendar:event_list" sphere_id=SPHERE.pk pivot_date=last_event.start.date %}">{% trans "Browse events..." %}</a></li>
-  </ul>
-  {% endif %}
-  {% endwith %}
-
-</div>
-
-</section>
-
 <div class="page-container">
   <h1 class="title title--space">{% trans "Active locations" %}</h1>
 
@@ -360,6 +364,7 @@
 
 </div>
 
+</div> <!-- end of hx-boost div -->
 
 <div class="overlay" id="js-overlay"></div>
 

@@ -4,7 +4,7 @@ import random
 import string
 import uuid
 from builtins import staticmethod
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import lru_cache
 
 from django.conf import settings
@@ -380,7 +380,10 @@ class Sphere(models.Model):
             return Sphere.objects.get(default=True)
         except Sphere.DoesNotExist:
             return Sphere.objects.create(
-                name="Auto-created sphere", slug="auto", default=True
+                name="Auto-created sphere",
+                slug="auto",
+                default=True,
+                hidden=False,
             )
 
     @staticmethod
@@ -1193,6 +1196,13 @@ class EventRecurrence(Recurrence):
         if include_start_date:
             if duration:
                 event_time_end = start + duration
+                # Edge-case: If the start and end are in DST and none-DST respectively
+                # This might be the right or the wrong fix, depending on how people perceive
+                # the DST change....
+                if start.dst() and not end.dst():
+                    duration += timedelta(hours=1)
+                if not start.dst() and end.dst():
+                    duration += timedelta(hours=-1)
             yield self.update_or_add_to_recurrence(
                 existing_times, start, event_time_end
             )

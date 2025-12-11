@@ -38,16 +38,19 @@ INSTALLED_APPS = [
     "ninja",
     "taggit",
     "django_nyt",
+    "django_htmx",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",  # Security first
+    "dukop.middleware.reverse_proxy",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",  # Set some sensible defaults, now, before responses are modified
     "django.contrib.auth.middleware.AuthenticationMiddleware",  # Uses sessions
     "django.contrib.messages.middleware.MessageMiddleware",  # Uses sessions
     "django.middleware.clickjacking.XFrameOptionsMiddleware",  # Protects against clickjacking
     "django.middleware.locale.LocaleMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",  # Modifies/sets CSP headers
     "dukop.apps.calendar.middleware.sphere_middleware",
     "dukop.apps.analytics.middleware.analytics_middleware",
@@ -153,6 +156,10 @@ SITE_ID = 1
 # This was previously very short in order to use sessions to generate analytics where
 # a visitor was counted every 24 hours.
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+
+# We count a new visit after this threshold, even if it's the same session.
+COUNT_NEW_VISIT_THRESHOLD = 24 * 60 * 60
+
 
 # This is an annoying setting for django-markdownfield
 # Would be ideal if it could be replaced with something using django.contrib.sites

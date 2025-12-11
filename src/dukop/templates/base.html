@@ -1,4 +1,4 @@
-{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils %}<!DOCTYPE html>
+{% load i18n static compress sekizai_tags news_tags calendar_tags dukop_utils django_htmx %}<!DOCTYPE html>
 <html lang="{{ request.LANGUAGE_CODE }}">
 <head>
     <title>{% block dukop_title %}{% endblock %} (Duk Op)</title>
@@ -31,13 +31,16 @@
     <meta name="twitter:description" content="{% block twitter_description %}{% trans "DukOp is our shared guide to whatever is happening in your sphere, whether you are looking for demos, concerts, parties, meetings, community kitchens, garden days workshops, art, movie screenings and what not." %}{% endblock %}">
     <meta name="twitter:image" content="https://{{ request.site.domain }}{% block twitter_image %}{% static "img/social_media.jpg" %}{% endblock %}">
 
+    <meta name="htmx-config" content='{"scrollBehavior":"smooth"}'>
+
     {% compress css %}
         <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
     {% endcompress %}
+    {% htmx_script %}
     <link rel="alternate" type="application/rss+xml" title="Upcoming 30 events on Duk Op" href="{% feed_link 'calendar:feed_rss' %}" />
 
 </head>
-<body>
+<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
 <div class="lock-body" id="js-lock-body">
 
     <header>
@@ -143,6 +146,7 @@
 
 {% endif %}
 
+<div id="main">
 {% block content_wrapper %}
 <main>
 <div class="card card--static">
@@ -154,17 +158,19 @@
 </div>
 </main>
 {% endblock %}
+</div>
 
     <footer>
         <div class="page-container">
             <div class="footer">
                 <div class="footer__content">
-                    <div class="footer__about">
+                    <div class="footer__about" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
                       <h2 class="title title--footer">{% trans "About us" %}</h2>
                       <p>{% trans "Duk Op is your activist event calendar. Find and create events like demonstrations, community kitchens, and concerts. Duk Op is made for activists, by activists!" %}</p>
                       <p>
                         <a href="{% url "news:about" %}">{% trans "Read more" %}</a><br>
-                        <a href="{% url "news:about" %}#contact">{% trans "Contact us" %}</a>
+                        <a href="https://opencollective.com/dukop">{% trans "Support us on OpenCollective" %}</a><br>
+                        <a href="{% url "news:about_details" %}#contact">{% trans "Contact us" %}</a>
                       </p>
                       <h2 class="title title--footer" id="footer-change-sphere">{% trans "Activate sphere" %}</h2>
                       <p>{% trans "Events can take place in different spheres that may or may not overlap. Duk Op is available in the following spheres. By changing the active sphere, you'll get a different view of the site:" %}</p>
@@ -193,8 +199,8 @@
                         <h2 class="title title--footer">{% trans "Latest news" %}</h2>
                         {% get_short_news as latest_news %}
                         {% for story in latest_news %}
-                        <div class="news">
-                                <a href="{{ story.url_read_more }}" class="news__link">
+                        <div class="news" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+                            <a href="{{ story.url_read_more }}" class="news__link">
                                 <div class="news__date">
                                     {{ story.created|date }}
                                 </div>
@@ -214,7 +220,9 @@
         </div>
     </footer>
     <script src="{% static 'js/jquery-3.6.4.min.js' %}"></script>
+    {# TODO: Because of progressive htmx loading, the way to inject JS scripts has to happen globally #}
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'calendar/js/calendar.js' %}"></script>
     {% render_block "js" %}
 </body>
 </html>

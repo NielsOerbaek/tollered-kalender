@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django import forms
 from django.db.models import Q
 from django.forms.models import BaseInlineFormSet
@@ -349,12 +351,20 @@ class EventTimeForm(forms.ModelForm):
             raise forms.ValidationError(gettext("Start cannot be in the past."))
         return start
 
-    def clean_end(self):
+    def clean(self):
         start = self.cleaned_data.get("start")
         end = self.cleaned_data.get("end")
         if self.has_changed() and start and end and start >= end:
-            raise forms.ValidationError(gettext("End time has to be after start time."))
-        return end
+            self.add_error("end", gettext("End time has to be after start time."))
+        if start and end and (end - start) > timedelta(days=14):
+            self.add_error(
+                "end",
+                gettext(
+                    "Duration is too long - is it a mistake? 14 days is max, but anything lasting more than a few "
+                    "days should perhaps be split up into several smaller events."
+                ),
+            )
+        return self.cleaned_data
 
     def clean_DELETE(self):
         delete = self.cleaned_data.get("DELETE")
