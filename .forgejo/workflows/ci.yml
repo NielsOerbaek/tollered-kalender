@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  lint:
+  ci:
     runs-on: docker
     steps:
     -
@@ -15,19 +15,40 @@ jobs:
         uses: actions/checkout@v4
     -
         name: Setup Python
-        run: apt update && apt install -y python3 python3-pip
+        run: apt update && apt install -y python3 python3-pip gettext
     -
         run: pip install pre-commit
-        shell: bash
-    -
-        run: pip freeze --local
         shell: bash
     -
         uses: actions/cache@v4
         with:
           path: ~/.cache/pre-commit
-          key: pre-commit-3|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
+          key: ${{ runner.os }}-pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pre-commit-
     -
-        # Add --from={{ target }} something
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('setup.cfg') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+    -
         run: pre-commit run --show-diff-on-failure --color=always --all-files
         shell: bash
+    -
+        name: Install project's Python dependencies
+        run: pip install -e ".[dev]"
+    -
+        name: Check for missing Django migrations
+        run: |
+          python3 manage.py makemigrations --dry-run --check || true  # Expect the first one to fail because local.py is empty, need better alternative
+          python3 manage.py makemigrations --dry-run --check
+    -
+        name: Verify translations (makemessages)
+        run: |
+          django-admin makemessages -l da
+          django-admin makemessages -l fo
+    -
+        name: Run pytest
+        run: pytest
