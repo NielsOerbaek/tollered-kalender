@@ -100,7 +100,11 @@ class EventForm(forms.ModelForm):
 
     location_new = forms.BooleanField(
         label=_("Save location"),
-        help_text=_("Make the location available for other events later"),
+        help_text=_(
+            "Add the location as a fixed Duk Op location for other users and groups to choose from when making events. "
+            "Add only if the location will host/have future reoccurring events. Please consider relevance and check "
+            "above Existing Location for potential duplicates."
+        ),
         required=False,
     )
 
