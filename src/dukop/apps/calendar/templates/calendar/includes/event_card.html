@@ -23,7 +23,7 @@
         {% else %}
             {% for image in event.images.all %}
                 <a href="{{ image.image.url }}">
-                {% thumbnail image.image "400" as event_thumbnail %}
+                {% thumbnail image.image "600" as event_thumbnail %}
                     <img src="{{ event_thumbnail.url }}" alt="{{ event.name }}">
                 {% endthumbnail %}
                 </a>
