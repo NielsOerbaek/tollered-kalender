@@ -63,24 +63,11 @@
         </h1>
         <div class="feature-tags-summary-counter counter-card">
             Total<br>
-            <a href="" class="nobr">503 »</a>
+            <a href="{% url "calendar:event_list" tag=feature_tag.tags.first.slug %}" class="nobr">{{ feature_tag.total_count }} »</a>
         </div>
         <div class="feature-tags-summary-counter counter-card">
             Upcoming<br>
-            <a href="" class="nobr">2 »</a>
-        </div>
-    </div>
-    <div class="page-container feature-tags-summary">
-        <h1 class="feature-tags-summary-tag-name title">
-        <strong>Radical Inclusion 🏳️‍⚧️</strong>
-        </h1>
-        <div class="feature-tags-summary-counter counter-card">
-            Total<br>
-            <a href="" class="nobr">15 »</a>
-        </div>
-        <div class="feature-tags-summary-counter counter-card">
-            Upcoming<br>
-            <a href="" class="nobr">2 »</a>
+            <a href="{% url "calendar:event_list" tag=feature_tag.tags.first.slug %}" class="nobr">{{ feature_tag.total_upcoming_count }} »</a>
         </div>
     </div>
   {% else %}

@@ -746,9 +746,15 @@ class EventListView(ListView):
 
     def dispatch(self, request, *args, **kwargs):
         sphere_id = kwargs.get("sphere_id", None)
+        tag = kwargs.get("tag", None)
         self.sphere = None
+        self.tag = None
         if sphere_id:
             self.sphere = get_object_or_404(models.Sphere, pk=sphere_id)
+        if tag:
+            self.tag = get_object_or_404(
+                models.TagProperty, enabled=True, tags__slug=tag
+            )
 
         self.pivot_date = kwargs.get("pivot_date", None)
         if not self.pivot_date:
@@ -782,6 +788,9 @@ class EventListView(ListView):
                 Q(event__spheres=self.sphere)
                 | Q(event__spheres__metaspheres=self.sphere)
             )
+
+        if self.tag:
+            qs = qs.filter(event__tags__slug=self.tag)
 
         qs = qs.distinct()
 
