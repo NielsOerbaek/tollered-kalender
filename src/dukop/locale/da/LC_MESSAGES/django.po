@@ -245,14 +245,12 @@ msgid "slug"
 msgstr "slug"
 
 #: src/dukop/apps/calendar/models.py:293
-#, fuzzy
-#| msgid "The part of a URL that is displayed in dukop.dk/sphere/<slug>/"
 msgid "The part of a URL that is displayed in dukop.dk/sphere/&lt;slug&gt;/"
-msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/<slug>/"
+msgstr "Den del af af URL der bliver vist på dukop.dk/sphere/&lt;slug&gt;/"
 
 #: src/dukop/apps/calendar/models.py:300
 msgid "hidden"
-msgstr ""
+msgstr "skjult"
 
 #: src/dukop/apps/calendar/models.py:301
 msgid "Hides the sphere so it cannot be selected"
@@ -260,7 +258,7 @@ msgstr ""
 
 #: src/dukop/apps/calendar/models.py:305
 msgid "hidden in menus"
-msgstr ""
+msgstr "skjult i menuer"
 
 #: src/dukop/apps/calendar/models.py:307
 msgid ""
