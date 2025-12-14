@@ -748,11 +748,11 @@ class EventListView(ListView):
         sphere_id = kwargs.get("sphere_id", None)
         tag = kwargs.get("tag", None)
         self.sphere = None
-        self.tag = None
+        self.feature_tag = None
         if sphere_id:
             self.sphere = get_object_or_404(models.Sphere, pk=sphere_id)
         if tag:
-            self.tag = get_object_or_404(
+            self.feature_tag = get_object_or_404(
                 models.TagProperty, enabled=True, tags__slug=tag
             )
 
@@ -789,8 +789,10 @@ class EventListView(ListView):
                 | Q(event__spheres__metaspheres=self.sphere)
             )
 
-        if self.tag:
-            qs = qs.filter(event__tags__slug=self.tag)
+        if self.feature_tag:
+            qs = qs.filter(
+                event__tags__slug__in=[tag.slug for tag in self.feature_tag.tags.all()]
+            )
 
         qs = qs.distinct()
 
@@ -803,6 +805,7 @@ class EventListView(ListView):
         c["pivot_date_next"] = self.pivot_date_end
         c["pivot_date_previous"] = self.pivot_date - timedelta(days=7)
         c["sphere"] = self.sphere
+        c["feature_tag"] = self.feature_tag
         if self.request.htmx:
             c["base_template_name"] = "base_partial.html"
         else:

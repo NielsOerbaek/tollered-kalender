@@ -10,7 +10,11 @@
 <div class="page-container">
 
   <h1 class="title">
-    {% trans "All events from" %}
+    {% if feature_tag %}
+        {% blocktrans %}Events in <strong>{{ feature_tag }}</strong> from{% endblocktrans %}
+    {% else %}
+      {% trans "All events from" %}
+    {% endif %}
     <strong>{{ pivot_date }}</strong>
     {% trans "to" %}
     <strong>{{ pivot_date_end }}</strong>

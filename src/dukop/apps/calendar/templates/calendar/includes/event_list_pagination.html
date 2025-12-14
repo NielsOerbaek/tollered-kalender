@@ -5,6 +5,9 @@
     {% if sphere.id %}
       {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_previous as previous_url %}
       {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_next as next_url %}
+    {% elif feature_tag %}
+      {% url "calendar:event_list" tag=feature_tag.tags.first.slug pivot_date=pivot_date_previous as previous_url %}
+      {% url "calendar:event_list" tag=feature_tag.tags.first.slug pivot_date=pivot_date_next as next_url %}
     {% else %}
       {% url "calendar:event_list" pivot_date=pivot_date_previous as previous_url %}
       {% url "calendar:event_list" pivot_date=pivot_date_next as next_url %}

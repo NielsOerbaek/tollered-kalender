@@ -114,6 +114,11 @@ urlpatterns = [
         name="event_list",
     ),
     path(
+        "events/<slug:tag>/<date:pivot_date>/",
+        views.EventListView.as_view(),
+        name="event_list",
+    ),
+    path(
         "events/<slug:tag>/",
         views.EventListView.as_view(),
         name="event_list",
