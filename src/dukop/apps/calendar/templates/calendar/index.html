@@ -64,11 +64,11 @@
         {% with tag_slug=feature_tag.tags.first.slug %}
         <div class="feature-tags-summary-counter counter-card">
             Total<br>
-            <a href="{% url "calendar:event_list" tag=tag_slug %}" class="nobr">{{ feature_tag.total_count }} »</a>
+            <a href="{% url "calendar:event_list" tag=tag_slug tag_property_id=feature_tag.id %}" class="nobr">{{ feature_tag.total_count }} »</a>
         </div>
         <div class="feature-tags-summary-counter counter-card">
             Upcoming<br>
-            <a href="{% url "calendar:event_list" tag=tag_slug %}" class="nobr">{{ feature_tag.total_upcoming_count }} »</a>
+            <a href="{% url "calendar:event_list" tag=tag_slug tag_property_id=feature_tag.id %}" class="nobr">{{ feature_tag.total_upcoming_count }} »</a>
         </div>
         {% endwith %}
     </div>
