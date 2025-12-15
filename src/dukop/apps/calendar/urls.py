@@ -114,6 +114,16 @@ urlpatterns = [
         name="event_list",
     ),
     path(
+        "events/<slug:tag>/<date:pivot_date>/",
+        views.EventListView.as_view(),
+        name="event_list",
+    ),
+    path(
+        "events/<slug:tag>/",
+        views.EventListView.as_view(),
+        name="event_list",
+    ),
+    path(
         "jsi18n/",
         JavaScriptCatalog.as_view(packages=["dukop.apps.calendar"]),
         name="javascript-catalog",
