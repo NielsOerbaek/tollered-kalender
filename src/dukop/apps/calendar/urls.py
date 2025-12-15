@@ -114,12 +114,12 @@ urlpatterns = [
         name="event_list",
     ),
     path(
-        "events/<slug:tag>/<date:pivot_date>/",
+        "events/<slug:tag>/<int:tag_property_id>/<date:pivot_date>/",
         views.EventListView.as_view(),
         name="event_list",
     ),
     path(
-        "events/<slug:tag>/",
+        "events/<slug:tag>/<int:tag_property_id>/",
         views.EventListView.as_view(),
         name="event_list",
     ),
