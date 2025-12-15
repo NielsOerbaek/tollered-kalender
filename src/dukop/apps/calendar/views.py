@@ -749,6 +749,7 @@ class EventListView(ListView):
         tag = kwargs.get("tag", None)
         self.sphere = None
         self.feature_tag = None
+        self.tag_slug = None
         if sphere_id:
             self.sphere = get_object_or_404(models.Sphere, pk=sphere_id)
         if tag:
