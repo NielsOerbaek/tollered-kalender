@@ -755,6 +755,7 @@ class EventListView(ListView):
             self.feature_tag = get_object_or_404(
                 models.TagProperty, enabled=True, tags__slug=tag
             )
+            self.tag_slug = tag
 
         self.pivot_date = kwargs.get("pivot_date", None)
         if not self.pivot_date:
@@ -790,9 +791,7 @@ class EventListView(ListView):
             )
 
         if self.feature_tag:
-            qs = qs.filter(
-                event__tags__slug__in=[tag.slug for tag in self.feature_tag.tags.all()]
-            )
+            qs = qs.filter(event__tags__slug=self.tag_slug)
 
         qs = qs.distinct()
 
@@ -806,6 +805,7 @@ class EventListView(ListView):
         c["pivot_date_previous"] = self.pivot_date - timedelta(days=7)
         c["sphere"] = self.sphere
         c["feature_tag"] = self.feature_tag
+        c["tag_slug"] = self.tag_slug
         if self.request.htmx:
             c["base_template_name"] = "base_partial.html"
         else:
