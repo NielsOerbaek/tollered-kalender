@@ -82,13 +82,14 @@
   background-color: rgb(236, 236, 222);
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
+  flex-grow: 1;
 }
 
 .card__media__truncate {
   max-height: 250px;
   overflow: hidden;
 }
-
 
 .card__text__truncate {
   max-height: 240px;
@@ -105,15 +106,17 @@
 
 .card__sharing {
   padding: 20px;
+  width: 100%;
 }
 
 .card__media img {
   display: block;
-  min-width:100%;
+  width: 100%;
 }
 
 .card__text {
   padding: 20px;
+  min-width: 55%;
 }
 
 .card__util,
@@ -201,4 +204,18 @@ upcoming event time.
     .card__date {
         text-decoration: line-through;
     }
+}
+
+.counter-card {
+  max-width: 120px;
+  color: #444;
+  border-radius: 0px;
+  padding: 10px;
+  font-size: 150%;
+  text-decoration: none;
+  text-align: center;
+  position: relative;
+  background: #FFFFFF;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,0.50);
+  transition: transform .5s;
 }

@@ -3,6 +3,7 @@ from datetime import timedelta
 from django import template
 from django.contrib.sites.models import Site
 from django.db.models import Q
+from django.db.models.aggregates import Count
 from django.template.base import Node
 from django.template.defaultfilters import truncatechars
 from django.urls.base import reverse
@@ -190,9 +191,20 @@ def event_timeline_properties(event_time, now=None):
 
 @register.simple_tag(takes_context=True)
 def get_sphere_feature_tags(context, sphere):
-    return sphere.tagproperty_set.filter(
-        enabled=True, locale=context["LANGUAGE_CODE"]
-    ).order_by("feature_headline")
+    return (
+        sphere.tagproperty_set.filter(enabled=True, locale=context["LANGUAGE_CODE"])
+        .annotate(
+            total_count=Count("tagged_items", filter=Q(tags__event__unlisted=False)),
+            total_upcoming_count=Count(
+                "tagged_items",
+                filter=Q(
+                    tags__event__unlisted=False,
+                    tags__event__times__start__gte=timezone.now(),
+                ),
+            ),
+        )
+        .order_by("feature_headline")
+    )
 
 
 @register.filter_function

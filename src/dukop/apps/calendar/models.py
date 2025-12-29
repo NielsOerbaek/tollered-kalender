@@ -266,6 +266,8 @@ class TagProperty(models.Model):
 
     enabled = models.BooleanField(default=False)
 
+    show_as_total_summary = models.BooleanField(default=False)
+
     def future_events(self):
         return Event.objects.future().filter(tags__in=self.tags.all())
 
