@@ -59,13 +59,16 @@ class IndexView(TemplateView):
             "feature_tag_sphere_current"
         )
 
+        event_recurrence_lookahead_days = 31
+
         c["event_recurrences"] = (
             models.EventRecurrence.objects.active(unlisted_except_owner=user)
             .future()
             .filter(
                 Q(event__spheres=self.request.sphere)
                 | Q(event__spheres__metaspheres=self.request.sphere),
-                times__start__lte=get_now() + timedelta(days=31),
+                times__start__lte=get_now()
+                + timedelta(days=event_recurrence_lookahead_days),
                 times__start__gte=get_now(),  # Not sure why this is necessary,
                 # future() does the same
             )
@@ -76,7 +79,8 @@ class IndexView(TemplateView):
                 next_time=Subquery(
                     models.EventTime.objects.filter(
                         recurrence=OuterRef("pk"),
-                        start__lte=get_now() + timedelta(days=30),
+                        start__lte=get_now()
+                        + timedelta(days=event_recurrence_lookahead_days),
                         start__gte=get_now(),  # Not sure why this is necessary,
                     )
                     .order_by("start")
