@@ -114,14 +114,19 @@ urlpatterns = [
         name="event_list",
     ),
     path(
-        "events/<slug:tag>/<int:tag_property_id>/<date:pivot_date>/",
-        views.EventListView.as_view(),
-        name="event_list",
+        "events/search/tag/<slug:tag>/<int:tag_property_id>/",
+        views.EventSearchView.as_view(),
+        name="event_search",
     ),
     path(
-        "events/<slug:tag>/<int:tag_property_id>/",
-        views.EventListView.as_view(),
-        name="event_list",
+        "events/search/sphere/<int:sphere_id>/",
+        views.EventSearchView.as_view(),
+        name="event_search",
+    ),
+    path(
+        "events/search/sphere/<int:sphere_id>/tag/<slug:tag>/<int:tag_property_id>/",
+        views.EventSearchView.as_view(),
+        name="event_search",
     ),
     path(
         "jsi18n/",

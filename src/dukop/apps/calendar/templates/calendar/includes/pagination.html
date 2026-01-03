@@ -30,6 +30,11 @@
             <a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %} <span class="fa fa-angle-right"></span></a>
           </li>
         {% endif %}
+        {% if paginator.num_pages <= 1 %}
+        <li>
+            {% trans "(of 1 page)" %}
+        </li>
+        {% endif %}
       </ul>
     {% endif %}
 </nav>
