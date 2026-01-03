@@ -11,6 +11,7 @@ from django.db.models import Q
 from django.db.models.expressions import OuterRef
 from django.db.models.expressions import Subquery
 from django.db.utils import IntegrityError
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.urls.base import reverse
@@ -746,7 +747,8 @@ class EventListView(ListView):
     template_name = "calendar/event/list.html"
     model = models.EventTime
     context_object_name = "event_times"
-    max_days_lookback = 30
+    max_days_backwards = 365
+    max_days_forwards = 365
 
     def dispatch(self, request, *args, **kwargs):
         sphere_id = kwargs.get("sphere_id", None)
@@ -767,16 +769,23 @@ class EventListView(ListView):
 
         self.pivot_date_end = self.pivot_date + timedelta(days=7)
 
+        self.lower_bound = timezone.now().date() - timedelta(
+            days=self.max_days_backwards
+        )
+        self.upper_bound = timezone.now().date() + timedelta(
+            days=self.max_days_forwards
+        )
+
+        if not (self.lower_bound < self.pivot_date < self.upper_bound):
+            raise Http404("Date lookup not allowed")
+
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = super().get_queryset()
 
         if not self.request.user or not self.request.user.is_staff:
-            q_visible_to_all = Q(event__published=True) & Q(
-                Q(start__gte=timezone.now() - timedelta(days=self.max_days_lookback))
-                | Q(end__gte=timezone.now() - timedelta(days=self.max_days_lookback))
-            )
+            q_visible_to_all = Q(event__published=True)
             if self.request.user.is_authenticated:
                 qs = qs.filter(
                     q_visible_to_all
@@ -803,6 +812,8 @@ class EventListView(ListView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        c["lower_bound"] = self.lower_bound
+        c["upper_bound"] = self.upper_bound
         c["pivot_date"] = self.pivot_date
         c["pivot_date_end"] = self.pivot_date_end
         c["pivot_date_next"] = self.pivot_date_end
