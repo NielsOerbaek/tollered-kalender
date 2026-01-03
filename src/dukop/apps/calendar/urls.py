@@ -114,7 +114,7 @@ urlpatterns = [
         name="event_list",
     ),
     path(
-        "events/search/tag/<slug:tag>/<int:tag_property_id>/",
+        "events/tag/<slug:tag>/<int:tag_property_id>/",
         views.EventListView.as_view(),
         name="event_list",
     ),
