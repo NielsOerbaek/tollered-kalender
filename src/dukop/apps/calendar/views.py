@@ -736,14 +736,7 @@ class EventDeleteView(UpdateView):
         return qs
 
 
-class EventListView(ListView):
-    """
-    This lists all Event objects -- BUT! Notice that the listing is happening
-    via the EventTime relation. We are only ever interested in listing events
-    from their occurrence in time, past present or future. The essential feature
-    of the list is to be chronological.
-    """
-
+class EventBaseListView(ListView):
     template_name = "calendar/event/list.html"
     model = models.EventTime
     context_object_name = "event_times"
@@ -762,7 +755,62 @@ class EventListView(ListView):
             self.feature_tag = get_object_or_404(
                 models.TagProperty, enabled=True, id=tag_property_id
             )
+        return super().dispatch(request, *args, **kwargs)
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+
+        if not self.request.user or not self.request.user.is_staff:
+            q_visible_to_all = Q(event__published=True)
+            if self.request.user.is_authenticated:
+                qs = qs.filter(
+                    q_visible_to_all
+                    | Q(event__owner_user=self.request.user)
+                    | Q(event__owner_group__members=self.request.user)
+                )
+            else:
+                qs = qs.filter(q_visible_to_all)
+
+        if self.sphere:
+            qs = qs.filter(
+                Q(event__spheres=self.sphere)
+                | Q(event__spheres__metaspheres=self.sphere)
+            )
+
+        if self.feature_tag:
+            qs = qs.filter(event__tags__slug=self.tag_slug)
+
+        qs = qs.distinct()
+
+        return qs
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["sphere"] = self.sphere
+        c["feature_tag"] = self.feature_tag
+        c["tag_slug"] = self.tag_slug
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
+
+
+class EventListView(EventBaseListView):
+    """
+    This lists all Event objects -- BUT! Notice that the listing is happening
+    via the EventTime relation. We are only ever interested in listing events
+    from their occurrence in time, past present or future. The essential feature
+    of the list is to be chronological.
+    """
+
+    template_name = "calendar/event/list.html"
+    model = models.EventTime
+    context_object_name = "event_times"
+    max_days_backwards = 365
+    max_days_forwards = 365
+
+    def dispatch(self, request, *args, **kwargs):
         self.pivot_date = kwargs.get("pivot_date", None)
         if not self.pivot_date:
             self.pivot_date = timezone.now().date()
@@ -784,29 +832,7 @@ class EventListView(ListView):
     def get_queryset(self):
         qs = super().get_queryset()
 
-        if not self.request.user or not self.request.user.is_staff:
-            q_visible_to_all = Q(event__published=True)
-            if self.request.user.is_authenticated:
-                qs = qs.filter(
-                    q_visible_to_all
-                    | Q(event__owner_user=self.request.user)
-                    | Q(event__owner_group__members=self.request.user)
-                )
-            else:
-                qs = qs.filter(q_visible_to_all)
-
         qs = qs.filter(start__gte=self.pivot_date, start__lte=self.pivot_date_end)
-
-        if self.sphere:
-            qs = qs.filter(
-                Q(event__spheres=self.sphere)
-                | Q(event__spheres__metaspheres=self.sphere)
-            )
-
-        if self.feature_tag:
-            qs = qs.filter(event__tags__slug=self.tag_slug)
-
-        qs = qs.distinct()
 
         return qs
 
@@ -818,14 +844,18 @@ class EventListView(ListView):
         c["pivot_date_end"] = self.pivot_date_end
         c["pivot_date_next"] = self.pivot_date_end
         c["pivot_date_previous"] = self.pivot_date - timedelta(days=7)
-        c["sphere"] = self.sphere
-        c["feature_tag"] = self.feature_tag
-        c["tag_slug"] = self.tag_slug
-        if self.request.htmx:
-            c["base_template_name"] = "base_partial.html"
-        else:
-            c["base_template_name"] = "base.html"
         return c
+
+
+class EventSearchView(EventBaseListView):
+    """
+    This list view uses search terms and doesn't browse by date.
+
+    It's used for tags and search queries.
+    """
+
+    template_name = "calendar/event/search.html"
+    paginate_by = 20
 
 
 class EventDashboardView(ListView):
