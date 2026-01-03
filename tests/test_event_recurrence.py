@@ -45,9 +45,11 @@ def do_recurrence_edit_in_past(
     elif biweekly_odd:
         expected_counts = [weeks_in_interval // 2, weeks_in_interval // 2 + 1]
     elif first_week_of_month:
-        base_cnt = default_length_days // 30
-        # The amount of months that fit in 180 days depends
-        expected_counts = [base_cnt - 1, base_cnt]
+        # If first occurrence is 7th of February:
+        # 7th of February + 180 days = August 6th, that will fit 7 occurrences!
+        # 1st of Jan + 180 days = June 30 = 6 occurrences
+        # 4th of June + 180 days = Dec 1st = 5 occurrences
+        expected_counts = [5, 6, 7]
 
     assert recurrence.times.all().count() in expected_counts
     # The anchor time is 2 weeks in the past on the same weekday as "now", but we do NOT expect
