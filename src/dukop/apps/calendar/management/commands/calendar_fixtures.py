@@ -107,7 +107,7 @@ IMAGES = []
 
 def random_image(use_local=False):
     global IMAGES
-    image_width = 1024
+    image_width = 960
 
     if use_local:
         return open(
