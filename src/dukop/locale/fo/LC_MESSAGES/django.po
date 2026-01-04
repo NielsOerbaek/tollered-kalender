@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-03 14:29+0100\n"
+"POT-Creation-Date: 2026-01-04 12:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -636,6 +636,7 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:6
 #: src/dukop/apps/calendar/templates/calendar/event/list.html:6
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:6
 msgid "Event list"
 msgstr ""
 
@@ -790,6 +791,21 @@ msgstr ""
 #: src/dukop/apps/calendar/templates/calendar/event/publish.html:24
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:11
 msgid "Publish"
+msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:14
+#, python-format
+msgid "1 event in"
+msgid_plural "%(results)s events in"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:17
+msgid "All events"
+msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:47
+msgid "Nothing matched the search."
 msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:4
@@ -1285,11 +1301,11 @@ msgid ""
 "These features can appear on each sphere's main page."
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:16
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:17
 msgid "Previous week"
 msgstr ""
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:21
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:24
 msgid "Next week"
 msgstr ""
 
@@ -1319,6 +1335,10 @@ msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/includes/pagination.html:30
 msgid "Next"
+msgstr ""
+
+#: src/dukop/apps/calendar/templates/calendar/includes/pagination.html:35
+msgid "(of 1 page)"
 msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:8
@@ -1486,64 +1506,64 @@ msgstr ""
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:492
+#: src/dukop/apps/calendar/views.py:493
 #, python-brace-format
 msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
 "add images."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:516
+#: src/dukop/apps/calendar/views.py:517
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:593
+#: src/dukop/apps/calendar/views.py:594
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:601
+#: src/dukop/apps/calendar/views.py:602
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:629
+#: src/dukop/apps/calendar/views.py:630
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:636
+#: src/dukop/apps/calendar/views.py:637
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:672
+#: src/dukop/apps/calendar/views.py:673
 #, python-brace-format
 msgid "Event '{event_name}' was published."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:679
+#: src/dukop/apps/calendar/views.py:680
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:715
+#: src/dukop/apps/calendar/views.py:716
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:723
+#: src/dukop/apps/calendar/views.py:724
 #, python-brace-format
 msgid "Event '{event_name}' was kept, you did not confirm to delete it."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:968
+#: src/dukop/apps/calendar/views.py:1009
 #, python-brace-format
 msgid "Group '{name}' was updated."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:994
+#: src/dukop/apps/calendar/views.py:1035
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
 msgstr ""
