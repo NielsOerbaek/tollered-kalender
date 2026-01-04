@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-03 14:29+0100\n"
+"POT-Creation-Date: 2026-01-04 12:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -672,6 +672,7 @@ msgstr "Opret eventen og gå til næste skridt"
 
 #: src/dukop/apps/calendar/templates/calendar/event/dashboard.html:6
 #: src/dukop/apps/calendar/templates/calendar/event/list.html:6
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:6
 msgid "Event list"
 msgstr "Events"
 
@@ -843,6 +844,20 @@ msgstr "ej publiceret"
 #: src/dukop/apps/calendar/templates/calendar/includes/event_owner_buttons.html:11
 msgid "Publish"
 msgstr "Publicér"
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:14
+msgid "1 event in"
+msgid_plural "%(results)s events in"
+msgstr[0] "1 event i"
+msgstr[1] "%(results)s events i"
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:17
+msgid "All events"
+msgstr "Alle events"
+
+#: src/dukop/apps/calendar/templates/calendar/event/search.html:47
+msgid "Nothing matched the search."
+msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/event/update.html:4
 msgid "Update event"
@@ -1392,11 +1407,11 @@ msgstr ""
 "Du kan pt. få fremhævet din begivenhed i følgende særlige kategorier. "
 "Fremhævelsen sker på forsiden."
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:16
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:17
 msgid "Previous week"
 msgstr "Sidste uge"
 
-#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:21
+#: src/dukop/apps/calendar/templates/calendar/includes/event_list_pagination.html:24
 msgid "Next week"
 msgstr "Næste uge"
 
@@ -1427,6 +1442,10 @@ msgstr "Forrige"
 #: src/dukop/apps/calendar/templates/calendar/includes/pagination.html:30
 msgid "Next"
 msgstr "Næste"
+
+#: src/dukop/apps/calendar/templates/calendar/includes/pagination.html:35
+msgid "(of 1 page)"
+msgstr ""
 
 #: src/dukop/apps/calendar/templates/calendar/index.html:8
 msgid "Start"
@@ -1604,7 +1623,7 @@ msgstr "{start_date} kl. {start_time} - {end_time}"
 msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
 msgstr "{start_date} kl. {start_time}{br} til {end_date} kl. {end_time}"
 
-#: src/dukop/apps/calendar/views.py:492
+#: src/dukop/apps/calendar/views.py:493
 #, python-brace-format
 msgid ""
 "Event '{event_name}' was created but not yet published. The next step is to "
@@ -1613,57 +1632,57 @@ msgstr ""
 "Eventen '{event_name}' blev oprettet men er ikke publiceret. Det næste trin "
 "er at tilføje billeder."
 
-#: src/dukop/apps/calendar/views.py:516
+#: src/dukop/apps/calendar/views.py:517
 #, python-brace-format
 msgid "Event '{event_name}' was updated"
 msgstr "Eventen '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:593
+#: src/dukop/apps/calendar/views.py:594
 #, python-brace-format
 msgid "Images for '{event_name}' were updated"
 msgstr "Billeder for '{event_name}' blev opdateret"
 
-#: src/dukop/apps/calendar/views.py:601
+#: src/dukop/apps/calendar/views.py:602
 #, python-brace-format
 msgid "You have created '{event_name}', please have a look below."
 msgstr "Du har nu oprettet '{event_name}', gennemse nedenfor."
 
-#: src/dukop/apps/calendar/views.py:629
+#: src/dukop/apps/calendar/views.py:630
 #, python-brace-format
 msgid "Event '{event_name}' was cancelled."
 msgstr "Eventen '{event_name}' er aflyst."
 
-#: src/dukop/apps/calendar/views.py:636
+#: src/dukop/apps/calendar/views.py:637
 #, python-brace-format
 msgid "Event '{event_name}' was un-cancelled."
 msgstr "Eventen '{event_name}' er af-aflyst (dvs. er aktiv)."
 
-#: src/dukop/apps/calendar/views.py:672
+#: src/dukop/apps/calendar/views.py:673
 #, python-brace-format
 msgid "Event '{event_name}' was published."
 msgstr "Eventen '{event_name}' er publiceret."
 
-#: src/dukop/apps/calendar/views.py:679
+#: src/dukop/apps/calendar/views.py:680
 #, python-brace-format
 msgid "Event '{event_name}' was unpublished."
 msgstr "Eventen '{event_name}' er afpubliceret (skjult)."
 
-#: src/dukop/apps/calendar/views.py:715
+#: src/dukop/apps/calendar/views.py:716
 #, python-brace-format
 msgid "Event '{event_name}' was deleted."
 msgstr "Eventen '{event_name}' er slettet."
 
-#: src/dukop/apps/calendar/views.py:723
+#: src/dukop/apps/calendar/views.py:724
 #, python-brace-format
 msgid "Event '{event_name}' was kept, you did not confirm to delete it."
 msgstr ""
 
-#: src/dukop/apps/calendar/views.py:968
+#: src/dukop/apps/calendar/views.py:1009
 #, python-brace-format
 msgid "Group '{name}' was updated."
 msgstr "Gruppen '{name}' blev opdateret."
 
-#: src/dukop/apps/calendar/views.py:994
+#: src/dukop/apps/calendar/views.py:1035
 #, python-brace-format
 msgid "Location '{location_name}' was updated."
 msgstr "Lokationen '{location_name}' blev opdateret."
@@ -3353,9 +3372,6 @@ msgstr "Ingen nyheder"
 #~ msgid "Recurring events"
 #~ msgstr "Gentagende events"
 
-#~ msgid "All events"
-#~ msgstr "Alle events"
-
 #~ msgid ""
 #~ "On April 8th 2022, we launched Duk Op 2.0. If you have followed an old "
 #~ "URL, that can also be the issue."
@@ -3475,9 +3491,6 @@ msgstr "Ingen nyheder"
 
 #~ msgid "Sharing"
 #~ msgstr "Deling"
-
-#~ msgid "Event links"
-#~ msgstr "Eventen link"
 
 #~ msgid "Event created"
 #~ msgstr "event oprettet"
