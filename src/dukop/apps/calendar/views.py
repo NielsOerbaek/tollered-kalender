@@ -855,7 +855,7 @@ class EventSearchView(EventBaseListView):
     """
 
     template_name = "calendar/event/search.html"
-    paginate_by = 20
+    paginate_by = 50
 
     def get_queryset(self):
         qs = super().get_queryset()

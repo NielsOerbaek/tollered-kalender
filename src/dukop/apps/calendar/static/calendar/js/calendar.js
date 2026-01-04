@@ -34,7 +34,9 @@ function ready(event) {
   paginator_select = document.getElementById('paginator');
   if (paginator_select) {
     paginator_select.addEventListener('change', (event) => {
-      location.href = document.querySelector('.result');
+      window.location.assign(
+        document.querySelector('#paginator option:checked').value
+      );
     });
   }
 
