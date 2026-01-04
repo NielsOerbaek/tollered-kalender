@@ -3,7 +3,7 @@
 {% if paginator %}
 <nav aria-label="Page navigation" style="margin-top: 20px;">
     {% if paginator.page_range and paginator.page_range|length > 10 %}
-    <form>
+    <form class="pagination">
       {% trans "Page:" %}
       <select id="paginator">
         {% for page in paginator.page_range %}
