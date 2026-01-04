@@ -11,7 +11,8 @@
 
   <h1 class="title">
     {% if feature_tag %}
-        {% blocktrans %}Events in <strong>{{ feature_tag }}</strong>{% endblocktrans %}
+        {% blocktrans count results=paginator.count %}1 event in{% plural %}{{ results }} events in{% endblocktrans %}
+        <strong>{{ feature_tag }}</strong>
     {% else %}
       {% trans "All events" %}
     {% endif %}
