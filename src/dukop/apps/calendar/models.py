@@ -453,6 +453,27 @@ class Event(models.Model):
     https://github.com/bmoeskau/Extensible/blob/master/recurrence-overview.md
     """
 
+    _duplicate_fields = [
+        "origin_sphere",
+        "name",
+        "short_description",
+        "description",
+        "slug",
+        "host",
+        "location",
+        "unlisted",
+        "online",
+        "location_tba",
+        "venue_name",
+        "street",
+        "city",
+        "zip_code",
+        "owner_user",
+        "owner_group",
+        "display_owner_user",
+        "tags",
+    ]
+
     def __init__(self, *args, **kwargs):
         """Save original values for later diff compare"""
         super().__init__(*args, **kwargs)
@@ -655,6 +676,40 @@ class Event(models.Model):
 
     def __str__(self):
         return self.name
+
+    @transaction.atomic
+    def duplicate(self) -> "Event":
+        """
+        Duplicate an event.
+
+        New event is unpublished, pending manual adjustments:
+
+        * Date needs to be adjusted (automatically using today's date)
+        * Copies text, image, location, owner
+        * Copies any recurrence rule
+        """
+        duplication = {
+            field_name: getattr(self, field_name)
+            for field_name in self._duplicate_fields
+        }
+        new_event = Event.objects.create(**duplication)
+        for sphere in self.spheres.all():
+            new_event.spheres.add(sphere)
+
+        if self.recurrences.exists():
+            raise RuntimeError("Not supported")
+        else:
+            for event_time in self.times.all():
+                start = timezone.now()
+                end = (timezone.now() - event_time.start) + event_time.end
+                new_event.times.create(
+                    start=start,
+                    end=end,
+                    comment=event_time.comment,
+                    description=event_time.description,
+                )
+
+        return new_event
 
     def reset_moderation(self):
         moderation = settings.DUKOP_GLOBAL_MODERATION
