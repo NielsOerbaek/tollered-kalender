@@ -6,10 +6,13 @@ from .. import models
 register = template.Library()
 
 
-@register.simple_tag
-def get_short_news(max_count=3):
+@register.simple_tag(takes_context=True)
+def get_short_news(context, max_count=3):
+    request = context.get("request")
     return (
-        models.NewsStory.objects.filter(published=True)
+        models.NewsStory.objects.filter(
+            published=True, language_code=request.LANGUAGE_CODE
+        )
         .exclude(short_story="")
         .order_by("-created")[: int(max_count)]
     )
