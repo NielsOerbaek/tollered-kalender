@@ -335,6 +335,20 @@ class EventDeleteForm(forms.ModelForm):
         help_texts = {"deleted": _("Confirm to permanently remove this event")}
 
 
+class EventDuplicateForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        self.duplicated_by = kwargs.pop("duplicated_by", None)
+        super().__init__(*args, **kwargs)
+
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        return event.duplicate(duplicated_by=self.duplicated_by)
+
+    class Meta:
+        model = models.Event
+        fields = []
+
+
 class EventTimeForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         initial = kwargs.get("initial", {})

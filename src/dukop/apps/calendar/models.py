@@ -679,7 +679,7 @@ class Event(models.Model):
         return self.name
 
     @transaction.atomic
-    def duplicate(self) -> "Event":
+    def duplicate(self, duplicated_by=None) -> "Event":
         """
         Duplicate an event.
 
@@ -693,6 +693,8 @@ class Event(models.Model):
             field_name: getattr(self, field_name)
             for field_name in self._duplicate_fields
         }
+        if duplicated_by:
+            duplication["owner_user"] = duplicated_by
         new_event = Event.objects.create(published=False, **duplication)
         for sphere in self.spheres.all():
             new_event.spheres.add(sphere)

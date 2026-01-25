@@ -11,6 +11,7 @@
       {% trans "Publish" %}<br><div class="icon icon__eye"></div>
   {% endif %}
   </a></li>
+  <li><a href="{% url "calendar:event_duplicate" pk=event.pk %}" title="Duplicate" class="button">{% trans "Duplicate" %}<br><div class="icon icon__duplicate"></div></a></li>
   {% if user.is_staff %}
   <li><a href="{% url "admin:calendar_event_change" event.pk %}" title="Backend" class="button">{% trans "Backend" %}<br><div class="icon icon__database"></div></a></li>
   {% endif %}
