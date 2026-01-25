@@ -704,7 +704,10 @@ class Event(models.Model):
         # unexpected.
         event_time = self.times.order_by("-is_cancelled", "pk").first()
         start = timezone.now()
-        end = (timezone.now() - event_time.start) + event_time.end
+        if event_time.end:
+            end = (timezone.now() - event_time.start) + event_time.end
+        else:
+            end = None
         new_event_time = new_event.times.create(
             start=start,
             end=end,
