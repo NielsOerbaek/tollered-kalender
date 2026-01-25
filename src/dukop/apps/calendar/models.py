@@ -10,6 +10,7 @@ from functools import lru_cache
 from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.cache import cache
+from django.core.files.base import ContentFile
 from django.db import models
 from django.db import transaction
 from django.db.models import Q
@@ -453,6 +454,27 @@ class Event(models.Model):
     https://github.com/bmoeskau/Extensible/blob/master/recurrence-overview.md
     """
 
+    _duplicate_fields = [
+        "origin_sphere",
+        "name",
+        "short_description",
+        "description",
+        "slug",
+        "host",
+        "location",
+        "unlisted",
+        "online",
+        "location_tba",
+        "venue_name",
+        "street",
+        "city",
+        "zip_code",
+        "owner_user",
+        "owner_group",
+        "display_owner_user",
+        "tags",
+    ]
+
     def __init__(self, *args, **kwargs):
         """Save original values for later diff compare"""
         super().__init__(*args, **kwargs)
@@ -656,6 +678,56 @@ class Event(models.Model):
     def __str__(self):
         return self.name
 
+    @transaction.atomic
+    def duplicate(self, duplicated_by=None) -> "Event":
+        """
+        Duplicate an event.
+
+        New event is unpublished, pending manual adjustments:
+
+        * Date needs to be adjusted (automatically using today's date)
+        * Copies text, image, location, owner
+        * Copies any recurrence rule
+        """
+        duplication = {
+            field_name: getattr(self, field_name)
+            for field_name in self._duplicate_fields
+        }
+        if duplicated_by:
+            duplication["owner_user"] = duplicated_by
+        new_event = Event.objects.create(published=False, **duplication)
+        for sphere in self.spheres.all():
+            new_event.spheres.add(sphere)
+
+        # We only duplicate the first event_time. Most events have just one,
+        # and if they have more than that, the duplication is almost certainly
+        # unexpected.
+        event_time = self.times.order_by("-is_cancelled", "pk").first()
+        start = timezone.now()
+        end = (timezone.now() - event_time.start) + event_time.end
+        new_event_time = new_event.times.create(
+            start=start,
+            end=end,
+            comment=event_time.comment,
+            description=event_time.description,
+        )
+
+        # There is a recurrence to copy
+        if event_time.recurrence:
+            new_event_time.recurrence = event_time.recurrence.duplicate(
+                new_event, new_event_time
+            )
+            # Sync the recurrence for the first time
+            new_event_time.recurrence.sync()
+
+        for image in self.images.all():
+            image.duplicate(new_event)
+
+        for link in self.links.all():
+            link.duplicate(new_event)
+
+        return new_event
+
     def reset_moderation(self):
         moderation = settings.DUKOP_GLOBAL_MODERATION
         max_moderation = self.spheres.all().order_by("-moderation").first()
@@ -843,6 +915,15 @@ class EventImage(models.Model):
     class Meta:
         ordering = ("priority",)
 
+    def duplicate(self, event):
+        new_file = ContentFile(self.image.read())
+        new_file.name = self.image.name
+        return EventImage.objects.create(
+            event=event,
+            image=new_file,
+            priority=self.priority,
+        )
+
     def thumb(self, width=100, height=75, crop="center", image_format=None):
         kwargs = {}
         if image_format:
@@ -876,6 +957,13 @@ class EventLink(models.Model):
 
     class Meta:
         ordering = ("priority", "link")
+
+    def duplicate(self, event):
+        return EventLink.objects.create(
+            event=event,
+            link=self.link,
+            priority=self.priority,
+        )
 
 
 class Recurrence(models.Model):
@@ -1069,7 +1157,7 @@ class EventRecurrence(Recurrence):
         related_name="recurrence_anchors",
     )
 
-    #: The end time of an recurrence gives us an upper bound so occurences aren't
+    #: The end time of a recurrence gives us an upper bound so recurrences aren't
     #: created for eternity. If none is supplied, we use a system-default
     #: relative to ``now()``. It should mean ``<``
     end = models.DateField(
@@ -1086,6 +1174,38 @@ class EventRecurrence(Recurrence):
     def __str__(self):
         return (
             f"{self.event.name}: {self.recurrence_name} since {self.event_time_anchor}"
+        )
+
+    _duplicate_fields = [
+        "end",
+        "every_week",
+        "biweekly_even",
+        "biweekly_odd",
+        "first_week_of_month",
+        "second_week_of_month",
+        "third_week_of_month",
+        "last_week_of_month",
+    ]
+
+    def duplicate(self, event, event_time_anchor):
+        if event == self.event:
+            # This would hardly make sense, so let's just block it
+            raise ValueError(
+                "Duplication of recurrence wants a fresh event, not the same one"
+            )
+        if event_time_anchor == self.event_time_anchor:
+            # Not trusting reusing the same event_time_anchor in a duplication
+            raise ValueError(
+                "Duplication of recurrence wants a fresh event_time_anchor, not the same one"
+            )
+        duplication = {
+            field_name: getattr(self, field_name)
+            for field_name in self._duplicate_fields
+        }
+        return EventRecurrence.objects.create(
+            event=event,
+            event_time_anchor=event_time_anchor,
+            **duplication,
         )
 
     @property

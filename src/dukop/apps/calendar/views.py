@@ -736,6 +736,36 @@ class EventDeleteView(UpdateView):
         return qs
 
 
+class EventDuplicateView(UpdateView):
+    template_name = "calendar/event/duplicate.html"
+    model = models.Event
+    form_class = forms.EventDuplicateForm
+
+    @method_decorator(login_required)
+    def dispatch(self, *args, **kwargs):
+        self.object = self.get_object()
+        return super().dispatch(*args, **kwargs)
+
+    def form_valid(self, form):
+        new_event = form.save()
+        messages.success(
+            self.request,
+            _(
+                "Event '{event_name}' was duplicated. Here is the copied event, please adjust the date."
+            ).format(event_name=self.object.name),
+        )
+        return redirect("calendar:event_detail", pk=new_event.pk)
+
+    def get_queryset(self):
+        qs = (
+            super()
+            .get_queryset()
+            .filter(deleted=False)
+            .editable_by_user(self.request.user)
+        )
+        return qs
+
+
 class EventBaseListView(ListView):
     template_name = "calendar/event/list.html"
     model = models.EventTime

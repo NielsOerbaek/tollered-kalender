@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block dukop_title %}{% trans "Duplicate event" %} - {{ event.name }}{% endblock %}
+
+{% block content %}
+
+<div class="create-event">
+
+  <h1 class="card__title">{% trans "Duplicate:" %} {{ event.name }}</h1>
+
+  <p>
+    {% trans "Duplicating your event will create a new copy of all the event data, including images and texts. The new event will be unpublished, and you will need to adjust the date." %}
+  </p>
+
+  <p>
+    {% trans "If your event is a series, please use the recurrence mechanism on the existing event instead." %}
+  </p>
+
+  <ul>
+    <li><a href="{% url "calendar:event_update" pk=event.pk %}">{% trans "Edit event recurrence instead" %}</a></li>
+  </ul>
+
+  <form method="POST" action="">
+    {% csrf_token %}
+    <hr>
+    <table>
+      <tr>
+        <th><br></th>
+        <td>
+            <button type="submit" class="button-big">{% trans "Duplicate it!" %}</button>
+        </td>
+      </tr>
+    </table>
+
+  </form>
+
+</div>
+
+{% endblock %}

@@ -58,6 +58,11 @@ urlpatterns = [
         "event/update/<int:pk>/", views.EventUpdateView.as_view(), name="event_update"
     ),
     path(
+        "event/duplicate/<int:pk>/",
+        views.EventDuplicateView.as_view(),
+        name="event_duplicate",
+    ),
+    path(
         "event/update/<int:pk>/images/",
         views.EventImagesUpdateView.as_view(),
         name="event_images_update",
