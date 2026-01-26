@@ -3,6 +3,7 @@ import uuid
 
 import pytz
 from django.contrib.syndication.views import Feed
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.urls.base import reverse
 from django.utils import feedgenerator
@@ -66,7 +67,10 @@ class EventFeed(CachedICalFeed):
     def items(self, obj):
         event_times = models.EventTime.objects.active().select_related("event")
         if obj:
-            event_times = event_times.filter(event__spheres=obj)
+            event_times = event_times.filter(
+                Q(event__spheres=obj)
+                | Q(event__spheres__metaspheres=obj, event__spheres__hidden=False)
+            )
         return event_times.future()
 
     def item_link(self, item):
@@ -202,7 +206,10 @@ class RssFeed(CachedFeed):
     def items(self, obj):
         event_times = models.EventTime.objects.active()
         if obj:
-            event_times = event_times.filter(event__spheres=obj)
+            event_times = event_times.filter(
+                Q(event__spheres=obj)
+                | Q(event__spheres__metaspheres=obj, event__spheres__hidden=False)
+            )
         return event_times.future()[:30]
 
     def feed_url(self):
