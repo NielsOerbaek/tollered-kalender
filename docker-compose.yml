@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        REQUIREMENTS_FILE: ${REQUIREMENTS_FILE}
+    command: python /app/manage.py runserver 0.0.0.0:8000
+    tty: true
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./:/app/
+    environment: []
