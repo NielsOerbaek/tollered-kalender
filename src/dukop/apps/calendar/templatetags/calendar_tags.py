@@ -34,8 +34,10 @@ def get_event_times(  # noqa: max-complexity=12
     host=None,
     location=None,
     hide_recurring=False,
+    hide_child_events=True,
     display_all_times=False,
     extra_lookup_to_avoid_duplicates=0,
+    parent_event=None,
     tags=None,
 ):
     """
@@ -82,6 +84,12 @@ def get_event_times(  # noqa: max-complexity=12
     if hide_recurring:
         lookups.append(Q(recurrence=None))
 
+    if hide_child_events:
+        lookups.append(Q(event__parent_event=None))
+
+    if parent_event:
+        lookups.append(Q(event__parent_event=parent_event))
+
     if has_image is not None:
         if has_image:
             lookups.append(Q(event__images__id__gte=0))
@@ -113,8 +121,13 @@ def get_event_times(  # noqa: max-complexity=12
     # occurrences, such that they are only listed if they are "featured".
     final_qs = (
         qs.filter(*lookups)
-        .select_related("event")
-        .prefetch_related("event__images", "event__links")
+        .select_related("event", "recurrence")
+        .prefetch_related(
+            "event__images",
+            "event__links",
+            "event__child_events",
+            "event__parent_event",
+        )
         .order_by(*order_by)
     ).distinct()[: (max_count + extra_lookup_to_avoid_duplicates)]
 
