@@ -109,7 +109,7 @@
             <p><em>{% trans "by" context "owner of event" %} {{ event.owner_user.get_display_name }}</em></p>
             {% endif %}
             {% if event.parent_event %}
-                <p><em>{% trans "part of" context "parent event" %} <a hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true" href="{% url "calendar:event_detail" slug=event.parent_event.id pk=event.parent_event.id %}">{{ event.parent_event.name }}</a></em></p></em></p>
+                <p><em>{% trans "part of" context "parent event" %} <a hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true" href="{% url "calendar:event_detail" slug=event.parent_event.slug pk=event.parent_event.id %}">{{ event.parent_event.name }}</a></em></p></em></p>
             {% endif %}
             {% with selected_time.description|default:event.description as description %}
               {% if description %}
