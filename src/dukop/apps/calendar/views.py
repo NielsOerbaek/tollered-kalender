@@ -215,6 +215,11 @@ class EventDetailView(DetailView):
         else:
             qs = qs.filter(q_visible_to_all)
 
+        # TODO: The prefetch_related isn't working very well
+        qs = qs.select_related("host", "location", "parent_event").prefetch_related(
+            "child_events", "times", "images", "times__event"
+        )
+
         # distinct() is necessary, otherwise get() will fail with
         # MultipleObjectsReturned
         return qs.distinct()

@@ -51,7 +51,13 @@ class EventAdmin(admin.ModelAdmin):
         "times__start",
         "tags",
     )
-    raw_id_fields = ("host", "location", "owner_user", "owner_group")
+    autocomplete_fields = (
+        "host",
+        "location",
+        "owner_user",
+        "owner_group",
+        "parent_event",
+    )
     inlines = [
         EventTimeInline,
         EventRecurrenceInlineAdmin,
