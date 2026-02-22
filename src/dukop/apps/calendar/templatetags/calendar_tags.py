@@ -85,7 +85,7 @@ def get_event_times(  # noqa: max-complexity=12
         lookups.append(Q(recurrence=None))
 
     if hide_child_events:
-        lookups.append(Q(event__parent_event=None))
+        lookups.append(Q(event__parent_event=None) | Q(event__featured=True))
 
     if parent_event:
         lookups.append(Q(event__parent_event=parent_event))
