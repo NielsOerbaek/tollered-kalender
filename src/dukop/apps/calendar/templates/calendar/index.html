@@ -110,6 +110,9 @@
                 </div>
                 <div class="table__title">
                   {{ event_time.event.name }}
+                  {% if event_time.event.child_events.all %}
+                      <span class="badge-info">{% trans "see program" %}</span>
+                  {% endif %}
                 </div>
                 <div class="table__place">
                   {{ event_time.event.get_display_venue }}
@@ -206,6 +209,9 @@
         </div>
         <div class="table__title">
           {{ event_time.event.name }}
+          {% if event_time.event.child_events.all %}
+              <span class="badge-info">{% trans "see program" %}</span>
+          {% endif %}
         </div>
         <div class="table__place">
           {{ event_time.event.get_display_venue }}
@@ -362,6 +368,9 @@
         </div>
         <div class="table__title">
           {{ event_time.event.name }}
+          {% if event_time.event.child_events.all %}
+              <span class="badge-info">{% trans "see program" %}</span>
+          {% endif %}
         </div>
         <div class="table__place">
           {{ event_time.event.get_display_venue }}
