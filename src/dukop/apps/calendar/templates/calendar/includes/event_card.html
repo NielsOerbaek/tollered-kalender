@@ -95,7 +95,7 @@
           </div>
         </div>
 
-        <h1 class="card__title">
+        <h1 class="card__title{% if event.name|length < 25 or not event_truncate %} card__title__large{% elif event.name|length < 60 %} card__title__medium{% else %} card__title__small{% endif %}">
           {{ event.name }}
           {% if event.is_cancelled %}
             <span class="badge-error">{% trans "cancelled" %}</span>
