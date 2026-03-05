@@ -122,12 +122,12 @@ urlpatterns = [
     path(
         "feed/big/latest/rss/",
         feeds.RssFeed(items_max=250, order_by=("-created",)),
-        name="feed_latest_rss",
+        name="feed_big_latest_rss",
     ),
     path(
         "feed/big/latest/sphere/rss/<int:sphere_id>/",
         feeds.RssFeed(items_max=250, order_by=("-created",)),
-        name="feed_latest_rss",
+        name="feed_big_latest_rss",
     ),
     path(
         "sphere/<int:sphere_id>/events/<date:pivot_date>/",
