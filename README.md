@@ -4,7 +4,25 @@
 
 Collaborate calendar for local *spheres*, such as "DukOp Copenhagen" or "DukOp Århus".
 
-## System requirements
+## Development (Docker)
+
+If you don't have Docker, skip to the next section.
+
+```console
+# Create the database
+docker compose run app /app/manage.py migrate
+
+# Create your own superuser
+docker compose run app /app/manage.py createsuperuser
+
+# Create some events (re-run this later if you need more!)
+docker compose run app /app/manage.py calendar_fixtures
+
+# Run the server, now go to http://127.0.0.1:8000
+docker compose up
+```
+
+## Development requirements (no Docker)
 
 What you are now looking at is a Python package, structured as a
 [Django](https://www.djangoproject.com/) project. The various other Python
@@ -13,13 +31,13 @@ itself.
 
 These are the system requirements necessary for running the below Quickstart:
 
-* Python 3.8+ (is already on your system)
+* Python 3.10+ (is already on your system)
 * Postgres (**only** for deployment, not needed for development)
 
 Other requirements are specified as Python packages in the *Quickstart* below
 and will be installed in a *virtual environment*.
 
-## Quickstart
+### Quickstart
 
 Install the project and the development dependencies into a
 [virtual environment](https://docs.python.org/3.7/tutorial/venv.html):
