@@ -135,12 +135,12 @@ class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
 
 
 class RssFeed(CachedFeed):
-    """
-    TODO: This feed should specify a Sphere using get_object etc.
-    """
-
     feed_type = DukOpEventRssGenerator
     description_template = "calendar/feeds/future.html"
+
+    def __init__(self, items_max=100, order_by=("start", "end")):
+        self.items_max = items_max
+        self.order_by = order_by
 
     def get_object(self, request, *args, **kwargs):
         """
@@ -181,6 +181,7 @@ class RssFeed(CachedFeed):
         """
         images = []
 
+        # TODO: Annotate queryset with latest image URL and generate thumbnail from just the URL
         for image in item.event.images.all()[:1]:
             thumbnail = image.thumb(
                 width=800, height=800, crop=None, image_format="JPEG"
@@ -195,22 +196,26 @@ class RssFeed(CachedFeed):
         return images
 
     def title(self):
-        return _("Duk Op's next 30 events")
+        if "-created" in self.order_by:
+            return _("Duk Op's latest {items_max} events").format(
+                items_max=self.items_max
+            )
+        return _("Duk Op's next {items_max} events").format(items_max=self.items_max)
 
     def description(self, obj):
         """
         obj: Needs to be a Sphere object
         """
-        return _("RSS feed of the latest events on Duk Op")
+        return _("RSS feed of the soonest upcoming events on Duk Op")
 
     def items(self, obj):
-        event_times = models.EventTime.objects.active()
+        event_times = models.EventTime.objects.active().select_related("event")
         if obj:
             event_times = event_times.filter(
                 Q(event__spheres=obj)
                 | Q(event__spheres__metaspheres=obj, event__spheres__hidden=False)
             )
-        return event_times.future()[:30]
+        return event_times.future().order_by(*self.order_by)[: self.items_max]
 
     def feed_url(self):
         return reverse("calendar:feed_rss")

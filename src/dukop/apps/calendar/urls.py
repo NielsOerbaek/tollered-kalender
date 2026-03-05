@@ -103,6 +103,32 @@ urlpatterns = [
     path("feed/sphere/rss/<int:sphere_id>/", feeds.RssFeed(), name="feed_rss"),
     path("sphere/change/<int:pk>/", views.set_sphere_session, name="sphere_change"),
     path("feed/event/<int:event_id>/", feeds.EventFeedDetail(), name="feed_event_ical"),
+    path("feed/big/rss/", feeds.RssFeed(items_max=250), name="feed_big_rss"),
+    path(
+        "feed/big/sphere/rss/<int:sphere_id>/",
+        feeds.RssFeed(items_max=250),
+        name="feed_big_rss",
+    ),
+    path(
+        "feed/latest/rss/",
+        feeds.RssFeed(items_max=25, order_by=("-created",)),
+        name="feed_latest_rss",
+    ),
+    path(
+        "feed/latest/sphere/rss/<int:sphere_id>/",
+        feeds.RssFeed(items_max=25, order_by=("-created",)),
+        name="feed_latest_rss",
+    ),
+    path(
+        "feed/big/latest/rss/",
+        feeds.RssFeed(items_max=250, order_by=("-created",)),
+        name="feed_latest_rss",
+    ),
+    path(
+        "feed/big/latest/sphere/rss/<int:sphere_id>/",
+        feeds.RssFeed(items_max=250, order_by=("-created",)),
+        name="feed_latest_rss",
+    ),
     path(
         "sphere/<int:sphere_id>/events/<date:pivot_date>/",
         views.EventListView.as_view(),
