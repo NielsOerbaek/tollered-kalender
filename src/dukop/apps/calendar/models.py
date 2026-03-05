@@ -166,7 +166,7 @@ class EventTimeQuerySet(models.QuerySet):
         return self.filter(Q(start__lt=now) & (Q(end__lt=now) | Q(end=None)))
 
     def active(self, unlisted_except_owner=None):
-        """Returns EventTime queryset of active events"""
+        """Returns EventTime queryset of active events - meaning all events that should be PUBLIC"""
         if unlisted_except_owner:
             return self.filter(
                 Q(event__unlisted=False)

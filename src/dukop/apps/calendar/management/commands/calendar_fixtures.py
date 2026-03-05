@@ -188,7 +188,7 @@ def create_event(offset=0):
         comment="This is a randomly generated time",
     )
 
-    event.spheres.add(models.Sphere.get_default_cached())
+    event.spheres.add(models.Sphere.objects.all().order_by("?").first())
 
     if random.choice([True, False]):
         image_data = random_image(use_local=False)
