@@ -42,8 +42,10 @@ class EventAdmin(admin.ModelAdmin):
         "short_description_truncated",
         "event_image",
         "tag_list",
+        "created",
     )
     list_filter = (
+        "spheres",
         "featured",
         "published",
         "deleted",
@@ -51,7 +53,14 @@ class EventAdmin(admin.ModelAdmin):
         "times__start",
         "tags",
     )
-    raw_id_fields = ("host", "location", "owner_user", "owner_group")
+    autocomplete_fields = (
+        "host",
+        "location",
+        "owner_user",
+        "owner_group",
+        "parent_event",
+    )
+    readonly_fields = ["created", "modified"]
     inlines = [
         EventTimeInline,
         EventRecurrenceInlineAdmin,

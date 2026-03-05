@@ -83,17 +83,19 @@
             {% endif %}
           </div>
           <div class="card__place card__link" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
-            {% if event.location %}
-                <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
-            {% elif event.host %}
-                <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host }}</a>
-            {% elif event.get_display_venue %}
-                {{ event.get_display_venue }}
+            {% if not event.child_events.all %}
+                {% if event.location %}
+                    <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
+                {% elif event.host %}
+                    <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host }}</a>
+                {% elif event.get_display_venue %}
+                    {{ event.get_display_venue }}
+                {% endif %}
             {% endif %}
           </div>
         </div>
 
-        <h1 class="card__title">
+        <h1 class="card__title{% if event.name|length < 25 or not event_truncate %} card__title__large{% elif event.name|length < 60 %} card__title__medium{% else %} card__title__small{% endif %}">
           {{ event.name }}
           {% if event.is_cancelled %}
             <span class="badge-error">{% trans "cancelled" %}</span>
@@ -105,6 +107,9 @@
             <p><em>{% trans "by" context "owner of event" %} <a hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true" href="{% url "calendar:group_detail" pk=event.host.id %}">{{ event.host.name }}</a></em></p>
             {% elif event.owner_user and event.display_owner_user and event.owner_user.nick %}
             <p><em>{% trans "by" context "owner of event" %} {{ event.owner_user.get_display_name }}</em></p>
+            {% endif %}
+            {% if event.parent_event %}
+                <p><em>{% trans "part of" context "parent event" %} <a hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true" href="{% url "calendar:event_detail" slug=event.parent_event.slug pk=event.parent_event.id %}">{{ event.parent_event.name }}</a></em></p></em></p>
             {% endif %}
             {% with selected_time.description|default:event.description as description %}
               {% if description %}
@@ -132,6 +137,8 @@
             {% endif %}
             {% endwith %}
 
+            {# Do not show location for a parent event #}
+            {% if not event.child_events.all %}
             <h2>{% trans "Location" %}</h2>
 
             {% if event.online %}
@@ -161,6 +168,12 @@
             {% if event.online %}
               <p>{% trans "This is an online event." %}</p>
             {% endif %}
+            {% endif %}
+
+            {% if event.get_is_parent_or_child %}
+                {% include "calendar/includes/event_program.html" with event=event.get_main_event %}
+            {% endif %}
+
 
         {% else %}
           {{ event|event_description:100 }}

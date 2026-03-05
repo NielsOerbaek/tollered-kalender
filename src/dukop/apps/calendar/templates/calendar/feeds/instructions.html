@@ -55,8 +55,12 @@
     <td><input type="text" value="{% feed_link 'calendar:feed_ical' sphere_id=sphere.pk %}" class="share-text-input feed-link-input"></td>
 </tr>
 <tr>
-    <td>RSS</td>
+    <td>RSS (upcoming)</td>
     <td><input type="text" value="{% feed_link 'calendar:feed_rss' sphere_id=sphere.pk %}" class="share-text-input feed-link-input"></td>
+</tr>
+<tr>
+    <td>RSS (latest created events)</td>
+    <td><input type="text" value="{% feed_link 'calendar:feed_latest_rss' sphere_id=sphere.pk %}" class="share-text-input feed-link-input"></td>
 </tr>
 {% endfor %}
 </table>

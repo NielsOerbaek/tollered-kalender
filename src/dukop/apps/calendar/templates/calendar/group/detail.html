@@ -40,7 +40,7 @@
 
 <div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
 
-{% get_event_times from_date=future host=group as future_events %}
+{% get_event_times from_date=future host=group hide_child_events=False as future_events %}
 
 {% for event_time in future_events %}
 

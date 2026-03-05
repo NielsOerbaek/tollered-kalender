@@ -166,7 +166,7 @@ class EventTimeQuerySet(models.QuerySet):
         return self.filter(Q(start__lt=now) & (Q(end__lt=now) | Q(end=None)))
 
     def active(self, unlisted_except_owner=None):
-        """Returns EventTime queryset of active events"""
+        """Returns EventTime queryset of active events - meaning all events that should be PUBLIC"""
         if unlisted_except_owner:
             return self.filter(
                 Q(event__unlisted=False)
@@ -577,6 +577,19 @@ class Event(models.Model):
 
     is_cancelled = models.BooleanField(default=False)
 
+    # Festivals etc. have parent events
+    parent_event = models.ForeignKey(
+        "self",
+        verbose_name=_("Parent event"),
+        help_text=_(
+            "Shows the event as part of another event (for instance a festival)"
+        ),
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="child_events",
+    )
+
     venue_name = models.CharField(
         max_length=255,
         verbose_name=_("venue name"),
@@ -730,6 +743,14 @@ class Event(models.Model):
             link.duplicate(new_event)
 
         return new_event
+
+    def get_is_parent_or_child(self):
+        """This anticipates using prefetch_related on child_events"""
+        return bool(self.parent_event_id) or self.child_events.all()
+
+    def get_main_event(self):
+        """This anticipates using prefetch_related on child_events"""
+        return self.parent_event or (self if self.child_events.all() else None)
 
     def reset_moderation(self):
         moderation = settings.DUKOP_GLOBAL_MODERATION
@@ -1068,7 +1089,7 @@ class Recurrence(models.Model):
         __, week, __ = current_start.date().isocalendar()
 
         # We account for a case where the anchor date is in fact NOT the same
-        # even/odd week number of the series.
+        # even/odd week number of the recurrence.
         if week % 2 != (0 if even_not_odd else 1):
             current_start = timedelta_fixed_time(current_start, days=7)
         else:
@@ -1141,7 +1162,7 @@ class Recurrence(models.Model):
 
 
 class EventRecurrence(Recurrence):
-    #: A series is based on an event and an anchored EventTime, which is then
+    #: A recurrence is based on an event and an anchored EventTime, which is then
     #: repeated in the recurrence. This means that we have the flexibility to
     #: have several recurrences for the same event.
     event = models.ForeignKey(
@@ -1166,7 +1187,7 @@ class EventRecurrence(Recurrence):
     end = models.DateField(
         null=True,
         blank=True,
-        verbose_name=_("End of series"),
+        verbose_name=_("End of recurrence"),
     )
 
     created = models.DateTimeField(auto_now_add=True)
@@ -1230,7 +1251,7 @@ class EventRecurrence(Recurrence):
         - Editing the recurrence frequency
 
         Creates the necessary EventTime objects for an Event.
-        That is to say: Given a "main" or "prototype" event, populate a series
+        That is to say: Given a "main" or "prototype" event, populate a recurrence
         of copied EventTime for some maximum, respecting
 
         :param create_old_times: Specifies that we should also create EventTime objects in the past.
@@ -1282,7 +1303,7 @@ class EventRecurrence(Recurrence):
             event_time.save()
             updated_times.append(event_time)
 
-        # Delete everything that existed before but is not part of this generated series
+        # Delete everything that existed before but is not part of this generated recurrence
         for et in existing_times.values():
             if et not in updated_times:
                 # print(f"Deleting {et}")
@@ -1388,7 +1409,7 @@ class EventRecurrence(Recurrence):
         is_auto_created=True,
     ):
         """
-        Updates an existing event_time in series, but if none exists, we
+        Updates an existing event_time in recurrence, but if none exists, we
         create a new object.
         """
         assert event_time_start or event_time
