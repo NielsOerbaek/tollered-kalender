@@ -14,6 +14,8 @@ from django.utils.safestring import mark_safe
 from django.utils.timezone import localtime
 from django.utils.translation import gettext as _
 
+import markdown
+
 from .. import models
 from .. import utils
 
@@ -353,3 +355,18 @@ class LinebreaklessNode(Node):
     def render(self, context):
         strip_line_breaks = keep_lazy(str)(lambda x: x.replace("\n", ""))
         return strip_line_breaks(self.nodelist.render(context).strip())
+
+
+@register.filter
+def markdownify(text):
+    return mark_safe(
+        markdown.markdown(
+            text,
+            extensions=[
+                "pymdownx.magiclink",
+                "pymdownx.saneheaders",
+                "pymdownx.striphtml",
+                "pymdownx.betterem",
+            ],
+        )
+    )
