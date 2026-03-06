@@ -107,7 +107,7 @@ def get_event_times(  # noqa: max-complexity=12
         order_by = ["-event__id"]
         reorder_at_the_end = False
     else:
-        order_by = ["start__date", "end__date", "start", "end"]
+        order_by = ["start__date", "-end__date", "start", "end"]
 
     user = context.get("user")
     if user and user.is_authenticated:
