@@ -1,5 +1,5 @@
 {% load i18n %}
-<ul class="button-menu">
+<ul class="button-menu" hx-boost="false">
   <li><a href="{% url "calendar:event_update" pk=event.pk %}" title="Edit" class="button">{% trans "Update" %}<br><div class="icon icon__tool"></div></a></li>
   <li><a href="{% url "calendar:event_images_update" pk=event.pk %}" title="Images" class="button">{% trans "Images" %}<br><div class="icon icon__image"></div></a></li>
   <li><a href="{% url "calendar:event_cancel" pk=event.pk %}" title="Cancel" class="button">{% trans "Cancel" %}<br><div class="icon icon__cancel"></div></a></li>
