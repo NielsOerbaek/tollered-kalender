@@ -25,6 +25,17 @@ $base-url: "/static/img/remixicons";
     vertical-align: middle;
     margin: 2px;
     background-size: cover;
+    &__white {
+         filter: invert(100%);
+    }
+    &__small {
+        width: 20px;
+        height: 20px;
+    }
+
+    &__book-open{
+        background-image: url($base-url + "/book-open.svg");
+    }
     &__cancel{
         background-image: url($base-url + "/cloud-drizzle.svg");
     }
