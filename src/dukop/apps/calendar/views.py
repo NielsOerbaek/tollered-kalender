@@ -472,7 +472,11 @@ class EventProcessFormMixin:
     def get_initial(self):
         initial = super().initial
         if not self.object:
-            initial["spheres"] = models.Sphere.objects.filter(id=self.request.sphere.id)
+            current_sphere = models.Sphere.objects.filter(
+                id=self.request.sphere.id
+            ).first()
+            initial["spheres"] = [current_sphere]
+            initial["origin_sphere"] = current_sphere
         return initial
 
     def get_times_form_class(self):

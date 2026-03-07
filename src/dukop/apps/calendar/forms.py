@@ -65,13 +65,38 @@ class EventForm(forms.ModelForm):
                     self.fields["tags"].choices.append(tag, tag)
                 self.fields["tags"].initial.append(tag)
 
+            # Always allow previously used parent event, so we don't truncate the value in subsequent updates
+            if instance.parent_event:
+                self.fields["parent_event"].queryset = (
+                    models.Event.objects.editable_by_user(self.user).future()
+                    | models.Event.objects.filter(id=instance.parent_event.id)
+                )
+            else:
+                self.fields[
+                    "parent_event"
+                ].queryset = models.Event.objects.editable_by_user(self.user).future()
+        else:
+            # Allow to select parent events in the future that the user has access to edit.
+            # This means a user cannot add their event to some other user's event.
+            self.fields[
+                "parent_event"
+            ].queryset = models.Event.objects.editable_by_user(self.user).future()
+
+    origin_sphere = forms.ModelChoiceField(
+        widget=forms.RadioSelect(),
+        queryset=models.Sphere.objects.active().filter(sub_spheres=None),
+        label=_("Calendar"),
+        required=True,
+        help_text=_(
+            "Select the primary calendar for which this event is relevant. If other calendars apply, you can choose them under 'More options'",
+        ),
+    )
+
     spheres = forms.ModelMultipleChoiceField(
         widget=forms.CheckboxSelectMultiple,
         queryset=models.Sphere.objects.active().filter(sub_spheres=None),
         label=_("Calendars"),
-        help_text=_(
-            "Select which versions of calendar spheres this event is relevant for."
-        ),
+        help_text=_("Select all calendars which this event is relevant for."),
         required=True,
     )
 
@@ -123,6 +148,15 @@ class EventForm(forms.ModelForm):
         widget=forms.CheckboxSelectMultiple(),
     )
 
+    parent_event = forms.ModelChoiceField(
+        queryset=models.Event.objects.none(),
+        label=_("Main event"),
+        help_text=_(
+            "This event is part of the chosen event and should be listed in its program."
+        ),
+        required=False,
+    )
+
     def clean(self):
         cleaned_data = super().clean()
         venue_name = self.cleaned_data.get("venue_name", None)
@@ -143,8 +177,10 @@ class EventForm(forms.ModelForm):
             "street",
             "zip_code",
             "city",
+            "origin_sphere",
             "spheres",
             "location_choice",
+            "parent_event",
         )
 
     def save(self, commit=True):
