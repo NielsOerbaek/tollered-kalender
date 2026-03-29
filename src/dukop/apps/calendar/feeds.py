@@ -1,4 +1,5 @@
 import hashlib
+import re
 import uuid
 
 import pytz
@@ -15,6 +16,19 @@ from django_ical.views import ICalFeed
 from ratelimit.decorators import ratelimit
 
 from . import models
+
+
+def strip_control_chars(func):
+    """
+    This decorator can be used to strip control chars from RSS feeds to avoid the
+    UnserializableContentError because control characters are not supported in XML 1.0.
+    """
+
+    def wrapper(self, obj):
+        result = func(self, obj)
+        return re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", result)
+
+    return wrapper
 
 
 class CachedICalFeed(ICalFeed):
@@ -73,12 +87,15 @@ class EventFeed(CachedICalFeed):
             )
         return event_times.future()
 
+    @strip_control_chars
     def item_link(self, item):
         return item.event.share_link()
 
+    @strip_control_chars
     def item_title(self, item):
         return item.event.name
 
+    @strip_control_chars
     def item_description(self, item):
         return item.event.short_description + _("\n\nRead more: {}").format(
             self.item_link(item)
@@ -236,12 +253,15 @@ class RssFeed(CachedFeed):
 
     ttl = 600  # Hard-coded Time To Live.
 
+    @strip_control_chars
     def item_link(self, item):
         return item.event.share_link()
 
+    @strip_control_chars
     def item_title(self, item):
         return item.event.name
 
+    @strip_control_chars
     def item_location(self, item):
         location = item.event.venue_name or ""
         if item.event.street:
@@ -255,6 +275,7 @@ class RssFeed(CachedFeed):
     def item_is_cancelled(self, item):
         return item.event.is_cancelled
 
+    @strip_control_chars
     def item_city(self, item):
         if item.event.city:
             city = item.event.city
@@ -262,9 +283,11 @@ class RssFeed(CachedFeed):
             city = ""
         return city
 
+    @strip_control_chars
     def item_author_name(self, item):
         return item.event.get_display_host()
 
+    @strip_control_chars
     def item_description(self, item):
         return item.event.short_description
 
