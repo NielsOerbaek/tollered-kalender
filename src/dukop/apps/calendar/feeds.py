@@ -11,6 +11,7 @@ from django.utils import feedgenerator
 from django.utils.decorators import method_decorator
 from django.utils.feedgenerator import rfc2822_date
 from django.utils.translation import gettext as _
+from django.utils.xmlutils import UnserializableContentError
 from django.views.decorators.cache import cache_page
 from django_ical.views import ICalFeed
 from ratelimit.decorators import ratelimit
@@ -145,7 +146,10 @@ class EventFeedDetail(EventFeed):
 
 class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
     def add_item_elements(self, handler, item):
-        super().add_item_elements(handler, item)
+        try:
+            super().add_item_elements(handler, item)
+        except UnserializableContentError as e:
+            raise ValueError(f"This item is unfit for XML: {str(item)}") from e
         handler.addQuickElement("start_datetime", str(item["start_datetime"]))
         handler.addQuickElement("city", str(item["city"]))
         handler.addQuickElement("is_cancelled", str(item["is_cancelled"]))
