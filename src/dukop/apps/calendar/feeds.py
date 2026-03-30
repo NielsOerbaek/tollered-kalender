@@ -27,7 +27,10 @@ def strip_control_chars(func):
 
     def wrapper(self, obj):
         result = func(self, obj)
-        return re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", result)
+        if result:
+            return re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", result)
+        else:
+            return result
 
     return wrapper
 
@@ -146,6 +149,12 @@ class EventFeedDetail(EventFeed):
 
 class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
     def add_item_elements(self, handler, item):
+        # This missing replacement was causing UnserializableContentError because of certain entries in the item
+        # dictionary. Not sure if this is the best place to replace them, but the decorator strip_control_chars
+        # used for instance on get_description isn't working.
+        for k, v in item.items():
+            if isinstance(v, str):
+                item[k] = re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", v)
         try:
             super().add_item_elements(handler, item)
         except UnserializableContentError as e:
