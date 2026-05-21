@@ -55,13 +55,8 @@
 
     <h2>{% trans "Location" %}</h2>
     <p>
-    {% if location.street %}
       <strong>{{ location.name }}</strong><br>
-      {{ location.street }}<br>
-      {{ location.zip_code }} {{ location.city }}
-    {% else %}
-     <em>{% trans "Address missing" %}</em>
-    {% endif %}
+      {% include "calendar/includes/address_lines.html" with street=location.street zip_code=location.zip_code city=location.city %}
     </p>
 
 <h2>{% trans "Upcoming events" %}</h2>
