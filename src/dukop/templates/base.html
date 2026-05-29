@@ -164,12 +164,12 @@
         <div class="page-container">
             <div class="footer">
                 <div class="footer__content">
-                    <div class="footer__about" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+                    <div class="footer__about">
                       <h2 class="title title--footer">{% trans "About us" %}</h2>
                       <p>
                           {% trans "Duk Op is your activist event calendar. Find and create events like demonstrations, community kitchens, and concerts. Duk Op is made for activists, by activists!" %}
                       </p>
-                      <p>
+                      <p hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
                         <a href="{% url "news:about" %}">{% trans "About us" %}</a><br>
                         <a href="https://opencollective.com/dukop">{% trans "Support us on OpenCollective" %}</a><br>
                         <a href="{% url "news:about_details" %}#contact">{% trans "Contact us" %}</a><br>
@@ -184,7 +184,7 @@
                       </p>
 
                     </div>
-                    <div class="footer__news">
+                    <div class="footer__news" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
                         <h2 class="title title--footer">{% trans "Calendar subscription" %}</h2>
                         <p>
                         {% trans "You can subscribe to Duk Op in for instance Google, iCal, Thunderbird and more. Copy this URL into your calendar's Import function (iCAL/ICS format)" %}:<br>
