@@ -1,4 +1,5 @@
 import hashlib
+import re
 import uuid
 
 import pytz
@@ -10,11 +11,28 @@ from django.utils import feedgenerator
 from django.utils.decorators import method_decorator
 from django.utils.feedgenerator import rfc2822_date
 from django.utils.translation import gettext as _
+from django.utils.xmlutils import UnserializableContentError
 from django.views.decorators.cache import cache_page
 from django_ical.views import ICalFeed
 from ratelimit.decorators import ratelimit
 
 from . import models
+
+
+def strip_control_chars(func):
+    """
+    This decorator can be used to strip control chars from RSS feeds to avoid the
+    UnserializableContentError because control characters are not supported in XML 1.0.
+    """
+
+    def wrapper(self, obj):
+        result = func(self, obj)
+        if result:
+            return re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", result)
+        else:
+            return result
+
+    return wrapper
 
 
 class CachedICalFeed(ICalFeed):
@@ -73,12 +91,15 @@ class EventFeed(CachedICalFeed):
             )
         return event_times.future()
 
+    @strip_control_chars
     def item_link(self, item):
         return item.event.share_link()
 
+    @strip_control_chars
     def item_title(self, item):
         return item.event.name
 
+    @strip_control_chars
     def item_description(self, item):
         return item.event.short_description + _("\n\nRead more: {}").format(
             self.item_link(item)
@@ -128,7 +149,16 @@ class EventFeedDetail(EventFeed):
 
 class DukOpEventRssGenerator(feedgenerator.Rss201rev2Feed):
     def add_item_elements(self, handler, item):
-        super().add_item_elements(handler, item)
+        # This missing replacement was causing UnserializableContentError because of certain entries in the item
+        # dictionary. Not sure if this is the best place to replace them, but the decorator strip_control_chars
+        # used for instance on get_description isn't working.
+        for k, v in item.items():
+            if isinstance(v, str):
+                item[k] = re.sub(r"[\x00-\x08\x0B-\x0C\x0E-\x1F]", "", v)
+        try:
+            super().add_item_elements(handler, item)
+        except UnserializableContentError as e:
+            raise ValueError(f"This item is unfit for XML: {str(item)}") from e
         handler.addQuickElement("start_datetime", str(item["start_datetime"]))
         handler.addQuickElement("city", str(item["city"]))
         handler.addQuickElement("is_cancelled", str(item["is_cancelled"]))
@@ -236,12 +266,15 @@ class RssFeed(CachedFeed):
 
     ttl = 600  # Hard-coded Time To Live.
 
+    @strip_control_chars
     def item_link(self, item):
         return item.event.share_link()
 
+    @strip_control_chars
     def item_title(self, item):
         return item.event.name
 
+    @strip_control_chars
     def item_location(self, item):
         location = item.event.venue_name or ""
         if item.event.street:
@@ -255,6 +288,7 @@ class RssFeed(CachedFeed):
     def item_is_cancelled(self, item):
         return item.event.is_cancelled
 
+    @strip_control_chars
     def item_city(self, item):
         if item.event.city:
             city = item.event.city
@@ -262,9 +296,11 @@ class RssFeed(CachedFeed):
             city = ""
         return city
 
+    @strip_control_chars
     def item_author_name(self, item):
         return item.event.get_display_host()
 
+    @strip_control_chars
     def item_description(self, item):
         return item.event.short_description
 

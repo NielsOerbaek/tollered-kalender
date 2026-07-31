@@ -97,8 +97,11 @@
 
         <h1 class="card__title{% if event.name|length < 25 or not event_truncate %} card__title__large{% elif event.name|length < 60 %} card__title__medium{% else %} card__title__small{% endif %}">
           {{ event.name }}
+          {% if event_truncate and event.child_events.all %}
+              <span class="badge-info">{% trans "see program" %} <div class="icon icon__book-open icon__white icon__small"></div></span>
+          {% endif %}
           {% if event.is_cancelled %}
-            <span class="badge-error">{% trans "cancelled" %}</span>
+            <span class="badge-error">{% trans "cancelled" %} <div class="icon icon__cancel icon__white icon__small"></div></span>
           {% endif %}
         </h1>
 
@@ -149,18 +152,14 @@
               <a href="{% url "calendar:location_detail" pk=event.location.pk %}" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
                 <strong>{{ event.location.name }}</strong><br>
               </a>
-              {% if event.street or event.zip_code or event.city %}
-              {{ event.street|default:_("Unknown address") }}<br>
-              {{ event.zip_code }} {{ event.city|default:_("City not specified") }}
-              {% endif %}
+              {% include "calendar/includes/address_lines.html" with street=event.street zip_code=event.zip_code city=event.city %}
 
             {% elif event.location_tba %}
               <p>{% trans "To Be Announced: The event's location will be announced later." %}</p>
 
             {% elif event.venue_name %}
-              <strong>{{ event.venue_name|default:"" }}</strong><br>
-              {{ event.street|default:"" }}<br>
-              {{ event.zip_code|default:"" }} {{ event.city|default:"" }}
+              <strong>{{ event.venue_name }}</strong><br>
+              {% include "calendar/includes/address_lines.html" with street=event.street zip_code=event.zip_code city=event.city %}
             {% else %}
               <p>{% trans "Location not specified." %}</p>
             {% endif %}

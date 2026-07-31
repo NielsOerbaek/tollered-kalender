@@ -1,0 +1,10 @@
+{% load i18n %}
+{# Street is shown on its own line if it exists #}
+{% if not street and not city %}
+    {% trans "Unspecified address" %}
+{% else %}
+    {% if street %}{{ street }}<br>{% endif %}
+    {% if zip_code or city %}
+        {{ zip_code|default:"" }} {{ city|default:_("Unspecified city") }}
+    {% endif %}
+{% endif %}

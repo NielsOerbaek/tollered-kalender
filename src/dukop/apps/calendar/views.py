@@ -168,6 +168,10 @@ class FeedInstructionView(TemplateView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
         c["spheres"] = models.Sphere.get_all_cached()
         return c
 

@@ -598,7 +598,7 @@ EventTimeUpdateFormSet = inlineformset_factory(
     models.EventTime,
     EventTimeUpdateForm,
     extra=5,
-    max_num=5,
+    max_num=20,
     min_num=1,
     validate_min=True,
 )
