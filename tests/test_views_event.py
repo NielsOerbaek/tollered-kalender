@@ -81,13 +81,13 @@ def test_create_event(single_user, default_sphere, client, settings):  # noqa
     data["host_choice"] = forms.CreateEventForm.HOST_NEW
     data["location_choice"] = forms.EventForm.LOCATION_NEW
     data["venue_name"] = "Test venue"
+    data["origin_sphere"] = default_sphere.id
     data["spheres"] = default_sphere.id
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
     response = client.post(reverse("calendar:event_create"), data=data)
 
-    print(response.content)
-    assert response.status_code == 302
+    assert response.status_code == 302, response.context
 
     event = models.Event.objects.all().latest("id")
 
@@ -132,6 +132,7 @@ def test_create_recurring_event(single_user, default_sphere, client, settings): 
     data["location_choice"] = forms.EventForm.LOCATION_NEW
     data["venue_name"] = "Test venue"
     data["recurrence_choice"] = True
+    data["origin_sphere"] = default_sphere.id
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
@@ -176,6 +177,7 @@ def test_update_event(single_user, single_event, default_sphere, client, setting
     data["name"] = event_name
     data["location_choice"] = forms.EventForm.LOCATION_NEW
     data["venue_name"] = "Test venue"
+    data["origin_sphere"] = default_sphere.id
 
     data["new_host"] = "Test group {random.randint(10000, 99999)}"
 
