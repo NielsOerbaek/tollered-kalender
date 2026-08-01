@@ -292,6 +292,7 @@ class CreateEventForm(EventForm):
             "street",
             "zip_code",
             "city",
+            "origin_sphere",
             "spheres",
             "location_choice",
             "host_choice",

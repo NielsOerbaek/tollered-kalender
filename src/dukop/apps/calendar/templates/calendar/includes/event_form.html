@@ -297,7 +297,7 @@
 <div class="collapsible-bar">
 <input type="checkbox" id="tags" checked="checked">
 <label class="collapsible-title" for="tags">
-    {% trans "Featured event" %}
+    {% trans "Featured event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
 </label>
 <div class="collapsible-content">
     <p>{% trans "You may add your event to the following special feature(s), if applicable. These features can appear on each sphere's main page." %}</p>
@@ -308,7 +308,7 @@
 <div class="collapsible-bar">
 <input type="checkbox" id="advanced">
 <label class="collapsible-title" for="advanced" checked="checked">
-    This is part of another event
+    {% trans "This is part of another event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
 </label>
 <div class="collapsible-content">
     {% include "includes/forms/formfield.html" with field=form.parent_event %}
@@ -319,7 +319,7 @@
 <div class="collapsible-bar">
 <input type="checkbox" id="other_calendars" checked="checked">
 <label class="collapsible-title" for="other_calendars">
-    {% trans "Show in other calendars/spheres" %}
+    {% trans "Show in other calendars/spheres" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
 </label>
 <div class="collapsible-content">
     {% include "includes/forms/formfield.html" with field=form.spheres %}
