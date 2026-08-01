@@ -25,21 +25,20 @@ def event_published(**kwargs):
         if hasattr(event, "skip_admin_notifications"):
             return
 
-        for sphere in event.spheres.all():
-            notifications_created = notify(
-                f"Event published: {event.name}",
-                key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
-                    sphere_id=sphere.id
-                ),
-                target_object=event,
-                url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
-                filter_exclude={"settings__user__is_staff": False},
+        notifications_created = notify(
+            f"Event published: {event.name}",
+            key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_PUBLISHED.format(
+                sphere_id=event.origin_sphere.id
+            ),
+            target_object=event,
+            url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
+            filter_exclude={"settings__user__is_staff": False},
+        )
+        for notification in notifications_created:
+            models.EventNotification.objects.create(
+                notification=notification,
+                event=event,
             )
-            for notification in notifications_created:
-                models.EventNotification.objects.create(
-                    notification=notification,
-                    event=event,
-                )
 
 
 @receiver(post_save, sender=models.Event)
@@ -51,21 +50,20 @@ def event_unlisted(**kwargs):
         if hasattr(event, "skip_admin_notifications"):
             return
 
-        for sphere in event.spheres.all():
-            notifications_created = notify(
-                f"Event unlisted: {event.name}",
-                key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
-                    sphere_id=sphere.id
-                ),
-                target_object=event,
-                url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
-                filter_exclude={"settings__user__is_staff": False},
+        notifications_created = notify(
+            f"Event unlisted: {event.name}",
+            key=notifications.NOTIFICATION_EVENT_SPHERE_ADMIN_UNLISTED.format(
+                sphere_id=event.origin_sphere.id
+            ),
+            target_object=event,
+            url=reverse("calendar:event_detail", kwargs={"pk": event.id}),
+            filter_exclude={"settings__user__is_staff": False},
+        )
+        for notification in notifications_created:
+            models.EventNotification.objects.create(
+                notification=notification,
+                event=event,
             )
-            for notification in notifications_created:
-                models.EventNotification.objects.create(
-                    notification=notification,
-                    event=event,
-                )
 
 
 @receiver(post_delete, sender=EventImage)

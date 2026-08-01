@@ -88,7 +88,7 @@ class EventForm(forms.ModelForm):
         label=_("Calendar"),
         required=True,
         help_text=_(
-            "Select the primary calendar for which this event is relevant. If other calendars apply, you can choose them under 'More options'",
+            "Select the primary calendar for which this event is relevant. If other calendars apply, you can choose them under 'Listing options'",
         ),
     )
 
