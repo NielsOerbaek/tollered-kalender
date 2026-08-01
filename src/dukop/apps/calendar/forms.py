@@ -96,8 +96,8 @@ class EventForm(forms.ModelForm):
         widget=forms.CheckboxSelectMultiple,
         queryset=models.Sphere.objects.active().filter(sub_spheres=None),
         label=_("Calendars"),
-        help_text=_("Select all calendars which this event is relevant for."),
-        required=True,
+        help_text=_("Select other calendars which this event is relevant for."),
+        required=False,
     )
 
     location = forms.ModelChoiceField(
@@ -191,8 +191,9 @@ class EventForm(forms.ModelForm):
         transaction.atomic
         """
 
+        cleaned_data = self.cleaned_data
         instance = super().save(commit=False)
-        location_choice = self.cleaned_data["location_choice"]
+        location_choice = cleaned_data["location_choice"]
 
         # This should be overwritten explicitly
         instance.location_tba = False
@@ -204,7 +205,7 @@ class EventForm(forms.ModelForm):
             instance.city = instance.location.city
 
         elif location_choice == self.LOCATION_NEW:
-            if self.cleaned_data["location_new"]:
+            if cleaned_data["location_new"]:
                 location = Location.objects.create(
                     name=instance.venue_name,
                     street=instance.street,
@@ -302,30 +303,22 @@ class CreateEventForm(EventForm):
         }
 
     def save(self, commit=True):
+        cleaned_data = self.cleaned_data
         instance = super().save(commit=False)
 
         # We have default published=False for new instances
         instance.published = False
 
-        host_choice = self.cleaned_data["host_choice"]
+        host_choice = cleaned_data["host_choice"]
 
         if host_choice == self.HOST_USER:
             instance.display_owner_user = True
         elif host_choice == self.HOST_NEW:
-            host = Group.objects.create(name=self.cleaned_data["new_host"])
+            host = Group.objects.create(name=cleaned_data["new_host"])
             host.members.add(self.user)
             instance.host = host
         elif host_choice == self.HOST_NONE:
             instance.host = None
-
-        # Sets the origin sphere to the least specific sphere selected
-        if not instance.origin_sphere_id:
-            least_specific_sphere = self.cleaned_data["spheres"][0]
-            for sphere in self.cleaned_data["spheres"]:
-                if not sphere.sub_spheres.exists():
-                    continue
-                least_specific_sphere = sphere
-            instance.origin_sphere = least_specific_sphere
 
         if commit:
             instance.save()
@@ -406,6 +399,7 @@ class EventTimeForm(forms.ModelForm):
         return start
 
     def clean(self):
+        cd = super().clean()
         start = self.cleaned_data.get("start")
         end = self.cleaned_data.get("end")
         if self.has_changed() and start and end and start >= end:
@@ -418,7 +412,7 @@ class EventTimeForm(forms.ModelForm):
                     "days should perhaps be split up into several smaller events."
                 ),
             )
-        return self.cleaned_data
+        return cd
 
     def clean_DELETE(self):
         delete = self.cleaned_data.get("DELETE")
