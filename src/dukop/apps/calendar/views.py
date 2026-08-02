@@ -347,7 +347,12 @@ class EventProcessFormMixin:
         # needs the initial Event object to be created firstly
         # http://docs.djangoproject.com/en/dev/topics/forms/modelforms/#the-save-method
         form.save_m2m()
+
         event = self.object
+
+        # We force the origin sphere to be part of the selected spheres
+        if not event.spheres.filter(id=event.origin_sphere.id):
+            self.object.spheres.add(event.origin_sphere)
         if not event.short_description:
             event.short_description = event.get_short_description()
         if not event.owner_user:
@@ -476,7 +481,11 @@ class EventProcessFormMixin:
     def get_initial(self):
         initial = super().initial
         if not self.object:
-            initial["spheres"] = models.Sphere.objects.filter(id=self.request.sphere.id)
+            current_sphere = models.Sphere.objects.filter(
+                id=self.request.sphere.id
+            ).first()
+            initial["spheres"] = [current_sphere]
+            initial["origin_sphere"] = current_sphere
         return initial
 
     def get_times_form_class(self):

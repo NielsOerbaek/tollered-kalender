@@ -65,14 +65,39 @@ class EventForm(forms.ModelForm):
                     self.fields["tags"].choices.append(tag, tag)
                 self.fields["tags"].initial.append(tag)
 
+            # Always allow previously used parent event, so we don't truncate the value in subsequent updates
+            if instance.parent_event:
+                self.fields["parent_event"].queryset = (
+                    models.Event.objects.editable_by_user(self.user).future()
+                    | models.Event.objects.filter(id=instance.parent_event.id)
+                )
+            else:
+                self.fields[
+                    "parent_event"
+                ].queryset = models.Event.objects.editable_by_user(self.user).future()
+        else:
+            # Allow to select parent events in the future that the user has access to edit.
+            # This means a user cannot add their event to some other user's event.
+            self.fields[
+                "parent_event"
+            ].queryset = models.Event.objects.editable_by_user(self.user).future()
+
+    origin_sphere = forms.ModelChoiceField(
+        widget=forms.RadioSelect(),
+        queryset=models.Sphere.objects.active().filter(sub_spheres=None),
+        label=_("Calendar"),
+        required=True,
+        help_text=_(
+            "Select the primary calendar for which this event is relevant. If other calendars apply, you can choose them under 'Listing options'",
+        ),
+    )
+
     spheres = forms.ModelMultipleChoiceField(
         widget=forms.CheckboxSelectMultiple,
         queryset=models.Sphere.objects.active().filter(sub_spheres=None),
         label=_("Calendars"),
-        help_text=_(
-            "Select which versions of calendar spheres this event is relevant for."
-        ),
-        required=True,
+        help_text=_("Select other calendars which this event is relevant for."),
+        required=False,
     )
 
     location = forms.ModelChoiceField(
@@ -123,6 +148,15 @@ class EventForm(forms.ModelForm):
         widget=forms.CheckboxSelectMultiple(),
     )
 
+    parent_event = forms.ModelChoiceField(
+        queryset=models.Event.objects.none(),
+        label=_("Main event"),
+        help_text=_(
+            "This event is part of the chosen event and should be listed in its program."
+        ),
+        required=False,
+    )
+
     def clean(self):
         cleaned_data = super().clean()
         venue_name = self.cleaned_data.get("venue_name", None)
@@ -143,8 +177,10 @@ class EventForm(forms.ModelForm):
             "street",
             "zip_code",
             "city",
+            "origin_sphere",
             "spheres",
             "location_choice",
+            "parent_event",
         )
 
     def save(self, commit=True):
@@ -155,8 +191,9 @@ class EventForm(forms.ModelForm):
         transaction.atomic
         """
 
+        cleaned_data = self.cleaned_data
         instance = super().save(commit=False)
-        location_choice = self.cleaned_data["location_choice"]
+        location_choice = cleaned_data["location_choice"]
 
         # This should be overwritten explicitly
         instance.location_tba = False
@@ -168,7 +205,7 @@ class EventForm(forms.ModelForm):
             instance.city = instance.location.city
 
         elif location_choice == self.LOCATION_NEW:
-            if self.cleaned_data["location_new"]:
+            if cleaned_data["location_new"]:
                 location = Location.objects.create(
                     name=instance.venue_name,
                     street=instance.street,
@@ -255,6 +292,7 @@ class CreateEventForm(EventForm):
             "street",
             "zip_code",
             "city",
+            "origin_sphere",
             "spheres",
             "location_choice",
             "host_choice",
@@ -266,30 +304,22 @@ class CreateEventForm(EventForm):
         }
 
     def save(self, commit=True):
+        cleaned_data = self.cleaned_data
         instance = super().save(commit=False)
 
         # We have default published=False for new instances
         instance.published = False
 
-        host_choice = self.cleaned_data["host_choice"]
+        host_choice = cleaned_data["host_choice"]
 
         if host_choice == self.HOST_USER:
             instance.display_owner_user = True
         elif host_choice == self.HOST_NEW:
-            host = Group.objects.create(name=self.cleaned_data["new_host"])
+            host = Group.objects.create(name=cleaned_data["new_host"])
             host.members.add(self.user)
             instance.host = host
         elif host_choice == self.HOST_NONE:
             instance.host = None
-
-        # Sets the origin sphere to the least specific sphere selected
-        if not instance.origin_sphere_id:
-            least_specific_sphere = self.cleaned_data["spheres"][0]
-            for sphere in self.cleaned_data["spheres"]:
-                if not sphere.sub_spheres.exists():
-                    continue
-                least_specific_sphere = sphere
-            instance.origin_sphere = least_specific_sphere
 
         if commit:
             instance.save()
@@ -370,6 +400,7 @@ class EventTimeForm(forms.ModelForm):
         return start
 
     def clean(self):
+        cd = super().clean()
         start = self.cleaned_data.get("start")
         end = self.cleaned_data.get("end")
         if self.has_changed() and start and end and start >= end:
@@ -382,7 +413,7 @@ class EventTimeForm(forms.ModelForm):
                     "days should perhaps be split up into several smaller events."
                 ),
             )
-        return self.cleaned_data
+        return cd
 
     def clean_DELETE(self):
         delete = self.cleaned_data.get("DELETE")

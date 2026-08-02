@@ -14,6 +14,18 @@
         }
         cursor: pointer;
     }
+    > input[type=checkbox]:checked ~ .collapsible-title .minimize {
+        display: inline-block;
+    }
+    > input[type=checkbox]:checked ~ .collapsible-title .maximize {
+        display: none;
+    }
+    .collapsible-title .maximize {
+        display: inline-block;
+    }
+    .collapsible-title .minimize {
+        display: none;
+    }
     .collapsible-content {
         display: none;
         padding: 10px;

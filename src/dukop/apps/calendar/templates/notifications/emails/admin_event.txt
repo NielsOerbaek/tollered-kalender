@@ -1,14 +1,18 @@
 {% extends "notifications/emails/base.txt" %}{% load i18n %}{% load calendar_tags %}
 
-{% block content %}{% if notifications|length == 1 %}A new event has been published.{% else %}Several events have been published.{% endif %}{% for notification in notifications %}
+{% block content %}{% if notifications|length == 1 %}A new event has been published.{% else %}Several events have been published.{% endif %}{% for notification in notifications %}{% with notification.event_notification.event as event %}
 
 View:
 {% if "://" not in notification.url %}{{ http_scheme }}://{{ domain }}{{ notification.url }}{% else %}{{ notification.url }}{% endif %}
 
-Title: {{ notification.event_notification.event.name|safe }}
-Created: {{ notification.event_notification.event.created }}
-
-Occurences:{% with notification.event_notification.event.times.future as future_times %}{% for time in future_times|slice:10 %}
+Title: {{ event.name|safe }}
+Created: {{ event.created }}
+{% if event.spheres.count > 1 %}
+NB! Event has extra advertisement, please modify if spammy:
+{% for sphere in event.spheres.all %}{% if sphere != event.origin_sphere %}
+ * {{ sphere }}
+{% endif %}{% endfor %}{% endif %}
+Occurences:{% with event.times.future as future_times %}{% for time in future_times|slice:10 %}
 * {{ time.start|dukop_interval:time.end }}{% empty %}
 * {% trans "No upcoming times" %}
-{% endfor %}{% endwith %}{% endfor %}{% endblock %}
+{% endfor %}{% endwith %}{% endwith %}{% endfor %}{% endblock %}

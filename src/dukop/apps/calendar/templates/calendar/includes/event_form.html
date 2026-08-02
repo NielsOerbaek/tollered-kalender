@@ -5,7 +5,7 @@
   {% include "includes/forms/formfield_tr.html" with field=form.name %}
   {% include "includes/forms/formfield_tr.html" with field=form.description %}
 
-  {% include "includes/forms/formfield_tr.html" with field=form.spheres %}
+  {% include "includes/forms/formfield_tr.html" with field=form.origin_sphere %}
 
   {% include "includes/forms/formfield_tr.html" with field=form.online %}
 
@@ -179,7 +179,7 @@
 
 {% with recurrences.get_queryset.count as repetitions %}
 
-  <h2>{% trans "Repeat event" %} {% if repetitions > 0 %}<span class="badge-counter">{{ repetitions }} {{ repetitions|pluralize:_("rule,rules") }}</span>{% endif %}</h2>
+  <h2>{% trans "Repeat automatically" %} {% if repetitions > 0 %}<span class="badge-counter">{{ repetitions }} {{ repetitions|pluralize:_("rule,rules") }}</span>{% endif %}</h2>
   <p>
     {% trans "If you want your event to recur automatically with an interval, you can set it here instead of adding individual timeslots manually." %}
     {% if repetitions > 0 %}
@@ -270,9 +270,9 @@
 <label class="collapsible-title" for="blah{{ event_time.instance.pk }}">
     {{ event_time.instance.start|dukop_interval:event_time.instance.end }}
     {% if event_time.instance.recurrence_auto %}
-        <em class="muted">auto-created</em>
+        <span class="badge-secondary">auto-created</span>
     {% else %}
-        <em class="success">manually modified</em>
+        <span class="badge-secondary">auto-created</span>
     {% endif %}
 </label>
 <div class="collapsible-content">
@@ -291,6 +291,42 @@
 {% endfor %}
 {% endif %}
 {% endwith %}
+
+<h2>{% trans "Listing options" %}</h2>
+
+<div class="collapsible-bar">
+<input type="checkbox" id="tags" checked="checked">
+<label class="collapsible-title" for="tags">
+    {% trans "Featured event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
+</label>
+<div class="collapsible-content">
+    <p>{% trans "You may add your event to the following special feature(s), if applicable. These features can appear on each sphere's main page." %}</p>
+    {{ form.tags }}
+</div>
+</div>
+
+<div class="collapsible-bar">
+<input type="checkbox" id="advanced">
+<label class="collapsible-title" for="advanced" checked="checked">
+    {% trans "This is part of another event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
+</label>
+<div class="collapsible-content">
+    {% include "includes/forms/formfield.html" with field=form.parent_event %}
+</div>
+</div>
+
+
+<div class="collapsible-bar">
+<input type="checkbox" id="other_calendars" checked="checked">
+<label class="collapsible-title" for="other_calendars">
+    {% trans "Show in other calendars/spheres" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
+</label>
+<div class="collapsible-content">
+    {% include "includes/forms/formfield.html" with field=form.spheres %}
+</div>
+</div>
+
+
 
 <h2>{% trans "Links" %}</h2>
 <p>
@@ -330,7 +366,3 @@
 </div>
 {% endfor %}
 </div>
-
-<h2>{% trans "Featured event" %}</h2>
-<p>{% trans "You may add your event to the following special feature(s), if applicable. These features can appear on each sphere's main page." %}</p>
-{{ form.tags }}

@@ -35,3 +35,7 @@ textarea {
 .pincode-input-error {
     display: inline-block;
 }
+
+select.form-control {
+    max-width: 100%;
+}
