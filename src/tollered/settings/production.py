@@ -1,6 +1,12 @@
+import os
+
 from .base import *  # noqa
 
-MANAGERS = ADMINS = [("Tollereds kalender", "nielsoerbaek@gmail.com")]
+# Who receives Django's 500-error mail. Kept out of the source because this
+# repository is public and a bare address in a public repo is scraper food —
+# set DJANGO_ADMIN_EMAIL in .env instead. Empty means no error mail is sent.
+_admin_email = os.environ.get("DJANGO_ADMIN_EMAIL", "").strip()
+MANAGERS = ADMINS = [("Tollereds kalender", _admin_email)] if _admin_email else []
 
 # Django emails ADMINS on every unhandled 500. Keep that — it is how we found
 # out about the first one — but gate it behind a boot window so a rebuild

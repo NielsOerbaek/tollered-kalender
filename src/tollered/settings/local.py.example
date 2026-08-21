@@ -28,3 +28,10 @@ MEDIA_ROOT = "/data/media"
 # Set RESEND_API_KEY in .env to switch from console output to real SMTP;
 # see the deployed local.py for the exact block.
 
+# Error mail, the Resend key and the Django secret all come from the
+# environment (docker compose env_file: .env), not from this file:
+#
+#   DJANGO_ADMIN_EMAIL   where 500-error reports go (blank = none)
+#   RESEND_API_KEY       switches mail from console output to real SMTP
+#   DJANGO_FROM_EMAIL    must be on a domain verified in Resend
+#   DJANGO_SECRET_KEY    changing it logs everybody out
