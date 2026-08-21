@@ -60,11 +60,32 @@
       <div class="panel__items">
         {% for invitation in invitations %}
         {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
-        <div>
-          <div class="panel__item-title">{{ invitation.email }}</div>
-          <div class="panel__item-meta">
-            Skickad {{ invitation.created|date:"j F" }}{% if invitation.invited_by %} av {{ invitation.invited_by.get_display_name }}{% endif %}
-            — gäller till {{ invitation.expires|date:"j F" }}
+        <div class="pendinginvite">
+          <div>
+            <div class="panel__item-title">{{ invitation.email }}</div>
+            <div class="panel__item-meta">
+              Skickad {{ invitation.created|date:"j F" }}{% if invitation.invited_by %} av {{ invitation.invited_by.get_display_name }}{% endif %}
+              — gäller till {{ invitation.expires|date:"j F" }}
+            </div>
+          </div>
+
+          <div class="pendinginvite__actions">
+            {# Copy needs no server round-trip; the button degrades to a plain
+               link when JavaScript is unavailable. #}
+            <a class="button js-copy-link" href="{{ invitation.share_url }}"
+               data-copy="{{ invitation.share_url }}"
+               data-copied="Kopierad!">Kopiera länk</a>
+
+            <form method="post" action="">
+              {% csrf_token %}
+              <button type="submit" name="resend" value="{{ invitation.pk }}" class="button">Skicka igen</button>
+            </form>
+
+            <form method="post" action="">
+              {% csrf_token %}
+              <button type="submit" name="cancel" value="{{ invitation.pk }}"
+                      class="button button--quiet">Återkalla</button>
+            </form>
           </div>
         </div>
         {% endfor %}

@@ -1,3 +1,4 @@
+import uuid
 from datetime import timedelta
 from hashlib import sha1
 
@@ -1281,7 +1282,15 @@ class GroupMembersView(DetailView):
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         c["members"] = self.object.members.all().order_by("nick", "email")
-        c["invitations"] = self.object.invitations.open().order_by("-created")
+        invitations = list(self.object.invitations.open().order_by("-created"))
+        for invitation in invitations:
+            invitation.share_url = self.request.build_absolute_uri(
+                reverse(
+                    "calendar:group_invite_accept",
+                    kwargs={"token": invitation.token},
+                )
+            )
+        c["invitations"] = invitations
         c["invite_form"] = kwargs.get("invite_form") or user_forms.GroupInviteForm(
             group=self.object
         )
@@ -1300,6 +1309,10 @@ class GroupMembersView(DetailView):
 
         if "leave" in request.POST:
             return self._leave(request)
+        if "resend" in request.POST:
+            return self._resend(request, request.POST["resend"])
+        if "cancel" in request.POST:
+            return self._cancel(request, request.POST["cancel"])
 
         form = user_forms.GroupInviteForm(request.POST, group=self.object)
         if not form.is_valid():
@@ -1320,6 +1333,45 @@ class GroupMembersView(DetailView):
         ).send_with_feedback(
             success_msg="Inbjudan skickad till {}.".format(email)
         )
+        return redirect("calendar:group_members", pk=self.object.pk)
+
+    def _open_invitation(self, pk):
+        """An unaccepted invitation belonging to *this* group, or None.
+
+        Scoped to self.object so a member of one group cannot resend or cancel
+        another group's invitation by posting its id.
+        """
+        return self.object.invitations.filter(pk=pk, accepted=None).first()
+
+    def _resend(self, request, pk):
+        invitation = self._open_invitation(pk)
+        if not invitation:
+            messages.error(request, "Inbjudan finns inte längre.")
+            return redirect("calendar:group_members", pk=self.object.pk)
+
+        # Issue a fresh token and restart the clock. Resending the old one
+        # would keep the original expiry, so a nearly-expired invitation would
+        # arrive already useless.
+        invitation.token = uuid.uuid4()
+        invitation.created = timezone.now()
+        invitation.save(update_fields=["token", "created"])
+
+        email_module.GroupInvite(request, invitation=invitation).send_with_feedback(
+            success_msg="Inbjudan skickades igen till {}.".format(invitation.email)
+        )
+        return redirect("calendar:group_members", pk=self.object.pk)
+
+    def _cancel(self, request, pk):
+        invitation = self._open_invitation(pk)
+        if not invitation:
+            messages.error(request, "Inbjudan finns inte längre.")
+            return redirect("calendar:group_members", pk=self.object.pk)
+
+        email = invitation.email
+        # Deleted rather than flagged: the point of cancelling is that the link
+        # in the recipient's inbox stops working.
+        invitation.delete()
+        messages.success(request, "Inbjudan till {} är återkallad.".format(email))
         return redirect("calendar:group_members", pk=self.object.pk)
 
     def _leave(self, request):
