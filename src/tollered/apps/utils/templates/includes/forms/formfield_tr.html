@@ -1,0 +1,18 @@
+{% comment %}
+  One field of a table-laid-out form (`.tollered-table-form`, see
+  _form-in-table.scss). Same vocabulary as formfield.html, laid out as a row:
+
+    tr.<field name> <special_tr_field_class>
+      th   label (+ span.form-required)
+      td   widget, .form-errors, .form-help
+{% endcomment %}
+<tr class="{{ field.name }} {{ special_tr_field_class }}">
+  <th>
+    {{ field.label_tag }}{% if field.field.required %} <span class="form-required" aria-hidden="true">*</span>{% endif %}
+  </th>
+  <td>
+    {{ field }}
+    {% if field.errors %}<div class="form-errors">{{ field.errors }}</div>{% endif %}
+    {% if field.help_text %}<div class="form-help form-help-text">{{ field.help_text|safe }}</div>{% endif %}
+  </td>
+</tr>

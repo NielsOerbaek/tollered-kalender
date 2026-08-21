@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Ställ in {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead pagehead--compact">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">STÄLL IN</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+
+  <section class="confirmpanel">
+
+    <h2 class="confirmpanel__title">Ställa in händelsen?</h2>
+
+    <p class="confirmpanel__lead">
+      En inställd händelse ligger kvar i kalendern, men märks tydligt som
+      inställd. Det är oftast det du vill — alla som planerat att komma behöver
+      få veta. Vill du att den ska försvinna helt kan du i stället
+      <a href="{% url "calendar:event_delete" pk=event.pk %}">ta bort den</a>.
+    </p>
+
+    {% if event.times.count > 1 %}
+    <p class="confirmpanel__note">
+      Händelsen har flera tillfällen. Ska bara något enstaka tillfälle ställas
+      in går du till
+      <a href="{% url "calendar:event_update" pk=event.pk %}">ändra händelsen</a>
+      och kryssar i det tillfället.
+    </p>
+    {% endif %}
+
+    <form method="POST" action="" class="tollered-table-form confirmpanel__form">
+      {% csrf_token %}
+      <table>
+        {% include "includes/forms/formfield_tr.html" with field=form.is_cancelled %}
+      </table>
+
+      <div class="confirmpanel__actions">
+        <button type="submit" class="button-big">Spara</button>
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
+      </div>
+    </form>
+
+  </section>
+
+</div>
+</main>
+
+{% endblock %}

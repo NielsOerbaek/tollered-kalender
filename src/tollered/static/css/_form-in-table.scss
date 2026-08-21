@@ -1,0 +1,239 @@
+// ---------------------------------------------------------------------------
+// Table-laid-out forms: `.tollered-table-form`.
+//
+// Used by the event create/update/images forms, the location and group update
+// forms, the profile form and the token form. Every row comes from
+// includes/forms/formfield_tr.html:
+//
+//   <tr class="{{ field.name }} {{ special_tr_field_class }}">
+//     <th>{{ field.label_tag }}</th>
+//     <td>{{ field }} <div class="form-help-text">…</div> {{ field.errors }}</td>
+//   </tr>
+//
+// Controls themselves are styled in _forms.scss; this file only owns the
+// two-column rhythm and the width overrides the wide fields need.
+// ---------------------------------------------------------------------------
+
+$table-form-max: 820px;
+$table-form-label-col: 30%;
+
+.tollered-table-form {
+  table {
+    width: 100%;
+    max-width: $table-form-max;
+    border-collapse: collapse;
+    margin: 0 0 6px;
+  }
+
+  th {
+    width: $table-form-label-col;
+    min-width: 140px;
+    vertical-align: top;
+    text-align: left;
+    padding: 16px 20px 16px 0;
+    border-bottom: 1px solid $line-soft;
+    font-family: $font-sans;
+    font-size: 14px;
+    font-weight: 500;
+    color: $ink-2;
+
+    label {
+      display: inline-block;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      cursor: pointer;
+    }
+  }
+
+  td {
+    vertical-align: top;
+    padding: 12px 0 16px;
+    border-bottom: 1px solid $line-soft;
+  }
+
+  // The trailing "submit" row in most templates is <th><br></th> — no label,
+  // no rule wanted under it.
+  tr:last-child {
+    > th,
+    > td {
+      border-bottom: 0;
+    }
+  }
+
+  // --- Field widths ---------------------------------------------------------
+  // Sane caps: a single-line field should read as a field, not as a ruler.
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="number"] {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  textarea {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  select {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  // The event/location title carries the most weight on the page.
+  input#id_name,
+  input#id_venue_name {
+    max-width: 620px;
+  }
+
+  input[type="number"],
+  input#id_zip_code {
+    max-width: 160px;
+  }
+
+  // Date + hour + minute widgets belong on one line, not stacked.
+  input[type="date"],
+  input[type="time"] {
+    display: inline-block;
+    width: auto;
+    min-width: 160px;
+  }
+
+  tr.event_form_datetime {
+    input,
+    select {
+      display: inline-block;
+      width: auto;
+      min-width: 0;
+      margin: 0 8px 6px 0;
+      vertical-align: middle;
+    }
+
+    select {
+      max-width: 90px;
+    }
+  }
+
+  // Checkboxes ("is cancelled", "delete", "online") read as a control, not as
+  // a stretched box.
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    min-width: 0;
+  }
+
+  .event-recurrence-times-description {
+    min-height: 90px;
+  }
+
+  // --- Help text and errors -------------------------------------------------
+
+  .form-help-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: $ink-3;
+    max-width: 62ch;
+    margin-top: 6px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  ul.errorlist {
+    margin: 6px 0 0;
+    color: $rust;
+  }
+
+  // --- Formsets -------------------------------------------------------------
+
+  .formset--element {
+    margin: 0 0 8px;
+  }
+
+  // "Add one more…" / "Show one less…" are minor controls and must not read as
+  // the page's call to action, so they opt out of the default rust button.
+  .formset-add-remove-buttons {
+    margin: 4px 0 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    // The location form wraps these in another <table> for alignment.
+    table {
+      margin: 0;
+    }
+
+    th,
+    td {
+      border-bottom: 0;
+      padding: 0 20px 0 0;
+    }
+
+    button {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid $line-input;
+      color: $ink-2;
+
+      &:hover {
+        background: $paper-card;
+        border-color: $green-dark;
+        color: $ink;
+      }
+    }
+  }
+
+  // --- Mobile ---------------------------------------------------------------
+  // Two columns in 340px is unreadable; stack label over field.
+
+  @include at-mobile {
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    th {
+      min-width: 0;
+      padding: 0 0 5px;
+      border-bottom: 0;
+    }
+
+    td {
+      padding: 0 0 16px;
+    }
+
+    tr {
+      padding-bottom: 2px;
+      border-bottom: 1px solid $line-soft;
+      margin-bottom: 14px;
+    }
+
+    tr:last-child {
+      border-bottom: 0;
+    }
+
+    .formset-add-remove-buttons {
+      tr {
+        border-bottom: 0;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      th,
+      td {
+        padding: 0;
+      }
+    }
+  }
+}

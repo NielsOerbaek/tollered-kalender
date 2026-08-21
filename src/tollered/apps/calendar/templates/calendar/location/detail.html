@@ -1,0 +1,119 @@
+{% extends base_template_name|default:"base.html" %}
+{% load calendar_tags %}
+
+{% block page_title %}{{ location.name }}{% endblock %}
+{% block nav_places %} mainnav__link--active{% endblock %}
+
+{% comment %} Hjältetexten ligger utanför #main och byts därför inte av htmx. Den hålls
+   allmän med flit — platsens eget namn står i rubriken nedan, som swappas. {% endcomment %}
+{% block hero_title %}Platser i byn{% endblock %}
+{% block hero_lead %}Bygdegården, kvarnen, Kvarnvallen och alla andra ställen där något händer.{% endblock %}
+
+{% block content %}
+
+<h1 class="card__title">
+  {{ location.name }}
+  {% if location|location_can_edit:request.user %}
+  <a class="headline-action" href="{% url "calendar:location_update" pk=location.pk %}" title="Ändra platsens uppgifter">Ändra <span class="icon icon__tool" aria-hidden="true"></span></a>
+  {% endif %}
+</h1>
+
+<div class="prose">
+  {% if location.description %}
+    {{ location.description|linebreaks }}
+  {% else %}
+    <p class="muted">Ingen beskrivning av platsen är skriven än.</p>
+  {% endif %}
+</div>
+
+<div class="detailmeta">
+
+  <div class="panel">
+    <div class="panel__label">ADRESS</div>
+    <div class="panel__items">
+      <div>
+        <div class="panel__item-title">{{ location.name }}</div>
+        <div class="panel__item-meta">
+          {% include "calendar/includes/address_lines.html" with street=location.street zip_code=location.zip_code city=location.city %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% with location.opening_hours.all as opening_hours %}
+  {% if opening_hours %}
+  <div class="panel">
+    <div class="panel__label">ÖPPET</div>
+    <div class="panel__items">
+      {% for opening_hour in opening_hours %}
+      {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+      <div>
+        <div class="panel__item-title">
+          {{ opening_hour.weekday }} {{ opening_hour.opens|time:"H:i" }}–{{ opening_hour.closes|time:"H:i" }}
+        </div>
+        {% if opening_hour.recurrence_name %}
+        <div class="panel__item-meta">{{ opening_hour.recurrence_name }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <div class="panel">
+    <div class="panel__label">LÄNKAR</div>
+    <div class="panel__items">
+      {% for link in location.links.all %}
+        {% if link.link %}
+        {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+        <div class="panel__item-title">
+          <a href="{{ link.link }}" target="_blank" rel="noopener noreferrer">{{ link.link|url_alias }}</a>
+        </div>
+        {% endif %}
+      {% empty %}
+      <p class="panel__empty">Platsen har inga länkar inlagda.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+{% get_event_times from_date=future location=location hide_child_events=False as future_events %}
+
+<div class="rangehead">
+  <h2 class="rangehead__title">Kommande händelser</h2>
+  <span class="rangehead__count">
+    {% if future_events|length == 1 %}1 händelse{% else %}{{ future_events|length }} händelser{% endif %} framöver
+  </span>
+</div>
+
+<div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+
+  {% for event_time in future_events %}
+  <div class="table__day{% if event_time.is_cancelled or event_time.event.is_cancelled %} table__day__cancelled{% endif %}">
+
+    {% ifchanged event_time.start.date %}
+    <div class="table__header">{{ event_time.start.date|tollered_date }}</div>
+    {% endifchanged %}
+
+    <a class="table__event" href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}">
+      <div class="table__time">{{ event_time.start|time:"H:i" }}</div>
+      <div class="table__title">{{ event_time.event.name }}</div>
+      <div class="table__place">
+        {% if event_time.event.host %}{{ event_time.event.host.name }}{% elif event_time.event.venue_name %}{{ event_time.event.venue_name }}{% endif %}
+      </div>
+    </a>
+
+  </div>
+  {% empty %}
+  <p>Inget är inlagt på {{ location.name }} framöver just nu.</p>
+  {% endfor %}
+
+</div>
+
+<div class="sidenote">
+  <p>Ska ni ha något här? <a href="{% url "calendar:event_create" %}">Lägg upp det</a> så syns det i kalendern.</p>
+</div>
+
+{% endblock %}

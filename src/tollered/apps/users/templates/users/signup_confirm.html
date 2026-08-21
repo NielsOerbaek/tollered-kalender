@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_title %}Bekräfta din e-post{% endblock %}
+
+{% block hero_title %}Bekräfta din e-post{% endblock %}
+{% block hero_lead %}Du har fått ett mejl. Klicka på länken — eller kopiera in den i den här webbläsaren — så loggas du in.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  <div class="sidenote">
+    <p>Ligger inget i inkorgen? Titta i skräpposten. Kom det ändå inte fram kan du beställa en ny länk.</p>
+  </div>
+
+  <div class="authpage__links">
+    <a href="{% url 'users:login' %}?steg=in">Beställ en ny länk</a>
+  </div>
+
+</div>
+
+{% endblock %}

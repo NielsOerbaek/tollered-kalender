@@ -5,8 +5,8 @@ import pytest
 from django.forms.fields import SplitDateTimeField
 from django.urls.base import reverse
 from django.utils import timezone
-from dukop.apps.calendar import forms
-from dukop.apps.calendar import models
+from tollered.apps.calendar import forms
+from tollered.apps.calendar import models
 
 from .fixtures_users import SINGLE_USER_PASSWORD
 

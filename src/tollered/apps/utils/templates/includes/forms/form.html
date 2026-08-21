@@ -1,0 +1,12 @@
+{% comment %}
+  {% tollered_form form %} — the body of a <form>: CSRF token, form-level errors,
+  then every field through includes/forms/formfield.html. The surrounding
+  <form> tag and the submit row belong to the calling template.
+{% endcomment %}
+{% csrf_token %}
+
+{% include "includes/forms/formerrors.html" %}
+
+{% for field in form %}
+  {% include "includes/forms/formfield.html" %}
+{% endfor %}

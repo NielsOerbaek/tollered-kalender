@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: none;
+}
+
+// Keyboard users still need to see where they are.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid $rust;
+  outline-offset: 2px;
+}
+
+body {
+  background: $paper;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: $ink;
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: normal;
+  line-height: inherit;
+}
+
+a {
+  color: $rust;
+  text-decoration: none;
+
+  &:hover {
+    color: $rust-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+p {
+  margin: 0 0 0.7em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  p,
+  ul,
+  ol,
+  pre {
+    max-width: 68ch;
+  }
+
+  ol,
+  ul {
+    margin: 0 0 0.7em 0;
+  }
+}
+
+ol.footnotes li {
+  counter-increment: OrderedList;
+  list-style: none;
+}
+
+ol.footnotes li:before {
+  content: "[" counter(OrderedList) "] ";
+  position: absolute;
+  left: 55px;
+}
+
+form {
+  margin: 0 0 0.7em 0;
+}
+
+textarea,
+input,
+select,
+button {
+  font-family: $font-sans;
+}
+
+pre,
+code {
+  background-color: $paper-raised;
+  border: 1px solid $line;
+  padding: 4px 6px;
+  border-radius: $radius;
+  font-size: 0.9em;
+}
+
+hr {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-top: 1px solid $line;
+  width: 100%;
+  margin: 1.5em 0;
+}
+
+.hide,
+.hidden {
+  display: none;
+}
+
+// Inner pages sit on the same sheet as the front page, so this is now a
+// padding container rather than a centring one — the sheet does the centring.
+.page-container {
+  padding: 0 $page-pad;
+
+  @include at-mobile {
+    padding: 0 $page-pad-mobile;
+  }
+}
+
+.muted {
+  color: $ink-muted;
+}
+
+.highlight,
+.success {
+  color: $green-soft;
+}
+
+.invisible {
+  display: none;
+}
+
+.nobr {
+  white-space: nowrap;
+}
+
+// Screen-reader-only text.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

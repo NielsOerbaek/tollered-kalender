@@ -1,5 +1,5 @@
 import pytest
-from dukop.apps.users import models
+from tollered.apps.users import models
 from ninja.testing import TestClient
 
 SINGLE_USER_PASSWORD = "lalalalalalalala"
@@ -23,6 +23,6 @@ def single_user_api_token(db, single_user):
 @pytest.fixture
 def ninja_client():
     # router = Router()
-    from dukop.apps.api.views import api
+    from tollered.apps.api.views import api
 
     return TestClient(api.default_router)

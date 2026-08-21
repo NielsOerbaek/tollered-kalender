@@ -1,0 +1,23 @@
+{% extends base_template_name|default:"base.html" %}
+
+{% block page_title %}Platser{% endblock %}
+{% block nav_places %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Platser i och kring Tollered{% endblock %}
+{% block hero_lead %}Bygdegården, kvarnen, Kvarnvallen och alla andra ställen där något händer.{% endblock %}
+
+{% block content %}
+
+{% if locations %}
+<div class="panel__chips" style="margin-top: 32px;">
+  {% for location in locations %}
+  <a class="panel__chip" href="{% url "calendar:location_detail" pk=location.pk %}">
+    {{ location.name }}{% if location.event_count %} <span class="muted">{{ location.event_count }}</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="emptystate">Inga platser är registrerade än.</p>
+{% endif %}
+
+{% endblock %}

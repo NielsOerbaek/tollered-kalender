@@ -1,0 +1,159 @@
+// ---------------------------------------------------------------------------
+// Tollereds kalender
+//
+// Fork of django-dukop, restyled to the "1A" artboard of the Tollered
+// Collaborative Calendar design.
+//
+// Import order matters: tokens and mixins must come first, since every other
+// partial reads from them.
+// ---------------------------------------------------------------------------
+
+@import "tokens";
+@import "mixins";
+@import "fonts";
+@import "icons";
+@import "base";
+
+// New design ----------------------------------------------------------------
+@import "chrome";
+@import "calendar-index";
+@import "add-to-calendar";
+
+// Carried over from upstream, retuned below ---------------------------------
+@import "badges_tags";
+@import "buttons";
+@import "collapsible";
+@import "flexboxgrid";
+@import "forms";
+@import "tables";
+@import "search";
+@import "places";
+@import "card";
+@import "form-in-table";
+@import "event-table";
+@import "message";
+@import "tags";
+@import "toggle";
+@import "pagination";
+
+// Inner-page shell + page components introduced by the template rewrite -------
+@import "pages";
+
+// Print last: @media print adds no specificity, so it must come after everything
+// it overrides.
+@import "print";
+
+// ---------------------------------------------------------------------------
+// Typographic scale
+// ---------------------------------------------------------------------------
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0.7em 0 0.4em 0;
+  padding: 0;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: 2.4em;
+  letter-spacing: -0.02em;
+  margin: 0.6em 0 0.4em 0;
+}
+
+h2 {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: 1.6em;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+h4 {
+  font-size: 1.1em;
+}
+
+h5 {
+  font-size: 1em;
+}
+
+h1.no-margin-top,
+.card__text h1:first-child {
+  margin-top: 0;
+}
+
+// A serif lede/section heading, used across inner pages.
+.title {
+  font-family: $font-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.8em;
+  color: $ink;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.title-center {
+  text-align: center;
+}
+
+.title--space {
+  margin-top: 40px;
+}
+
+.share-text-input,
+.feed-link-input {
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+// Utility visibility helpers used by upstream templates.
+.only-desktop {
+  display: none !important;
+}
+
+.only-desktop-inline {
+  display: none !important;
+}
+
+@media (min-width: #{$bp-mobile}) {
+  .only-desktop {
+    display: block !important;
+  }
+  .only-desktop-inline {
+    display: inline-block !important;
+  }
+}
+
+.hide-sm {
+  @include at-mobile {
+    display: none !important;
+  }
+}
+
+.show-inline-sm {
+  display: none;
+
+  @include at-mobile {
+    display: inline !important;
+  }
+}

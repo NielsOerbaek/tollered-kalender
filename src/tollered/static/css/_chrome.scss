@@ -1,0 +1,390 @@
+// ---------------------------------------------------------------------------
+// Site chrome: topbar, masthead, primary nav, hero, footer.
+// Shared by every page via base.html.
+// ---------------------------------------------------------------------------
+
+// The whole site sits on a centred "sheet" of paper, as in the artboard.
+.sheet {
+  max-width: $page-max;
+  margin: 0 auto;
+  background: $paper-page;
+  border: 1px solid $line-frame;
+  box-shadow: $shadow-page;
+  overflow: hidden;
+
+  @include at-tablet-down {
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+}
+
+// --- Topbar -----------------------------------------------------------------
+
+.topbar {
+  background: $green-darkest;
+  color: $on-dark-4;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+
+  &__inner {
+    padding: 8px $page-pad;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  @include at-mobile {
+    &__inner {
+      padding: 8px $page-pad-mobile;
+      font-size: 11px;
+    }
+    &__place {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+// --- Masthead ---------------------------------------------------------------
+
+.masthead {
+  background: $green-dark;
+  color: $on-dark;
+  border-bottom: 6px solid $rust;
+  padding: 26px $page-pad 38px;
+
+  @include at-mobile {
+    padding: 18px $page-pad-mobile 26px;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+
+  &__mark {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: $rust;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: $on-dark;
+  }
+
+  &__wordmark {
+    line-height: 1.15;
+  }
+
+  &__name {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  &__tagline {
+    font-size: 12px;
+    color: $on-dark-3;
+  }
+}
+
+// --- Primary nav ------------------------------------------------------------
+
+.mainnav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-size: 14px;
+  padding-top: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  &__link {
+    color: $on-dark-2;
+    text-decoration: none;
+
+    &:hover {
+      color: $on-dark;
+      text-decoration: none;
+    }
+
+    &--active {
+      color: $on-dark;
+      border-bottom: 2px solid $rust;
+      padding-bottom: 3px;
+    }
+  }
+
+  &__cta {
+    background: $rust;
+    color: $on-dark;
+    padding: 9px 16px;
+    border-radius: $radius;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: $rust-dark;
+      color: $on-dark;
+      text-decoration: none;
+    }
+  }
+
+  @include at-tablet-down {
+    display: none;
+  }
+}
+
+// --- Hero -------------------------------------------------------------------
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-end;
+  margin-top: 40px;
+
+  @include at-mobile {
+    margin-top: 26px;
+    gap: 24px;
+  }
+
+  &__text {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: pretty;
+    color: $on-dark;
+
+    @include at-mobile {
+      font-size: 36px;
+    }
+  }
+
+  &__accent {
+    color: $rust-light;
+  }
+
+  &__lead {
+    font-family: $font-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $on-dark-2;
+    margin: 14px 0 0;
+    max-width: 48ch;
+  }
+
+  &__search {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 0 1 300px;
+
+    @include at-mobile {
+      flex: 1 1 100%;
+    }
+  }
+
+  &__search-label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: $on-dark-3;
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: $radius;
+    border: 1px solid $green-mid;
+    background: $green-darkest;
+    color: $on-dark;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+
+    &::placeholder {
+      color: rgba(244, 241, 234, 0.45);
+    }
+
+    &:focus {
+      border-color: $rust;
+    }
+  }
+}
+
+// --- Mobile menu ------------------------------------------------------------
+// Reuses the existing checkbox-toggle markup, restyled for the new palette.
+
+.mobile-nav {
+  display: none;
+
+  @include at-tablet-down {
+    display: block;
+  }
+}
+
+.mobile-menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-menu-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: $radius;
+  background: rgba(244, 241, 234, 0.1);
+  border: 1px solid $green-mid;
+  cursor: pointer;
+  color: $on-dark;
+}
+
+.mobile-menu-inner {
+  display: none;
+  padding: 18px 0 4px;
+
+  .menu-heading {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: $on-dark-3;
+    margin: 16px 0 8px;
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  a {
+    display: inline-block;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: $radius;
+    background: rgba(244, 241, 234, 0.08);
+    border: 1px solid $green-mid;
+    color: $on-dark;
+    text-decoration: none;
+
+    &:hover {
+      background: rgba(244, 241, 234, 0.16);
+      text-decoration: none;
+      color: $on-dark;
+    }
+
+    &.mobile-nav-active {
+      background: $rust;
+      border-color: $rust;
+    }
+  }
+}
+
+.mobile-menu-toggle:checked ~ .mobile-menu-inner {
+  display: block;
+}
+
+// --- Footer -----------------------------------------------------------------
+
+.sitefooter {
+  background: $green-darkest;
+  color: $on-dark-3;
+  font-size: 13px;
+  padding: 34px $page-pad;
+
+  @include at-mobile {
+    padding: 28px $page-pad-mobile;
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  &__about {
+    max-width: 34ch;
+    line-height: 1.6;
+
+    p {
+      margin: 8px 0 0;
+    }
+  }
+
+  &__name {
+    color: $on-dark;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__links {
+    display: flex;
+    gap: 44px;
+    flex-wrap: wrap;
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  a {
+    color: $on-dark-3;
+    text-decoration: none;
+
+    &:hover {
+      color: $on-dark;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__feed-input {
+    margin-top: 6px;
+    width: 100%;
+    max-width: 280px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: $radius;
+    border: 1px solid $green-mid;
+    background: $green-dark;
+    color: $on-dark;
+  }
+}

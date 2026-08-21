@@ -1,0 +1,81 @@
+// ---------------------------------------------------------------------------
+// Checkbox toggle switch: a hidden checkbox plus a painted track and knob.
+// ---------------------------------------------------------------------------
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+// Kept focusable — `visibility: hidden` would take the control out of the tab
+// order and leave the switch unusable from the keyboard.
+.toggle-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 30px;
+  border-radius: $radius-pill;
+  background: $paper-sunken;
+  border: 1px solid $line-input;
+  vertical-align: middle;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: $paper-card;
+    border: 1px solid $line-input;
+    transition:
+      left 0.2s ease,
+      border-color 0.2s ease;
+  }
+}
+
+.toggle:hover .toggle-switch {
+  border-color: $green-mid;
+
+  &::before {
+    border-color: $green-mid;
+  }
+}
+
+.toggle-checkbox:checked + .toggle-switch {
+  background: $green-dark;
+  border-color: $green-dark;
+
+  &::before {
+    left: 24px;
+    border-color: $green-dark;
+  }
+}
+
+.toggle-checkbox:focus-visible + .toggle-switch {
+  outline: 2px solid $rust;
+  outline-offset: 2px;
+}
+
+.toggle-label {
+  font-family: $font-sans;
+  font-size: 14px;
+  color: $ink-2;
+}

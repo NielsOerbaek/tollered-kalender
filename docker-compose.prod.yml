@@ -1,0 +1,42 @@
+# Production stack for tollered.raakode.dk.
+#
+# Joins the shared `proxy` network so the global Caddy in /opt/caddy can reach
+# the container by name. No host ports are published.
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: tollered-web
+    restart: unless-stopped
+    # Secrets (Resend API key, Django secret key) live in .env — gitignored,
+    # mode 600, and read at container start rather than baked into the image.
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: tollered.settings.default
+    volumes:
+      # SQLite database + uploaded media. Everything else is rebuilt from the
+      # image, so this is the only thing worth backing up.
+      - ./data:/data
+    networks:
+      - proxy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  proxy:
+    external: true

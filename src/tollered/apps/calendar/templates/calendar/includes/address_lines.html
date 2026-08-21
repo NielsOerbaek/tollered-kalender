@@ -1,0 +1,8 @@
+{% comment %}
+Adressrader för en plats, en grupp eller en händelse.
+
+  {% include "calendar/includes/address_lines.html" with street=… zip_code=… city=… %}
+
+Renderas inline — direkt efter ett <strong> eller inuti ett <p> — så utdata
+hålls medvetet fri från extra blanktecken och radbrytningar.
+{% endcomment %}{% if not street and not city %}<span class="muted">Adress saknas</span>{% else %}{% if street %}{{ street }}{% if zip_code or city %}<br>{% endif %}{% endif %}{% if zip_code or city %}{{ zip_code|default:"" }} {{ city|default:"okänd ort" }}{% endif %}{% endif %}

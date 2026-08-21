@@ -1,0 +1,267 @@
+// ---------------------------------------------------------------------------
+// Print.
+//
+// Paper is the one place the palette gives way. The greens and the paper tints
+// either eat toner or drop out completely once a browser strips backgrounds,
+// so the sheet is reset to plain black on white and the site chrome is
+// dropped. What is left is the calendar itself, in reading order.
+//
+// The blanket `*` reset below is deliberate — it is the only reliable way to
+// flatten inherited tints from every other partial. Anything that still needs
+// a specific colour or ground re-declares it with `!important` further down; a
+// class selector plus `!important` outranks `* { ... !important }`.
+// ---------------------------------------------------------------------------
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  // The sheet is a screen device: no frame, no shadow, no clipping.
+  .sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+  }
+
+  // --- Chrome that carries nothing on paper --------------------------------
+
+  .topbar,
+  .mainnav,
+  .mobile-nav,
+  .mobile-menu,
+  .hero__search,
+  .sitefooter,
+  .card-messages,
+  .card__sharing,
+  .calendar-aside,
+  .filterbar__modes,
+  .monthhead__nav,
+  .pagination,
+  .promo,
+  .button,
+  .button-menu,
+  .headline-action,
+  .read-more,
+  .icon {
+    display: none !important;
+  }
+
+  // Keep the filter that produced this page, drop the ones not taken.
+  .filterbar {
+    border-bottom: 1pt solid #000 !important;
+    padding-bottom: 8pt;
+  }
+
+  .filterbar__tag:not(.filterbar__tag--active) {
+    display: none !important;
+  }
+
+  .filterbar__tag--active {
+    border: 0.5pt solid #000 !important;
+  }
+
+  // --- Masthead becomes a plain title block --------------------------------
+
+  .masthead {
+    border-bottom: 1pt solid #000 !important;
+    padding: 0 0 10pt !important;
+  }
+
+  .masthead__bar {
+    display: block !important;
+  }
+
+  .masthead__mark {
+    width: 22pt;
+    height: 22pt;
+    flex-basis: 22pt;
+    font-size: 12pt;
+    border: 0.75pt solid #000;
+  }
+
+  .masthead__name {
+    font-size: 12pt;
+  }
+
+  .hero {
+    display: block !important;
+    margin-top: 10pt !important;
+  }
+
+  .hero__title {
+    font-size: 22pt;
+  }
+
+  .hero__lead {
+    font-size: 10pt;
+    max-width: none;
+    margin-top: 6pt;
+  }
+
+  // --- Content gets the full width -----------------------------------------
+
+  // These carry the $page-pad gutter on screen; the @page margin replaces it.
+  .calendar-body,
+  .page-container,
+  .card__text {
+    padding: 0 !important;
+  }
+
+  .calendar-columns {
+    display: block !important;
+    padding-top: 12pt;
+  }
+
+  .calendar-main {
+    max-width: none !important;
+  }
+
+  .card,
+  .card--static {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+  }
+
+  // --- Rules. The screen hairlines are far too pale for toner. -------------
+
+  .daygroup__events,
+  .table__header,
+  .laterlist,
+  .emptystate,
+  .rangehead,
+  .monthhead {
+    border-color: #000 !important;
+  }
+
+  .eventrow,
+  .laterlist__row,
+  .table__event {
+    border-bottom: 0.5pt solid #767676 !important;
+  }
+
+  // Category chips lose their tint under the reset, so give them an outline
+  // rather than letting them dissolve into the row.
+  .badge-category,
+  span.badge-info,
+  span.badge-error,
+  span.badge-secondary,
+  span.badge-counter {
+    border: 0.5pt solid #767676 !important;
+    padding: 1pt 4pt;
+  }
+
+  // --- Keep units whole across a page break --------------------------------
+
+  .daygroup,
+  .eventrow,
+  .laterlist__row,
+  .table__day,
+  .table__event,
+  .monthgrid__cell {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  .rangehead,
+  .monthhead,
+  .table__header,
+  .daygroup__date {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  // --- Month grid ----------------------------------------------------------
+  // On screen the grid fakes its rules with a 1px gap over a coloured ground.
+  // Backgrounds are unreliable in print, so draw real borders instead.
+
+  .monthgrid-scroll {
+    overflow: visible !important;
+  }
+
+  .monthgrid {
+    gap: 0 !important;
+    border: 0.75pt solid #000 !important;
+  }
+
+  .monthgrid__weekday,
+  .monthgrid__cell {
+    border-top: 0.5pt solid #767676;
+    border-left: 0.5pt solid #767676;
+    min-height: 0;
+  }
+
+  .monthgrid__cell {
+    min-height: 22mm;
+    font-size: 8.5pt;
+  }
+
+  // Days outside the month are context, not content.
+  .monthgrid__cell--outside {
+    color: #767676 !important;
+  }
+
+  .monthgrid__event {
+    font-size: 8pt;
+  }
+
+  // "Today" is a rust disc on screen; a ring reads the same in one colour.
+  .monthgrid__today {
+    width: 14pt;
+    height: 14pt;
+    border: 0.75pt solid #000;
+  }
+
+  // --- Images --------------------------------------------------------------
+
+  .card__layout,
+  .card__layout--full {
+    display: block !important;
+  }
+
+  .card__media img {
+    border-radius: 0 !important;
+    float: right;
+    max-height: 6cm;
+    width: auto;
+    min-width: 0;
+    max-width: 45%;
+    object-fit: contain;
+    margin: 0 0 8pt 8pt;
+  }
+
+  // --- Links ---------------------------------------------------------------
+  // Spell out external links in body copy; internal hrefs start with "/" and
+  // are left alone, since a printed calendar row is not a destination.
+
+  a {
+    text-decoration: none;
+  }
+
+  .card__text a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    word-break: break-all;
+  }
+}

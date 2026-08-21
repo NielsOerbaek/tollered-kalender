@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Bilder för {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">BILDER</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+  <p class="pagehead__lead">
+    En bild gör stor skillnad — både i kalendern och när någon delar länken
+    vidare. Omslagsbilden är den som syns först.
+  </p>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+  <div class="formpage">
+
+    {% if forms_had_errors %}
+    <div class="message message__error" role="alert">
+      Något blev fel. Kolla fälten nedan — har du valt bilder måste du välja dem
+      på nytt.
+    </div>
+    {% endif %}
+
+    <form action="" method="POST" class="event__form tollered-table-form formpage__form" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {{ images.management_form }}
+
+      {% if images.non_form_errors %}
+        <div class="message message__error" role="alert">{{ images.non_form_errors }}</div>
+      {% endif %}
+
+      <div class="formpage__section">
+        <div class="collapsible-bar collapsible-bar-show-input">
+          <input type="checkbox" value="false" name="{{ form.cover_image.html_name }}" id="id_{{ form.cover_image.html_name }}_0"{% if form.cover_image.value or images.0.image.value or images.0.image.errors %} checked="true"{% endif %}>
+          <label class="collapsible-title" for="id_{{ form.cover_image.html_name }}_0">
+            Omslagsbild
+          </label>
+
+          <div class="collapsible-content">
+            {{ images.0.id }}
+            <table>
+              {% include "includes/forms/formfield_tr.html" with field=images.0.image %}
+              {% if images.0.instance.pk %}
+                {% include "includes/forms/formfield_tr.html" with field=images.0.DELETE %}
+              {% endif %}
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="formpage__section">
+        <div class="collapsible-bar collapsible-bar-show-input">
+          <input type="checkbox" value="false" name="{{ form.extra_images.html_name }}" id="id_{{ form.extra_images.html_name }}_0"{% if form.extra_images.value or images.1.image.value or images.1.image.errors or images.2.image.errors or images.3.image.errors %} checked="true"{% endif %}>
+          <label class="collapsible-title" for="id_{{ form.extra_images.html_name }}_0">
+            Fler bilder
+          </label>
+
+          <div class="collapsible-content">
+            {% for image in images|slice:"1:" %}
+            <div class="formset--element {% if not image.errors and not forloop.first and not image.instance.pk %}hide{% endif %}">
+              {{ image.id }}
+              <table>
+                {% include "includes/forms/formfield_tr.html" with field=image.image %}
+                {% if image.instance.pk %}
+                  {% include "includes/forms/formfield_tr.html" with field=image.DELETE %}
+                {% endif %}
+              </table>
+
+              <div class="formset-add-remove-buttons">
+                {% if not forloop.last %}
+                <button type="button" class="formset-add-link">Lägg till en till&hellip;</button>
+                {% endif %}
+                {% if not forloop.first %}
+                <button type="button" class="formset-remove-link">Visa en färre&hellip;</button>
+                {% endif %}
+              </div>
+
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <p class="message">
+        Kalendern skapar inga händelser själv och tar inget ansvar för
+        upphovsrätt. Använd bilder du har rätt att använda, så slipper vi tjafs.
+      </p>
+
+      <div class="formpage__actions">
+        <button type="submit" class="button-big">Spara och visa händelsen</button>
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Hoppa över</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+</main>
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+{% endblock %}

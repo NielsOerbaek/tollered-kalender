@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block page_title %}Din API-nyckel{% endblock %}
+
+{% block hero_title %}Din API-nyckel{% endblock %}
+{% block hero_lead %}{% if can_view %}Här är nyckeln. Den visas bara den här gången — kopiera den nu.{% else %}Nyckeln är redan visad en gång och går inte att läsa igen.{% endif %}{% endblock %}
+
+{% block content %}
+
+<div class="authpage authpage--wide">
+
+  {% if can_view %}
+    <code class="authpage__token">{{ token.api_token }}</code>
+  {% else %}
+    <p class="emptystate">Har du tappat bort nyckeln? Spärra den och skapa en ny.</p>
+  {% endif %}
+
+  <div class="panel">
+    <div class="panel__label">OM NYCKELN</div>
+    <div class="panel__items">
+      <div>
+        <div class="panel__item-meta">Går ut</div>
+        <div class="panel__item-title">{{ token.expiry|default:"Inget utgångsdatum" }}</div>
+      </div>
+      <div class="panel__divider"></div>
+      <div>
+        <div class="panel__item-meta">Kommentar</div>
+        <div class="panel__item-title">{{ token.comment|default:"—" }}</div>
+      </div>
+      <div class="panel__divider"></div>
+      <div>
+        <div class="panel__item-meta">Skapad</div>
+        <div class="panel__item-title">{{ token.created }}</div>
+      </div>
+      <div class="panel__divider"></div>
+      <div>
+        <div class="panel__item-meta">Spärrad</div>
+        <div class="panel__item-title">{{ token.revoked|yesno:"Ja,Nej" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="authpage__links">
+    <a href="{% url "users:token_list" %}">Tillbaka till nycklarna</a>
+  </div>
+
+</div>
+
+{% endblock %}

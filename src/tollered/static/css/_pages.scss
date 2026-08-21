@@ -1,0 +1,773 @@
+// ---------------------------------------------------------------------------
+// Inner-page shell and page-specific components.
+//
+// Consolidation pass: the template rewrites introduced a shared page shell
+// (pagehead / pagebody / pagegutter / pagefoot) plus a handful of page
+// components (auth column, confirmations, own-events list, notices) that had
+// no rules anywhere. Everything here reads from _tokens.scss.
+// ---------------------------------------------------------------------------
+
+// --- Page head --------------------------------------------------------------
+// Rendered inside {% block masthead_extra %}, i.e. on the $green-dark masthead
+// ground — it replaces .hero, so it inherits the hero's rhythm.
+
+.pagehead {
+  margin-top: 40px;
+  max-width: 62ch;
+
+  @include at-mobile {
+    margin-top: 24px;
+  }
+
+  &--slim {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: none;
+    margin-top: 26px;
+  }
+
+  &--compact {
+    margin-top: 30px;
+  }
+
+  &__back {
+    display: inline-block;
+    font-size: 13px;
+    color: $on-dark-3;
+    text-decoration: none;
+
+    &:hover {
+      color: $on-dark;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    color: $on-dark-3;
+    margin: 18px 0 0;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: $on-dark;
+    margin: 8px 0 0;
+    text-wrap: pretty;
+
+    @include at-mobile {
+      font-size: 31px;
+    }
+  }
+
+  &__lead {
+    font-family: $font-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $on-dark-2;
+    margin: 14px 0 0;
+    max-width: 48ch;
+  }
+
+  &__tag {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: $radius-pill;
+    border: 1px solid $green-mid;
+    color: $on-dark-2;
+    white-space: nowrap;
+  }
+}
+
+// --- Page body --------------------------------------------------------------
+// .pagebody carries only the vertical rhythm; horizontal gutters come from
+// .pagegutter, so blocks that bring their own padding (event_card) can opt out.
+
+.pagebody {
+  display: block;
+  padding-bottom: 56px;
+
+  @include at-mobile {
+    padding-bottom: 40px;
+  }
+}
+
+.pagegutter {
+  padding: 0 $page-pad;
+
+  @include at-mobile {
+    padding: 0 $page-pad-mobile;
+  }
+}
+
+.pagefoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid $line;
+
+  &__back {
+    font-size: 14px;
+    color: $ink-2;
+
+    &:hover {
+      color: $ink;
+    }
+  }
+
+  &__cta {
+    font-size: 14px;
+    font-weight: 500;
+    color: $rust;
+
+    &:hover {
+      color: $rust-dark;
+    }
+  }
+}
+
+// --- Long-form copy outside a .card__layout ---------------------------------
+
+.prose {
+  max-width: 68ch;
+  margin: 22px 0 0;
+
+  > p,
+  > ul,
+  > ol,
+  > blockquote {
+    font-family: $font-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: $ink-2;
+    max-width: 68ch;
+  }
+
+  > p {
+    margin: 0 0 0.9em;
+  }
+
+  > ul,
+  > ol {
+    padding-left: 1.3em;
+    margin: 0 0 0.9em;
+  }
+
+  li + li {
+    margin-top: 0.3em;
+  }
+
+  h2 {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 1.5em;
+    letter-spacing: -0.015em;
+    color: $ink;
+    margin: 1.4em 0 0.4em;
+  }
+}
+
+// --- Panels laid out on a detail page ---------------------------------------
+
+.detailmeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+
+  @include at-mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panelstack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+// Wide tables scroll inside their own box rather than pushing the sheet.
+.tablescroll {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+// --- Notices ----------------------------------------------------------------
+// Same tint pairs as the alert variants in _message.scss.
+
+.noticebar {
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 13px 16px;
+  border-radius: $radius-lg;
+  margin: 24px 0 0;
+  max-width: 74ch;
+
+  strong {
+    font-weight: 500;
+  }
+
+  &--cancelled {
+    background: #f0dcd5;
+    border: 1px solid #e6cbc2;
+    color: $rust-dark;
+  }
+
+  &--draft {
+    background: #ede3cb;
+    border: 1px solid #e0d5b4;
+    color: #6b5518;
+  }
+}
+
+// --- "Finalize your event" checklist ----------------------------------------
+
+.checklist {
+  margin: 28px 0 8px;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $paper-card;
+  padding: 24px;
+  max-width: 74ch;
+
+  @include at-mobile {
+    padding: 18px;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: $ink;
+    margin: 0;
+  }
+
+  &__lead {
+    font-family: $font-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: $ink-2;
+    margin: 8px 0 0;
+    max-width: 62ch;
+  }
+
+  &__items {
+    list-style: none;
+    counter-reset: checklist;
+    margin: 20px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__item {
+    counter-increment: checklist;
+    border-top: 1px solid $line-soft;
+    padding-top: 18px;
+    padding-left: 38px;
+    position: relative;
+
+    &::before {
+      content: counter(checklist);
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 24px;
+      height: 24px;
+      border-radius: $radius-pill;
+      background: $green-dark;
+      color: $on-dark;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__item-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: $ink;
+    margin: 0;
+  }
+
+  &__item-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: $ink-3;
+    margin: 6px 0 14px;
+    max-width: 58ch;
+  }
+}
+
+// --- Long form pages (event create / update / images) -----------------------
+
+.formpage {
+  padding: 32px 0 0;
+
+  &__note {
+    font-size: 15px;
+    line-height: 1.5;
+    color: $ink-3;
+    max-width: 66ch;
+    margin: 0 0 26px;
+  }
+
+  &__form {
+    margin: 0;
+  }
+
+  &__section {
+    margin: 32px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid $line;
+  }
+
+  &__actions {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid $line-strong;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  &__hint {
+    font-size: 14px;
+    color: $ink-3;
+    margin: 0;
+    max-width: 44ch;
+  }
+}
+
+// --- Confirmation pages (cancel / delete / publish / duplicate) --------------
+
+.confirmpanel {
+  max-width: 620px;
+  margin: 44px 0 24px;
+  background: $paper-card;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: 28px;
+
+  @include at-mobile {
+    padding: 20px;
+    margin-top: 28px;
+  }
+
+  &__state {
+    font-size: 14px;
+    color: $ink-3;
+    margin: 0 0 18px;
+  }
+
+  &__state-value {
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: $radius;
+
+    &--live {
+      background: #dce6dc;
+      color: $green-soft;
+    }
+
+    &--draft {
+      background: $paper-raised;
+      color: $ink-3;
+    }
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: $ink;
+    margin: 0;
+
+    @include at-mobile {
+      font-size: 25px;
+    }
+  }
+
+  &__lead {
+    font-family: $font-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $ink-2;
+    margin: 14px 0 0;
+  }
+
+  &__note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $ink-3;
+    margin: 14px 0 0;
+  }
+
+  &__form {
+    margin: 24px 0 0;
+
+    table {
+      width: 100%;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid $line-soft;
+  }
+}
+
+.confirmalts {
+  margin: 22px 0 0;
+  padding: 16px 18px;
+  background: $paper-sunken;
+  border-radius: $radius;
+
+  &__label {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: $ink-2;
+    margin: 0 0 8px;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 15px;
+    line-height: 1.55;
+    color: $ink-3;
+
+    li + li {
+      margin-top: 6px;
+    }
+  }
+}
+
+// --- "Mina händelser" dashboard ---------------------------------------------
+
+.ownlist {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $line-strong;
+}
+
+.ownrow {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "thumb body status"
+    "thumb actions actions";
+  gap: 6px 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid $line;
+  align-items: start;
+
+  @include at-mobile {
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb body"
+      "status status"
+      "actions actions";
+    gap: 10px 12px;
+  }
+
+  &__thumb {
+    grid-area: thumb;
+    width: 84px;
+    height: 84px;
+    border-radius: $radius;
+    overflow: hidden;
+    background: $paper-raised;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include at-mobile {
+      width: 60px;
+      height: 60px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__thumb-empty {
+    font-size: 11px;
+    // $ink-3, not $ink-muted: at 11px on $paper-raised, $ink-muted is 3.8:1.
+    color: $ink-3;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  &__body {
+    grid-area: body;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+
+    a {
+      color: $ink;
+      text-decoration: none;
+
+      &:hover {
+        color: $ink;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  &__when {
+    font-size: 14px;
+    color: $ink-3;
+    margin: 4px 0 0;
+  }
+
+  &__more {
+    color: $ink-muted;
+  }
+
+  &__missing {
+    color: $rust;
+  }
+
+  &__meta {
+    font-size: 14px;
+    color: $ink-3;
+    margin: 2px 0 0;
+  }
+
+  &__status {
+    grid-area: status;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    @include at-mobile {
+      justify-self: start;
+    }
+  }
+
+  &__actions {
+    grid-area: actions;
+    align-self: end;
+
+    .button-menu {
+      margin: 0;
+    }
+  }
+
+  &--cancelled &__title a {
+    text-decoration: line-through;
+  }
+}
+
+.statuspill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: $radius;
+  white-space: nowrap;
+
+  &--live {
+    background: #dce6dc;
+    color: $green-soft;
+  }
+
+  &--draft {
+    background: $paper-raised;
+    color: $ink-3;
+  }
+
+  &--cancelled {
+    background: #f0dcd5;
+    color: $rust-dark;
+  }
+}
+
+// --- Auth / account pages ---------------------------------------------------
+// These render inside base.html's default .card > .card__text wrapper, which
+// already supplies the page gutter, so .authpage only sets the measure.
+
+// The new-vs-returning chooser that fronts /users/login/. Two equal cards —
+// deliberately not one primary and one secondary, because which path a visitor
+// needs depends on them, not on us. Only the button fill differs, nudging
+// first-timers (the majority in a village that has just got a calendar).
+.authchoice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 8px;
+
+  @include at-mobile {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background: $paper-card;
+    padding: 24px;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+    color: $ink;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: $ink-3;
+    margin: 0 0 20px;
+    // Push the buttons to a shared baseline even when the two blurbs differ
+    // in length, so the cards don't look ragged.
+    flex: 1 1 auto;
+  }
+
+  &__button {
+    display: block;
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: $radius;
+    border: 1px solid $line-input;
+    background: transparent;
+    color: $ink;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $green-dark;
+      background: $paper-raised;
+      color: $ink;
+      text-decoration: none;
+    }
+
+    &--primary {
+      background: $rust;
+      border-color: $rust;
+      color: $on-dark;
+
+      &:hover {
+        background: $rust-dark;
+        border-color: $rust-dark;
+        color: $on-dark;
+      }
+    }
+  }
+}
+
+.authpage {
+  max-width: 560px;
+  margin: 40px 0 64px;
+
+  // The chooser needs room for two cards side by side.
+  &--choice {
+    max-width: 720px;
+  }
+
+  @include at-mobile {
+    margin: 26px 0 44px;
+  }
+
+  &--wide {
+    max-width: 880px;
+  }
+
+  &__section {
+    border-top: 1px solid $line;
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 14px;
+
+    a {
+      color: $rust;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: $rust-dark;
+      }
+    }
+  }
+
+  // Deliberately $ink-3, not .muted — $ink-muted on $paper-page is 4.16:1,
+  // which is under AA for body text.
+  &__note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $ink-3;
+    max-width: 62ch;
+    margin: 16px 0 0;
+  }
+
+  &__token {
+    display: block;
+    background: $paper-sunken;
+    border: 1px solid $line-input;
+    padding: 14px 16px;
+    border-radius: $radius;
+    font-size: 15px;
+    word-break: break-all;
+    user-select: all;
+    margin-bottom: 24px;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  .panel + .panel,
+  .panel + .authpage__links {
+    margin-top: 18px;
+  }
+}

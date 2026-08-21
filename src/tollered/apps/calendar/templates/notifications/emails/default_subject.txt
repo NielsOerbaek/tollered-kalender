@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% trans "Tollereds kalender:" %} - {% for notification in notifications|slice:3 %}{{ notification.label }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endautoescape %}

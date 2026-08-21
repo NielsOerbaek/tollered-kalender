@@ -1,0 +1,473 @@
+// ---------------------------------------------------------------------------
+// Forms — the shared control system.
+//
+// Everything here is scoped to `main`, because the dark chrome inputs (the
+// hero search in the masthead, the feed URL in the footer) live outside it and
+// own their own styling in _chrome.scss.
+//
+// Two markup patterns exist in the templates and both are served from here:
+//
+//   1. includes/forms/formfield.html  →  .form-group.row + .col-md-4/.col-md-8
+//      (login, signup, profile, "part of another event", "other calendars")
+//   2. Django-admin style  →  <fieldset class="module aligned"> + .form-row
+//      (password change / password reset confirm)
+//
+// The table pattern (includes/forms/formfield_tr.html) layers its own layout
+// on top of these controls in _form-in-table.scss.
+// ---------------------------------------------------------------------------
+
+// A text field that spans the whole sheet is unreadable. Cap everything.
+$field-max: 460px; // single-line text, email, password…
+$field-max-wide: 620px; // textareas and the long "name" fields
+$field-max-select: 340px;
+
+$focus-ring: 0 0 0 3px rgba(142, 59, 42, 0.18); // $rust at low alpha
+
+// flexboxgrid only defines .col-md-* from 62em up; below that the two columns
+// of a .form-group collapse to content width and look broken, so we stack them
+// ourselves at exactly the same breakpoint.
+$bp-grid-md: 62em;
+
+@mixin below-grid-md {
+  @media only screen and (max-width: #{$bp-grid-md - 0.01em}) {
+    @content;
+  }
+}
+
+main {
+  form {
+    margin: 0 0 2em 0;
+  }
+
+  // --- Controls -------------------------------------------------------------
+  // Element+attribute selectors so any component class (.tollered-table-form,
+  // .hero__search-input, .share-text-input…) can still override them.
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    max-width: $field-max;
+    padding: 9px 11px;
+    font-family: $font-sans;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: $ink;
+    background: $paper-card;
+    border: 1px solid $line-input;
+    border-radius: $radius;
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+
+    &::placeholder {
+      color: $ink-muted;
+    }
+
+    &:hover:not(:disabled):not([readonly]) {
+      border-color: $line-frame;
+    }
+
+    // No `outline` here on purpose: _base.scss paints a :focus-visible
+    // outline for keyboard users and we must not cancel it.
+    &:focus {
+      border-color: $rust;
+      box-shadow: $focus-ring;
+    }
+
+    &:disabled {
+      background: $paper-sunken;
+      color: $ink-muted;
+      cursor: not-allowed;
+    }
+
+    &[readonly] {
+      background: $paper-raised;
+      color: $ink-3;
+    }
+  }
+
+  select {
+    max-width: $field-max-select;
+    // Leave room for the native arrow so long option labels don't touch it.
+    padding-right: 30px;
+  }
+
+  select[multiple] {
+    padding: 6px;
+    max-width: $field-max;
+  }
+
+  // Long-form copy is set in the serif, in a textarea as everywhere else.
+  textarea {
+    max-width: $field-max-wide;
+    min-height: 130px;
+    font-family: $font-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    width: auto;
+    min-width: 160px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: $rust;
+    vertical-align: middle;
+  }
+
+  input[type="file"] {
+    display: block;
+    max-width: $field-max-wide;
+    font-size: 14px;
+    color: $ink-3;
+
+    &::file-selector-button {
+      font-family: $font-sans;
+      font-size: 13px;
+      font-weight: 500;
+      color: $ink-2;
+      background: $paper-card;
+      border: 1px solid $line-input;
+      border-radius: $radius;
+      padding: 7px 12px;
+      margin-right: 12px;
+      cursor: pointer;
+    }
+
+    &:hover::file-selector-button {
+      border-color: $green-dark;
+      color: $ink;
+    }
+  }
+
+  // --- Labels, help, required ----------------------------------------------
+
+  label {
+    font-family: $font-sans;
+    font-size: 14px;
+    font-weight: 500;
+    color: $ink-2;
+  }
+
+  // Checkbox / radio groups. Django 4.2 renders CheckboxSelectMultiple and
+  // RadioSelect as
+  //   <div id="id_field"><div><label for=…><input> Text</label></div>…</div>
+  // so the group is a plain div, not a list.
+  div[id^="id_"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+
+    > div {
+      flex: 0 0 auto;
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      color: $ink;
+      cursor: pointer;
+    }
+  }
+
+  // Help text. `.text-muted` comes from formfield.html, `.help` from the
+  // password templates.
+  // $ink-3 rather than $ink-muted: at 13px, $ink-muted on $paper-page only
+  // reaches ~4.2:1, which is under AA for body-size text.
+  .text-muted,
+  .help {
+    font-size: 13px;
+    line-height: 1.5;
+    color: $ink-3;
+    max-width: 62ch;
+    margin: 6px 0 0;
+  }
+
+  // The required marker, moved into the <label> by formfield.html. It inherits
+  // $ink-2 from the label, so it needs its own colour to read as a marker.
+  .form-required {
+    color: $rust;
+    font-weight: 500;
+    margin-left: 2px;
+  }
+
+  // .form-label is an alias on the same element as .form-control-label.
+  .form-help {
+    font-size: 13px;
+    line-height: 1.5;
+    color: $ink-3;
+    max-width: 62ch;
+    margin: 6px 0 0;
+  }
+
+  // --- Error state ---------------------------------------------------------
+
+  .text-danger,
+  .errornote {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: $rust;
+    margin: 6px 0 0;
+  }
+
+  .errornote {
+    font-size: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid $rust;
+    background: $paper-raised;
+    margin: 0 0 18px;
+  }
+
+  // Django's own <ul class="errorlist">, emitted by {{ field.errors }} and by
+  // the raw {{ form.x.errors }} calls in the password templates. Overrides the
+  // upstream bold-on-pink block in _message.scss.
+  ul.errorlist {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 500;
+    color: $rust;
+
+    li {
+      margin: 2px 0;
+      padding: 0;
+    }
+  }
+
+  // formerrors.html / formfield.html wrap errors in a .form-errors box.
+  .form-errors {
+    flex: 1 1 100%;
+    margin: 6px 0 0;
+
+    &__title {
+      font-size: 14px;
+      font-weight: 500;
+      color: $rust;
+      margin: 0 0 6px;
+    }
+  }
+
+  .form-error {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: $rust;
+    margin: 2px 0 0;
+  }
+
+  .form-control-danger,
+  .has-danger input[type="text"],
+  .has-danger input[type="email"],
+  .has-danger input[type="password"],
+  .has-danger input[type="url"],
+  .has-danger input[type="number"],
+  .has-danger select,
+  .has-danger textarea {
+    border-color: $rust;
+
+    &:focus {
+      box-shadow: $focus-ring;
+    }
+  }
+
+  .has-danger .form-control-label {
+    color: $rust;
+  }
+
+  // --- .form-group (includes/forms/formfield.html) --------------------------
+
+  .form-group {
+    margin-bottom: 22px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // Stack label over field until the grid's own md breakpoint kicks in.
+    @include below-grid-md {
+      > .col-md-4,
+      > .col-md-8 {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+    }
+
+    // Label column.
+    .form-control-label {
+      display: block;
+      padding-top: 10px;
+      color: $ink-2;
+
+      @include below-grid-md {
+        padding-top: 0;
+        padding-bottom: 5px;
+      }
+    }
+
+    // Field column. Laid out as a baseline row so the bare "*" required
+    // marker the template prints after the widget sits beside the field
+    // instead of dropping onto a line of its own; errors and help text get
+    // a full-width basis and stack underneath.
+    > .col-md-8 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 8px;
+      // Inherited only by the bare "*" text node — every real child below
+      // sets its own colour.
+      color: $rust;
+      font-weight: 500;
+
+      > input,
+      > select,
+      > textarea {
+        flex: 1 1 260px;
+        width: auto;
+        min-width: 0;
+      }
+
+      > input[type="checkbox"],
+      > input[type="radio"] {
+        flex: 0 0 auto;
+      }
+
+      > ul,
+      > p,
+      > div {
+        flex: 1 0 100%;
+        color: $ink;
+        font-weight: 400;
+      }
+
+      > p {
+        margin: 6px 0 0;
+      }
+    }
+  }
+
+  // Several templates park a lone submit button in a bare .row with an empty
+  // .col-md-4 as the alignment gutter. That gutter is dead weight once the
+  // columns stop existing.
+  @include below-grid-md {
+    .row > .col-md-4:empty {
+      display: none;
+    }
+  }
+
+  // --- fieldset / legend ----------------------------------------------------
+  // Used by the password change + password reset templates.
+
+  fieldset {
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $paper-card;
+    padding: 20px 22px;
+    margin: 0 0 24px;
+    max-width: 720px;
+
+    @include at-mobile {
+      padding: 16px $page-pad-mobile;
+    }
+  }
+
+  legend {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    color: $ink;
+    padding: 0 8px;
+    margin-left: -8px;
+  }
+
+  .form-row {
+    margin-bottom: 20px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+  }
+
+  .submit-row {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  // --- Buttons --------------------------------------------------------------
+  // The login/signup/password templates ship bare <button> and
+  // <input type="submit"> elements with no class at all — those are the
+  // "unstyled browser button". Give them the rust CTA by default; anything
+  // carrying a class (.button, .button-big, the formset add/remove buttons)
+  // still wins on specificity and keeps its own look.
+
+  button,
+  input[type="submit"],
+  input[type="reset"] {
+    display: inline-block;
+    width: auto;
+    font-family: $font-sans;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 12px 22px;
+    border: 1px solid $rust;
+    border-radius: $radius;
+    background: $rust;
+    color: $on-dark;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease;
+
+    &:hover {
+      background: $rust-dark;
+      border-color: $rust-dark;
+      color: $on-dark;
+    }
+
+    &:disabled {
+      background: $paper-sunken;
+      border-color: $line-input;
+      color: $ink-muted;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Forms inside a content card get a little air above them.
+.card form {
+  margin-top: 18px;
+}

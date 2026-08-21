@@ -1,0 +1,87 @@
+// ---------------------------------------------------------------------------
+// Collapsible bars
+//
+// A checkbox/radio toggle followed by its label and a hidden panel. Used all
+// over the event, location and profile forms. Two flavours:
+//   .collapsible-bar                    the checkbox is hidden, the whole
+//                                       title row is the toggle
+//   .collapsible-bar-show-input         the checkbox/radio stays visible,
+//                                       because it is a real form field
+// ---------------------------------------------------------------------------
+
+.collapsible-bar {
+  margin: 0 0 14px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $paper-card;
+  // Clips the title's corners to the frame and contains the floated input
+  // used by the -show-input variant.
+  overflow: hidden;
+
+  > input[type="checkbox"],
+  > input[type="radio"] {
+    display: none;
+  }
+
+  .collapsible-title {
+    display: block;
+    padding: 11px 14px;
+    background: $green-dark;
+    color: $on-dark;
+    font-family: $font-sans;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+
+    &:hover {
+      background: $green-darkest;
+    }
+  }
+
+  // Chevrons: show the one that matches the current state.
+  .collapsible-title .maximize {
+    display: inline-block;
+  }
+
+  .collapsible-title .minimize {
+    display: none;
+  }
+
+  > input:checked ~ .collapsible-title .maximize {
+    display: none;
+  }
+
+  > input:checked ~ .collapsible-title .minimize {
+    display: inline-block;
+  }
+
+  .collapsible-content {
+    display: none;
+    padding: 16px 14px;
+    color: $ink;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  > input:checked ~ .collapsible-content {
+    display: block;
+  }
+}
+
+// The visible-input variant: the box floats into the title row, so the label
+// text flows beside it and the green bar still runs the full width.
+.collapsible-bar-show-input {
+  > input[type="checkbox"],
+  > input[type="radio"] {
+    display: inline-block;
+    float: left;
+    width: 16px;
+    height: 16px;
+    margin: 13px 8px 0 14px;
+    accent-color: $rust;
+    cursor: pointer;
+  }
+}

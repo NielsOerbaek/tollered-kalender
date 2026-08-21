@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Lägg upp något{% endblock %}
+{% block meta_description %}Lägg upp ett möte, en match, en arbetsdag, en loppis eller en konsert i Tollereds kalender.{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead">
+  <a class="pagehead__back" href="{% url "calendar:index" %}">&larr; Tillbaka till kalendern</a>
+  <p class="pagehead__eyebrow">NY HÄNDELSE</p>
+  <h1 class="pagehead__title">Lägg upp något</h1>
+  <p class="pagehead__lead">
+    Namn, tid och plats räcker för att komma vidare — resten kan du fylla i
+    efteråt. Ingenting syns för byn förrän du publicerar det själv.
+  </p>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+  <div class="formpage">
+
+    {% if forms_had_errors %}
+    <div class="message message__error" role="alert">
+      Något blev fel. Kolla fälten som är markerade nedan.
+    </div>
+    {% endif %}
+
+    <p class="formpage__note">
+      Första gången du lägger upp något? Läs
+      <a href="{% url "news:about" %}">om kalendern</a> först — där står vad som
+      passar här och hur en bra beskrivning ser ut.
+    </p>
+
+    <form action="" method="POST" class="tollered-table-form event__form formpage__form" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% include "calendar/includes/event_form.html" %}
+
+      <div class="formpage__actions">
+        <button type="submit" class="button-big">Spara och gå vidare &raquo;</button>
+        <p class="formpage__hint">
+          Nästa steg är bilder. Därefter publicerar du händelsen själv.
+        </p>
+      </div>
+    </form>
+
+  </div>
+</div>
+</main>
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+{% endblock %}

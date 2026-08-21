@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block page_title %}Skapa en API-nyckel{% endblock %}
+
+{% block hero_title %}Skapa en API-nyckel{% endblock %}
+{% block hero_lead %}Sätt ett utgångsdatum om nyckeln ska sluta gälla, och skriv en kommentar så att du vet vad den används till.{% endblock %}
+
+{% block content %}
+
+<div class="authpage authpage--wide">
+
+  <form method="POST" class="tollered-table-form event__form">
+    {% csrf_token %}
+
+    <table>
+      {% include "includes/forms/formfield_tr.html" with field=form.expiry special_tr_field_class="event_form_datetime" %}
+      {% include "includes/forms/formfield_tr.html" with field=form.comment %}
+    </table>
+
+    <div class="submit-row">
+      <button type="submit" class="button-big">Skapa nyckel</button>
+      <a class="button-quiet" href="{% url "users:token_list" %}">Avbryt</a>
+    </div>
+
+  </form>
+
+  <div class="sidenote">
+    <p>Nyckeln visas på nästa sida — en enda gång. Kopiera den direkt och spara den på ett säkert ställe.</p>
+  </div>
+
+</div>
+
+{% endblock %}

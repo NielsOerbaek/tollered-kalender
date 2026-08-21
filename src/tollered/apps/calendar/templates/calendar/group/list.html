@@ -1,0 +1,23 @@
+{% extends base_template_name|default:"base.html" %}
+
+{% block page_title %}Grupper{% endblock %}
+{% block nav_groups %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Grupper i byn{% endblock %}
+{% block hero_lead %}Föreningar, lag och lösa gäng som lägger upp något i kalendern. Klicka på en grupp för att se vad de har på gång.{% endblock %}
+
+{% block content %}
+
+{% if groups %}
+<div class="panel__chips" style="margin-top: 32px;">
+  {% for group in groups %}
+  <a class="panel__chip" href="{% url "calendar:group_detail" pk=group.pk %}">
+    {{ group.name }}{% if group.event_count %} <span class="muted">{{ group.event_count }}</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="emptystate">Inga grupper har lagt upp något än.</p>
+{% endif %}
+
+{% endblock %}

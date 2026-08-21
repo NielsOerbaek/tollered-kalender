@@ -1,0 +1,665 @@
+from datetime import timedelta
+
+from django import forms
+from django.db.models import Q
+from django.forms.models import BaseInlineFormSet
+from django.forms.models import inlineformset_factory
+from django.utils import timezone
+from django.utils import translation
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+from tollered.apps.calendar import widgets
+from tollered.apps.calendar.utils import get_now
+from tollered.apps.calendar.widgets import ImageInput
+from tollered.apps.users.models import Group
+from tollered.apps.users.models import Location
+
+from . import models
+
+
+class EventForm(forms.ModelForm):
+    (LOCATION_EXISTING, LOCATION_NEW, LOCATION_TBA, LOCATION_ONLINE_ONLY) = range(4)
+
+    def __init__(self, *args, **kwargs):  # noqa: max-complexity=13
+        self.user = kwargs.pop("user", None)
+        initial = kwargs.get("initial", {})
+        instance = kwargs.get("instance", None)
+        if instance and instance.pk:
+            if instance.location:
+                initial["location_choice"] = self.LOCATION_EXISTING
+            elif instance.location_tba:
+                initial["location_choice"] = self.LOCATION_TBA
+            elif instance.venue_name:
+                initial["location_choice"] = self.LOCATION_NEW
+            elif instance.online:
+                initial["location_choice"] = self.LOCATION_ONLINE_ONLY
+            else:
+                initial["location_choice"] = self.LOCATION_EXISTING
+
+            if instance.recurrences.exists():
+                initial["recurrence_choice"] = True
+
+        if instance and instance.pk:
+            initial["spheres"] = instance.spheres.all().values_list("id", flat=True)
+
+        kwargs["initial"] = initial
+        super().__init__(*args, **kwargs)
+        tag_properties = models.TagProperty.objects.filter(
+            enabled=True, locale=translation.get_language()
+        )
+        tags = []
+        tag_labels = {}
+        for item in tag_properties:
+            tags_of_property = list(item.tags.all())
+            tags += tags_of_property
+            for tag in tags_of_property:
+                tag_labels[tag] = item.feature_headline
+        self.fields["tags"].choices = [(t, tag_labels[t]) for t in set(tags)]
+        if self.instance and self.instance.pk:
+            # Ensure that previously chosen tags are not removed if somehow the featured tag isnt available
+            # anymore.
+            previous_tags = self.instance.tags.all()
+            self.fields["tags"].initial = []
+            for tag in previous_tags:
+                if tag not in tags:
+                    self.fields["tags"].choices.append((tag, tag))
+                self.fields["tags"].initial.append(tag)
+
+            # Always allow previously used parent event, so we don't truncate the value in subsequent updates
+            if instance.parent_event:
+                self.fields["parent_event"].queryset = (
+                    models.Event.objects.editable_by_user(self.user).future()
+                    | models.Event.objects.filter(id=instance.parent_event.id)
+                )
+            else:
+                self.fields[
+                    "parent_event"
+                ].queryset = models.Event.objects.editable_by_user(self.user).future()
+        else:
+            # Allow to select parent events in the future that the user has access to edit.
+            # This means a user cannot add their event to some other user's event.
+            self.fields[
+                "parent_event"
+            ].queryset = models.Event.objects.editable_by_user(self.user).future()
+
+        # Upstream django-dukop federates several city calendars ("spheres"), so it
+        # asks which one an event belongs to. Tollered runs a single sphere,
+        # where that question has exactly one possible answer and only serves
+        # to confuse. Keep the fields — the save path and signals rely on
+        # origin_sphere — but hide them and answer on the user's behalf.
+        # The flag drives event_form.html; this restores itself automatically
+        # if a second sphere is ever added.
+        sphere_choices = models.Sphere.objects.active().filter(sub_spheres=None)
+        self.single_sphere = sphere_choices.count() < 2
+        if self.single_sphere:
+            only_sphere = sphere_choices.first()
+            if only_sphere:
+                self.fields["origin_sphere"].widget = forms.HiddenInput()
+                self.fields["origin_sphere"].initial = only_sphere.pk
+                self.fields["origin_sphere"].help_text = ""
+                self.fields["spheres"].widget = forms.MultipleHiddenInput()
+                self.fields["spheres"].initial = [only_sphere.pk]
+                self.fields["spheres"].help_text = ""
+
+    origin_sphere = forms.ModelChoiceField(
+        widget=forms.RadioSelect(),
+        queryset=models.Sphere.objects.active().filter(sub_spheres=None),
+        label=_("Calendar"),
+        required=True,
+        help_text=_(
+            "Select the primary calendar for which this event is relevant. If other calendars apply, you can choose them under 'Listing options'",
+        ),
+    )
+
+    spheres = forms.ModelMultipleChoiceField(
+        widget=forms.CheckboxSelectMultiple,
+        queryset=models.Sphere.objects.active().filter(sub_spheres=None),
+        label=_("Calendars"),
+        help_text=_("Select other calendars which this event is relevant for."),
+        required=False,
+    )
+
+    location = forms.ModelChoiceField(
+        queryset=Location.objects.filter(
+            deactivated=False, is_restricted=False
+        ).distinct(),
+        required=False,
+        label=_("Location"),
+        help_text=_(
+            "Choose an existing location and add this event to the location's list of events"
+        ),
+    )
+
+    location_choice = forms.TypedChoiceField(
+        choices=[
+            (LOCATION_EXISTING, "existing"),
+            (LOCATION_NEW, "new"),
+            (LOCATION_TBA, "tba"),
+            (LOCATION_ONLINE_ONLY, "online"),
+        ],
+        coerce=lambda val: int(val),
+        widget=forms.RadioSelect(),
+        required=True,
+    )
+
+    location_new = forms.BooleanField(
+        label=_("Save location"),
+        help_text=_(
+            "Add the location as a fixed location for other users and groups to choose from when making events. "
+            "Add only if the location will host/have future reoccurring events. Please consider relevance and check "
+            "above Existing Location for potential duplicates."
+        ),
+        required=False,
+    )
+
+    recurrence_choice = forms.BooleanField(
+        widget=forms.RadioSelect(),
+        required=False,
+        initial=False,
+    )
+
+    tags = forms.TypedMultipleChoiceField(
+        choices=[],
+        required=False,
+        label=_("Tags"),
+        help_text=_("Choose among featured tags"),
+        coerce=lambda val: str(val),
+        widget=forms.CheckboxSelectMultiple(),
+    )
+
+    parent_event = forms.ModelChoiceField(
+        queryset=models.Event.objects.none(),
+        label=_("Main event"),
+        help_text=_(
+            "This event is part of the chosen event and should be listed in its program."
+        ),
+        required=False,
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        venue_name = self.cleaned_data.get("venue_name", None)
+        location_choice = self.cleaned_data.get("location_choice", None)
+        if location_choice == self.LOCATION_NEW and not venue_name:
+            self.add_error("venue_name", _("You should supply a name of the location"))
+        return cleaned_data
+
+    class Meta:
+        model = models.Event
+        fields = (
+            "name",
+            "description",
+            "is_cancelled",
+            "online",
+            "location",
+            "venue_name",
+            "street",
+            "zip_code",
+            "city",
+            "origin_sphere",
+            "spheres",
+            "location_choice",
+            "parent_event",
+        )
+
+    def save(self, commit=True):
+        """
+        The implementation of commit is a bit false: We know that this can be
+        called with commit=False from inheriting classes, but we will still
+        create new locations. To change this behavior, wrap calls in
+        transaction.atomic
+        """
+
+        cleaned_data = self.cleaned_data
+        instance = super().save(commit=False)
+        location_choice = cleaned_data["location_choice"]
+
+        # This should be overwritten explicitly
+        instance.location_tba = False
+
+        if location_choice == self.LOCATION_EXISTING and instance.location:
+            instance.venue_name = instance.location.name
+            instance.street = instance.location.street
+            instance.zip_code = instance.location.zip_code
+            instance.city = instance.location.city
+
+        elif location_choice == self.LOCATION_NEW:
+            if cleaned_data["location_new"]:
+                location = Location.objects.create(
+                    name=instance.venue_name,
+                    street=instance.street,
+                    zip_code=instance.zip_code,
+                    city=instance.city,
+                )
+                location.members.add(self.user)
+                instance.location = location
+
+        elif location_choice == self.LOCATION_TBA:
+            instance.location = None
+            instance.venue_name = None
+            instance.street = None
+            instance.zip_code = None
+            instance.city = None
+            instance.location_tba = True
+
+        elif location_choice == self.LOCATION_ONLINE_ONLY:
+            instance.location = None
+            instance.venue_name = None
+            instance.street = None
+            instance.zip_code = None
+            instance.city = None
+            instance.online = True
+
+        if commit:
+            instance.save()
+            instance.tags.set(self.cleaned_data["tags"], clear=True)
+
+        return instance
+
+
+class CreateEventForm(EventForm):
+    HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.user:
+            if self.user.is_superuser:
+                self.fields["host"].queryset = Group.objects.filter(
+                    deactivated=False, location=None
+                )
+            else:
+                self.fields["host"].queryset = Group.objects.filter(
+                    members=self.user, deactivated=False
+                )
+
+    host_choice = forms.TypedChoiceField(
+        choices=[
+            (HOST_USER, "user"),
+            (HOST_EXISTING, "existing"),
+            (HOST_NEW, "new"),
+            (HOST_NONE, "unspecified"),
+        ],
+        coerce=lambda val: int(val),
+        widget=forms.RadioSelect(),
+        required=False,
+    )
+
+    host = forms.ModelChoiceField(
+        queryset=Group.objects.none(),
+        required=False,
+        label=_("Host group"),
+        help_text=_("Choose one of your existing groups or create a new one"),
+    )
+
+    new_host = forms.CharField(
+        label=_("New group"),
+        help_text=_(
+            "Name of the new group, for instance 'Marxist Book Reading Circle'"
+        ),
+        required=False,
+    )
+
+    class Meta(EventForm.Meta):
+        fields = (
+            "name",
+            "description",
+            "online",
+            "host",
+            "new_host",
+            "location",
+            "venue_name",
+            "street",
+            "zip_code",
+            "city",
+            "origin_sphere",
+            "spheres",
+            "location_choice",
+            "host_choice",
+        )
+        help_texts = {
+            "host": _(
+                "A group may host an event and be displayed as the author of the event text. You can only choose an existing group if you have been allowed membership of that group."
+            )
+        }
+
+    def save(self, commit=True):
+        cleaned_data = self.cleaned_data
+        instance = super().save(commit=False)
+
+        # We have default published=False for new instances
+        instance.published = False
+
+        host_choice = cleaned_data["host_choice"]
+
+        if host_choice == self.HOST_USER:
+            instance.display_owner_user = True
+        elif host_choice == self.HOST_NEW:
+            host = Group.objects.create(name=cleaned_data["new_host"])
+            host.members.add(self.user)
+            instance.host = host
+        elif host_choice == self.HOST_NONE:
+            instance.host = None
+
+        if commit:
+            instance.save()
+            instance.tags.set(self.cleaned_data["tags"], clear=True)
+
+        return instance
+
+
+class EventCancelForm(forms.ModelForm):
+    class Meta:
+        model = models.Event
+        fields = ("is_cancelled",)
+
+
+class EventPublishForm(forms.ModelForm):
+    change_published = forms.CharField(required=False)
+    change_unpublished = forms.CharField(required=False)
+
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        if self.cleaned_data["change_published"]:
+            event.published = True
+        elif self.cleaned_data["change_unpublished"]:
+            event.published = False
+        event.save()
+        return event
+
+    class Meta:
+        model = models.Event
+        fields = ("published",)
+
+
+class EventDeleteForm(forms.ModelForm):
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        event.deleted_on = timezone.now()
+        event.save()
+        return event
+
+    class Meta:
+        model = models.Event
+        fields = ("deleted",)
+        help_texts = {"deleted": _("Confirm to permanently remove this event")}
+
+
+class EventDuplicateForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        self.duplicated_by = kwargs.pop("duplicated_by", None)
+        super().__init__(*args, **kwargs)
+
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        return event.duplicate(duplicated_by=self.duplicated_by)
+
+    class Meta:
+        model = models.Event
+        fields = []
+
+
+class EventTimeForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        initial = kwargs.get("initial", {})
+        # default_start = (timezone.now() + timedelta(days=1)).replace(
+        #     hour=12, minute=0, second=0
+        # )
+        # initial.setdefault("start", default_start)
+        kwargs["initial"] = initial
+        super().__init__(*args, **kwargs)
+
+    start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
+    end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
+
+    def clean_start(self):
+        start = self.cleaned_data.get("start")
+        # Existing objects can be edited to happen in the past
+        if self.has_changed() and not self.instance.pk and start < get_now():
+            raise forms.ValidationError(gettext("Start cannot be in the past."))
+        return start
+
+    def clean(self):
+        cd = super().clean()
+        start = self.cleaned_data.get("start")
+        end = self.cleaned_data.get("end")
+        if self.has_changed() and start and end and start >= end:
+            self.add_error("end", gettext("End time has to be after start time."))
+        if start and end and (end - start) > timedelta(days=14):
+            self.add_error(
+                "end",
+                gettext(
+                    "Duration is too long - is it a mistake? 14 days is max, but anything lasting more than a few "
+                    "days should perhaps be split up into several smaller events."
+                ),
+            )
+        return cd
+
+    def clean_DELETE(self):
+        delete = self.cleaned_data.get("DELETE")
+        if (
+            delete
+            and self.instance
+            and self.instance.recurrence_id
+            and not self.instance.recurrence_auto
+        ):
+            raise forms.ValidationError(
+                "You cannot delete this date because it serves as the start of an automatic recurrence. Instead, remove the automatic recurrence and then delete this. Or mark this specific date cancelled."
+            )
+        return delete
+
+    class Meta:
+        model = models.EventTime
+        fields = ["start", "end", "is_cancelled"]
+
+
+class EventTimeUpdateForm(EventTimeForm):
+    class Meta(EventTimeForm.Meta):
+        fields = EventTimeForm.Meta.fields + ["is_cancelled"]
+
+
+class EventUpdateImageForm(forms.ModelForm):
+    cover_image = forms.BooleanField(
+        widget=forms.CheckboxInput(), required=False, initial=True
+    )
+    extra_images = forms.BooleanField(
+        widget=forms.CheckboxInput(), required=False, initial=False
+    )
+
+    class Meta:
+        model = models.Event
+        fields = ()
+
+
+class EventImageForm(forms.ModelForm):
+    image = forms.ImageField(
+        widget=ImageInput,
+        label=_("Image file"),
+        help_text=_(
+            "Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 pixels wide). "
+        ),
+    )
+
+    class Meta:
+        model = models.EventImage
+        fields = ("image",)
+
+
+class EventLinkForm(forms.ModelForm):
+    class Meta:
+        model = models.EventLink
+        fields = ("link",)
+
+
+class EventRecurrenceForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance:
+            self.fields["interval_type"].initial = self.instance.recurrence_type
+
+    interval_type = forms.ChoiceField(
+        choices=[("", "----")] + models.EventRecurrence.RECURRENCE_TYPES,
+        required=True,
+    )
+
+    end = forms.DateField(required=False, widget=widgets.DateWidget())
+
+    def save(self, commit=True):
+        recurrence = super().save(commit=commit)
+        for field_name, __ in models.EventRecurrence.RECURRENCE_TYPES:
+            setattr(recurrence, field_name, False)
+        setattr(recurrence, self.cleaned_data["interval_type"], True)
+        return recurrence
+
+    class Meta:
+        model = models.EventRecurrence
+        fields = ("end",)
+
+
+class EventRecurrenceUpdateForm(EventRecurrenceForm):
+    def __init__(self, *args, **kwargs):
+        self.event = kwargs.pop("event")
+        super().__init__(*args, **kwargs)
+        self.fields["event_time_anchor"].queryset = models.EventTime.objects.filter(
+            Q(recurrence=None) | Q(recurrence_anchors__id__gt=0),
+            event=self.event,
+        )
+
+    event_time_anchor = forms.ModelChoiceField(
+        models.EventTime.objects.none(),
+        label=_("Starting day"),
+        help_text=_(
+            "Choose the occurrence that will be repeated. To select a newly created date and time, you need to save and re-visit this page."
+        ),
+    )
+
+    class Meta(EventRecurrenceForm.Meta):
+        fields = ("end", "event_time_anchor")
+
+
+class EventRecurrenceTimesForm(forms.ModelForm):
+    start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
+    end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
+    description = forms.CharField(
+        required=False,
+        label=_("Unique description"),
+        widget=forms.Textarea(
+            attrs={
+                "placeholder": _(
+                    "Enter a unique description to be displayed in place of the general event description..."
+                ),
+                "class": "event-recurrence-times-description",
+            },
+        ),
+    )
+
+    def clean_end(self):
+        start = self.cleaned_data.get("start")
+        end = self.cleaned_data.get("end")
+        if start and end and start >= end:
+            raise forms.ValidationError(gettext("End time has to be after start time."))
+        return end
+
+    class Meta:
+        model = models.EventTime
+        fields = ["start", "end", "description", "is_cancelled"]
+
+
+class OpeningHoursForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance:
+            self.fields["interval_type"].initial = (
+                self.instance.recurrence_type
+                or models.Recurrence.RECURRENCE_TYPES[0][0]
+            )
+
+    interval_type = forms.ChoiceField(
+        choices=[("", "----")] + models.Recurrence.RECURRENCE_TYPES,
+        required=True,
+        initial=models.Recurrence.RECURRENCE_TYPES[0][0],
+    )
+
+    def save(self, commit=True):
+        recurrence = super().save(commit=commit)
+        for field_name, __ in models.Recurrence.RECURRENCE_TYPES:
+            setattr(recurrence, field_name, False)
+        setattr(recurrence, self.cleaned_data["interval_type"], True)
+        recurrence.save()
+        return recurrence
+
+    class Meta:
+        model = models.OpeningHours
+        fields = ["weekday", "opens", "closes"]
+        widgets = {
+            "opens": forms.TimeInput(attrs={"type": "time"}),
+            "closes": forms.TimeInput(attrs={"type": "time"}),
+        }
+
+
+EventTimeFormSet = inlineformset_factory(
+    models.Event,
+    models.EventTime,
+    EventTimeForm,
+    extra=5,
+    max_num=5,
+    min_num=1,
+    validate_min=True,
+)
+
+EventTimeUpdateFormSet = inlineformset_factory(
+    models.Event,
+    models.EventTime,
+    EventTimeUpdateForm,
+    extra=5,
+    max_num=20,
+    min_num=1,
+    validate_min=True,
+)
+
+EventImageFormSet = inlineformset_factory(
+    models.Event, models.EventImage, EventImageForm, extra=5, max_num=5
+)
+EventLinkFormSet = inlineformset_factory(
+    models.Event, models.EventLink, EventLinkForm, extra=5, max_num=5
+)
+
+# This formset is for creating recurrences in events that are created for the
+# first time (Event does not have EventTime relations)
+EventRecurrenceFormSet = inlineformset_factory(
+    models.Event, models.EventRecurrence, EventRecurrenceForm, extra=1, max_num=1
+)
+
+
+class EventRecurrenceUpdateFormSetBase(BaseInlineFormSet):
+    def get_form_kwargs(self, index):
+        kwargs = super().get_form_kwargs(index)
+        kwargs["event"] = self.instance
+        return kwargs
+
+
+# This is for updating EventRecurrence objects when Event object already exists
+# and EventTime can be chosen for event_time_anchor
+EventRecurrenceUpdateFormSet = inlineformset_factory(
+    models.Event,
+    models.EventRecurrence,
+    EventRecurrenceUpdateForm,
+    formset=EventRecurrenceUpdateFormSetBase,
+    extra=1,
+)
+
+EventRecurrenceTimesFormSet = inlineformset_factory(
+    models.Event,
+    models.EventTime,
+    EventRecurrenceTimesForm,
+    extra=0,
+    can_delete=True,
+)
+
+OpeningHoursFormSet = inlineformset_factory(
+    Location,
+    models.OpeningHours,
+    OpeningHoursForm,
+    extra=7,
+    can_delete=True,
+)

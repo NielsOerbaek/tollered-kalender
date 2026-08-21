@@ -1,0 +1,11 @@
+{% load calendar_tags %}{% comment %}
+Ägaråtgärder för en grupp. Renderar ingenting alls för den som inte får ändra
+gruppen — en tom <ul> lämnar bara ett hål i layouten.
+
+  {% include "calendar/includes/group_owner_buttons.html" with group=group %}
+{% endcomment %}
+{% if group|group_can_edit:request.user %}
+<ul class="button-menu" hx-boost="false" aria-label="Åtgärder för gruppen">
+  <li><a class="button" href="{% url "calendar:group_update" pk=group.pk %}" title="Ändra namn, beskrivning och länkar">Ändra gruppen<br><div class="icon icon__tool"></div></a></li>
+</ul>
+{% endif %}

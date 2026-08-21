@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Ta bort {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead pagehead--compact">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">TA BORT</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+
+  <section class="confirmpanel">
+
+    <h2 class="confirmpanel__title">Ta bort händelsen?</h2>
+
+    <p class="confirmpanel__lead">
+      Använd det här när något lagts upp av misstag eller ska bort helt. Sidan
+      försvinner och länken slutar fungera.
+    </p>
+
+    <div class="confirmalts">
+      <p class="confirmalts__label">Kanske räcker något av det här?</p>
+      <ul class="confirmalts__list">
+        <li>
+          <a href="{% url "calendar:event_cancel" pk=event.pk %}">Ställ in händelsen</a>
+          <span>— den står kvar i kalendern, märkt som inställd.</span>
+        </li>
+        <li>
+          <a href="{% url "calendar:event_publish" pk=event.pk %}">Avpublicera händelsen</a>
+          <span>— den döljs för byn men finns kvar hos dig.</span>
+        </li>
+      </ul>
+    </div>
+
+    <form method="POST" action="" class="tollered-table-form confirmpanel__form">
+      {% csrf_token %}
+      <table>
+        {% include "includes/forms/formfield_tr.html" with field=form.deleted %}
+      </table>
+
+      <div class="confirmpanel__actions">
+        <button type="submit" class="button-big">Ta bort händelsen</button>
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
+      </div>
+    </form>
+
+  </section>
+
+</div>
+</main>
+
+{% endblock %}

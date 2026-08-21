@@ -1,0 +1,62 @@
+# Production image for tollered.raakode.dk.
+#
+# The upstream Dockerfile targets development (editable install with dev
+# extras, runserver). This one installs the production extras and runs
+# gunicorn behind the shared Caddy proxy.
+
+# Bookworm rather than upstream's bullseye: Debian 11 is EOL and its apt
+# repositories no longer verify.
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONFAULTHANDLER=1 \
+  PYTHONUNBUFFERED=1 \
+  PYTHONDONTWRITEBYTECODE=1 \
+  PYTHONHASHSEED=random \
+  PIP_NO_CACHE_DIR=off \
+  PIP_DISABLE_PIP_VERSION_CHECK=on \
+  PIP_DEFAULT_TIMEOUT=100 \
+  PYTHONPATH=/app/src \
+  DJANGO_SETTINGS_MODULE=tollered.settings.default
+
+WORKDIR /app
+
+RUN groupadd -g 1000 www && useradd -u 1000 -ms /bin/bash -g www www
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+     libpq-dev \
+     build-essential \
+     libcairo2 \
+     libpango-1.0-0 \
+     libpangocairo-1.0-0 \
+     libgdk-pixbuf2.0-0 \
+     libffi-dev \
+     shared-mime-info \
+     gettext && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY . .
+
+RUN pip install -e '.[production]'
+
+# Compile the Swedish catalogue into django.mo. Baked into the image so the
+# running container never depends on gettext being available at start-up.
+RUN cd /app/src/tollered && django-admin compilemessages -l sv
+
+# /data holds the SQLite database and uploaded media; it is a mounted volume.
+RUN mkdir -p /data/media /app/staticfiles && chown -R www:www /data /app
+
+COPY docker-entrypoint-prod.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+USER www
+
+EXPOSE 8000
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["gunicorn", "tollered.wsgi:application", \
+     "--bind", "0.0.0.0:8000", \
+     "--workers", "3", \
+     "--timeout", "60", \
+     "--access-logfile", "-", \
+     "--error-logfile", "-"]

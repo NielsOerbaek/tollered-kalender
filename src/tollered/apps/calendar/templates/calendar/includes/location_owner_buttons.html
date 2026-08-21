@@ -1,0 +1,10 @@
+{% load calendar_tags %}{% comment %}
+Ägaråtgärder för en plats.
+
+  {% include "calendar/includes/location_owner_buttons.html" with location=location %}
+{% endcomment %}
+{% if location|location_can_edit:request.user %}
+<ul class="button-menu" hx-boost="false" aria-label="Åtgärder för platsen">
+  <li><a class="button" href="{% url "calendar:location_update" pk=location.pk %}" title="Ändra namn, adress och öppettider">Ändra platsen<br><div class="icon icon__tool"></div></a></li>
+</ul>
+{% endif %}

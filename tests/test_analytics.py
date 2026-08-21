@@ -8,14 +8,14 @@ from django.urls import reverse
 from django.utils import timezone
 from freezegun import freeze_time
 
-from dukop.apps.calendar.views import EventDetailView
-from dukop.apps.analytics.models import (
+from tollered.apps.calendar.views import EventDetailView
+from tollered.apps.analytics.models import (
     EventVisit,
     Visit,
     EventDailySummary,
     EventSummary,
 )
-from dukop.apps.analytics.middleware import analytics_middleware
+from tollered.apps.analytics.middleware import analytics_middleware
 
 
 class SessionMock(dict):

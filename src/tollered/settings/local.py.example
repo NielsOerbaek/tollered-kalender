@@ -1,0 +1,30 @@
+"""
+Copy to local.py and fill in. local.py is gitignored.
+
+Generate the secret with:
+    python -c "from django.core.management.utils import get_random_secret_key as k; print(k()); print(k())"
+"""
+from .production import *  # noqa
+
+SECRET_KEY = "change-me"
+
+ALLOWED_HOSTS = ["example.org"]
+CSRF_TRUSTED_ORIGINS = ["https://example.org"]
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": "/data/db.sqlite3",
+        # WAL is enabled once by the entrypoint; it is a persistent property
+        # of the database file. Django 4.2's SQLite backend has no
+        # "init_command" option (that arrived in 5.1).
+        "OPTIONS": {"timeout": 20},
+    }
+}
+
+MEDIA_ROOT = "/data/media"
+
+# Email comes from the environment (docker compose env_file: .env).
+# Set RESEND_API_KEY in .env to switch from console output to real SMTP;
+# see the deployed local.py for the exact block.
+

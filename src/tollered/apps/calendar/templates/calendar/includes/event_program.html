@@ -1,0 +1,35 @@
+{% load calendar_tags %}{% comment %}
+Programmet för en samlingshändelse: alla underhändelser, grupperade per dag i
+samma rytm som listorna på övriga sidor (_event-table.scss).
+
+  {% include "calendar/includes/event_program.html" with event=event.get_main_event %}
+{% endcomment %}
+
+<h2>Program för {{ event.name }}</h2>
+
+{# TODO: This should do a proper queryset without n+1 #}
+{% get_event_times parent_event=event hide_child_events=False as program_times %}
+
+<div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+
+  {% for event_time in program_times %}
+  <div class="table__day{% if event_time.is_cancelled or event_time.event.is_cancelled %} table__day__cancelled{% endif %}">
+
+    {% ifchanged event_time.start.date %}
+    <div class="table__header">{{ event_time.start.date|tollered_date }}</div>
+    {% endifchanged %}
+
+    <a class="table__event" href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}">
+      <div class="table__time">{{ event_time.start|time:"H:i" }}</div>
+      <div class="table__title">{{ event_time.event.name }}</div>
+      <div class="table__place">
+        {% if event_time.event.venue_name or event_time.event.location %}{{ event_time.event.get_display_venue }}{% elif event_time.event.online %}På nätet{% elif event_time.event.location_tba %}Plats meddelas senare{% endif %}
+      </div>
+    </a>
+
+  </div>
+  {% empty %}
+  <p>Programmet är inte spikat än.</p>
+  {% endfor %}
+
+</div>

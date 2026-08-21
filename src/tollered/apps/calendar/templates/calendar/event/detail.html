@@ -1,0 +1,109 @@
+{% extends "htmx_base.html" %}
+
+{% load i18n sekizai_tags static %}
+{% load calendar_tags tollered_tags sorl_thumbnail %}
+{% load l10n %}
+
+{% block title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% block og_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% block twitter_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+
+{% block description %}{{ event|event_description:100|striptags }}{% endblock %}
+{% block twitter_description %}{{ event|event_description:100|striptags }}{% endblock %}
+{% block og_description %}{{ event|event_description:100|striptags }}{% endblock %}
+
+{% block google_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x627" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+{% block twitter_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x628" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+{% block og_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x630" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+
+{% block og_image_width %}{% with event.images.first as feature_image %}{% if feature_image %}1200{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+{% block og_image_height %}{% with event.images.first as feature_image %}{% if feature_image %}630{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+
+
+{% block page_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+
+{% block nav_calendar %} mainnav__link--active{% endblock %}
+
+{% comment %} A detail page gets a slim context strip instead of the front page hero: the
+   event's own headline, date and venue are set by event_card.html just below,
+   and repeating them on the green ground would say everything twice. {% endcomment %}
+{% block masthead_extra %}
+<div class="pagehead pagehead--slim">
+  <a class="pagehead__back" href="{% url "calendar:index" %}">&larr; Tillbaka till kalendern</a>
+  {% event_category event as category %}
+  {% if category %}<span class="pagehead__tag">{{ category.name }}</span>{% endif %}
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+
+  {% if event.is_cancelled %}
+  <div class="pagegutter">
+    <p class="noticebar noticebar--cancelled" role="status">
+      <strong>Inställd.</strong> Den här händelsen blir inte av. Tiden står kvar
+      så att alla som tänkt komma ser att den är inställd.
+    </p>
+  </div>
+  {% endif %}
+
+  {% if event|event_can_edit:request.user and not event.published %}
+  <div class="pagegutter">
+
+    <p class="noticebar noticebar--draft" role="status">
+      <strong>Utkast.</strong> Bara du och din grupp ser den här sidan. Ingen
+      annan hittar händelsen förrän du publicerar den.
+    </p>
+
+    <section class="checklist">
+      <h2 class="checklist__title">Sista steget</h2>
+      <p class="checklist__lead">
+        Så här ser händelsen ut för alla andra. När den känns klar publicerar du
+        den själv — det går att ändra efteråt.
+      </p>
+      <ol class="checklist__items">
+        {% if not event.images.all %}
+        <li class="checklist__item">
+          <h3 class="checklist__item-title">Lägg till en bild</h3>
+          <p class="checklist__item-text">
+            Du kan hoppa över det, men en bild gör stor skillnad både i kalendern
+            och när någon delar länken vidare.
+          </p>
+          <a class="button" href="{% url "calendar:event_images_update" pk=event.pk %}">
+            Lägg till bilder <span class="icon icon__image"></span>
+          </a>
+        </li>
+        {% endif %}
+        <li class="checklist__item">
+          <h3 class="checklist__item-title">Publicera händelsen</h3>
+          <p class="checklist__item-text">
+            Så länge den är opublicerad syns den inte i kalendern och kan inte
+            hittas via sökningen.
+          </p>
+          <a class="button-big" href="{% url "calendar:event_publish" pk=event.pk %}">
+            Publicera händelsen <span class="icon icon__eye"></span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+  </div>
+  {% endif %}
+
+  {% comment %} event_card.html brings its own .card__text gutter, so it must not sit
+     inside .pagegutter or the page would be padded twice. {% endcomment %}
+  <article class="eventdetail card card--static">
+    {% include "calendar/includes/event_card.html" with show_user_panel=True %}
+  </article>
+
+  <div class="pagegutter">
+    <div class="pagefoot">
+      <a class="pagefoot__back" href="{% url "calendar:index" %}">&larr; Tillbaka till kalendern</a>
+      <a class="pagefoot__cta" href="{% url "calendar:event_create" %}">Lägg upp något själv</a>
+    </div>
+  </div>
+
+</main>
+
+{% endblock %}

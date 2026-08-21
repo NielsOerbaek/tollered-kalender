@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load sekizai_tags static %}
+
+{% block page_title %}Ändra {{ location.name }}{% endblock %}
+{% block nav_places %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Ändra platsen{% endblock %}
+{% block hero_lead %}Namn, adress, öppettider och länkar. Det du skriver här syns på platsens egen sida.{% endblock %}
+
+{% block content %}
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+<div class="create-event">
+
+  <h1 class="card__title">{{ location.name }}</h1>
+
+  <form method="POST" action="" class="tollered-table-form">
+    {% csrf_token %}
+
+    <table>
+      {% include "includes/forms/formfield_tr.html" with field=form.name %}
+      {% include "includes/forms/formfield_tr.html" with field=form.description %}
+      {% include "includes/forms/formfield_tr.html" with field=form.street %}
+      {% include "includes/forms/formfield_tr.html" with field=form.city %}
+      {% include "includes/forms/formfield_tr.html" with field=form.zip_code %}
+      {% include "includes/forms/formfield_tr.html" with field=form.update_events %}
+    </table>
+
+    {{ opening_hours.management_form }}
+    {% if opening_hours.non_form_errors %}{{ opening_hours.non_form_errors }}{% endif %}
+
+    <h2>Länkar</h2>
+    <div class="prose">
+      <p>Har platsen en hemsida eller en sida där man bokar? Lägg in adressen här, så syns den på platsens sida.</p>
+    </div>
+
+    {{ links.management_form }}
+    {% if links.non_form_errors %}{{ links.non_form_errors }}{% endif %}
+
+    <div>
+      {% for link in links %}
+      <div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
+        {{ link.id }}
+        <table>
+          {% include "includes/forms/formfield_tr.html" with field=link.link %}
+          {% if link.instance.pk %}
+            {% include "includes/forms/formfield_tr.html" with field=link.DELETE %}
+          {% endif %}
+        </table>
+
+        <div class="formset-add-remove-buttons">
+          {% if not forloop.last %}
+          <button type="button" class="formset-add-link">Lägg till en till…</button>
+          {% endif %}
+          {% if not forloop.first %}
+          <button type="button" class="formset-remove-link">Ta bort den sista…</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="collapsible-bar collapsible-bar-show-input">
+      <input type="checkbox" value="false" name="{{ form.opening_hours.html_name }}" id="id_{{ form.opening_hours.html_name }}_0"{% if form.opening_hours.value or opening_hours.0.weekday.value or opening_hours.errors %} checked="true"{% endif %}>
+      <label class="collapsible-title" for="id_{{ form.opening_hours.html_name }}_0">Öppettider</label>
+
+      <div class="collapsible-content">
+        <div class="prose">
+          <p>Gäller bara om platsen har fasta öppettider — en butik, ett café, ett bibliotek. Ett ställe som bara används vid enstaka händelser behöver inga.</p>
+        </div>
+
+        <div>
+          {% for opening_hour in opening_hours %}
+          <div class="formset--element {% if not opening_hour.errors and not forloop.first and not opening_hour.instance.pk %}hide{% endif %}">
+            {{ opening_hour.id }}
+            <table>
+              {% include "includes/forms/formfield_tr.html" with field=opening_hour.weekday %}
+              {% include "includes/forms/formfield_tr.html" with field=opening_hour.opens special_tr_field_class="event_form_datetime" %}
+              {% include "includes/forms/formfield_tr.html" with field=opening_hour.closes special_tr_field_class="event_form_datetime" %}
+              {% include "includes/forms/formfield_tr.html" with field=opening_hour.interval_type %}
+              {% if opening_hour.instance.pk %}
+                {% include "includes/forms/formfield_tr.html" with field=opening_hour.DELETE %}
+              {% endif %}
+            </table>
+
+            <div class="formset-add-remove-buttons">
+              {% if not forloop.last %}
+              <button type="button" class="formset-add-link">Lägg till en till…</button>
+              {% endif %}
+              {% if not forloop.first %}
+              <button type="button" class="formset-remove-link">Ta bort den sista…</button>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="button-big">Spara ändringarna</button>
+      <a class="button" href="{% url "calendar:location_detail" pk=location.pk %}">Avbryt</a>
+    </div>
+
+  </form>
+
+  <div class="sidenote">
+    <p>Att bjuda in fler personer som får sköta platsen går inte att göra själv än. Hör av er så ordnar vi det.</p>
+  </div>
+
+</div>
+
+{% endblock %}

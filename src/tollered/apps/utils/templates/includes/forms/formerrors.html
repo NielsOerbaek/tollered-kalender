@@ -1,0 +1,18 @@
+{% comment %}
+  Form-level (non-field) errors, printed above the fields.
+
+    .form-errors[role=alert]
+      p.form-errors__title      only when `form_error_title` is passed
+      .form-error.message.message__error   one per error
+
+  `.message.message__error` is kept so the existing panel styling in
+  _message.scss applies; `.form-errors` / `.form-error` are the stable hooks.
+{% endcomment %}
+{% if form.non_field_errors %}
+  <div class="form-errors" role="alert">
+    {% if form_error_title %}<p class="form-errors__title alert-heading">{{ form_error_title }}</p>{% endif %}
+    {% for error_message in form.non_field_errors %}
+      <div class="form-error message message__error">{{ error_message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}

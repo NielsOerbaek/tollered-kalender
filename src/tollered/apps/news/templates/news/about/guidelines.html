@@ -1,0 +1,66 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Regler för inlägg{% endblock %}
+{% block og_title %}Regler för inlägg{% endblock %}
+{% block meta_description %}Enkla regler för vad som får läggas upp i Tollereds kalender.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Regler för inlägg<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Korta och enkla. Håller du dig till dem publiceras ditt inlägg.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Regler för inlägg</h1>
+
+        <p>
+          Kalendern är byns anslagstavla. För att den ska vara värd att titta i
+          gäller några enkla saker.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Lägg upp själv.</strong> Vi som sköter kalendern hinner inte
+            skriva in andras arrangemang. Den som ordnar något skriver in det.
+          </li>
+          <li>
+            <strong>Det ska hända på riktigt, i eller nära Tollered.</strong>
+            Tollered, Skallsjö och byarna runt omkring. Ligger det längre bort bör
+            det vara något folk härifrån faktiskt åker till.
+          </li>
+          <li>
+            <strong>Skriv tid och plats.</strong> Datum, klockslag och var det är.
+            Är stället svårt att hitta, ta med adressen.
+          </li>
+          <li>
+            <strong>Kostar det pengar? Skriv priset.</strong> Entré, fika,
+            materialkostnad — allt deltagaren ska betala hör hemma i texten. Ingen
+            ska bli överraskad i dörren.
+          </li>
+          <li>
+            <strong>Ingen reklam.</strong> Kalendern är inte en annonsplats.
+            Företag och föreningar i byn är välkomna med sådant som är öppet för
+            alla — öppet hus, prova-på, loppis — men inte med ren försäljning.
+          </li>
+          <li>
+            <strong>Alla ska känna sig välkomna.</strong> Inget som hänger ut
+            någon eller stänger ute folk för den de är.
+          </li>
+        </ul>
+
+        <p>
+          Är något oklart eller fel plockar vi ner inlägget tills det är fixat, och
+          hör av oss till dig om vi kan. Har du sett något som inte hör hemma här?
+          <a href="{% url "news:about_details" %}#contact">Säg till.</a>
+        </p>
+
+        {% include "news/includes/about_menu.html" with selected="guidelines" %}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

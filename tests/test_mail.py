@@ -6,8 +6,8 @@ from django.core import mail
 from django.core.management import call_command
 from django.urls import reverse
 from django.utils import timezone
-from dukop.apps.calendar import models
-from dukop.apps.calendar import utils
+from tollered.apps.calendar import models
+from tollered.apps.calendar import utils
 
 
 @pytest.mark.django_db()

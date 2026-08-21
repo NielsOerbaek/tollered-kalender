@@ -1,0 +1,597 @@
+// ---------------------------------------------------------------------------
+// The front page: filter bar, day-grouped week list, month grid, sidebar.
+// Implements artboard 1A.
+// ---------------------------------------------------------------------------
+
+.calendar-body {
+  padding: 0 $page-pad 56px;
+
+  @include at-mobile {
+    padding: 0 $page-pad-mobile 40px;
+  }
+}
+
+// --- Filter bar -------------------------------------------------------------
+
+.filterbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px 0;
+  border-bottom: 1px solid $line;
+
+  &__modes {
+    display: flex;
+    gap: 4px;
+    background: $paper-sunken;
+    padding: 4px;
+    border-radius: $radius-lg;
+  }
+
+  &__mode {
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: $radius;
+    cursor: pointer;
+    background: transparent;
+    color: $ink-2;
+    text-decoration: none;
+    display: inline-block;
+
+    &:hover {
+      color: $ink;
+      text-decoration: none;
+    }
+
+    &--active,
+    &--active:hover {
+      background: $green-dark;
+      color: $on-dark;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__label {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: $ink-muted;
+    margin-right: 4px;
+  }
+
+  &__tag {
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: $radius-pill;
+    border: 1px solid $line-input;
+    color: $ink-2;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: $green-dark;
+      color: $ink;
+      text-decoration: none;
+    }
+
+    &--active,
+    &--active:hover {
+      background: $green-dark;
+      border-color: $green-dark;
+      color: $on-dark;
+    }
+  }
+}
+
+// --- Two-column layout ------------------------------------------------------
+
+.calendar-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-top: 32px;
+  align-items: flex-start;
+
+  @include at-tablet-down {
+    gap: 32px;
+  }
+}
+
+.calendar-main {
+  flex: 1 1 600px;
+  min-width: 0;
+}
+
+.calendar-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1 1 280px;
+  max-width: 320px;
+  min-width: 0;
+
+  @include at-tablet-down {
+    max-width: none;
+  }
+}
+
+// --- Week list --------------------------------------------------------------
+
+.rangehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  flex-wrap: wrap;
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  &__count {
+    font-size: 13px;
+    color: $ink-muted;
+  }
+}
+
+.daygroup {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 32px;
+
+  @include at-mobile {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-bottom: 24px;
+  }
+
+  &__date {
+    @include at-mobile {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+  }
+
+  &__number {
+    font-family: $font-serif;
+    font-size: 44px;
+    line-height: 1;
+
+    @include at-mobile {
+      font-size: 30px;
+    }
+  }
+
+  &__weekday {
+    font-size: 13px;
+    color: $ink-muted;
+    margin-top: 2px;
+  }
+
+  &__events {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid $line-strong;
+  }
+}
+
+.eventrow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 18px 12px 18px 0;
+  border-bottom: 1px solid $line;
+  color: inherit;
+  text-decoration: none;
+  align-items: start;
+
+  &:hover {
+    background: $paper-raised;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @include at-mobile {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 0;
+  }
+
+  &__time {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+
+    @include at-mobile {
+      font-size: 17px;
+    }
+  }
+
+  &__meta {
+    font-size: 14px;
+    color: $ink-3;
+    margin-top: 4px;
+  }
+
+  &__text {
+    font-family: $font-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: $ink-3;
+    margin: 8px 0 0;
+    max-width: 58ch;
+  }
+
+  &--cancelled &__title {
+    text-decoration: line-through;
+  }
+
+  @include at-mobile {
+    &__badge {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 8px;
+    }
+  }
+}
+
+// Category badge. Colours come from the $categories map in _tokens.scss.
+.badge-category {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: $radius;
+  white-space: nowrap;
+  display: inline-block;
+
+  @each $slug, $pair in $categories {
+    &--#{$slug} {
+      background: nth($pair, 1);
+      color: nth($pair, 2);
+    }
+  }
+}
+
+// --- "Later this month" -----------------------------------------------------
+
+.laterlist {
+  border-top: 1px solid $line;
+  padding-top: 24px;
+
+  &__label {
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    color: $ink-muted;
+    padding-bottom: 14px;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid $line-soft;
+    color: inherit;
+    text-decoration: none;
+    align-items: center;
+
+    &:hover {
+      background: $paper-raised;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @include at-mobile {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding-right: 0;
+    }
+  }
+
+  &__when {
+    font-size: 14px;
+    color: $ink-3;
+  }
+
+  &__title {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  &__host {
+    font-size: 12px;
+    color: $ink-muted;
+  }
+}
+
+// --- Sidebar ----------------------------------------------------------------
+
+.promo {
+  background: $green-dark;
+  color: $on-dark;
+  border-radius: $radius-lg;
+  padding: 22px;
+
+  &__title {
+    font-family: $font-serif;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: $on-dark-2;
+    margin: 10px 0 16px;
+  }
+
+  &__button {
+    display: block;
+    text-align: center;
+    background: $rust;
+    color: $on-dark;
+    padding: 12px;
+    border-radius: $radius;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: $rust-dark;
+      color: $on-dark;
+      text-decoration: none;
+    }
+  }
+}
+
+.panel {
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: 20px;
+  background: $paper-card;
+
+  &__label {
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    color: $ink-muted;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 14px;
+  }
+
+  &__item-title {
+    font-size: 15px;
+    font-weight: 500;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  &__item-meta {
+    font-size: 13px;
+    color: $ink-muted;
+    margin-top: 2px;
+  }
+
+  &__divider {
+    height: 1px;
+    background: $paper-sunken;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  &__chip {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: $radius-pill;
+    background: $paper-raised;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover {
+      background: #dcd7c8;
+      color: $ink;
+      text-decoration: none;
+    }
+  }
+
+  &__empty {
+    font-size: 13px;
+    color: $ink-muted;
+    margin: 14px 0 0;
+  }
+}
+
+.sidenote {
+  border-left: 3px solid $rust;
+  padding: 4px 0 4px 16px;
+
+  p {
+    font-family: $font-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: $ink-2;
+    margin: 0;
+  }
+}
+
+// --- Month grid -------------------------------------------------------------
+
+.monthhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__step {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border: 1px solid $line-input;
+    background: transparent;
+    border-radius: $radius;
+    cursor: pointer;
+    color: $ink-2;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $green-dark;
+      color: $ink;
+      text-decoration: none;
+    }
+  }
+}
+
+.monthgrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: $line;
+  border: 1px solid $line;
+
+  &__weekday {
+    background: $paper-raised;
+    padding: 9px 10px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: $ink-muted;
+  }
+
+  &__cell {
+    background: $paper-card;
+    min-height: 100px;
+    padding: 8px 10px;
+    font-size: 13px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &--outside {
+      background: $paper-dim;
+      color: $ink-faint;
+    }
+
+    @include at-mobile {
+      min-height: 72px;
+      padding: 6px;
+      font-size: 12px;
+    }
+  }
+
+  &__today {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $rust;
+    color: $on-dark;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+  }
+
+  &__event {
+    font-size: 12px;
+    color: $ink-3;
+    text-decoration: none;
+    display: block;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    // Ink colour per category, matching the badge ink.
+    @each $slug, $pair in $categories {
+      &--#{$slug} {
+        color: nth($pair, 2);
+      }
+    }
+  }
+
+  &__more {
+    font-size: 11px;
+    color: $ink-muted;
+  }
+}
+
+// The month grid cannot usefully compress below ~640px; let it scroll instead.
+.monthgrid-scroll {
+  @include at-mobile {
+    overflow-x: auto;
+
+    .monthgrid {
+      min-width: 640px;
+    }
+  }
+}
+
+// --- Empty state ------------------------------------------------------------
+
+.emptystate {
+  font-family: $font-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: $ink-3;
+  padding: 28px 0;
+  border-top: 1px solid $line;
+  margin: 0;
+}

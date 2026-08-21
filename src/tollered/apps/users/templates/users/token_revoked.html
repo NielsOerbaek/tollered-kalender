@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_title %}Nyckeln är spärrad{% endblock %}
+
+{% block hero_title %}Nyckeln är spärrad{% endblock %}
+{% block hero_lead %}Nyckeln fungerar inte längre. Behöver du fortsätta använda API:et får du skapa en ny.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  <div class="submit-row">
+    <a class="button-big" href="{% url "users:token_create" %}">Skapa en ny nyckel</a>
+  </div>
+
+  <div class="authpage__links">
+    <a href="{% url "users:token_list" %}">Tillbaka till nycklarna</a>
+  </div>
+
+</div>
+
+{% endblock %}

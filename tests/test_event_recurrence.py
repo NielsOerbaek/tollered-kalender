@@ -5,9 +5,9 @@ import pytest
 from django.utils.timezone import localtime
 from freezegun import freeze_time
 
-from dukop.apps.calendar import models
-from dukop.apps.calendar.utils import get_now
-from dukop.apps.calendar.utils import timedelta_fixed_time
+from tollered.apps.calendar import models
+from tollered.apps.calendar.utils import get_now
+from tollered.apps.calendar.utils import timedelta_fixed_time
 
 
 # Number of days that an event recurs when no end date is given

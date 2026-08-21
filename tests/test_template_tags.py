@@ -1,4 +1,4 @@
-from dukop.apps.calendar.templatetags.calendar_tags import url_alias
+from tollered.apps.calendar.templatetags.calendar_tags import url_alias
 
 
 def test_url_alias():

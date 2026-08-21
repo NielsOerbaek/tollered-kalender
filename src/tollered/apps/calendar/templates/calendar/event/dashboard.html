@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+{% load calendar_tags tollered_tags sorl_thumbnail %}
+{% load l10n %}
+
+{% block page_title %}Mina händelser{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead">
+  <a class="pagehead__back" href="{% url "calendar:index" %}">&larr; Tillbaka till kalendern</a>
+  <p class="pagehead__eyebrow">MITT KONTO</p>
+  <h1 class="pagehead__title">Mina händelser</h1>
+  <p class="pagehead__lead">
+    Allt du själv lagt upp, och allt som lagts upp av en grupp eller plats du är
+    med i. Här ändrar, publicerar och tar du bort dem.
+  </p>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+
+  <div class="rangehead">
+    <h2 class="rangehead__title">Dina händelser</h2>
+    <span class="rangehead__count">
+      {% if events|length == 1 %}1 händelse{% else %}{{ events|length }} händelser{% endif %}
+    </span>
+  </div>
+
+  <div class="ownlist">
+
+    {% for event in events %}
+    <article class="ownrow{% if event.is_cancelled %} ownrow--cancelled{% endif %}">
+
+      <div class="ownrow__thumb">
+        {% with event.images.first as feature_image %}
+          {% if feature_image.image %}
+            {% thumbnail feature_image.image "160x160" crop="center" as event_thumbnail %}
+              <img src="{{ event_thumbnail.url }}" alt="" loading="lazy">
+            {% endthumbnail %}
+          {% else %}
+            <span class="ownrow__thumb-empty" aria-hidden="true">Ingen bild</span>
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      <div class="ownrow__body">
+        <h3 class="ownrow__title">
+          <a href="{{ event.get_absolute_url }}">{{ event.name }}</a>
+        </h3>
+
+        <p class="ownrow__when">
+          {% with event.times.all as event_times %}
+            {% if event_times.0.start %}
+              {{ event_times.0.start|tollered_interval:event_times.0.end }}
+              {% if event_times.count > 1 %}
+                <span class="ownrow__more">+{{ event_times.count|add:"-1" }} tillfällen till</span>
+              {% endif %}
+            {% else %}
+              <span class="ownrow__missing">Ingen tid inlagd än</span>
+            {% endif %}
+          {% endwith %}
+        </p>
+
+        <p class="ownrow__meta">
+          {% if event.get_display_venue %}{{ event.get_display_venue }}{% else %}Plats inte angiven{% endif %}{% if event.host %} · {{ event.host.name }}{% endif %}
+        </p>
+      </div>
+
+      <div class="ownrow__status">
+        {% if event.is_cancelled %}
+          <span class="statuspill statuspill--cancelled">Inställd</span>
+        {% elif event.published %}
+          <span class="statuspill statuspill--live">Publicerad</span>
+        {% else %}
+          <span class="statuspill statuspill--draft">Utkast</span>
+        {% endif %}
+        {% event_category event as category %}
+        {% if category %}
+        <span class="badge-category badge-category--{{ category.css }}">{{ category.name }}</span>
+        {% endif %}
+      </div>
+
+      <div class="ownrow__actions">
+        {% include "calendar/includes/event_owner_buttons.html" %}
+      </div>
+
+    </article>
+    {% empty %}
+    <p class="emptystate">
+      Du har inte lagt upp något än.
+      <a href="{% url "calendar:event_create" %}">Lägg upp något</a> — det tar
+      några minuter.
+    </p>
+    {% endfor %}
+
+  </div>
+
+  <div class="sidenote">
+    <p>
+      Händelser utan kommande datum försvinner ur kalendern efter 30 dagar, och
+      ur den här listan efter ett halvår.
+    </p>
+  </div>
+
+</div>
+</main>
+
+{% endblock %}

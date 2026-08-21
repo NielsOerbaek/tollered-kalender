@@ -1,0 +1,195 @@
+// ---------------------------------------------------------------------------
+// Buttons
+//
+// One geometry, three variants:
+//   .button                          secondary — outlined, the default
+//   .button-big / .button-primary    primary   — rust, the CTA
+//   .button-quiet                    quiet     — text-only, no chrome
+//
+// Upstream markup uses <button>, <a class="button"> and <input type="submit">
+// interchangeably, so every rule is written for all three. The element
+// qualifiers are not decoration: they normalise the browser's native button
+// look, and they let the shared geometry win over the bare-element defaults
+// that _forms.scss gives unclassed submit buttons.
+// ---------------------------------------------------------------------------
+
+@mixin button-base {
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: $font-sans;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: transparent;
+  color: $ink-2;
+  cursor: pointer;
+  text-decoration: none;
+  vertical-align: middle;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+
+  &:hover,
+  &:visited,
+  &:active {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $rust;
+    outline-offset: 2px;
+  }
+
+  // Disabled beats every variant below on specificity, whatever the order.
+  &:disabled,
+  &[disabled],
+  &[aria-disabled="true"],
+  &.is-disabled {
+    background: $paper-sunken;
+    border-color: $line-input;
+    color: $ink-muted;
+    cursor: not-allowed;
+  }
+}
+
+// --- Secondary (the default) ------------------------------------------------
+
+.button,
+a.button,
+button.button,
+input[type="submit"].button,
+input[type="button"].button,
+input[type="reset"].button {
+  @include button-base;
+
+  border-color: $line-input;
+  background: transparent;
+  color: $ink-2;
+
+  &:hover {
+    background: $paper-raised;
+    border-color: $green-dark;
+    color: $ink;
+  }
+
+  &:active {
+    background: $paper-sunken;
+    border-color: $green-dark;
+    color: $ink;
+  }
+}
+
+// --- Primary ----------------------------------------------------------------
+// .button-big is upstream's submit-button class; it is the CTA everywhere it
+// appears, so it and .button-primary are the same thing at two sizes.
+
+.button-primary,
+a.button-primary,
+button.button-primary,
+input[type="submit"].button-primary,
+.button-solid,
+a.button-solid,
+button.button-solid,
+input[type="submit"].button-solid,
+input[type="button"].button-solid,
+.button-big,
+a.button-big,
+button.button-big,
+input[type="submit"].button-big,
+input[type="button"].button-big {
+  @include button-base;
+
+  border-color: $rust;
+  background: $rust;
+  color: $on-dark;
+
+  &:hover {
+    background: $rust-dark;
+    border-color: $rust-dark;
+    color: $on-dark;
+  }
+
+  &:active {
+    background: $rust-dark;
+    border-color: $green-darkest;
+    color: $on-dark;
+  }
+}
+
+.button-big,
+a.button-big,
+button.button-big,
+input[type="submit"].button-big,
+input[type="button"].button-big {
+  font-size: 16px;
+  padding: 12px 22px;
+  margin-top: 8px;
+}
+
+// --- Quiet ------------------------------------------------------------------
+// A button-shaped link: no fill, no outline, just rust ink.
+
+.button-quiet,
+a.button-quiet,
+button.button-quiet,
+input[type="submit"].button-quiet,
+input[type="button"].button-quiet {
+  @include button-base;
+
+  border-color: transparent;
+  background: transparent;
+  color: $rust;
+
+  &:hover {
+    color: $rust-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:active {
+    color: $rust-dark;
+  }
+
+  &:disabled,
+  &[disabled],
+  &[aria-disabled="true"],
+  &.is-disabled {
+    background: transparent;
+    border-color: transparent;
+    color: $ink-muted;
+    text-decoration: none;
+  }
+}
+
+// --- Button rows ------------------------------------------------------------
+// <ul class="button-menu"> holds the owner actions on event / group / location
+// pages: a row of equal-width buttons, each a label above its icon.
+
+.button-menu {
+  list-style: none;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+
+  > li {
+    display: flex;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  > li > .button {
+    display: block;
+    width: 100%;
+  }
+}

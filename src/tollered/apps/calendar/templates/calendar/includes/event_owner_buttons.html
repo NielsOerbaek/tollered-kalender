@@ -1,0 +1,26 @@
+{% comment %}
+Ägaråtgärder för en händelse: en rad knappar med etikett över ikon.
+Ligger i .button-menu, som _buttons.scss ger lika breda knappar.
+
+hx-boost="false": åtgärderna leder till formulär och bekräftelsesidor som ska
+laddas som hela sidor, inte swappas in i #main.
+{% endcomment %}
+<ul class="button-menu" hx-boost="false" aria-label="Åtgärder för händelsen">
+  <li><a class="button" href="{% url "calendar:event_update" pk=event.pk %}" title="Ändra text, tider och plats">Ändra<br><div class="icon icon__tool"></div></a></li>
+  <li><a class="button" href="{% url "calendar:event_images_update" pk=event.pk %}" title="Lägg till eller byt bilder">Bilder<br><div class="icon icon__image"></div></a></li>
+  <li><a class="button" href="{% url "calendar:event_cancel" pk=event.pk %}" title="Markera händelsen som inställd">Ställ in<br><div class="icon icon__cancel"></div></a></li>
+  <li><a class="button" href="{% url "calendar:event_delete" pk=event.pk %}" title="Ta bort händelsen helt">Ta bort<br><div class="icon icon__delete"></div></a></li>
+  <li>
+    <a class="button" href="{% url "calendar:event_publish" pk=event.pk %}" title="{% if event.published %}Dölj händelsen för andra{% else %}Visa händelsen för alla{% endif %}">
+      {% if event.published %}
+        Avpublicera<br><div class="icon icon__eye-off"></div>
+      {% else %}
+        Publicera<br><div class="icon icon__eye"></div>
+      {% endif %}
+    </a>
+  </li>
+  <li><a class="button" href="{% url "calendar:event_duplicate" pk=event.pk %}" title="Skapa en kopia att utgå från">Kopiera<br><div class="icon icon__duplicate"></div></a></li>
+  {% if user.is_staff %}
+  <li><a class="button" href="{% url "admin:calendar_event_change" event.pk %}" title="Öppna i administrationen">Admin<br><div class="icon icon__database"></div></a></li>
+  {% endif %}
+</ul>

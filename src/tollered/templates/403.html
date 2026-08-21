@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block page_title %}Ingen åtkomst{% endblock %}
+
+{% block hero_title %}Ingen åtkomst<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Den här sidan är inte öppen för dig — antingen är du inte inloggad, eller så tillhör den någon annan.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  <p>
+    Är det din egen händelse du försöker ändra behöver du logga in med samma
+    e-postadress som du använde när du lade upp den.
+  </p>
+
+  <div class="authpage__links">
+    <p><a href="{% url 'users:login' %}">Logga in</a></p>
+    <p><a href="{% url 'calendar:index' %}">Tillbaka till kalendern</a></p>
+  </div>
+
+</div>
+
+{% endblock %}

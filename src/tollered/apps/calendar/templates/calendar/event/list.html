@@ -1,0 +1,77 @@
+{% extends base_template_name %}
+{% load i18n sekizai_tags static %}
+{% load calendar_tags tollered_tags sorl_thumbnail %}
+{% load l10n %}
+
+{% block page_title %}{% if feature_tag %}{{ feature_tag }}{% else %}Alla händelser{% endif %}{% endblock %}
+{% block nav_calendar %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}{% if feature_tag %}{{ feature_tag }}{% else %}Vecka för vecka{% endif %}{% endblock %}
+{% block hero_lead %}Händelser från {{ pivot_date|date:"j F" }} till {{ pivot_date_end|date:"j F Y" }}. Bläddra vidare med länkarna nedanför listan.{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+<div class="pagegutter">
+
+  <div class="rangehead">
+    <h1 class="rangehead__title">
+      {% if feature_tag %}{{ feature_tag }}{% else %}Alla händelser{% endif %}
+    </h1>
+    <span class="rangehead__count">
+      {{ pivot_date|date:"j M" }} &ndash; {{ pivot_date_end|date:"j M Y" }}
+    </span>
+  </div>
+
+  {% include "calendar/includes/event_list_pagination.html" %}
+
+  <div hx-boost="true">
+
+    {% comment %} Grouped on the *local* date: event_time.start is stored in UTC, so a late
+       evening event would otherwise be filed under the following day. {% endcomment %}
+    {% regroup event_times by start|date:"Y-m-d" as day_groups %}
+
+    {% for day in day_groups %}
+    {% with day_start=day.list.0.start %}
+    <section class="daygroup">
+      <div class="daygroup__date">
+        <div class="daygroup__number">{{ day_start|date:"j" }}</div>
+        <div class="daygroup__weekday">{{ day_start|date:"l" }} {{ day_start|date:"N" }}</div>
+      </div>
+      <div class="daygroup__events">
+        {% for event_time in day.list %}
+        {% with event=event_time.event %}
+        <a class="eventrow{% if event_time.is_cancelled or event.is_cancelled %} eventrow--cancelled{% endif %}"
+           href="{{ event.get_absolute_url }}">
+          <div class="eventrow__time">{{ event_time.start|time:"H:i" }}</div>
+          <div>
+            <div class="eventrow__title">{{ event.name }}</div>
+            <div class="eventrow__meta">
+              {{ event.get_display_venue }}{% if event.host %} · {{ event.host.name }}{% endif %}
+            </div>
+          </div>
+          {% event_category event as category %}
+          {% if category %}
+          <span class="eventrow__badge badge-category badge-category--{{ category.css }}">{{ category.name }}</span>
+          {% endif %}
+        </a>
+        {% endwith %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endwith %}
+    {% empty %}
+    <p class="emptystate">
+      Ingenting är inlagt den här veckan. Bläddra vidare, eller
+      <a href="{% url "calendar:event_create" %}">lägg upp något själv</a>.
+    </p>
+    {% endfor %}
+
+  </div>
+
+  {% include "calendar/includes/event_list_pagination.html" %}
+
+</div>
+</main>
+
+{% endblock %}

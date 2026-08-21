@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block page_title %}För många försök{% endblock %}
+
+{% block hero_title %}Ta en paus<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Det har kommit många inloggningsförsök från din uppkoppling. Vi pausar en stund för säkerhets skull.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  <p>
+    Spärren gäller hela uppkopplingen, inte just dig — sitter ni flera på samma
+    nät kan någon annan ha gjort av med försöken.
+  </p>
+
+  <p>
+    Vänta ungefär en timme och försök igen. Har du redan fått ett mejl med en
+    inloggningslänk fungerar den fortfarande, så länge den inte hunnit gå ut.
+  </p>
+
+  <div class="authpage__links">
+    <p><a href="{% url 'calendar:index' %}">Tillbaka till kalendern</a></p>
+    <p>Är det bråttom? Hör av dig via <a href="{% url 'news:about_details' %}#contact">kontaktsidan</a>.</p>
+  </div>
+
+</div>
+
+{% endblock %}

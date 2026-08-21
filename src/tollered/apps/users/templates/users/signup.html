@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load tollered_utils %}
+
+{% block page_title %}Skapa konto{% endblock %}
+
+{% block hero_title %}Skapa konto<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Du behöver ett konto för att lägga upp något i kalendern. Det enda vi sparar är din e-postadress.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  {% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    Formuläret innehöll fel. Titta igenom fälten nedan.
+  </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+
+    {% tollered_form form %}
+
+    <input type="hidden" name="next" value="{{ next }}">
+
+    <div class="submit-row">
+      <button type="submit" class="button-big">Bekräfta e-postadressen</button>
+    </div>
+  </form>
+
+  <p class="authpage__note">Vi skickar ett mejl med en länk. Klicka på den så är kontot klart.</p>
+
+  <div class="authpage__links">
+    <p>Har du redan ett konto? <a href="{% url 'users:login' %}?steg=in{% if next %}&next={{ next|urlencode }}{% endif %}">Logga in i stället</a>.</p>
+    <p><a href="{% url 'users:login' %}?steg=val{% if next %}&next={{ next|urlencode }}{% endif %}">Tillbaka till valet</a></p>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+// ---------------------------------------------------------------------------
+// Tollereds kalender — design tokens
+//
+// Derived from the "1A" artboard of the Tollered Collaborative Calendar design.
+// Everything visual should reference these, not raw hex values.
+// ---------------------------------------------------------------------------
+
+// --- Greens (chrome: topbar, header, footer, dark cards) ---
+$green-darkest: #16281f; // topbar + footer ground
+$green-dark: #1f3a2c; // header ground, dark cards, active pills
+$green-mid: #3d5a4a; // borders on dark ground
+$green-soft: #2c4a38; // "idrott" category ink
+
+// --- Rust (the accent; CTAs, active nav, rules) ---
+$rust: #8e3b2a;
+$rust-dark: #7a3123; // hover
+$rust-light: #c87a63; // the "?" in the headline
+
+// --- Paper (light surfaces) ---
+$paper: #d9d5c9; // body ground, outside the page frame
+$paper-page: #efece3; // the page surface itself
+$paper-card: #f4f1ea; // cards, month cells
+$paper-raised: #e6e2d6; // hover rows, weekday header cells
+$paper-sunken: #e3dfd2; // segmented control track, hairlines
+$paper-dim: #eae6db; // month cells outside the current month
+
+// --- Ink (text on paper) ---
+$ink: #1c201c; // body text
+$ink-2: #3a3f39; // secondary
+$ink-3: #4e5349; // event meta + descriptions
+$ink-muted: #5f6359; // labels, timestamps (AA-safe on every paper ground)
+$ink-faint: #a8a69c; // dates outside the current month
+
+// --- Ink on dark ground ---
+$on-dark: #f4f1ea;
+$on-dark-2: #c9d6c7;
+$on-dark-3: #9db19c;
+$on-dark-4: #b9c7b8;
+
+// --- Lines ---
+$line-strong: #1c201c; // rule under a day heading
+$line: #d6d0c1; // standard hairline
+$line-soft: #e3dfd2; // lighter hairline (compact lists)
+$line-input: #d0caba; // chip + button outlines
+$line-frame: #c4bfb0; // page frame
+
+// --- Category colours -------------------------------------------------------
+// Keyed by taggit slug. `default` is used for anything unmapped, so new tags
+// degrade gracefully instead of vanishing.
+$categories: (
+  "moten": (
+    #e1e2dc,
+    #4e5349,
+  ),
+  "musik-kultur": (
+    #dde6e7,
+    #2f5f6b,
+  ),
+  "idrott-friluft": (
+    #dce6dc,
+    #2c4a38,
+  ),
+  "barn-familj": (
+    #f0dcd5,
+    #8e3b2a,
+  ),
+  "arbetsdag": (
+    #ede3cb,
+    #7a6320,
+  ),
+  "loppis": (
+    #f0dcd5,
+    #8e3b2a,
+  ),
+  "default": (
+    #e1e2dc,
+    #4e5349,
+  ),
+);
+
+// --- Type -------------------------------------------------------------------
+$font-sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+// --- Geometry ---------------------------------------------------------------
+$radius: 3px;
+$radius-lg: 4px;
+$radius-pill: 100px;
+
+$page-max: 1280px;
+$page-pad: 40px;
+$page-pad-mobile: 20px;
+
+$shadow-page: 0 18px 40px rgba(28, 32, 28, 0.13);
+
+// --- Breakpoints ------------------------------------------------------------
+$bp-mobile: 700px;
+$bp-tablet: 1000px;
+
+@mixin at-mobile {
+  @media (max-width: #{$bp-mobile - 1px}) {
+    @content;
+  }
+}
+
+@mixin at-tablet-down {
+  @media (max-width: #{$bp-tablet - 1px}) {
+    @content;
+  }
+}

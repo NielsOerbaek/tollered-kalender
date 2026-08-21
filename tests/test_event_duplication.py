@@ -2,7 +2,7 @@ import pytest
 from django.core.files.base import ContentFile
 from django.utils import timezone
 
-from dukop.apps.calendar import models
+from tollered.apps.calendar import models
 
 
 @pytest.mark.django_db()

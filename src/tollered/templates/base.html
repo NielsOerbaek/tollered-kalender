@@ -1,0 +1,207 @@
+{% load i18n static compress sekizai_tags news_tags calendar_tags tollered_utils django_htmx %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <title>{% block page_title %}{% endblock %} · Tollereds kalender</title>
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0,initial-scale=1.0" />
+    <meta name="description" content="{% block meta_description %}Öppen kalender för Tollered och Skallsjö. Möten, matcher, arbetsdagar, loppis och konserter — alla i byn kan lägga upp något.{% endblock %}">
+
+    <link rel="shortcut icon" href="{% static 'img/favicon.svg' %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
+
+    {# Open Graph #}
+    <meta property="og:url"         content="https://{{ request.site.domain }}{% block og_url %}{{ request.path }}{% endblock %}" />
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="{% block og_title %}Vad händer i Tollered?{% endblock %} · Tollereds kalender" />
+    <meta property="og:description" content="{% block og_description %}Öppen kalender för Tollered och Skallsjö. Möten, matcher, arbetsdagar, loppis och konserter. Alla i byn kan lägga upp något.{% endblock %}" />
+    <meta property="og:image"       content="https://{{ request.site.domain }}{% block og_image %}{% static "img/social_media.jpg" %}{% endblock %}" />
+    <meta property="og:image:width"  content="{% block og_image_width %}1200{% endblock %}" />
+    <meta property="og:image:height" content="{% block og_image_height %}630{% endblock %}" />
+    <meta property="og:site_name" content="Tollereds kalender">
+    <meta property="og:locale" content="{{ request.LANGUAGE_CODE }}">
+
+    <meta itemprop="url" content="https://{{ request.site.domain }}{{ request.path }}" />
+
+    <meta name="htmx-config" content='{"scrollBehavior":"smooth"}'>
+
+    {% compress css %}
+        <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
+    {% endcompress %}
+    {% htmx_script %}
+    <link rel="alternate" type="application/rss+xml" title="Kommande händelser i Tollered" href="{% feed_link 'calendar:feed_rss' %}" />
+
+</head>
+{% comment %}
+Rendering the CSRF token issues the csrftoken cookie, so doing it
+unconditionally handed a cookie to every anonymous reader. htmx is used only
+for hx-boost GET navigation here — there is not a single hx-post/put/delete in
+the project — so the header is only worth sending to signed-in users, who
+already carry a session. Form pages still issue the cookie themselves through
+the token inside the form, which is where it is actually needed.
+
+Note: this must be {% templatetag openblock %} comment {% templatetag closeblock %},
+not {% templatetag openbrace %}# … #{% templatetag closebrace %} — Django's hash
+comment is single-line only, so a multi-line one leaves the tags inside it live.
+{% endcomment %}
+<body{% if user.is_authenticated %} hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'{% endif %}>
+<div class="lock-body" id="js-lock-body">
+<div class="sheet">
+
+    <div class="topbar">
+      <div class="topbar__inner">
+        <span class="topbar__place">TOLLERED · SKALLSJÖ · LERUMS KOMMUN</span>
+        <span class="topbar__when">Vecka {% now "W" %} · {% now "F Y" %}</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead__bar">
+
+        <a class="masthead__brand" href="{% url "calendar:index" %}">
+          <span class="masthead__mark" aria-hidden="true">T</span>
+          <span class="masthead__wordmark">
+            <span class="masthead__name">Tollereds kalender</span>
+            <span class="masthead__tagline">En öppen kalender för byn</span>
+          </span>
+        </a>
+
+        <nav class="mainnav" aria-label="Huvudmeny">
+          <a class="mainnav__link{% block nav_calendar %}{% endblock %}" href="{% url "calendar:index" %}">Kalender</a>
+          <a class="mainnav__link{% block nav_groups %}{% endblock %}" href="{% url "calendar:group_list" %}">Grupper</a>
+          <a class="mainnav__link{% block nav_places %}{% endblock %}" href="{% url "calendar:location_list" %}">Platser</a>
+          <a class="mainnav__link{% block nav_about %}{% endblock %}" href="{% url "news:about" %}">Om kalendern</a>
+          {% if user.is_authenticated %}
+            <a class="mainnav__link" href="{% url "calendar:event_dashboard" %}">Mina händelser</a>
+            <a class="mainnav__link" href="{% url "users:logout" %}">Logga ut</a>
+          {% else %}
+            <a class="mainnav__link" href="{% url "users:login" %}">Logga in</a>
+          {% endif %}
+          <a class="mainnav__cta" href="{% url "calendar:event_create" %}">Lägg upp något</a>
+        </nav>
+
+        <div class="mobile-nav mobile-menu">
+          <input type="checkbox" class="mobile-menu-toggle" id="mobileMenuTrigger" name="mobileMenuTrigger">
+          <label for="mobileMenuTrigger" class="mobile-menu-toggle-button" aria-label="Meny">
+            <span class="icon icon__menu"></span>
+          </label>
+          <div class="mobile-menu-inner">
+            <p class="menu-heading" role="heading">Meny</p>
+            <ul>
+              <li><a href="{% url "calendar:index" %}">Kalender</a></li>
+              <li><a href="{% url "calendar:group_list" %}">Grupper</a></li>
+              <li><a href="{% url "calendar:location_list" %}">Platser</a></li>
+              <li><a href="{% url "news:about" %}">Om kalendern</a></li>
+              <li><a href="{% url "calendar:event_create" %}">Lägg upp något</a></li>
+              {% if user.is_authenticated %}
+                <li><a href="{% url "calendar:event_dashboard" %}">Mina händelser</a></li>
+                {% if user.is_superuser or user|has_locations %}
+                <li><a href="{% url "calendar:group_dashboard" %}">Grupper &amp; platser</a></li>
+                {% endif %}
+                <li><a href="{% url "users:update" %}">Profil</a></li>
+                <li><a href="{% url "users:logout" %}">Logga ut</a></li>
+              {% else %}
+                <li><a href="{% url "users:login" %}">Logga in</a></li>
+              {% endif %}
+            </ul>
+            {% if SPHERES|length > 1 %}
+            <p class="menu-heading" role="heading">Område</p>
+            <ul>
+              {% for sphere in SPHERES %}
+              <li><a href="{% url "calendar:sphere_change" pk=sphere.pk %}"{% if sphere.pk == SPHERE.id %} class="mobile-nav-active"{% endif %}>{{ sphere.name }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      {% block masthead_extra %}
+      <div class="hero">
+        <div class="hero__text">
+          <h1 class="hero__title">{% block hero_title %}Vad händer i Tollered<span class="hero__accent">?</span>{% endblock %}</h1>
+          <p class="hero__lead">{% block hero_lead %}Möten, matcher, arbetsdagar, loppis och konserter. Alla i byn kan lägga upp något. Vi läser igenom innan det publiceras.{% endblock %}</p>
+        </div>
+        <form class="hero__search" method="get" action="{% url "calendar:event_search_query" %}" role="search">
+          <label class="hero__search-label" for="site-search">SÖK</label>
+          <input class="hero__search-input" type="search" id="site-search" name="q" value="{{ query|default:"" }}" placeholder="Bygdegården, loppis, matcher…">
+        </form>
+      </div>
+      {% endblock %}
+    </header>
+
+{% get_news_banner as news_as_banner %}
+
+{% for story in news_as_banner %}
+  <div class="card-messages">
+    <div class="alert alert-info" role="alert">
+      <a href="{% url "news:dismiss_banner" pk=story.id %}?next={{ request.path|urlencode }}" class="close" aria-label="Stäng">
+        <span aria-hidden="true">&times;</span>
+      </a>
+      {{ story.headline }} <a href="{% url "news:story" pk=story.id %}">Läs mer &gt;</a>
+    </div>
+  </div>
+{% endfor %}
+
+{% if messages %}
+    {% for message in messages %}
+      <div class="card-messages">
+        <div class="alert alert-{{ message|message_css_class }}" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Stäng">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          {{ message }}
+        </div>
+      </div>
+    {% endfor %}
+
+  {% addtoblock "js" %}
+    <script src="{% static 'js/messages.js' %}"></script>
+  {% endaddtoblock %}
+{% endif %}
+
+<div id="main">
+{% block content_wrapper %}
+<main>
+<div class="card card--static">
+  <div class="card__text">
+    {% block content %}
+
+    {% endblock %}
+  </div>
+</div>
+</main>
+{% endblock %}
+</div>
+
+    <footer class="sitefooter">
+      <div class="sitefooter__inner">
+        <div class="sitefooter__about">
+          <div class="sitefooter__name">Tollereds kalender</div>
+          <p>Öppen kalender för Tollered och Skallsjö. Fri programvara, ingen spårning, inga annonser.</p>
+          <p>Vi använder bara de kakor som behövs för att logga in. <a href="{% url "news:about_cookies" %}">Om kakor</a>.</p>
+        </div>
+        <div class="sitefooter__links" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+          <div class="sitefooter__col">
+            <a href="{% url "news:about" %}">Om kalendern</a>
+            <a href="{% url "news:about_guidelines" %}">Regler för inlägg</a>
+            <a href="{% url "news:about_details" %}#contact">Kontakt</a>
+          </div>
+          <div class="sitefooter__col">
+            <a href="https://codeberg.org/dukop/django-dukop">Källkod</a>
+            <a href="{% url "calendar:feeds" %}">Prenumerera (iCal)</a>
+            <a href="{% feed_link 'calendar:feed_rss' %}">RSS</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+</div><!-- /.sheet -->
+</div>
+    <script src="{% static 'js/jquery-3.6.4.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'calendar/js/calendar.js' %}"></script>
+    <script src="{% static 'js/lightbox.js' %}" defer></script>
+    {% render_block "js" %}
+</body>
+</html>

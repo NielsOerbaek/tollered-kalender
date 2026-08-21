@@ -1,0 +1,87 @@
+{% comment %}
+HTML shell for outgoing mail.
+
+Email clients are not browsers: no external stylesheets, no webfonts, patchy
+flexbox/grid. So this is table-based with inline styles, and the design
+system's values are hard-coded here rather than pulled from _tokens.scss —
+keep the two in sync by hand if the palette changes.
+
+Newsreader/Familjen Grotesk will not load, so the stacks fall back to Georgia
+and Helvetica, which is close enough in spirit.
+{% endcomment %}<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>{% block subject %}Tollereds kalender{% endblock %}</title>
+</head>
+<body style="margin:0; padding:0; background:#D9D5C9; -webkit-font-smoothing:antialiased;">
+
+{# Preheader: the grey preview line in the inbox. Hidden in the body itself. #}
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all;">
+  {% block preheader %}Tollereds kalender{% endblock %}
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#D9D5C9;">
+<tr>
+<td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#EFECE3; border:1px solid #C4BFB0;">
+
+    <!-- masthead -->
+    <tr>
+      <td style="background:#1F3A2C; padding:22px 28px; border-bottom:5px solid #8E3B2A;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="38" style="width:38px; padding-right:12px;">
+            <div style="width:38px; height:38px; background:#8E3B2A; border-radius:19px; color:#F4F1EA; font-family:Georgia,'Times New Roman',serif; font-size:18px; font-weight:bold; line-height:38px; text-align:center;">T</div>
+          </td>
+          <td style="vertical-align:middle;">
+            <div style="color:#F4F1EA; font-family:Helvetica,Arial,sans-serif; font-size:16px; font-weight:bold; line-height:20px;">Tollereds kalender</div>
+            <div style="color:#9DB19C; font-family:Helvetica,Arial,sans-serif; font-size:12px; line-height:16px;">En öppen kalender för byn</div>
+          </td>
+        </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- body -->
+    <tr>
+      <td style="padding:32px 28px 8px;">
+        {% block heading %}{% endblock %}
+        <div style="color:#1C201C; font-family:Helvetica,Arial,sans-serif; font-size:15px; line-height:1.6;">
+          {% if recipient_name %}<p style="margin:0 0 16px;">Hej {{ recipient_name }},</p>{% else %}<p style="margin:0 0 16px;">Hej,</p>{% endif %}
+          {% block content %}{% endblock %}
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:8px 28px 32px;">
+        <div style="color:#4E5349; font-family:Georgia,'Times New Roman',serif; font-size:15px; line-height:1.6;">
+          <p style="margin:0;">Hälsningar,<br>{{ site_name|default:"Tollereds kalender" }}</p>
+        </div>
+      </td>
+    </tr>
+
+    <!-- footer -->
+    <tr>
+      <td style="background:#16281F; padding:20px 28px;">
+        <div style="color:#9DB19C; font-family:Helvetica,Arial,sans-serif; font-size:12px; line-height:1.6;">
+          <a href="{{ protocol }}://{{ domain }}/" style="color:#F4F1EA; text-decoration:none;">{{ domain }}</a><br>
+          Öppen kalender för Tollered och Skallsjö. Fri programvara, ingen spårning, inga annonser.
+          {% block footer_note %}{% endblock %}
+        </div>
+      </td>
+    </tr>
+
+  </table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

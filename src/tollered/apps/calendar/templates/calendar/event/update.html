@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Ändra {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">ÄNDRA HÄNDELSE</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+  <p class="pagehead__lead">
+    Här ändrar du allt om händelsen — text, tider, plats, arrangör och
+    upprepningar.
+  </p>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+  <div class="formpage">
+
+    {% if forms_had_errors %}
+    <div class="message message__error" role="alert">
+      Något blev fel. Kolla fälten som är markerade nedan.
+    </div>
+    {% endif %}
+
+    <p class="formpage__note">
+      Ska hela händelsen ställas in? Ta den vägen i stället, så står den kvar i
+      kalendern märkt som inställd:
+      <a href="{% url "calendar:event_cancel" pk=event.pk %}">ställ in händelsen</a>.
+    </p>
+
+    <form action="" method="POST" class="tollered-table-form event__form formpage__form" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% include "calendar/includes/event_form.html" %}
+
+      <div class="formpage__actions">
+        <button type="submit" class="button-big">Spara ändringarna</button>
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+</main>
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+{% endblock %}

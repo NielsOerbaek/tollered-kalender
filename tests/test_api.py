@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from django.test.client import MULTIPART_CONTENT
 from django.utils import timezone
-from dukop.apps.calendar.models import Event
+from tollered.apps.calendar.models import Event
 from ninja import UploadedFile
 
 
@@ -48,8 +48,8 @@ def test_create_event(
             "short_description": "",
             "description": "test",
             "origin_sphere_id": default_sphere.id,
-            "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
-            "location_id": single_user_api_token.user.dukop_groups.all()
+            "host_id": single_user_api_token.user.tollered_groups.all()[0].id,
+            "location_id": single_user_api_token.user.tollered_groups.all()
             .locations()[0]
             .id,
             "online": False,
@@ -107,8 +107,8 @@ def test_create_event_with_image(
             "short_description": "",
             "description": "test",
             "origin_sphere_id": default_sphere.id,
-            "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
-            "location_id": single_user_api_token.user.dukop_groups.all()
+            "host_id": single_user_api_token.user.tollered_groups.all()[0].id,
+            "location_id": single_user_api_token.user.tollered_groups.all()
             .locations()[0]
             .id,
             "online": False,
@@ -169,8 +169,8 @@ def test_edit_event(
             "short_description": "",
             "description": "test",
             "origin_sphere_id": default_sphere.id,
-            "host_id": single_user_api_token.user.dukop_groups.all()[0].id,
-            "location_id": single_user_api_token.user.dukop_groups.all()
+            "host_id": single_user_api_token.user.tollered_groups.all()[0].id,
+            "location_id": single_user_api_token.user.tollered_groups.all()
             .locations()[0]
             .id,
             "online": False,

@@ -1,0 +1,2770 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-21 09:28+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/analytics/models.py:147
+msgid "Day on which the summary was made (last day of month=full month)"
+msgstr "Dagen då sammanställningen gjordes (månadens sista dag=hela månaden)"
+
+#: apps/calendar/admin.py:75 apps/calendar/models.py:514
+msgid "short description"
+msgstr "kort beskrivning"
+
+#: apps/calendar/admin.py:79
+msgid "time(s)"
+msgstr "tid(er)"
+
+#: apps/calendar/feeds.py:81
+msgid "Duk Op calendar for {}"
+msgstr "Tollereds kalender för {}"
+
+#: apps/calendar/feeds.py:83
+msgid "Duk Op future events"
+msgstr "Kommande evenemang i Tollereds kalender"
+
+#: apps/calendar/feeds.py:104
+msgid ""
+"\n"
+"\n"
+"Read more: {}"
+msgstr ""
+"\n"
+"\n"
+"Läs mer: {}"
+
+#: apps/calendar/feeds.py:230
+#, python-brace-format
+msgid "Duk Op's latest {items_max} events"
+msgstr "Kalenderns senaste {items_max} evenemang"
+
+#: apps/calendar/feeds.py:233
+#, python-brace-format
+msgid "Duk Op's next {items_max} events"
+msgstr "Kalenderns nästa {items_max} evenemang"
+
+#: apps/calendar/feeds.py:239
+msgid "RSS feed of the soonest upcoming events on Duk Op"
+msgstr "RSS-flöde med de närmast kommande evenemangen i Tollereds kalender"
+
+#: apps/calendar/forms.py:88
+msgid "Calendar"
+msgstr "Kalender"
+
+#: apps/calendar/forms.py:91
+msgid ""
+"Select the primary calendar for which this event is relevant. If other "
+"calendars apply, you can choose them under 'Listing options'"
+msgstr ""
+"Välj den kalender som evenemanget främst hör hemma i. Om fler kalendrar "
+"passar kan du välja dem under ”Visningsalternativ”"
+
+#: apps/calendar/forms.py:98
+msgid "Calendars"
+msgstr "Kalendrar"
+
+#: apps/calendar/forms.py:99
+msgid "Select other calendars which this event is relevant for."
+msgstr "Välj andra kalendrar som evenemanget också hör hemma i."
+
+#: apps/calendar/forms.py:108
+#: apps/calendar/templates/calendar/group/detail.html:32
+#: apps/calendar/templates/calendar/includes/event_card.html:145
+#: apps/calendar/templates/calendar/includes/event_form.html:15
+#: apps/calendar/templates/calendar/location/detail.html:56
+#: apps/users/models.py:234
+msgid "Location"
+msgstr "Plats"
+
+#: apps/calendar/forms.py:110
+msgid ""
+"Choose an existing location and add this event to the location's list of "
+"events"
+msgstr ""
+"Välj en befintlig plats och lägg till evenemanget i platsens lista över "
+"evenemang"
+
+#: apps/calendar/forms.py:127
+msgid "Save location"
+msgstr "Spara platsen"
+
+#: apps/calendar/forms.py:129
+msgid ""
+"Add the location as a fixed Duk Op location for other users and groups to "
+"choose from when making events. Add only if the location will host/have "
+"future reoccurring events. Please consider relevance and check above "
+"Existing Location for potential duplicates."
+msgstr ""
+"Spara platsen som en fast plats i kalendern, så att andra användare och "
+"grupper kan välja den när de skapar evenemang. Lägg bara till den om det "
+"kommer att hållas återkommande evenemang där. Tänk efter om den är relevant "
+"och kolla i listan ovan så att den inte redan finns."
+
+#: apps/calendar/forms.py:145
+msgid "Tags"
+msgstr "Taggar"
+
+#: apps/calendar/forms.py:146
+msgid "Choose among featured tags"
+msgstr "Välj bland utvalda taggar"
+
+#: apps/calendar/forms.py:153
+msgid "Main event"
+msgstr "Huvudevenemang"
+
+#: apps/calendar/forms.py:155
+msgid ""
+"This event is part of the chosen event and should be listed in its program."
+msgstr ""
+"Det här evenemanget är en del av det valda evenemanget och ska visas i dess "
+"program."
+
+#: apps/calendar/forms.py:165
+msgid "You should supply a name of the location"
+msgstr "Du behöver ange ett namn på platsen"
+
+#: apps/calendar/forms.py:271
+msgid "Host group"
+msgstr "Arrangörsgrupp"
+
+#: apps/calendar/forms.py:272
+msgid "Choose one of your existing groups or create a new one"
+msgstr "Välj en av dina befintliga grupper eller skapa en ny"
+
+#: apps/calendar/forms.py:276
+#: apps/calendar/templates/calendar/includes/event_form.html:110
+msgid "New group"
+msgstr "Ny grupp"
+
+#: apps/calendar/forms.py:278
+msgid "Name of the new group, for instance 'Marxist Book Reading Circle'"
+msgstr "Namn på den nya gruppen, till exempel ”Tollereds bokcirkel”"
+
+#: apps/calendar/forms.py:302
+msgid ""
+"A group may host an event and be displayed as the author of the event text. "
+"You can only choose an existing group if you have been allowed membership "
+"of that group."
+msgstr ""
+"En grupp kan arrangera ett evenemang och visas som avsändare av "
+"evenemangstexten. Du kan bara välja en befintlig grupp om du har blivit "
+"medlem i den."
+
+#: apps/calendar/forms.py:365
+msgid "Confirm to permanently remove this event"
+msgstr "Bekräfta att evenemanget ska tas bort permanent"
+
+#: apps/calendar/forms.py:399
+msgid "Start cannot be in the past."
+msgstr "Starttiden kan inte ligga i det förflutna."
+
+#: apps/calendar/forms.py:407 apps/calendar/forms.py:540
+msgid "End time has to be after start time."
+msgstr "Sluttiden måste ligga efter starttiden."
+
+#: apps/calendar/forms.py:412
+msgid ""
+"Duration is too long - is it a mistake? 14 days is max, but anything "
+"lasting more than a few days should perhaps be split up into several "
+"smaller events."
+msgstr ""
+"Evenemanget är för långt – är det ett misstag? 14 dagar är max, men något "
+"som varar mer än några dagar bör kanske delas upp i flera mindre evenemang."
+
+#: apps/calendar/forms.py:457
+msgid "Image file"
+msgstr "Bildfil"
+
+#: apps/calendar/forms.py:459
+msgid ""
+"Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 "
+"pixels wide). "
+msgstr ""
+"Tillåtna format: JPEG, PNG, GIF. Ladda gärna upp en bild i hög upplösning "
+"(mer än 1000 pixlar bred). "
+
+#: apps/calendar/forms.py:510
+msgid "Starting day"
+msgstr "Startdag"
+
+#: apps/calendar/forms.py:512
+msgid ""
+"Choose the occurrence that will be repeated. To select a newly created date "
+"and time, you need to save and re-visit this page."
+msgstr ""
+"Välj den tidpunkt som ska upprepas. För att kunna välja ett nyss tillagt "
+"datum och klockslag behöver du spara och gå tillbaka till den här sidan."
+
+#: apps/calendar/forms.py:525
+msgid "Unique description"
+msgstr "Egen beskrivning"
+
+#: apps/calendar/forms.py:529
+msgid ""
+"Enter a unique description to be displayed in place of the general event "
+"description..."
+msgstr ""
+"Skriv en egen beskrivning som visas i stället för den allmänna "
+"beskrivningen av evenemanget …"
+
+#: apps/calendar/migrations/0004_weekdays.py:6
+#: apps/calendar/templatetags/calendar_tags.py:328
+msgid "Monday"
+msgstr "Måndag"
+
+#: apps/calendar/migrations/0004_weekdays.py:7
+#: apps/calendar/templatetags/calendar_tags.py:330
+msgid "Tuesday"
+msgstr "Tisdag"
+
+#: apps/calendar/migrations/0004_weekdays.py:8
+#: apps/calendar/templatetags/calendar_tags.py:332
+msgid "Wednesday"
+msgstr "Onsdag"
+
+#: apps/calendar/migrations/0004_weekdays.py:9
+#: apps/calendar/templatetags/calendar_tags.py:334
+msgid "Thursday"
+msgstr "Torsdag"
+
+#: apps/calendar/migrations/0004_weekdays.py:10
+#: apps/calendar/templatetags/calendar_tags.py:336
+msgid "Friday"
+msgstr "Fredag"
+
+#: apps/calendar/migrations/0004_weekdays.py:11
+#: apps/calendar/templatetags/calendar_tags.py:338
+msgid "Saturday"
+msgstr "Lördag"
+
+#: apps/calendar/migrations/0004_weekdays.py:12
+#: apps/calendar/templatetags/calendar_tags.py:340
+msgid "Sunday"
+msgstr "Söndag"
+
+#: apps/calendar/models.py:260
+msgid "Language"
+msgstr "Språk"
+
+#: apps/calendar/models.py:261
+msgid "Events tagged with this are featured in this language."
+msgstr "Evenemang med den här taggen lyfts fram på det här språket."
+
+#: apps/calendar/models.py:279
+msgid "Tag property"
+msgstr "Taggegenskap"
+
+#: apps/calendar/models.py:280
+msgid "Tag properties"
+msgstr "Taggegenskaper"
+
+#: apps/calendar/models.py:294 apps/calendar/models.py:528
+msgid "slug"
+msgstr "kortnamn"
+
+#: apps/calendar/models.py:296
+msgid "The part of a URL that is displayed in dukop.dk/sphere/&lt;slug&gt;/"
+msgstr "Den del av en webbadress som visas i /sphere/&lt;slug&gt;/"
+
+#: apps/calendar/models.py:303
+msgid "hidden"
+msgstr "dold"
+
+#: apps/calendar/models.py:304
+msgid "Hides the sphere so it cannot be selected"
+msgstr "Döljer området så att det inte går att välja"
+
+#: apps/calendar/models.py:308
+msgid "hidden in menus"
+msgstr "dold i menyer"
+
+#: apps/calendar/models.py:310
+msgid ""
+"Sphere can be selected but isn't displayed in menu. This is useful for "
+"bootstrapping a new sphere."
+msgstr ""
+"Området går att välja men visas inte i menyn. Det är praktiskt när ett nytt "
+"område håller på att komma igång."
+
+#: apps/calendar/models.py:322
+msgid "Related spheres"
+msgstr "Relaterade områden"
+
+#: apps/calendar/models.py:325
+msgid ""
+"Other spheres intersecting or contained within this sphere. This can only "
+"have one level of 'nested' spheres - you can only choose spheres that "
+"aren't also containing other spheres."
+msgstr ""
+"Andra områden som överlappar eller ingår i det här området. Det går bara "
+"att ha en nivå av områden inuti varandra – du kan bara välja områden som "
+"inte själva innehåller andra områden."
+
+#: apps/calendar/models.py:333
+msgid "Sorting weight (higher=first)"
+msgstr "Sorteringsvikt (högre=först)"
+
+#: apps/calendar/models.py:341
+msgid "Open (no moderation)"
+msgstr "Öppet (ingen moderering)"
+
+#: apps/calendar/models.py:342
+msgid "Silent (lockdown against abuse)"
+msgstr "Tyst (stängt mot missbruk)"
+
+#: apps/calendar/models.py:352
+msgid "Sphere"
+msgstr "Område"
+
+#: apps/calendar/models.py:353
+msgid "Spheres"
+msgstr "Områden"
+
+#: apps/calendar/models.py:489
+msgid "spheres"
+msgstr "områden"
+
+#: apps/calendar/models.py:491
+msgid ""
+"These are the spheres in which the event should be relevant for. A sphere "
+"may have a meta-sphere, this does not need inclusion here."
+msgstr ""
+"Det här är de områden som evenemanget är relevant för. Ett område kan ingå "
+"i ett överordnat område, det behöver inte anges här."
+
+#: apps/calendar/models.py:499
+msgid "origin sphere"
+msgstr "ursprungsområde"
+
+#: apps/calendar/models.py:501
+msgid ""
+"Out of the set of spheres, the origin sphere is where the event is anchored "
+"which can be displayed to users. It also has significance since moderation "
+"is delegated to the moderators/admins of the origin sphere."
+msgstr ""
+"Bland alla valda områden är ursprungsområdet det som evenemanget hör hemma "
+"i, och det kan visas för användarna. Det spelar också roll för "
+"modereringen, som sköts av moderatorerna eller administratörerna för "
+"ursprungsområdet."
+
+#: apps/calendar/models.py:510 apps/calendar/models.py:1431
+#: apps/users/models.py:162
+msgid "name"
+msgstr "namn"
+
+#: apps/calendar/models.py:516
+msgid ""
+"A special short version of the event description, leave blank to "
+"auto-generate."
+msgstr ""
+"En kort version av beskrivningen av evenemanget, lämna tomt så skapas den "
+"automatiskt."
+
+#: apps/calendar/models.py:521 apps/calendar/models.py:877
+#: apps/calendar/models.py:913 apps/users/models.py:178
+msgid "description"
+msgstr "beskrivning"
+
+#: apps/calendar/models.py:522
+msgid "Enter details, which will be displayed on the event's own page."
+msgstr "Skriv detaljerna, som visas på evenemangets egen sida."
+
+#: apps/calendar/models.py:529
+msgid "The part of a URL that is displayed in dukop.dk/event/<slug>/"
+msgstr "Den del av en webbadress som visas i /event/<slug>/"
+
+#: apps/calendar/models.py:539
+msgid ""
+"A group may host an event and be displayed as the author of the event text."
+msgstr ""
+"En grupp kan arrangera ett evenemang och visas som avsändare av "
+"evenemangstexten."
+
+#: apps/calendar/models.py:549
+msgid "The location (venue) of the event."
+msgstr "Platsen (lokalen) där evenemanget hålls."
+
+#: apps/calendar/models.py:553
+msgid "Force an event to be part of featured events."
+msgstr "Se till att evenemanget alltid finns med bland de utvalda evenemangen."
+
+#: apps/calendar/models.py:558
+msgid ""
+"Suppress an event from automatically showing up in the featured events list."
+msgstr ""
+"Hindra evenemanget från att automatiskt dyka upp bland de utvalda "
+"evenemangen."
+
+#: apps/calendar/models.py:565
+msgid "unlisted"
+msgstr "olistad"
+
+#: apps/calendar/models.py:567
+msgid "Event does not show up anywhere on lists but may otherwise seem active."
+msgstr "Evenemanget syns inte i några listor, men verkar i övrigt vara aktivt."
+
+#: apps/calendar/models.py:573
+msgid "Online event"
+msgstr "Digitalt evenemang"
+
+#: apps/calendar/models.py:574
+msgid "Use the Description field to tell users how to join or sign up."
+msgstr ""
+"Använd beskrivningsfältet för att berätta hur man är med eller anmäler sig."
+
+#: apps/calendar/models.py:576
+msgid "TBA"
+msgstr "Meddelas senare"
+
+#: apps/calendar/models.py:583
+msgid "Parent event"
+msgstr "Överordnat evenemang"
+
+#: apps/calendar/models.py:585
+msgid "Shows the event as part of another event (for instance a festival)"
+msgstr ""
+"Visar evenemanget som en del av ett annat evenemang (till exempel en "
+"festival)"
+
+#: apps/calendar/models.py:595
+msgid "venue name"
+msgstr "namn på platsen"
+
+#: apps/calendar/models.py:601 apps/users/models.py:186
+msgid "street"
+msgstr "gata"
+
+#: apps/calendar/models.py:607 apps/users/models.py:192
+msgid "city"
+msgstr "ort"
+
+#: apps/calendar/models.py:612 apps/users/models.py:197
+msgid "zip code"
+msgstr "postnummer"
+
+#: apps/calendar/models.py:625
+msgid ""
+"When an event got published, automatically filled first time that the event "
+"is published."
+msgstr ""
+"När evenemanget publicerades, fylls i automatiskt första gången evenemanget "
+"publiceras."
+
+#: apps/calendar/models.py:630
+msgid "Publish reminders sent"
+msgstr "Publiceringspåminnelser skickade"
+
+#: apps/calendar/models.py:637
+msgid "owner (user)"
+msgstr "ägare (användare)"
+
+#: apps/calendar/models.py:646
+msgid "owner (group)"
+msgstr "ägare (grupp)"
+
+#: apps/calendar/models.py:655
+msgid "Displays username of owner"
+msgstr "Visar ägarens användarnamn"
+
+#: apps/calendar/models.py:661
+msgid "edit secret"
+msgstr "redigeringsnyckel"
+
+#: apps/calendar/models.py:670
+msgid "view secret"
+msgstr "visningsnyckel"
+
+#: apps/calendar/models.py:680
+msgid "Event"
+msgstr "Evenemang"
+
+#: apps/calendar/models.py:778
+msgid "Unspecified host"
+msgstr "Arrangör ej angiven"
+
+#: apps/calendar/models.py:786
+#: apps/calendar/templates/calendar/includes/event_form.html:56
+msgid "TBA (To Be Announced)"
+msgstr "Meddelas senare"
+
+#: apps/calendar/models.py:787
+msgid "Unspecified location"
+msgstr "Plats ej angiven"
+
+#: apps/calendar/models.py:803
+msgid "Unspecified"
+msgstr "Ej angivet"
+
+#: apps/calendar/models.py:832
+msgid "start"
+msgstr "start"
+
+#: apps/calendar/models.py:835
+msgid "end"
+msgstr "slut"
+
+#: apps/calendar/models.py:841
+msgid "comment"
+msgstr "kommentar"
+
+#: apps/calendar/models.py:842
+msgid "Leave blank and nothing will be shown to readers"
+msgstr "Lämna tomt så visas ingenting för läsarna"
+
+#: apps/calendar/models.py:855
+msgid "recurrence"
+msgstr "upprepning"
+
+#: apps/calendar/models.py:856
+msgid "Belonging to a recurring recurrence"
+msgstr "Hör till en återkommande upprepning"
+
+#: apps/calendar/models.py:864
+msgid "automatic recurrence"
+msgstr "automatisk upprepning"
+
+#: apps/calendar/models.py:866
+msgid ""
+"If true, this recurrence is currently maintained automatically and has not "
+"been rescheduled. If the recurrence is edited, it may be changed "
+"automatically"
+msgstr ""
+"Om detta är ifyllt sköts upprepningen automatiskt just nu och har inte "
+"flyttats. Om upprepningen ändras kan den komma att ändras automatiskt"
+
+#: apps/calendar/models.py:879
+msgid ""
+"Leave blank to use the general event's description. If filled in, will be "
+"displayed together when a user navigates to this specific occurrence of the "
+"event."
+msgstr ""
+"Lämna tomt så används evenemangets allmänna beskrivning. Om du fyller i "
+"något visas det tillsammans med den när någon går till just det här "
+"tillfället."
+
+#: apps/calendar/models.py:884
+msgid "Event time"
+msgstr "Tidpunkt"
+
+#: apps/calendar/models.py:920
+msgid "Event update"
+msgstr "Uppdatering av evenemang"
+
+#: apps/calendar/models.py:927
+msgid "image"
+msgstr "bild"
+
+#: apps/calendar/models.py:929
+msgid ""
+"Allowed formats: JPEG, PNG, GIF. Please upload high resolution (>1000 "
+"pixels wide)."
+msgstr ""
+"Tillåtna format: JPEG, PNG, GIF. Ladda gärna upp en bild i hög upplösning "
+"(mer än 1000 pixlar bred)."
+
+#: apps/calendar/models.py:934 apps/calendar/models.py:977
+#: apps/users/models.py:242
+msgid "0=first, 1=second etc."
+msgstr "0=första, 1=andra osv."
+
+#: apps/calendar/models.py:974
+msgid "Must begin with 'https://' or 'http://'"
+msgstr "Måste börja med ”https://” eller ”http://”"
+
+#: apps/calendar/models.py:1002
+msgid "Weekly"
+msgstr "Varje vecka"
+
+#: apps/calendar/models.py:1003
+msgid "Even weeks"
+msgstr "Jämna veckor"
+
+#: apps/calendar/models.py:1004
+msgid "Odd weeks"
+msgstr "Udda veckor"
+
+#: apps/calendar/models.py:1005
+msgid "First week of month"
+msgstr "Första veckan i månaden"
+
+#: apps/calendar/models.py:1006
+msgid "Second week of month"
+msgstr "Andra veckan i månaden"
+
+#: apps/calendar/models.py:1007
+msgid "Third week of month"
+msgstr "Tredje veckan i månaden"
+
+#: apps/calendar/models.py:1008
+msgid "Last week of month"
+msgstr "Sista veckan i månaden"
+
+#: apps/calendar/models.py:1012
+#, python-brace-format
+msgid "every {weekday}"
+msgstr "varje {weekday}"
+
+#: apps/calendar/models.py:1013
+#, python-brace-format
+msgid "{weekday}, even weeks"
+msgstr "{weekday}, jämna veckor"
+
+#: apps/calendar/models.py:1014
+#, python-brace-format
+msgid "{weekday}, odd weeks"
+msgstr "{weekday}, udda veckor"
+
+#: apps/calendar/models.py:1015
+#, python-brace-format
+msgid "first {weekday} of month"
+msgstr "första {weekday}en i månaden"
+
+#: apps/calendar/models.py:1016
+#, python-brace-format
+msgid "second {weekday} of month"
+msgstr "andra {weekday}en i månaden"
+
+#: apps/calendar/models.py:1017
+#, python-brace-format
+msgid "third {weekday} of month"
+msgstr "tredje {weekday}en i månaden"
+
+#: apps/calendar/models.py:1018
+#, python-brace-format
+msgid "last {weekday} of month"
+msgstr "sista {weekday}en i månaden"
+
+#: apps/calendar/models.py:1190
+msgid "End of recurrence"
+msgstr "Slut på upprepningen"
+
+#: apps/calendar/templates/calendar/event/cancel.html:4
+#: apps/calendar/templates/calendar/event/delete.html:17
+msgid "Cancel event"
+msgstr "Ställ in evenemanget"
+
+#: apps/calendar/templates/calendar/event/cancel.html:10
+msgid "Cancel:"
+msgstr "Ställ in:"
+
+#: apps/calendar/templates/calendar/event/cancel.html:13
+msgid ""
+"When you cancel an event, it will still be visible. People may need to know "
+"that the event has been cancelled. If you want to completely remove the "
+"event, you can also delete and unpublish it."
+msgstr ""
+"När du ställer in ett evenemang syns det fortfarande. Folk kan behöva veta "
+"att det är inställt. Om du vill ta bort evenemanget helt kan du i stället "
+"avpublicera eller radera det."
+
+#: apps/calendar/templates/calendar/event/cancel.html:19
+#, python-format
+msgid ""
+"Your event occurs at several different times. If you want to cancel only "
+"specific times, you should <a href=\"%(edit_event_url)s\">edit the "
+"event</a>."
+msgstr ""
+"Ditt evenemang hålls vid flera olika tillfällen. Om du bara vill ställa in "
+"vissa tillfällen ska du <a href=\"%(edit_event_url)s\">redigera "
+"evenemanget</a>."
+
+#: apps/calendar/templates/calendar/event/cancel.html:33
+#: apps/calendar/templates/calendar/event/update.html:31
+#: apps/calendar/templates/calendar/group/update.html:73
+#: apps/calendar/templates/calendar/location/update.html:135
+msgid "Save changes"
+msgstr "Spara ändringar"
+
+#: apps/calendar/templates/calendar/event/create.html:4
+#: apps/calendar/templates/calendar/event/create.html:13
+msgid "Create event"
+msgstr "Skapa evenemang"
+
+#: apps/calendar/templates/calendar/event/create.html:10
+#: apps/calendar/templates/calendar/event/update.html:10
+#: apps/users/templates/users/update.html:19
+msgid "There were errors. Please check below."
+msgstr "Något blev fel. Kolla nedan."
+
+#: apps/calendar/templates/calendar/event/create.html:15
+msgid "Creating your first event?"
+msgstr "Skapar du ditt första evenemang?"
+
+#: apps/calendar/templates/calendar/event/create.html:16
+msgid "Please see our content guidelines, tips for a great event, and more in"
+msgstr ""
+"Läs om riktlinjer för innehåll, tips för ett bra evenemang och mycket annat "
+"under"
+
+#: apps/calendar/templates/calendar/event/create.html:16
+#: apps/news/templates/news/about/details.html:4
+#: apps/news/templates/news/about/details.html:8
+#: apps/news/templates/news/about/index.html:4
+#: apps/news/templates/news/about/index.html:8
+msgid "About Duk Op"
+msgstr "Om Tollereds kalender"
+
+#: apps/calendar/templates/calendar/event/create.html:19
+msgid ""
+"After creating the event, it's possible to edit it further. You will have "
+"to finally publish the event when it's ready."
+msgstr ""
+"När evenemanget är skapat går det att redigera vidare. Du behöver publicera "
+"evenemanget till slut, när det är klart."
+
+#: apps/calendar/templates/calendar/event/create.html:33
+msgid "Create event and go to next step"
+msgstr "Skapa evenemanget och gå vidare"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:6
+#: apps/calendar/templates/calendar/event/list.html:6
+#: apps/calendar/templates/calendar/event/search.html:6
+msgid "Event list"
+msgstr "Evenemangslista"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:12
+msgid "Your events"
+msgstr "Dina evenemang"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:16
+msgid ""
+"Below is the list of events that you have created or which a group you're "
+"in has created. Note that events without future dates will automatically "
+"become invisible to the public (after 30 days), then expire and be deleted "
+"from your view (after 180 days)."
+msgstr ""
+"Nedan ser du de evenemang som du har skapat, eller som en grupp du är med i "
+"har skapat. Tänk på att evenemang utan kommande datum automatiskt slutar "
+"visas för allmänheten (efter 30 dagar), och sedan går ut och försvinner "
+"från din lista (efter 180 dagar)."
+
+#: apps/calendar/templates/calendar/event/dashboard.html:23
+#: apps/calendar/templates/calendar/group/dashboard.html:57
+#: apps/calendar/templates/calendar/group/dashboard.html:105
+msgid "Name"
+msgstr "Namn"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:24
+msgid "Image"
+msgstr "Bild"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:25
+msgid "Dates"
+msgstr "Datum"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:26
+msgid "Venue"
+msgstr "Plats"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:27
+msgid "Published"
+msgstr "Publicerad"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:51
+msgid "more"
+msgstr "mer"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:57
+#: apps/calendar/templates/calendar/includes/event_card.html:66
+msgid "No scheduled times"
+msgstr "Inga inlagda tider"
+
+#: apps/calendar/templates/calendar/event/dashboard.html:77
+msgid "No events found"
+msgstr "Inga evenemang hittades"
+
+#: apps/calendar/templates/calendar/event/delete.html:4
+msgid "Delete event"
+msgstr "Radera evenemang"
+
+#: apps/calendar/templates/calendar/event/delete.html:10
+msgid "Delete:"
+msgstr "Radera:"
+
+#: apps/calendar/templates/calendar/event/delete.html:13
+msgid ""
+"Delete events that were created by mistake or just need to be removed "
+"completely. By deleting the event, it will completely disappear. You can "
+"also unpublish or cancel events."
+msgstr ""
+"Radera evenemang som har skapats av misstag eller som helt enkelt ska bort. "
+"När du raderar evenemanget försvinner det helt. Du kan också avpublicera "
+"eller ställa in evenemang."
+
+#: apps/calendar/templates/calendar/event/delete.html:18
+msgid "Unpublish event"
+msgstr "Avpublicera evenemang"
+
+#: apps/calendar/templates/calendar/event/delete.html:31
+msgid "Confirm changes"
+msgstr "Bekräfta ändringar"
+
+#: apps/calendar/templates/calendar/event/detail.html:31
+msgid "Finalize your event"
+msgstr "Slutför din händelse"
+
+#: apps/calendar/templates/calendar/event/detail.html:33
+msgid ""
+"View your event below as it appears to everyone else. Once you think it's "
+"ready, you should publish it and share it with your audience."
+msgstr ""
+"Se din händelse nedan, precis som alla andra ser den. När du tycker att den "
+"är klar bör du publicera den och sprida den till dem du vill nå."
+
+#: apps/calendar/templates/calendar/event/detail.html:38
+msgid ""
+"<strong>Your event doesn't have any images.</strong> You can skip this, but "
+"we really recommend adding an illustration to improve appearance on Dup Op "
+"and other sites where it's shared."
+msgstr ""
+"<strong>Din händelse har ingen bild.</strong> Du kan hoppa över det, men vi "
+"rekommenderar verkligen att du lägger till en bild – det ser bättre ut både "
+"i kalendern och på andra ställen där händelsen delas."
+
+#: apps/calendar/templates/calendar/event/detail.html:40
+msgid "Add images"
+msgstr "Lägg till bilder"
+
+#: apps/calendar/templates/calendar/event/detail.html:45
+msgid ""
+"<strong>Your event isn't published.</strong> As long as it isn't published, "
+"other users cannot see it."
+msgstr ""
+"<strong>Din händelse är inte publicerad.</strong> Så länge den inte är "
+"publicerad kan andra inte se den."
+
+#: apps/calendar/templates/calendar/event/detail.html:47
+msgid "Publish this event"
+msgstr "Publicera den här händelsen"
+
+#: apps/calendar/templates/calendar/event/duplicate.html:4
+msgid "Duplicate event"
+msgstr "Duplicera händelse"
+
+#: apps/calendar/templates/calendar/event/duplicate.html:10
+msgid "Duplicate:"
+msgstr "Duplicera:"
+
+#: apps/calendar/templates/calendar/event/duplicate.html:13
+msgid ""
+"Duplicating your event will create a new copy of all the event data, "
+"including images and texts. The new event will be unpublished, and you will "
+"need to adjust the date."
+msgstr ""
+"När du duplicerar din händelse skapas en ny kopia av allt innehåll, både "
+"bilder och texter. Den nya händelsen blir opublicerad och du behöver ändra "
+"datumet."
+
+#: apps/calendar/templates/calendar/event/duplicate.html:17
+msgid ""
+"If your event is a series, please use the recurrence mechanism on the "
+"existing event instead."
+msgstr ""
+"Om din händelse är en serie – använd upprepningsfunktionen på den "
+"befintliga händelsen i stället."
+
+#: apps/calendar/templates/calendar/event/duplicate.html:21
+msgid "Edit event recurrence instead"
+msgstr "Redigera upprepningen i stället"
+
+#: apps/calendar/templates/calendar/event/duplicate.html:31
+msgid "Duplicate it!"
+msgstr "Duplicera den!"
+
+#: apps/calendar/templates/calendar/event/list.html:14
+#, python-format
+msgid "Events in <strong>%(feature_tag)s</strong> from"
+msgstr "Händelser i <strong>%(feature_tag)s</strong> från"
+
+#: apps/calendar/templates/calendar/event/list.html:16
+msgid "All events from"
+msgstr "Alla händelser från"
+
+#: apps/calendar/templates/calendar/event/list.html:19
+msgid "to"
+msgstr "till"
+
+#: apps/calendar/templates/calendar/event/list.html:51
+#: apps/calendar/templates/calendar/group/detail.html:68
+#: apps/calendar/templates/calendar/includes/event_program.html:36
+#: apps/calendar/templates/calendar/location/detail.html:92
+msgid "Nothing to see in this period."
+msgstr "Inget att visa under den här perioden."
+
+#: apps/calendar/templates/calendar/event/publish.html:4
+msgid "Publish event"
+msgstr "Publicera händelse"
+
+#: apps/calendar/templates/calendar/event/publish.html:13
+msgid ""
+"You can publish and unpublish an event. You can keep the event unpublished "
+"while you work on its contents and then finally publish it."
+msgstr ""
+"Du kan publicera och avpublicera en händelse. Du kan låta den vara "
+"opublicerad medan du jobbar med innehållet och publicera den när den är "
+"klar."
+
+#: apps/calendar/templates/calendar/event/publish.html:20
+#: apps/calendar/templates/calendar/event/publish.html:23
+msgid "This event is currently"
+msgstr "Den här händelsen är just nu"
+
+#: apps/calendar/templates/calendar/event/publish.html:20
+msgid "published"
+msgstr "publicerad"
+
+#: apps/calendar/templates/calendar/event/publish.html:21
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:9
+msgid "Unpublish"
+msgstr "Avpublicera"
+
+#: apps/calendar/templates/calendar/event/publish.html:23
+msgid "unpublished"
+msgstr "opublicerad"
+
+#: apps/calendar/templates/calendar/event/publish.html:24
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:11
+msgid "Publish"
+msgstr "Publicera"
+
+#: apps/calendar/templates/calendar/event/search.html:14
+#, python-format
+msgid "1 event in"
+msgid_plural "%(results)s events in"
+msgstr[0] "1 händelse i"
+msgstr[1] "%(results)s händelser i"
+
+#: apps/calendar/templates/calendar/event/search.html:17
+msgid "All events"
+msgstr "Alla händelser"
+
+#: apps/calendar/templates/calendar/event/search.html:47
+msgid "Nothing matched the search."
+msgstr "Sökningen gav inga träffar."
+
+#: apps/calendar/templates/calendar/event/update.html:4
+msgid "Update event"
+msgstr "Uppdatera händelse"
+
+#: apps/calendar/templates/calendar/event/update.html:13
+msgid "Update:"
+msgstr "Uppdatera:"
+
+#: apps/calendar/templates/calendar/event/update.html:16
+msgid "On this page, you can update everything about your event."
+msgstr "På den här sidan kan du ändra allt om din händelse."
+
+#: apps/calendar/templates/calendar/event/update.html:17
+msgid "If you need to cancel the entire event, navigate to "
+msgstr "Om du behöver ställa in hela händelsen, gå till "
+
+#: apps/calendar/templates/calendar/event/update.html:18
+msgid "Cancel Event"
+msgstr "Ställ in händelse"
+
+#: apps/calendar/templates/calendar/event/update_images.html:4
+msgid "Update images"
+msgstr "Uppdatera bilder"
+
+#: apps/calendar/templates/calendar/event/update_images.html:10
+msgid ""
+"There were errors. Please check below. If you submitted images, you have to "
+"re-select them."
+msgstr ""
+"Något blev fel. Titta nedan. Om du skickade med bilder måste du välja dem "
+"på nytt."
+
+#: apps/calendar/templates/calendar/event/update_images.html:13
+msgid "Images for:"
+msgstr "Bilder för:"
+
+#: apps/calendar/templates/calendar/event/update_images.html:15
+msgid ""
+"We really recommend that you add an illustration. Don't let your Facebook "
+"event look better than your Duk Op event!"
+msgstr ""
+"Vi rekommenderar verkligen att du lägger till en bild. Låt inte ditt "
+"Facebook-evenemang se bättre ut än händelsen här i kalendern!"
+
+#: apps/calendar/templates/calendar/event/update_images.html:30
+msgid "Cover image"
+msgstr "Omslagsbild"
+
+#: apps/calendar/templates/calendar/event/update_images.html:49
+msgid "Extra images"
+msgstr "Extra bilder"
+
+#: apps/calendar/templates/calendar/event/update_images.html:73
+#: apps/calendar/templates/calendar/group/update.html:53
+#: apps/calendar/templates/calendar/includes/event_form.html:165
+#: apps/calendar/templates/calendar/includes/event_form.html:234
+#: apps/calendar/templates/calendar/includes/event_form.html:356
+#: apps/calendar/templates/calendar/location/update.html:64
+#: apps/calendar/templates/calendar/location/update.html:110
+msgid "Add one more..."
+msgstr "Lägg till en till..."
+
+#: apps/calendar/templates/calendar/event/update_images.html:78
+#: apps/calendar/templates/calendar/includes/event_form.html:170
+#: apps/calendar/templates/calendar/includes/event_form.html:239
+#: apps/calendar/templates/calendar/includes/event_form.html:361
+#: apps/calendar/templates/calendar/location/update.html:69
+#: apps/calendar/templates/calendar/location/update.html:115
+msgid "Show one less..."
+msgstr "Visa en färre..."
+
+#: apps/calendar/templates/calendar/event/update_images.html:99
+msgid ""
+"The collective behind Duk Op does not create events itself, and disclaims "
+"responsibility for copyright matters. Use images you have rights to use - "
+"so we don't have to bother with silly copyright trolls."
+msgstr ""
+"Tollereds kalender skapar inte händelserna själv och tar inget ansvar för "
+"upphovsrättsfrågor. Använd bilder som du har rätt att använda – så slipper "
+"vi krångel med upphovsrätten."
+
+#: apps/calendar/templates/calendar/event/update_images.html:105
+msgid "Save and view event"
+msgstr "Spara och visa händelsen"
+
+#: apps/calendar/templates/calendar/feeds/future.html:5
+msgid "When:"
+msgstr "När:"
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:4
+#: apps/calendar/templates/calendar/feeds/instructions.html:8
+msgid "Subscribing to feeds"
+msgstr "Prenumerera på flöden"
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:11
+msgid ""
+"You can automatically stay updated with events in Duk Op by subscribing to "
+"\"feeds\". These are data sources that can be added to your calendar by "
+"copy-pasting their URL into the Import function of your calendar."
+msgstr ""
+"Du kan hålla dig uppdaterad om händelserna i kalendern automatiskt genom "
+"att prenumerera på \"flöden\". Det är datakällor som du lägger till i din "
+"egen kalender genom att kopiera in deras webbadress i kalenderns "
+"importfunktion."
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:19
+msgid "Feed URLs are found at the bottom of all pages and in calendar listings."
+msgstr ""
+"Webbadresserna till flödena hittar du längst ner på alla sidor och i "
+"kalendervyerna."
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:23
+msgid ""
+"By subscribing to feeds, you will see Duk Op events directly in your "
+"calendar as a layer that can be switched on and off."
+msgstr ""
+"Genom att prenumerera på flöden ser du kalenderns händelser direkt i din "
+"egen kalender, som ett lager du kan slå på och av."
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:30
+msgid ""
+"Both new events will automatically be pulled in, but changes to existing "
+"events will also be visible -- for instance date, time, description and "
+"location."
+msgstr ""
+"Nya händelser hämtas in automatiskt, men även ändringar i befintliga "
+"händelser syns – till exempel datum, tid, beskrivning och plats."
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:37
+msgid "Choosing what to subscribe to"
+msgstr "Välja vad du vill prenumerera på"
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:40
+msgid ""
+"Duk Op consists of different Spheres, Venues and Groups. You will be able "
+"to subscribe to any of these, precisely how you want."
+msgstr ""
+"Kalendern består av olika områden, platser och grupper. Du kan prenumerera "
+"på vilka du vill, precis som det passar dig."
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:46
+msgid "Sphere feeds"
+msgstr "Områdesflöden"
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:68
+msgid "How often to update"
+msgstr "Hur ofta det ska uppdateras"
+
+#: apps/calendar/templates/calendar/feeds/instructions.html:71
+msgid ""
+"We recommend that you just pull in contents a few times daily. There is no "
+"need to load your own device or our servers more than this."
+msgstr ""
+"Vi rekommenderar att du bara hämtar in innehållet några gånger om dagen. "
+"Det finns ingen anledning att belasta din egen enhet eller våra servrar mer "
+"än så."
+
+#: apps/calendar/templates/calendar/group/dashboard.html:6
+msgid "My groups & locations"
+msgstr "Mina grupper och platser"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:11
+msgid "Groups & locations"
+msgstr "Grupper och platser"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:14
+msgid ""
+"You can be part of groups and invite others to join those groups, thereby "
+"giving them access to manage the events of those groups. Some groups may be "
+"attached to a physical locations, so that makes them a "
+"<strong>Location</strong>, which you can also in the same way give others "
+"access to manage."
+msgstr ""
+"Du kan vara med i grupper och bjuda in andra till dem, så att de också kan "
+"sköta gruppens händelser. Vissa grupper hör ihop med en fysisk plats, och "
+"då blir de en <strong>plats</strong> – som du på samma sätt kan ge andra "
+"tillgång att sköta."
+
+#: apps/calendar/templates/calendar/group/dashboard.html:24
+msgid ""
+"Currently, in order to create a new group or location, you need to create "
+"the first event of that group or location in order to name it and become "
+"the owner."
+msgstr ""
+"Just nu behöver du skapa gruppens eller platsens första händelse för att "
+"kunna namnge den och bli ägare."
+
+#: apps/calendar/templates/calendar/group/dashboard.html:31
+msgid "Invites coming soon"
+msgstr "Inbjudningar kommer snart"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:34
+msgid ""
+"We will make it possible within the next days to invite others to your "
+"groups and locations."
+msgstr ""
+"Inom de närmaste dagarna gör vi det möjligt att bjuda in andra till dina "
+"grupper och platser."
+
+#: apps/calendar/templates/calendar/group/dashboard.html:46
+msgid "Groups"
+msgstr "Grupper"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:50
+msgid "Below is the list of groups that you are part of."
+msgstr "Nedan ser du de grupper som du är med i."
+
+#: apps/calendar/templates/calendar/group/dashboard.html:58
+#: apps/calendar/templates/calendar/group/dashboard.html:106
+msgid "Next event"
+msgstr "Nästa händelse"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:66
+#: apps/calendar/templates/calendar/group/dashboard.html:116
+msgid "events"
+msgstr "händelser"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:72
+#: apps/calendar/templates/calendar/group/dashboard.html:123
+msgid "No active events"
+msgstr "Inga aktiva händelser"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:77
+#: apps/calendar/templates/calendar/group/dashboard.html:128
+#: apps/calendar/templates/calendar/group/detail.html:14
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:3
+#: apps/calendar/templates/calendar/includes/location_owner_buttons.html:3
+#: apps/calendar/templates/calendar/location/detail.html:14
+msgid "Update"
+msgstr "Uppdatera"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:83
+#: apps/calendar/templates/calendar/group/dashboard.html:134
+msgid "No groups found"
+msgstr "Inga grupper hittades"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:94
+msgid "Locations"
+msgstr "Platser"
+
+#: apps/calendar/templates/calendar/group/dashboard.html:98
+msgid "Below is the list of locations that you are part of."
+msgstr "Nedan ser du de platser som du är med i."
+
+#: apps/calendar/templates/calendar/group/detail.html:20
+#: apps/calendar/templates/calendar/group/update.html:28
+#: apps/calendar/templates/calendar/includes/event_form.html:331
+#: apps/calendar/templates/calendar/location/detail.html:44
+#: apps/calendar/templates/calendar/location/update.html:39
+msgid "Links"
+msgstr "Länkar"
+
+#: apps/calendar/templates/calendar/group/detail.html:28
+#: apps/calendar/templates/calendar/location/detail.html:52
+msgid "No links"
+msgstr "Inga länkar"
+
+#: apps/calendar/templates/calendar/group/detail.html:38
+#: apps/calendar/templates/calendar/location/detail.html:62
+msgid "Upcoming events"
+msgstr "Kommande händelser"
+
+#: apps/calendar/templates/calendar/group/update.html:4
+#: apps/calendar/templates/calendar/location/update.html:4
+msgid "Update location"
+msgstr "Uppdatera plats"
+
+#: apps/calendar/templates/calendar/group/update.html:30
+#: apps/calendar/templates/calendar/includes/event_form.html:333
+#: apps/calendar/templates/calendar/location/update.html:41
+msgid ""
+"You can add links (URLs) to other pages, if for instance you have a website "
+"or a signup page."
+msgstr ""
+"Du kan lägga till länkar (webbadresser) till andra sidor, till exempel om "
+"ni har en egen webbplats eller en anmälningssida."
+
+#: apps/calendar/templates/calendar/group/update.html:58
+msgid "Have one less..."
+msgstr "En färre..."
+
+#: apps/calendar/templates/calendar/group/update.html:74
+#: apps/calendar/templates/calendar/location/update.html:136
+msgid "Upcoming feature:"
+msgstr "Kommande funktion:"
+
+#: apps/calendar/templates/calendar/group/update.html:74
+#: apps/calendar/templates/calendar/location/update.html:136
+msgid ""
+"In the future, you will be able to add other members with access to manage "
+"and add events to a location."
+msgstr ""
+"I framtiden kommer du att kunna lägga till andra medlemmar som får sköta "
+"och lägga till händelser på en plats."
+
+#: apps/calendar/templates/calendar/includes/address_lines.html:4
+msgid "Unspecified address"
+msgstr "Adress ej angiven"
+
+#: apps/calendar/templates/calendar/includes/address_lines.html:8
+msgid "Unspecified city"
+msgstr "Ort ej angiven"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:10
+msgid "Click to read more"
+msgstr "Klicka för att läsa mer"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:35
+msgid "Share this event"
+msgstr "Dela den här händelsen"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:36
+msgid ""
+"Download the .ICS file and open it in a calendar. Alternatively, attach it "
+"to an email and people will automatically see the event when they receive "
+"the email and be able to add it to their calendar."
+msgstr ""
+"Ladda ner .ICS-filen och öppna den i en kalender. Du kan också bifoga den i "
+"ett mejl – då ser mottagarna händelsen direkt när mejlet kommer och kan "
+"lägga in den i sin egen kalender."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:36
+msgid "Import to calendar (download .ics file)"
+msgstr "Importera till kalender (ladda ner .ics-fil)"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:38
+msgid "Copy sharing direct URL"
+msgstr "Kopiera direktlänk för delning"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:41
+msgid "Copy url to clipboard"
+msgstr "Kopiera länken"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:44
+msgid "More information"
+msgstr "Mer information"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:76
+msgid "+more times..."
+msgstr "+fler tider..."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:80
+msgid "Recurring"
+msgstr "Återkommande"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:101
+msgid "see program"
+msgstr "se programmet"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:104
+msgid "cancelled"
+msgstr "inställd"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:110
+#: apps/calendar/templates/calendar/includes/event_card.html:112
+msgctxt "owner of event"
+msgid "by"
+msgstr "av"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:115
+msgctxt "parent event"
+msgid "part of"
+msgstr "del av"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:121
+msgid "The event has no description"
+msgstr "Händelsen har ingen beskrivning"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:128
+msgid "Upcoming dates"
+msgstr "Kommande datum"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:136
+#: apps/calendar/templates/notifications/emails/admin_event.txt:17
+msgid "No upcoming times"
+msgstr "Inga kommande tider"
+
+#: apps/calendar/templates/calendar/includes/event_card.html:148
+msgid "This event is happening online."
+msgstr "Den här händelsen sker online."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:158
+msgid "To Be Announced: The event's location will be announced later."
+msgstr "Meddelas senare: platsen för händelsen kommer senare."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:164
+msgid "Location not specified."
+msgstr "Plats ej angiven."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:168
+msgid "This is an online event."
+msgstr "Det här är en händelse online."
+
+#: apps/calendar/templates/calendar/includes/event_card.html:184
+msgid "Event actions"
+msgstr "Åtgärder för händelsen"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:22
+msgid "Existing location"
+msgstr "Befintlig plats"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:30
+#, python-format
+msgid "You can edit %(location)s"
+msgstr "Du kan ändra %(location)s"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:30
+msgid "here »"
+msgstr "här »"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:40
+msgid "New location"
+msgstr "Ny plats"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:59
+msgid ""
+"Your event will appear as TBA - you can edit the event later and add a "
+"location."
+msgstr ""
+"Din händelse visas som ”plats meddelas senare” – du kan ändra händelsen "
+"senare och lägga till en plats."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:66
+msgid "Online only / no location"
+msgstr "Bara online / ingen plats"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:69
+msgid ""
+"You can write details about joining in the description and add links "
+"further down in the Links section."
+msgstr ""
+"Du kan skriva hur man är med i beskrivningen och lägga till länkar längre "
+"ner under Länkar."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:77
+msgid "Host"
+msgstr "Arrangör"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:79
+msgid ""
+"Tell people about the group that hosts an event - the group may also host "
+"other events. You can add details about the group later. They can have "
+"their own listing of events. You can even invite other people to the group."
+msgstr ""
+"Berätta om gruppen som arrangerar händelsen – gruppen kanske arrangerar "
+"annat också. Du kan fylla på med detaljer om gruppen senare. Grupper kan ha "
+"sin egen lista med händelser. Du kan till och med bjuda in andra till "
+"gruppen."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:86
+msgid "Display my user as host"
+msgstr "Visa min användare som arrangör"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:90
+msgid ""
+"You have not set a nick name on your profile, you should do that if you "
+"want someone to see who created the event."
+msgstr ""
+"Du har inte satt något smeknamn på din profil. Gör det om du vill att andra "
+"ska se vem som skapade händelsen."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:90
+#: apps/users/templates/users/update.html:50
+msgid "Update profile"
+msgstr "Uppdatera profil"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:98
+msgid "Existing group"
+msgstr "Befintlig grupp"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:122
+msgid "Unspecified or anonymous"
+msgstr "Ospecificerad eller anonym"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:131
+msgid "Date and times"
+msgstr "Datum och tider"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:133
+msgid ""
+"Most events just had a single start and finish time. But if your event "
+"spans several days, you can add additional start and finish times."
+msgstr ""
+"De flesta händelser har bara en start- och sluttid. Men om din händelse "
+"sträcker sig över flera dagar kan du lägga till fler start- och sluttider."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:134
+msgid ""
+"If this event recurs on a regular basis, you can indicate this further down "
+"this page."
+msgstr "Om händelsen återkommer regelbundet kan du ange det längre ner på sidan."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:147
+msgid ""
+"This date and time is set to be repeated. If you change it, any "
+"automatically generated repetitions will also be changed accordingly."
+msgstr ""
+"Det här datumet och den här tiden är inställd på att upprepas. Om du ändrar "
+"den ändras även alla upprepningar som skapats automatiskt."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:182
+msgid "Repeat automatically"
+msgstr "Upprepa automatiskt"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:182
+msgid "rule,rules"
+msgstr "regel,regler"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:184
+msgid ""
+"If you want your event to recur automatically with an interval, you can set "
+"it here instead of adding individual timeslots manually."
+msgstr ""
+"Om du vill att händelsen ska återkomma automatiskt med ett visst intervall "
+"kan du ställa in det här, i stället för att lägga till varje tid för hand."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:186
+msgid "Existing recurrence rules can be changed below."
+msgstr "Befintliga regler för upprepning kan ändras nedan."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:194
+msgid "No"
+msgstr "Nej"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:198
+msgid "Existing recurrences will be deleted permanently."
+msgstr "Befintliga upprepningar raderas permanent."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:206
+msgid "Yes"
+msgstr "Ja"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:255
+msgid "Repetitions"
+msgstr "Upprepningar"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:257
+msgid ""
+"You can change individual repetitions. This will remove them from the "
+"automatically-handled series."
+msgstr ""
+"Du kan ändra enskilda upprepningar. Då plockas de bort ur den serie som "
+"sköts automatiskt."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:295
+msgid "Listing options"
+msgstr "Visningsalternativ"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:300
+msgid "Featured event"
+msgstr "Utvald händelse"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:303
+msgid ""
+"You may add your event to the following special feature(s), if applicable. "
+"These features can appear on each sphere's main page."
+msgstr ""
+"Du kan lägga till din händelse under följande särskilda märkningar, om "
+"någon passar. De kan visas på varje områdes startsida."
+
+#: apps/calendar/templates/calendar/includes/event_form.html:311
+msgid "This is part of another event"
+msgstr "Det här är en del av en annan händelse"
+
+#: apps/calendar/templates/calendar/includes/event_form.html:322
+msgid "Show in other calendars/spheres"
+msgstr "Visa i andra kalendrar/områden"
+
+#: apps/calendar/templates/calendar/includes/event_list_pagination.html:17
+msgid "Previous week"
+msgstr "Föregående vecka"
+
+#: apps/calendar/templates/calendar/includes/event_list_pagination.html:24
+msgid "Next week"
+msgstr "Nästa vecka"
+
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:4
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:5
+msgid "Cancel"
+msgstr "Ställ in"
+
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:6
+msgid "Delete"
+msgstr "Ta bort"
+
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:14
+msgid "Duplicate"
+msgstr "Duplicera"
+
+#: apps/calendar/templates/calendar/includes/event_owner_buttons.html:16
+msgid "Backend"
+msgstr "Backend"
+
+#: apps/calendar/templates/calendar/includes/event_program.html:4
+#, python-format
+msgid "Program for %(event_name)s"
+msgstr "Program för %(event_name)s"
+
+#: apps/calendar/templates/calendar/includes/pagination.html:7
+msgid "Page:"
+msgstr "Sida:"
+
+#: apps/calendar/templates/calendar/includes/pagination.html:20
+msgid "Previous"
+msgstr "Föregående"
+
+#: apps/calendar/templates/calendar/includes/pagination.html:30
+msgid "Next"
+msgstr "Nästa"
+
+#: apps/calendar/templates/calendar/includes/pagination.html:35
+msgid "(of 1 page)"
+msgstr "(av 1 sida)"
+
+#: apps/calendar/templates/calendar/location/detail.html:24
+#: apps/calendar/templates/calendar/location/update.html:83
+msgid "Opening hours"
+msgstr "Öppettider"
+
+#: apps/calendar/templates/notifications/emails/admin_event_subject.txt:2
+msgid "Duk Op:"
+msgstr "Tollereds kalender:"
+
+#: apps/calendar/templates/notifications/emails/admin_event_subject.txt:6
+msgid "Several moderation actions required"
+msgstr "Flera saker behöver hanteras av moderator"
+
+#: apps/calendar/templates/notifications/emails/base.txt:1
+msgid "user"
+msgstr "användare"
+
+#: apps/calendar/templates/notifications/emails/base.txt:1
+#, python-format
+msgid "Dear %(user)s,"
+msgstr "Hej %(user)s,"
+
+#: apps/calendar/templates/notifications/emails/default.txt:3
+#, python-format
+msgid ""
+"An event has been marked unlisted:\n"
+"\n"
+"Title: %(name)s\n"
+"Created: %(created)s\n"
+"\n"
+"View event (if you are a super user!)\n"
+"%(protocol)s://%(domain)s%(event_public_url)s\n"
+"\n"
+"Backend admin (where you can mark it as not unlisted)\n"
+"%(protocol)s://%(domain)s%(event_url)s\n"
+"\n"
+msgstr ""
+"En händelse har markerats som olistad:\n"
+"\n"
+"Titel: %(name)s\n"
+"Skapad: %(created)s\n"
+"\n"
+"Visa händelsen (om du är superanvändare!)\n"
+"%(protocol)s://%(domain)s%(event_public_url)s\n"
+"\n"
+"Admin i backend (där du kan ta bort markeringen olistad)\n"
+"%(protocol)s://%(domain)s%(event_url)s\n"
+"\n"
+
+#: apps/calendar/templates/notifications/emails/default_subject.txt:1
+msgid "Duk Op notifications:"
+msgstr "Aviseringar från Tollereds kalender:"
+
+#: apps/calendar/templatetags/calendar_tags.py:329
+msgid "Mondays"
+msgstr "Måndagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:331
+msgid "Tuesdays"
+msgstr "Tisdagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:333
+msgid "Wednesdays"
+msgstr "Onsdagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:335
+msgid "Thursdays"
+msgstr "Torsdagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:337
+msgid "Fridays"
+msgstr "Fredagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:339
+msgid "Saturdays"
+msgstr "Lördagar"
+
+#: apps/calendar/templatetags/calendar_tags.py:341
+msgid "Sundays"
+msgstr "Söndagar"
+
+#: apps/calendar/utils.py:25
+msgid "l N j"
+msgstr "l j N"
+
+#: apps/calendar/utils.py:26
+msgid "l N j Y"
+msgstr "l j N Y"
+
+#: apps/calendar/utils.py:34
+#, python-brace-format
+msgid "{date} at {time}"
+msgstr "{date} kl. {time}"
+
+#: apps/calendar/utils.py:49
+#, python-brace-format
+msgid "{start_date} at {start_time}"
+msgstr "{start_date} kl. {start_time}"
+
+#: apps/calendar/utils.py:54
+#, python-brace-format
+msgid "{start_date} at {start_time} - {end_time}"
+msgstr "{start_date} kl. {start_time} - {end_time}"
+
+#: apps/calendar/utils.py:60
+#, python-brace-format
+msgid "{start_date} at {start_time}{br} to {end_date} at {end_time}"
+msgstr "{start_date} kl. {start_time}{br} till {end_date} kl. {end_time}"
+
+#: apps/calendar/views.py:608
+#, python-brace-format
+msgid ""
+"Event '{event_name}' was created but not yet published. The next step is to "
+"add images."
+msgstr ""
+"Evenemanget ”{event_name}” är skapat men inte publicerat än. Nästa steg är "
+"att lägga till bilder."
+
+#: apps/calendar/views.py:632
+#, python-brace-format
+msgid "Event '{event_name}' was updated"
+msgstr "Evenemanget ”{event_name}” har uppdaterats"
+
+#: apps/calendar/views.py:709
+#, python-brace-format
+msgid "Images for '{event_name}' were updated"
+msgstr "Bilderna för ”{event_name}” har uppdaterats"
+
+#: apps/calendar/views.py:717
+#, python-brace-format
+msgid "You have created '{event_name}', please have a look below."
+msgstr "Du har skapat ”{event_name}”, ta gärna en titt nedan."
+
+#: apps/calendar/views.py:745
+#, python-brace-format
+msgid "Event '{event_name}' was cancelled."
+msgstr "Evenemanget ”{event_name}” är inställt."
+
+#: apps/calendar/views.py:752
+#, python-brace-format
+msgid "Event '{event_name}' was un-cancelled."
+msgstr "Evenemanget ”{event_name}” är inte längre inställt."
+
+#: apps/calendar/views.py:788
+#, python-brace-format
+msgid "Event '{event_name}' was published."
+msgstr "Evenemanget ”{event_name}” är publicerat."
+
+#: apps/calendar/views.py:795
+#, python-brace-format
+msgid "Event '{event_name}' was unpublished."
+msgstr "Evenemanget ”{event_name}” är avpublicerat."
+
+#: apps/calendar/views.py:831
+#, python-brace-format
+msgid "Event '{event_name}' was deleted."
+msgstr "Evenemanget ”{event_name}” är borttaget."
+
+#: apps/calendar/views.py:839
+#, python-brace-format
+msgid "Event '{event_name}' was kept, you did not confirm to delete it."
+msgstr ""
+"Evenemanget ”{event_name}” finns kvar – du bekräftade inte att det skulle "
+"tas bort."
+
+#: apps/calendar/views.py:869
+#, python-brace-format
+msgid ""
+"Event '{event_name}' was duplicated. Here is the copied event, please "
+"adjust the date."
+msgstr "Evenemanget ”{event_name}” har kopierats. Här är kopian, ändra datumet."
+
+#: apps/calendar/views.py:1187
+#, python-brace-format
+msgid "Group '{name}' was updated."
+msgstr "Gruppen ”{name}” har uppdaterats."
+
+#: apps/calendar/views.py:1213
+#, python-brace-format
+msgid "Location '{location_name}' was updated."
+msgstr "Platsen ”{location_name}” har uppdaterats."
+
+#: apps/calendar/widgets.py:187
+msgid "Replace image"
+msgstr "Byt bild"
+
+#: apps/news/models.py:27
+msgid "Display as banner"
+msgstr "Visa som banner"
+
+#: apps/news/models.py:29
+msgid "Displays the headline as a dismissable banner at the top of all pages."
+msgstr "Visar rubriken som en banner högst upp på alla sidor, som går att stänga."
+
+#: apps/news/models.py:45
+msgid "News story"
+msgstr "Nyhet"
+
+#: apps/news/models.py:46
+msgid "News stories"
+msgstr "Nyheter"
+
+#: apps/news/templates/news/about/details.html:12
+msgid ""
+"\n"
+"\n"
+"  <ul>\n"
+"     <li><a href=\"#intro\">1. Duk Op: Activist event calendar</a></li>\n"
+"     <li><a href=\"#organization\">2. Organization of Duk Op</a></li>\n"
+"     <li><a href=\"#values\">3. Values</a></li>\n"
+"     <li><a href=\"#contact\">4. Contact</a></li>\n"
+"  </ul>\n"
+"\n"
+"  <h2 id=\"intro\">1. Duk Op: Activist event calendar</h2>\n"
+"\n"
+"  <p>\n"
+"    Duk Op is an online calendar for activist events. Find or create your "
+"own events such as demonstrations, debates, concerts, and art exhibitions. "
+"The platform’s goal is to promote community and organization without the "
+"influence of big tech companies, focusing on user power and ownership.\n"
+"  </p>\n"
+"\n"
+"  <h2 id=\"organization\">2. Organization of Duk Op</h2>\n"
+"\n"
+"  <p>\n"
+"    Duk Op is run by volunteer, unpaid activists responsible for local "
+"spheres in Copenhagen, Aarhus, Malmö/Lund, Odense, and South Funen. Each "
+"sphere has a high degree of autonomy to create a local style with respect "
+"for local knowledge. At the same time, each sphere is responsible for "
+"helping across spheres and ensuring that their moderation practices align "
+"with Duk Op's values and adhere to our shared guidelines.\n"
+"  </p>\n"
+"  <p>\n"
+"    New spheres are established by a group taking responsibility for "
+"moderation and local outreach. We meet online a few times a year. Contact us "
+"to learn more. The platform is funded through donations and support events. "
+"Financial backing is crucial to our operations. Regular support can be given "
+"via <a href=\"https://opencollective.com/dukop\">opencollective.com/dukop</"
+"a>, where you can also view financial expenses.\n"
+"  </p>\n"
+"\n"
+"  <h2 id=\"values\">3. Values</h2>\n"
+"\n"
+"  <p>\n"
+"    Duk Op is a platform that promotes community, mobilization, and "
+"organizing without the  influence of big tech companies. Instead of "
+"commercial data mining and shareholder profits, Duk Op focuses on user power "
+"and ownership, creating a values-driven approach to activist events.\n"
+"  </p>\n"
+"  <p>\n"
+"   Duk Op supports a world based on freedom, equality, and autonomy, free "
+"from discrimination and oppression. We embrace activism, self-organization, "
+"and cultural projects that aren’t profit-driven. We have a broad political "
+"understanding and prioritize activities independent of political parties. We "
+"do not welcome profit-driven and parliamentary events but support local, "
+"self-organized initiatives that are feminist, anti-capitalist, and anti-"
+"racist.\n"
+"  </p>\n"
+"  <p>\n"
+"    Duk Op prioritizes places and initiatives that don’t have access to "
+"other platforms. We also only allow open events, except for separatist "
+"events.\n"
+"  </p>\n"
+"\n"
+"  <h2 id=\"contact\">4. Contact</h2>\n"
+"\n"
+"  <p>Fediverse/Mastodon: <a href=\"https://radikal.social/@dukop/"
+"\">@dukop@radikal.social</a></p>\n"
+"  <p>Email: <a href=\"mailto:dukop@riseup.net\">dukop@riseup.net</a></p>\n"
+"  <p><a href=\"https://keys.openpgp.org/vks/v1/by-"
+"fingerprint/425E5C6D144F922CBB67334C7A22EF26DB40DAEA\">PGP key</a>:\n"
+"  <pre>Key fingerprint = 425E5C6D144F922CBB67334C7A22EF26DB40DAEA</pre>\n"
+"  </p>\n"
+msgstr ""
+
+#: apps/news/templates/news/about/details.html:57
+#: apps/news/templates/news/about/guidelines.html:38
+#: apps/news/templates/news/about/tips.html:48
+msgid "About Duk Op:"
+msgstr "Om Tollereds kalender:"
+
+#: apps/news/templates/news/about/guidelines.html:4
+#: apps/news/templates/news/about/guidelines.html:8
+#: apps/news/templates/news/includes/about_menu.html:3
+msgid "Content guidelines"
+msgstr "Riktlinjer för innehåll"
+
+#: apps/news/templates/news/about/guidelines.html:12
+msgid ""
+"\n"
+"  <ul>\n"
+"    <li>\n"
+"      <strong>CREATE EVENTS YOURSELF:</strong> Duk Op is what we make it "
+"together. The volunteer Duk Op activists unfortunately don't have the time "
+"to create events, so the platform relies entirely on organizers creating "
+"their own events.\n"
+"    </li>\n"
+"    <li>\n"
+"      <strong>POLITICAL RELEVANCE:</strong> Events should be relevant to our "
+"values of freedom, equality, and autonomy. We support local, self-organized "
+"initiatives, but do not welcome profit-driven or parliamentary events.\n"
+"    </li>\n"
+"    <li>\n"
+"      <strong>NO DISCRIMINATION:</strong> All events on Duk Op must have "
+"zero tolerance for class discrimination, racism, transphobia, homophobia, "
+"ableism, fatphobia, islamophobia, sexism, body shaming, or any other form of "
+"discrimination.\n"
+"    </li>\n"
+"    <li>\n"
+"      <strong>FREE, DONATION-BASED, OR TRANSPARENT PRICING:</strong> Events "
+"on Duk Op are generally free. If your event costs money, it must be "
+"described precisely and in detail WHAT the cost is and WHY your event is "
+"associated with money. Events that are profitable for individuals without a "
+"politically relevant purpose are considered profit-driven. Duk Op is not for "
+"commercial purposes.\n"
+"    </li>\n"
+"    <li>\n"
+"      <strong>CHOOSE THE RIGHT SPHERE:</strong> Select the sphere closest to "
+"where the event is held.\n"
+"  Choose the “Everywhere” sphere if your event is not near any other spheres "
+"- or become\n"
+"  a volunteer at Duk Op if you think we’re missing a sphere in your area!\n"
+"    </li>\n"
+"  </ul>\n"
+"  <p>\n"
+"    <em>If your event doesn’t comply with these guidelines, it will be "
+"temporarily removed by our\n"
+"    volunteer moderators until the issues are resolved.</em>\n"
+"  </p>\n"
+msgstr ""
+
+#: apps/news/templates/news/about/index.html:10
+msgid ""
+"\n"
+"  <p>\n"
+"    Duk Op is an online calendar for activist events. Find or create your "
+"own events. The platform’s goal is to promote community and organization "
+"without the influence of big tech companies, with a focus on user power and "
+"ownership.\n"
+"  </p>\n"
+"  <p>Here you can read about:</p>\n"
+"  "
+msgstr ""
+"\n"
+"  <p>\n"
+"    Tollereds kalender är en kalender på nätet för det som händer i "
+"Tollered och Skallsjö. Hitta evenemang eller lägg upp dina egna. Målet med "
+"kalendern är att stärka gemenskap och samarbete utan de stora "
+"teknikföretagens inblandning, med fokus på att användarna själva bestämmer "
+"och äger.\n"
+"  </p>\n"
+"  <p>Här kan du läsa om:</p>\n"
+"  "
+
+#: apps/news/templates/news/about/tips.html:4
+#: apps/news/templates/news/about/tips.html:8
+#: apps/news/templates/news/includes/about_menu.html:4
+msgid "Tips for a great event"
+msgstr "Tips för ett bra evenemang"
+
+#: apps/news/templates/news/about/tips.html:12
+msgid ""
+"\n"
+"  <p>\n"
+"    Duk Op seeks to promote events that actively work to remove "
+"participation barriers based on background, gender, age, and mental or "
+"physical health.\n"
+"  </p>\n"
+"\n"
+"  <h2>Physical accessibility</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Are there ramps, elevators, wide doors, and accessible "
+"toilets?</li>\n"
+"    <li>Information on access to public transportation, carpooling "
+"organization, and available parking.</li>\n"
+"  </ul>\n"
+"\n"
+"  <h2>Facilities</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Toilets: Where is the nearest toilet?</li>\n"
+"    <li>Seating options: Are there flexible options, such as wide chairs or "
+"chairs without armrests?</li>\n"
+"    <li>Break areas: Are there quiet areas with low noise and light?</li>\n"
+"    <li>Service animals: Are service animals welcome, and are there any "
+"facilities for them?</li>\n"
+"    <li>Food and drinks: Is the food vegan, and can food allergies be "
+"accommodated?</li>\n"
+"    <li>Children: Is the event child-friendly, and if so, why or why "
+"not?</li>\n"
+"  </ul>\n"
+"\n"
+"  <h2>Communication</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Language: Translate your event into English (e.g., indicate "
+"[English below] in the description).</li>\n"
+"    <li>Use text to describe important information about the event, rather "
+"than relying solely on images. This allows people who are visually impaired "
+"or dyslexic to have the information read aloud.</li>\n"
+"    <li>Indicate if there will be interpreters or sign language "
+"interpreters present.</li>\n"
+"    <li>Sound amplification: Are speakers being used?</li>\n"
+"    <li>Contact and safety person: Information about the presence of a "
+"contact and safety person who can help with practical matters and increase "
+"safety during the event.</li>\n"
+"  </ul>\n"
+"\n"
+"  <p><em>Including this information makes it easier for more people to "
+"participate and feel welcome!</em></p>\n"
+msgstr ""
+"\n"
+"  <p>\n"
+"    Tollereds kalender vill lyfta fram evenemang som aktivt arbetar för att "
+"ta bort hinder för att delta – oavsett bakgrund, kön, ålder eller psykisk "
+"och fysisk hälsa.\n"
+"  </p>\n"
+"\n"
+"  <h2>Fysisk tillgänglighet</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Finns det ramper, hiss, breda dörrar och tillgänglig toalett?</li>\n"
+"    <li>Information om kollektivtrafik, samåkning och "
+"parkeringsmöjligheter.</li>\n"
+"  </ul>\n"
+"\n"
+"  <h2>Lokalen</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Toaletter: Var finns närmaste toalett?</li>\n"
+"    <li>Sittplatser: Finns det olika slags sittplatser, till exempel breda "
+"stolar eller stolar utan armstöd?</li>\n"
+"    <li>Pausutrymmen: Finns det lugna platser med lite ljud och ljus?</li>\n"
+"    <li>Assistanshundar: Är assistanshundar välkomna, och finns det något "
+"ordnat för dem?</li>\n"
+"    <li>Mat och dryck: Är maten vegansk, och går det att ta hänsyn till "
+"allergier?</li>\n"
+"    <li>Barn: Är evenemanget barnvänligt, och varför eller varför "
+"inte?</li>\n"
+"  </ul>\n"
+"\n"
+"  <h2>Information</h2>\n"
+"\n"
+"  <ul>\n"
+"    <li>Språk: Skriv gärna om evenemanget på fler språk än svenska (skriv "
+"till exempel [English below] i beskrivningen).</li>\n"
+"    <li>Beskriv det viktigaste i text och inte bara i bilder. Då kan den "
+"som ser dåligt eller har dyslexi få informationen uppläst.</li>\n"
+"    <li>Berätta om det finns tolk eller teckenspråkstolk på plats.</li>\n"
+"    <li>Ljud: Används mikrofon och högtalare?</li>\n"
+"    <li>Kontakt- och trygghetsperson: Berätta om det finns någon på plats "
+"som kan hjälpa till med praktiska saker och göra det tryggare att "
+"delta.</li>\n"
+"  </ul>\n"
+"\n"
+"  <p><em>Med den här informationen blir det lättare för fler att vara med "
+"och känna sig välkomna!</em></p>\n"
+
+#: apps/news/templates/news/includes/about_menu.html:3
+#: apps/news/templates/news/includes/about_menu.html:4
+#: apps/news/templates/news/includes/about_menu.html:5
+msgid "you are here"
+msgstr "du är här"
+
+#: apps/news/templates/news/includes/about_menu.html:5
+msgid "More about Duk Op"
+msgstr "Mer om Tollereds kalender"
+
+#: apps/users/admin.py:34
+#, python-brace-format
+msgid "{result} groups deactivated"
+msgstr "{result} grupper avaktiverade"
+
+#: apps/users/admin.py:40
+#, python-brace-format
+msgid "{result} groups activated"
+msgstr "{result} grupper aktiverade"
+
+#: apps/users/admin.py:99
+#, python-brace-format
+msgid "{result} locations deactivated"
+msgstr "{result} platser avaktiverade"
+
+#: apps/users/admin.py:106
+#, python-brace-format
+msgid "{result} locations activated"
+msgstr "{result} platser aktiverade"
+
+#: apps/users/email.py:69
+msgid "Email successfully sent to {}"
+msgstr "Mejlet skickades till {}"
+
+#: apps/users/email.py:76
+msgid "Not sent, something wrong with the mail server."
+msgstr "Skickades inte, något är fel med e-postservern."
+
+#: apps/users/email.py:82
+msgid "Duk Op: New account"
+msgstr "Tollereds kalender: Nytt konto"
+
+#: apps/users/email.py:98
+msgid "Duk Op: 1-time login"
+msgstr "Tollereds kalender: Engångsinloggning"
+
+#: apps/users/email.py:114
+msgid "Duk Op: Remember to publish"
+msgstr "Tollereds kalender: Kom ihåg att publicera"
+
+#: apps/users/forms.py:22 apps/users/forms.py:94
+msgid "Email"
+msgstr "E-post"
+
+#: apps/users/forms.py:46
+msgid "1-time code"
+msgstr "Engångskod"
+
+#: apps/users/forms.py:48
+msgid "The code appears in an email just sent. Type or copy-paste it here."
+msgstr ""
+"Koden står i ett mejl som just har skickats. Skriv eller klistra in den här."
+
+#: apps/users/forms.py:71
+msgid "Are you a 'bot' or a 'human'?"
+msgstr "Är du en ”bot” eller en ”människa”?"
+
+#: apps/users/forms.py:71
+msgid "human"
+msgstr "människa"
+
+#: apps/users/forms.py:73
+msgid "What do you do when you are not awake? Starts with S, ends with P."
+msgstr "Vad gör du när du inte är vaken? Ordet börjar på S och slutar på R."
+
+#: apps/users/forms.py:74
+msgid "sleep"
+msgstr "sover"
+
+#: apps/users/forms.py:78
+msgid ""
+"Toilets. We all use them. After which we... [fl*sh]. Just write that word "
+"here."
+msgstr ""
+"Toaletter. Alla använder dem. Efteråt gör man så här: sp*lar. Skriv bara "
+"det ordet här."
+
+#: apps/users/forms.py:80
+msgid "flush"
+msgstr "spolar"
+
+#: apps/users/forms.py:96
+msgid "Are you a bot?"
+msgstr "Är du en bot?"
+
+#: apps/users/forms.py:170
+msgid ""
+"Update future events with new location details. If you change the name or "
+"address of the location, you should also choose to update future events. If "
+"you leave this unchecked, you can change events individually afterwards."
+msgstr ""
+"Uppdatera kommande evenemang med de nya uppgifterna om platsen. Om du "
+"ändrar platsens namn eller adress bör du också välja att uppdatera kommande "
+"evenemang. Om du lämnar rutan tom kan du ändra evenemangen ett och ett "
+"efteråt."
+
+#: apps/users/models.py:69
+msgid "Nickname"
+msgstr "Smeknamn"
+
+#: apps/users/models.py:71
+msgid ""
+"This name is displayed at events that you host or to other members of "
+"groups that you are in."
+msgstr ""
+"Det här namnet visas vid evenemang som du är värd för och för andra "
+"medlemmar i de grupper du är med i."
+
+#: apps/users/models.py:76
+msgid "email"
+msgstr "e-post"
+
+#: apps/users/models.py:78
+msgid ""
+"Your email address will be used for password resets and notification about "
+"your event/submissions."
+msgstr ""
+"Din e-postadress används för att återställa lösenord och för att meddela "
+"dig om dina evenemang och inlägg."
+
+#: apps/users/models.py:94
+msgid "One time passphrase"
+msgstr "Engångslösenord"
+
+#: apps/users/models.py:100
+msgid "Preferred language"
+msgstr "Önskat språk"
+
+#: apps/users/models.py:101
+msgid "Communication from the site will be sent to you in this language"
+msgstr "Meddelanden från webbplatsen skickas till dig på det här språket"
+
+#: apps/users/models.py:112
+msgid "Unnamed user"
+msgstr "Namnlös användare"
+
+#: apps/users/models.py:114
+msgid "Nick"
+msgstr "Smeknamn"
+
+#: apps/users/models.py:155
+msgid "User"
+msgstr "Användare"
+
+#: apps/users/models.py:156
+msgid "Users"
+msgstr "Användare"
+
+#: apps/users/models.py:168
+msgid "Do not allow others to add events to this group"
+msgstr "Låt inte andra lägga till evenemang i den här gruppen"
+
+#: apps/users/models.py:173
+msgid "Do not show this group"
+msgstr "Visa inte den här gruppen"
+
+#: apps/users/models.py:179
+msgid "Enter details, which will be displayed on the group's own page."
+msgstr "Skriv information som ska visas på gruppens egen sida."
+
+#: apps/users/models.py:209
+msgid "Group"
+msgstr "Grupp"
+
+#: apps/users/templates/users/logged_out.html:4
+msgid "Logged out"
+msgstr "Utloggad"
+
+#: apps/users/templates/users/logged_out.html:8
+msgid "Thanks for spending some quality time with the Web site today."
+msgstr "Tack för att du tittade förbi idag."
+
+#: apps/users/templates/users/logged_out.html:10
+msgid "Log in again"
+msgstr "Logga in igen"
+
+#: apps/users/templates/users/login.html:5
+#: apps/users/templates/users/login.html:65
+#: apps/users/templates/users/login_password.html:16
+#: apps/users/templates/users/login_token.html:30
+#: apps/users/templates/users/password_reset_complete.html:11
+msgid "Log in"
+msgstr "Logga in"
+
+#: apps/users/templates/users/login.html:9
+msgctxt "meant about an existing user, a user that already has an account"
+msgid "Returning user login"
+msgstr "Logga in som befintlig användare"
+
+#: apps/users/templates/users/login.html:14
+msgid ""
+"Your account doesn't have access to this page. To proceed, please login "
+"with an account that has access."
+msgstr ""
+"Ditt konto har inte tillgång till den här sidan. Logga in med ett konto som "
+"har tillgång för att fortsätta."
+
+#: apps/users/templates/users/login.html:19
+msgid ""
+"If you already registered an email, enter it here and we will send you a "
+"1-time pass via email."
+msgstr ""
+"Om du redan har registrerat en e-postadress kan du skriva in den här, så "
+"mejlar vi dig en engångskod."
+
+#: apps/users/templates/users/login.html:29
+msgid "Send a 1-time login"
+msgstr "Skicka en engångsinloggning"
+
+#: apps/users/templates/users/login.html:37
+msgid "New user registration"
+msgstr "Registrera ny användare"
+
+#: apps/users/templates/users/login.html:39
+msgid ""
+"You need to register in order to login. You need access to the provided "
+"email address to verify and use 1-time logins afterwards."
+msgstr ""
+"Du måste registrera dig för att kunna logga in. Du behöver ha tillgång till "
+"e-postadressen du anger, både för att bekräfta den och för att kunna "
+"använda engångsinloggning framöver."
+
+#: apps/users/templates/users/login.html:47
+#: apps/users/templates/users/signup.html:5
+#: apps/users/templates/users/signup.html:9
+msgid "Sign up"
+msgstr "Registrera dig"
+
+#: apps/users/templates/users/login.html:55
+msgid "Log in with password"
+msgstr "Logga in med lösenord"
+
+#: apps/users/templates/users/login.html:57
+msgid ""
+"You can log in with a password if you have defined one. Otherwise, use the "
+"1-time login above."
+msgstr ""
+"Du kan logga in med lösenord om du har skapat ett. Annars använder du "
+"engångsinloggningen ovan."
+
+#: apps/users/templates/users/login_password.html:7
+msgid "Login with password"
+msgstr "Logga in med lösenord"
+
+#: apps/users/templates/users/login_token.html:7
+#: apps/users/templates/users/login_token.html:11
+msgid "Final login step"
+msgstr "Sista steget i inloggningen"
+
+#: apps/users/templates/users/login_token.html:15
+msgid ""
+"If your email is registered, you will have received a one-time login by "
+"email now. Remember to check your spam folder 🗑️"
+msgstr ""
+"Om din e-postadress är registrerad har du nu fått en engångsinloggning via "
+"mejl. Kom ihåg att titta i skräpposten 🗑️"
+
+#: apps/users/templates/users/login_token.html:37
+msgid "Get a new 1-time code"
+msgstr "Hämta en ny engångskod"
+
+#: apps/users/templates/users/login_token_sent.html:5
+#: apps/users/templates/users/login_token_sent.html:9 apps/users/views.py:237
+#: apps/users/views.py:252
+msgid "Check your inbox"
+msgstr "Kolla din inkorg"
+
+#: apps/users/templates/users/login_token_sent.html:12
+#, python-format
+msgid ""
+"If your email is registered, you will have received a one-time login by "
+"email now. Click the link sent to %(email_token)s and enter the token, "
+"using the link that is found in the email."
+msgstr ""
+"Om din e-postadress är registrerad har du nu fått en engångsinloggning via "
+"mejl. Klicka på länken som har skickats till %(email_token)s och ange koden "
+"via länken i mejlet."
+
+#: apps/users/templates/users/login_token_sent.html:20
+msgid "Remember to check your spam folder 🗑️"
+msgstr "Kom ihåg att titta i skräpposten 🗑️"
+
+#: apps/users/templates/users/mail/base.txt:1
+#, python-format
+msgid "Dear %(recipient_name)s,"
+msgstr "Hej %(recipient_name)s,"
+
+#: apps/users/templates/users/mail/event_publish_reminder.txt:3
+#, python-format
+msgid ""
+"Hello!\n"
+"\n"
+"This is a reminder that your event \"%(name)s\" has not yet been "
+"published.\n"
+"\n"
+"Publish event:\n"
+"%(protocol)s://%(domain)s%(event_publish_url)s\n"
+"\n"
+"Delete event:\n"
+"%(protocol)s://%(domain)s%(event_delete_url)s\n"
+"\n"
+msgstr ""
+"Hej!\n"
+"\n"
+"Det här är en påminnelse om att ditt evenemang ”%(name)s” ännu inte är "
+"publicerat.\n"
+"\n"
+"Publicera evenemanget:\n"
+"%(protocol)s://%(domain)s%(event_publish_url)s\n"
+"\n"
+"Ta bort evenemanget:\n"
+"%(protocol)s://%(domain)s%(event_delete_url)s\n"
+"\n"
+
+#: apps/users/templates/users/mail/new_account_token_login.txt:3
+#, python-format
+msgid ""
+"Here is a 1-time code for confirming your account:\n"
+"\n"
+"%(token_passphrase)s\n"
+"\n"
+"Use this code within 1 hour (before %(expiry)s). You can login here:\n"
+"\n"
+"%(protocol)s://%(domain)s%(login_url)s?next=%(next)s\n"
+"\n"
+"If you did not request this account, get in touch with us."
+msgstr ""
+"Här är en engångskod för att bekräfta ditt konto:\n"
+"\n"
+"%(token_passphrase)s\n"
+"\n"
+"Använd koden inom 1 timme (före %(expiry)s). Du kan logga in här:\n"
+"\n"
+"%(protocol)s://%(domain)s%(login_url)s?next=%(next)s\n"
+"\n"
+"Om du inte har begärt det här kontot, hör av dig till oss."
+
+#: apps/users/templates/users/mail/token_login.txt:3
+#, python-format
+msgid ""
+"Here is a 1-time code for logging in:\n"
+"\n"
+"%(token_passphrase)s\n"
+"\n"
+"Use this code within 1 hour (before %(expiry)s). You can log in here:\n"
+"\n"
+"%(protocol)s://%(domain)s%(login_url)s?next=%(next)s\n"
+"\n"
+"If you did not request this login, get in touch with us."
+msgstr ""
+"Här är en engångskod för att logga in:\n"
+"\n"
+"%(token_passphrase)s\n"
+"\n"
+"Använd koden inom 1 timme (före %(expiry)s). Du kan logga in här:\n"
+"\n"
+"%(protocol)s://%(domain)s%(login_url)s?next=%(next)s\n"
+"\n"
+"Om du inte har begärt den här inloggningen, hör av dig till oss."
+
+#: apps/users/templates/users/password_change_done.html:7
+msgid "Your password was changed."
+msgstr "Ditt lösenord har ändrats."
+
+#: apps/users/templates/users/password_change_form.html:13
+msgid "Please correct the error below."
+msgstr "Rätta felet nedan."
+
+#: apps/users/templates/users/password_change_form.html:13
+msgid "Please correct the errors below."
+msgstr "Rätta felen nedan."
+
+#: apps/users/templates/users/password_change_form.html:18
+msgid ""
+"Please enter your old password, for security's sake, and then enter your "
+"new password twice so we can verify you typed it in correctly."
+msgstr ""
+"Skriv ditt gamla lösenord av säkerhetsskäl, och skriv sedan det nya "
+"lösenordet två gånger så att vi kan kontrollera att det blev rätt."
+
+#: apps/users/templates/users/password_change_form.html:46
+#: apps/users/templates/users/password_reset_confirm.html:24
+msgid "Change my password"
+msgstr "Ändra mitt lösenord"
+
+#: apps/users/templates/users/password_reset_complete.html:9
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Ditt lösenord är sparat. Nu kan du logga in."
+
+#: apps/users/templates/users/password_reset_confirm.html:10
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Skriv ditt nya lösenord två gånger så att vi kan kontrollera att det blev "
+"rätt."
+
+#: apps/users/templates/users/password_reset_confirm.html:16
+msgid "New password:"
+msgstr "Nytt lösenord:"
+
+#: apps/users/templates/users/password_reset_confirm.html:21
+msgid "Confirm password:"
+msgstr "Bekräfta lösenordet:"
+
+#: apps/users/templates/users/password_reset_confirm.html:30
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a new password reset."
+msgstr ""
+"Länken för att återställa lösenordet fungerade inte, kanske för att den "
+"redan har använts. Begär en ny återställning."
+
+#: apps/users/templates/users/password_reset_done.html:8
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Vi har mejlat dig instruktioner för att välja ett lösenord, om det finns "
+"ett konto med adressen du angav. Du bör få dem inom kort."
+
+#: apps/users/templates/users/password_reset_done.html:10
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Om du inte får något mejl, kontrollera att du har skrivit adressen du "
+"registrerade dig med, och titta i skräpposten."
+
+#: apps/users/templates/users/password_reset_email.html:2
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Du får det här mejlet för att du har begärt att återställa lösenordet till "
+"ditt konto på %(site_name)s."
+
+#: apps/users/templates/users/password_reset_email.html:4
+msgid "Please go to the following page and choose a new password:"
+msgstr "Gå till den här sidan och välj ett nytt lösenord:"
+
+#: apps/users/templates/users/password_reset_email.html:8
+msgid "Your username, in case you've forgotten:"
+msgstr "Ditt användarnamn, om du har glömt det:"
+
+#: apps/users/templates/users/password_reset_email.html:10
+msgid "Thanks for using our site!"
+msgstr "Tack för att du använder vår webbplats!"
+
+#: apps/users/templates/users/password_reset_email.html:12
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "Hälsningar från %(site_name)s"
+
+#: apps/users/templates/users/password_reset_form.html:4
+#: apps/users/templates/users/password_reset_form.html:8
+msgid "Forgotten password?"
+msgstr "Glömt lösenordet?"
+
+#: apps/users/templates/users/password_reset_form.html:10
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Har du glömt ditt lösenord? Skriv din e-postadress nedan, så mejlar vi "
+"instruktioner för att välja ett nytt."
+
+#: apps/users/templates/users/password_reset_form.html:14
+msgid "Email address:"
+msgstr "E-postadress:"
+
+#: apps/users/templates/users/password_reset_form.html:16
+msgid "Reset my password"
+msgstr "Återställ mitt lösenord"
+
+#: apps/users/templates/users/signup.html:12
+msgid "The form contained errors, please review below..."
+msgstr "Formuläret innehöll fel, titta nedan ..."
+
+#: apps/users/templates/users/signup.html:20
+msgid "Confirm email..."
+msgstr "Bekräfta e-postadressen ..."
+
+#: apps/users/templates/users/signup.html:24
+msgid "Already have an account? Log in..."
+msgstr "Har du redan ett konto? Logga in ..."
+
+#: apps/users/templates/users/signup_confirm.html:4
+#: apps/users/templates/users/signup_confirm.html:8
+msgid "Confirm your email"
+msgstr "Bekräfta din e-postadress"
+
+#: apps/users/templates/users/signup_confirm.html:11
+msgid ""
+"You've got mail - click the link or copy paste it to this browser session "
+"and you'll be logged in."
+msgstr ""
+"Du har fått ett mejl – klicka på länken, eller klistra in den i den här "
+"webbläsaren, så loggas du in."
+
+#: apps/users/templates/users/token_create.html:5
+#: apps/users/templates/users/token_detail.html:5
+#: apps/users/templates/users/token_list.html:5
+#: apps/users/templates/users/token_list.html:9
+#: apps/users/templates/users/token_revoked.html:5
+msgid "User tokens"
+msgstr "Användartokens"
+
+#: apps/users/templates/users/token_create.html:9
+msgid "Create a user token"
+msgstr "Skapa en användartoken"
+
+#: apps/users/templates/users/token_create.html:19
+msgid ""
+"The token will be displayed on the next page. ONCE. Then you need to copy "
+"it."
+msgstr "Din token visas på nästa sida. EN gång. Sedan måste du kopiera den."
+
+#: apps/users/templates/users/token_create.html:20
+msgid "Create token"
+msgstr "Skapa token"
+
+#: apps/users/templates/users/token_detail.html:9
+msgid "View token (warning! you can only do this once!)"
+msgstr "Visa token (obs! det här kan du bara göra en gång!)"
+
+#: apps/users/templates/users/token_detail.html:12
+msgid ""
+"Here is your token. You can only view this once. Please save it somewhere "
+"else."
+msgstr ""
+"Här är din token. Du kan bara se den här en gång. Spara den någon "
+"annanstans."
+
+#: apps/users/templates/users/token_detail.html:16
+msgid "Already viewed. Revoke tokens that you lost control of."
+msgstr "Redan visad. Återkalla tokens som du har tappat kontrollen över."
+
+#: apps/users/templates/users/token_detail.html:21
+#: apps/users/templates/users/token_list.html:18
+msgid "Expiry"
+msgstr "Giltig till"
+
+#: apps/users/templates/users/token_detail.html:22
+#: apps/users/templates/users/token_list.html:19
+msgid "Comment"
+msgstr "Kommentar"
+
+#: apps/users/templates/users/token_detail.html:23
+#: apps/users/templates/users/token_list.html:17
+msgid "Created"
+msgstr "Skapad"
+
+#: apps/users/templates/users/token_detail.html:24
+#: apps/users/templates/users/token_revoked.html:9
+msgid "Revoked"
+msgstr "Återkallad"
+
+#: apps/users/templates/users/token_detail.html:27
+#: apps/users/templates/users/token_revoked.html:13
+msgid "Back to token list"
+msgstr "Tillbaka till listan med tokens"
+
+#: apps/users/templates/users/token_list.html:11
+msgid "Here are your tokens. Tokens can be created and revoked."
+msgstr "Här är dina tokens. Du kan skapa och återkalla tokens."
+
+#: apps/users/templates/users/token_list.html:20
+msgid "Revoked?"
+msgstr "Återkallad?"
+
+#: apps/users/templates/users/token_list.html:21
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: apps/users/templates/users/token_list.html:32
+msgid "Revoke"
+msgstr "Återkalla"
+
+#: apps/users/templates/users/token_list.html:33
+msgid "View"
+msgstr "Visa"
+
+#: apps/users/templates/users/token_list.html:40
+msgid "You have no tokens."
+msgstr "Du har inga tokens."
+
+#: apps/users/templates/users/token_list.html:44
+msgid "Create a token"
+msgstr "Skapa en token"
+
+#: apps/users/templates/users/token_revoked.html:11
+msgid "Token has been revoked"
+msgstr "Din token har återkallats"
+
+#: apps/users/templates/users/update.html:5
+msgid "Profile"
+msgstr "Profil"
+
+#: apps/users/templates/users/update.html:9
+msgid "Your profile"
+msgstr "Din profil"
+
+#: apps/users/templates/users/update.html:11
+msgid ""
+"Currently, you cannot change your email address. This function will arrive "
+"during 2022, together with much much more."
+msgstr ""
+"Just nu går det inte att ändra din e-postadress. Den funktionen kommer "
+"längre fram."
+
+#: apps/users/templates/users/update.html:35
+msgid "Set / change password"
+msgstr "Ange / ändra lösenord"
+
+#: apps/users/views.py:65
+msgid "Please log in before proceeding"
+msgstr "Logga in innan du går vidare"
+
+#: apps/users/views.py:240
+msgid "If the email isn't there in 2 minutes, check your spam folder."
+msgstr "Om mejlet inte har kommit inom 2 minuter, titta i skräpposten."
+
+#: apps/users/views.py:314
+msgid "Your profile updates were saved."
+msgstr "Dina ändringar i profilen är sparade."
+
+#: settings/base.py:120
+msgid "Swedish"
+msgstr "Svenska"
+
+#: templates/404.html:4
+msgid "404 - File not found"
+msgstr "404 – Sidan hittades inte"
+
+#: templates/404.html:6
+msgid "You might have clicked an event that expired or got removed."
+msgstr "Du kanske klickade på ett evenemang som har gått ut eller tagits bort."
+
+#: templates/500.html:4
+msgid "500 - Server error"
+msgstr "500 – Serverfel"
+
+#: templates/500.html:6
+msgid ""
+"You experienced something that should not happen. We will investigate it. "
+"Please do contact us if it seems very bad."
+msgstr ""
+"Du råkade ut för något som inte ska kunna hända. Vi ska titta på det. Hör "
+"gärna av dig om det ser riktigt illa ut."
+
+#: apps/calendar/feeds.py:81
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Tollereds kalender for {}"
+msgstr "Tollereds kalender för {}"
+
+#: apps/calendar/feeds.py:83
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Upcoming events in Tollered"
+msgstr "Kommande evenemang i Tollered"
+
+#: apps/users/email.py:131
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Tollereds kalender: New account"
+msgstr "Tollereds kalender: Nytt konto"
+
+#: apps/users/email.py:147
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Tollereds kalender: 1-time login"
+msgstr "Tollereds kalender: Engångsinloggning"
+
+#: apps/users/email.py:163
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Tollereds kalender: Remember to publish"
+msgstr "Tollereds kalender: Kom ihåg att publicera"
+
+#: apps/calendar/templates/notifications/emails/admin_event_subject.txt:2
+#. Re-added: the English source string was rebranded, orphaning the
+#. original catalogue entry (which msgmerge could only fuzzy-match).
+msgid "Tollereds kalender:"
+msgstr "Tollereds kalender:"
+
+#: apps/calendar/feeds.py:230
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid "The latest {items_max} events in Tollered"
+msgstr "De {items_max} senast tillagda evenemangen i Tollered"
+
+#: apps/calendar/feeds.py:233
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid "The next {items_max} events in Tollered"
+msgstr "De {items_max} närmast kommande evenemangen i Tollered"
+
+#: apps/calendar/feeds.py:239
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid "RSS feed of the soonest upcoming events in Tollered"
+msgstr "RSS-flöde med de närmast kommande evenemangen i Tollered"
+
+#: apps/calendar/forms.py:129
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid ""
+"Add the location as a fixed location for other users and groups to "
+"choose from when making events. Add only if the location will host/have "
+"future reoccurring events. Please consider relevance and check above "
+"Existing Location for potential duplicates."
+msgstr ""
+"Spara platsen som en fast plats i kalendern, så att andra användare och "
+"grupper kan välja den när de skapar evenemang. Lägg bara till den om "
+"det kommer att hållas återkommande evenemang där. Tänk efter om den är "
+"relevant och kolla i listan ovan så att den inte redan finns."
+
+#: apps/calendar/models.py:296
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid "The part of a URL that is displayed in /sphere/&lt;slug&gt;/"
+msgstr "Den del av en webbadress som visas i /sphere/&lt;slug&gt;/"
+
+#: apps/calendar/models.py:529
+#. Re-added: English source string was rebranded, orphaning the original entry.
+msgid "The part of a URL that is displayed in /event/<slug>/"
+msgstr "Den del av en webbadress som visas i /event/<slug>/"

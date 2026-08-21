@@ -1,8 +1,8 @@
 from datetime import timedelta
 
 import pytest
-from dukop.apps.calendar import models
-from dukop.apps.calendar import utils
+from tollered.apps.calendar import models
+from tollered.apps.calendar import utils
 
 
 @pytest.fixture

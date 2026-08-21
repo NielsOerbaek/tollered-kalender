@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block page_title %}API-nycklar{% endblock %}
+
+{% block hero_title %}API-nycklar{% endblock %}
+{% block hero_lead %}Nycklar för program som lägger upp händelser åt dig. Behöver du inte det här kan du lugnt hoppa över sidan.{% endblock %}
+
+{% block content %}
+
+<div class="authpage authpage--wide">
+
+  {% if tokens %}
+
+  <div class="tablescroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Skapad</th>
+          <th>Går ut</th>
+          <th>Kommentar</th>
+          <th>Spärrad?</th>
+          <th>Åtgärd</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for token in tokens %}
+        <tr>
+          <td>{{ token.created }}</td>
+          <td>{{ token.expiry|default:"—" }}</td>
+          <td>{{ token.comment|default:"—" }}</td>
+          <td>{{ token.revoked|yesno:"Ja,Nej" }}</td>
+          <td class="nowrap">
+            <a href="{% url "users:token_detail" pk=token.pk %}">Visa</a>
+            &nbsp;
+            <a href="{% url "users:token_revoke" pk=token.pk %}">Spärra</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% else %}
+
+  <p class="emptystate">Du har inga nycklar än.</p>
+
+  {% endif %}
+
+  <div class="submit-row">
+    <a class="button-big" href="{% url "users:token_create" %}">Skapa en nyckel</a>
+  </div>
+
+  <div class="sidenote">
+    <p>En nyckel visas bara en gång, direkt när den skapas. Tappar du bort den spärrar du den och skapar en ny.</p>
+  </div>
+
+  <div class="authpage__links">
+    <a href="{% url "users:update" %}">Tillbaka till din profil</a>
+  </div>
+
+</div>
+
+{% endblock %}

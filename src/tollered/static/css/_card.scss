@@ -1,0 +1,402 @@
+// ---------------------------------------------------------------------------
+// Cards.
+//
+// The old floating-card look (drop shadows, scale transforms, the js-active
+// overlay) is gone: a card is now just a flat content block sitting directly
+// on the sheet.
+//
+// Main consumer is the event detail page
+// (calendar/event/detail.html -> calendar/includes/event_card.html), which
+// should read like a well-set article: lead image, meta line, serif headline,
+// serif body copy at a comfortable measure, then the sharing box.
+//
+// Some `.card*` selectors are also retuned at the bottom of application.scss;
+// where a rule below is written contextually (`.card .card__text` rather than
+// `.card__text`) it is to win that duplication on specificity, not by accident.
+// ---------------------------------------------------------------------------
+
+.card {
+  display: block;
+  position: relative;
+  margin: 0;
+  max-width: none;
+  background: transparent;
+  color: $ink;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: none;
+
+  h1:first-child {
+    margin-top: 0;
+  }
+}
+
+.card--static {
+  padding: 0;
+}
+
+// Inner pages: base.html wraps `{% block content %}` in .card > .card__text,
+// so this is where every inner page gets its page gutter and its vertical
+// breathing room. (Consolidation: this used to be split with a duplicate rule
+// at the bottom of application.scss, which has been deleted.)
+.card .card__text {
+  padding: 34px $page-pad 56px;
+
+  @include at-mobile {
+    padding: 24px $page-pad-mobile 40px;
+  }
+}
+
+// --- Event detail: article layout -------------------------------------------
+//
+// Markup order inside .card__layout is media (images, then the sharing box)
+// followed by the text block. `display: contents` on .card__media lifts its
+// children into the same flex column so the page can be ordered properly:
+// image (1) -> article (2) -> sharing box (3).
+
+.card .card__layout {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 0 56px;
+
+  @include at-mobile {
+    padding: 24px 0 40px;
+  }
+}
+
+// Must follow `.card .card__text` above (same specificity): inside the article
+// the padding lives on .card__layout instead, so it is not applied twice.
+.card__layout .card__text {
+  order: 2;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.card__media {
+  display: contents;
+}
+
+.card__media > a,
+.card__media > img {
+  order: 1;
+  display: block;
+  margin: 0 $page-pad 26px;
+
+  @include at-mobile {
+    margin: 0 $page-pad-mobile 18px;
+  }
+}
+
+.card__media img {
+  display: block;
+  border-radius: $radius-lg;
+}
+
+.card__media a img {
+  width: 100%;
+}
+
+// --- Event detail with a photo ----------------------------------------------
+//
+// Phone uploads are portrait and enormous, so a full-bleed image pushed the
+// headline and the practical details (when, where, price) below the fold. On a
+// wide screen the photo moves into a fixed right-hand column and the article
+// keeps the lead. Below $bp-tablet it stacks again, image first, because on a
+// phone the photo is the thing you recognise the event by.
+//
+// .card__media is `display: contents`, so its children — the photo link and the
+// sharing box — are grid items here in their own right.
+@media (min-width: #{$bp-tablet}) {
+  .card .card__layout--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 40px;
+    align-items: start;
+    padding-right: $page-pad;
+  }
+
+  .card__layout--photo .card__text {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-right: 0;
+  }
+
+  .card__layout--photo .card__media > a {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 34px 0 0;
+  }
+
+  .card__layout--photo .card__sharing {
+    grid-column: 2;
+    grid-row: 2;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+// The photo is a lightbox trigger, so say so on hover rather than leaving it
+// looking like an inert image.
+.eventphoto {
+  position: relative;
+  cursor: zoom-in;
+
+  img {
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    opacity: 0.9;
+  }
+}
+
+// Only rendered in the truncated variant, but keep the hook flat and quiet.
+.read-more {
+  order: 0;
+  align-self: flex-end;
+  margin: 0 $page-pad 14px;
+
+  @include at-mobile {
+    margin: 0 $page-pad-mobile 12px;
+  }
+}
+
+// --- Meta line --------------------------------------------------------------
+
+.card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+}
+
+.card__date,
+.card__place {
+  font-family: $font-sans;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-align: left;
+  color: $ink-3;
+}
+
+.card__date {
+  font-weight: 500;
+}
+
+// A secondary upcoming time, printed under the next one.
+.card__date__not_next_but_upcoming {
+  font-size: 13px;
+  font-weight: 400;
+  color: $ink-3;
+}
+
+// `.card__link` marks a block whose whole content is a link. Colour and hover
+// come from the base `a` rule; only the weight is worth stating.
+.card__link a {
+  font-weight: 500;
+}
+
+.card__place a {
+  color: $rust;
+
+  &:hover {
+    color: $rust-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.card__cancelled .card__date {
+  text-decoration: line-through;
+}
+
+.date-cancelled {
+  text-decoration: line-through;
+}
+
+a.date-cancelled {
+  text-decoration: line-through underline;
+  text-underline-offset: 3px;
+}
+
+// --- Headline ---------------------------------------------------------------
+
+.card__title {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: $ink;
+  margin: 0 0 14px;
+  text-wrap: pretty;
+
+  .badge-info,
+  .badge-error,
+  .badge-secondary {
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+}
+
+.card__title__small {
+  font-size: 1.5em;
+}
+
+.card__title__medium {
+  font-size: 1.9em;
+}
+
+.card__title__large {
+  font-size: 2.4em;
+
+  @include at-mobile {
+    font-size: 1.9em;
+  }
+}
+
+// --- Article body -----------------------------------------------------------
+// The description is dropped in as direct children of .card__text (markdownify
+// / linebreaks), so the child combinator is enough to reach the body copy
+// without catching form controls or the meta line.
+
+.card__layout .card__text {
+  > p,
+  > ul,
+  > ol,
+  > blockquote {
+    font-family: $font-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: $ink-2;
+    max-width: 68ch;
+  }
+
+  > p {
+    margin: 0 0 1.05em;
+  }
+
+  > ul,
+  > ol {
+    margin: 0 0 1.05em;
+    padding-left: 1.3em;
+  }
+
+  > blockquote {
+    margin: 1.2em 0;
+    padding-left: 18px;
+    border-left: 3px solid $rust;
+    color: $ink-2;
+  }
+
+  h2 {
+    max-width: 68ch;
+    margin: 40px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid $line;
+  }
+}
+
+// --- Sharing box ------------------------------------------------------------
+
+.card__sharing {
+  order: 3;
+  width: auto;
+  max-width: 68ch;
+  margin: 34px $page-pad 0;
+  padding: 20px 22px;
+  background: $paper-card;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+
+  @include at-mobile {
+    margin: 26px $page-pad-mobile 0;
+    padding: 16px 18px;
+  }
+
+  h5 {
+    font-family: $font-sans;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: $ink-3;
+    margin: 0 0 8px;
+  }
+
+  h5 + p {
+    margin-top: 0;
+  }
+
+  * + h5 {
+    margin-top: 20px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $ink-2;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// --- Lightbox ---------------------------------------------------------------
+// Built by static/js/lightbox.js. Without JS the photo stays a plain link to
+// the full-size file, so nothing here is load-bearing.
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(22, 40, 31, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+
+  @include at-mobile {
+    padding: 12px;
+  }
+
+  &__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: $radius-lg;
+    cursor: default;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  &__close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid $green-mid;
+    background: $green-dark;
+    color: $on-dark;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: $rust;
+      border-color: $rust;
+    }
+  }
+}

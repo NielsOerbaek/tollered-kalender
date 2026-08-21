@@ -1,0 +1,28 @@
+{% load tollered_tags %}{% comment %}
+"Add to calendar" shortcuts for one occurrence of an event.
+
+Usage:
+  {% include "calendar/includes/add_to_calendar.html" with event=event event_time=display_time %}
+
+Icons are the vendored Remix Icon subset, painted as CSS masks so they take
+their colour from the surrounding text — no brand colours, no external font,
+nothing for the CSP to block.
+{% endcomment %}
+
+{% add_to_calendar_links event event_time as calendar_links %}
+{% if calendar_links %}
+<div class="addcal">
+  <div class="addcal__label">LÄGG TILL I KALENDER</div>
+  <ul class="addcal__list">
+    {% for link in calendar_links %}
+    <li>
+      <a class="addcal__link"
+         href="{{ link.url }}"
+         {% if link.download %}download{% else %}target="_blank" rel="noopener noreferrer"{% endif %}>
+        <span class="icon icon__{{ link.icon }}" aria-hidden="true"></span>{{ link.name }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

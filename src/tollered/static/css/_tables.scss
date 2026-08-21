@@ -1,0 +1,117 @@
+// ---------------------------------------------------------------------------
+// Real <table> elements: the event and group dashboards, the API token list,
+// location opening hours and the feed-subscription page.
+//
+// `.table` is overloaded upstream — it is also put on the <div> that wraps the
+// day-grouped event list. Everything here is element-qualified so the two
+// never collide; the div version lives in _event-table.scss.
+// ---------------------------------------------------------------------------
+
+table.table {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 28px;
+  border: 0;
+  border-collapse: collapse;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+
+  th,
+  td {
+    margin: 0;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid $line;
+    color: $ink;
+
+    &.center {
+      text-align: center;
+    }
+
+    &.right {
+      text-align: right;
+    }
+
+    &.nowrap {
+      white-space: nowrap;
+    }
+  }
+
+  th {
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: $ink-2;
+    background: $paper-raised;
+  }
+
+  thead th {
+    border-bottom: 1px solid $line-strong;
+  }
+
+  tbody tr:nth-child(odd) td {
+    background: $paper-card;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: $radius;
+  }
+
+  @include at-mobile {
+    font-size: 13px;
+
+    th,
+    td {
+      padding: 7px 8px;
+    }
+  }
+}
+
+// Used for short key/value tables (opening hours) that should not stretch.
+table.table-condensed {
+  width: auto;
+}
+
+// Prose tables inside long-form pages: no cell borders, just the same day
+// heading rhythm as the rest of the site.
+table.article-table {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 28px;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 1.15em;
+    line-height: 1.2;
+    color: $ink;
+    text-align: left;
+    padding: 26px 0 8px;
+    border-bottom: 1px solid $line-strong;
+  }
+
+  tr:first-child th {
+    padding-top: 4px;
+  }
+
+  td {
+    padding: 9px 14px 9px 0;
+    margin: 0;
+    vertical-align: middle;
+    color: $ink-2;
+    border-bottom: 1px solid $line;
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+}

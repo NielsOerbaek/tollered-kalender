@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_title %}Sidan finns inte{% endblock %}
+{% block og_title %}Sidan finns inte{% endblock %}
+
+{% block hero_title %}Här var det tomt<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Sidan du letade efter finns inte. Länken kan vara gammal, eller så har händelsen tagits bort eller redan varit.{% endblock %}
+
+{% block content %}
+
+<p class="emptystate">
+  Prova kalendern i stället — det mesta som händer i Tollered och Skallsjö ligger där.
+</p>
+
+<p><a class="button-big" href="{% url "calendar:index" %}">Till kalendern</a></p>
+
+<p>
+  Du kan också <a href="{% url "news:about" %}">läsa om kalendern</a>
+  eller <a href="{% url "calendar:event_create" %}">lägga upp något själv</a>.
+</p>
+
+{% endblock %}

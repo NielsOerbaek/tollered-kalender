@@ -4,7 +4,7 @@
 
 thumbnail_kvstore*
 dump*
-dukop.backup.gz
+tollered.backup.gz
 
 ### Backup ###
 *.bak
@@ -22,7 +22,7 @@ dukop.backup.gz
 media/*
 !media/.gitkeep
 staticfiles/
-src/dukop/settings/local.py
+src/tollered/settings/local.py
 
 ### Git ###
 # Created by git for backups. To disable backups in Git:
@@ -245,3 +245,7 @@ tags
 ### VisualStudioCode Patch ###
 # Ignore all local history of files
 .history
+
+# Runtime state for the Docker deployment: SQLite database, uploaded media and
+# manual snapshots. `media/*` above only matches the repo root, not data/media.
+/data/

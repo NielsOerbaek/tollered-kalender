@@ -1,0 +1,70 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Tips för ett bra inlägg{% endblock %}
+{% block og_title %}Tips för ett bra inlägg{% endblock %}
+{% block meta_description %}Sådant som gör att fler hittar till ditt arrangemang i Tollered.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Tips för ett bra inlägg<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Inga regler — bara sådant som gör att fler hittar dit och vågar komma.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Tips för ett bra inlägg</h1>
+
+        <p>
+          Ett bra inlägg svarar på det man undrar innan man bestämmer sig för att gå.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Rubrik som säger vad det är.</strong> ”Loppis i bygdegården”
+            är bättre än ”Vårens händelse”.
+          </li>
+          <li>
+            <strong>Tid och plats högst upp.</strong> Gärna också hur man tar sig
+            dit: buss, vilken infart, var man kan parkera.
+          </li>
+          <li>
+            <strong>Pris och betalning.</strong> Vad kostar det, och går det att
+            swisha eller behövs kontanter?
+          </li>
+          <li>
+            <strong>Vem som ordnar det.</strong> Förening eller person, och någon
+            man kan fråga om det är något.
+          </li>
+          <li>
+            <strong>Barn, hundar och fika.</strong> Går det bra att ta med barnen?
+            Finns det kaffe? Sådant avgör ofta om folk kommer.
+          </li>
+          <li>
+            <strong>Tillgänglighet.</strong> Kommer man in med rullator eller
+            barnvagn? Finns det toalett? Är det utomhus?
+          </li>
+          <li>
+            <strong>Anmälan.</strong> Behövs det, skriv hur man anmäler sig och
+            senast när.
+          </li>
+          <li>
+            <strong>En bild om du har en.</strong> Har du ingen, skriv hellre
+            några rader till.
+          </li>
+        </ul>
+
+        <p>
+          Blir något inställt eller flyttat?
+          <a href="{% url "calendar:event_dashboard" %}">Gå in på dina händelser</a>
+          och ändra, så syns det i kalendern i stället för att folk står där i onödan.
+        </p>
+
+        {% include "news/includes/about_menu.html" with selected="tips" %}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

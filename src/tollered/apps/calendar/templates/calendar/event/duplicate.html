@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}Kopiera {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead pagehead--compact">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">KOPIERA</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+
+  <section class="confirmpanel">
+
+    <h2 class="confirmpanel__title">Göra en kopia?</h2>
+
+    <p class="confirmpanel__lead">
+      Kopian får samma texter, bilder och inställningar som originalet. Den
+      läggs upp som opublicerad, och du får sätta ett nytt datum innan du
+      publicerar den.
+    </p>
+
+    <div class="confirmalts">
+      <p class="confirmalts__label">Är det samma sak som händer om och om igen?</p>
+      <ul class="confirmalts__list">
+        <li>
+          <a href="{% url "calendar:event_update" pk=event.pk %}">Lägg in en upprepning i stället</a>
+          <span>— då sköter kalendern alla tillfällen åt dig.</span>
+        </li>
+      </ul>
+    </div>
+
+    <form method="POST" action="" class="confirmpanel__form">
+      {% csrf_token %}
+
+      <div class="confirmpanel__actions">
+        <button type="submit" class="button-big">Skapa kopian</button>
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
+      </div>
+    </form>
+
+  </section>
+
+</div>
+</main>
+
+{% endblock %}

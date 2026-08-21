@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tollereds kalender">
+  <rect width="64" height="64" rx="10" fill="#1F3A2C"/>
+  <circle cx="32" cy="32" r="20" fill="#8E3B2A"/>
+  <text x="32" y="33" fill="#F4F1EA" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">T</text>
+</svg>

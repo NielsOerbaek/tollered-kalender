@@ -1,0 +1,25 @@
+{% comment %}
+Vecka-för-vecka-navigering på händelselistan. Bygger URL:en först, så att
+länkarna nedan blir korta att läsa.
+{% endcomment %}
+{% if sphere.id %}
+  {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_previous as previous_url %}
+  {% url "calendar:event_list" sphere_id=sphere.id pivot_date=pivot_date_next as next_url %}
+{% elif feature_tag %}
+  {% url "calendar:event_list" tag=tag_slug tag_property_id=feature_tag.id pivot_date=pivot_date_previous as previous_url %}
+  {% url "calendar:event_list" tag=tag_slug tag_property_id=feature_tag.id pivot_date=pivot_date_next as next_url %}
+{% else %}
+  {% url "calendar:event_list" pivot_date=pivot_date_previous as previous_url %}
+  {% url "calendar:event_list" pivot_date=pivot_date_next as next_url %}
+{% endif %}
+
+<nav aria-label="Byt vecka">
+  <ul class="pagination" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+    {% if pivot_date_previous > lower_bound %}
+    <li><a href="{{ previous_url }}" rel="prev">« Veckan innan</a></li>
+    {% endif %}
+    {% if pivot_date_next < upper_bound %}
+    <li><a href="{{ next_url }}" rel="next">Veckan efter »</a></li>
+    {% endif %}
+  </ul>
+</nav>

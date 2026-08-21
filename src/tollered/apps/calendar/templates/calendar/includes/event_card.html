@@ -1,0 +1,245 @@
+{% load calendar_tags tollered_tags sorl_thumbnail %}{% comment %}
+Ett kort för en händelse. Samma mall i två lägen:
+
+  event_truncate=True   kompakt kort i en lista: bild, rubrik, kort ingress
+  utan flaggan          hela sidan: bilder, ingress, alla tider, plats,
+                        program, kalenderknappar och delningsruta
+
+Övriga flaggor: selected_time (visa en särskild förekomst), display_all_times,
+event_hide_share, show_user_panel.
+
+Klassnamnen (.card__layout, .card__media, .card__text, .card__header,
+.card__title, .card__sharing …) ägs av _card.scss, som ordnar om blocken med
+flexbox — byt dem inte utan att ändra där också.
+{% endcomment %}
+
+{% with event_time|default:event.times.future.first as next_occurrence %}
+{% with selected_time|default:next_occurrence as display_time %}
+
+<div class="card__layout{% if not event_truncate %} card__layout--full{% endif %}{% if not event_truncate and event.images.exists %} card__layout--photo{% endif %}{% if event.is_cancelled %} card__cancelled{% endif %}">
+
+  {% if event_truncate %}
+  <div class="read-more">
+    <a class="button" href="{% url "calendar:event_detail" pk=event.pk time_pk=next_occurrence.pk %}" title="Läs mer om {{ event.name }}">
+      <span class="icon icon__maximize2" aria-hidden="true"></span>
+      <span class="visually-hidden">Läs mer</span>
+    </a>
+  </div>
+  {% endif %}
+
+  <div class="card__media{% if event_truncate %} card__media__truncate{% endif %}">
+
+    {% if event_truncate %}
+      {% with event.images.first as feature_image %}
+        {% if feature_image.image %}
+          {% thumbnail feature_image.image "400x250" crop="center" as event_thumbnail %}
+          <img src="{{ event_thumbnail.url }}" alt="{{ event.name }}">
+          {% endthumbnail %}
+        {% endif %}
+      {% endwith %}
+    {% else %}
+      {% for image in event.images.all %}
+      {% comment %}
+      A 630px-wide thumbnail, not the original: uploads are routinely several
+      megabytes straight off a phone. The full file is one click away in the
+      lightbox, which loads it only when opened.
+      {% endcomment %}
+      <a class="eventphoto" href="{{ image.image.url }}"
+         data-lightbox="{{ image.image.url }}"
+         aria-label="Visa bilden i större format">
+        {% thumbnail image.image "630" as event_thumbnail %}
+        <img src="{{ event_thumbnail.url }}" alt="{{ event.name }}" loading="lazy"
+             width="{{ event_thumbnail.width }}" height="{{ event_thumbnail.height }}">
+        {% endthumbnail %}
+      </a>
+      {% endfor %}
+    {% endif %}
+
+    {% if not event_truncate and not event_hide_share %}
+    <div class="card__sharing">
+
+      <h5>Dela händelsen</h5>
+      <p>
+        <a href="{% url "calendar:feed_event_ical" event_id=event.id %}">Hämta som kalenderfil (.ics)</a>
+        — öppna den i din kalender, eller bifoga den i ett mejl så kan alla som
+        får mejlet lägga in händelsen direkt.
+      </p>
+      <p>
+        Länk att skicka vidare
+        <input type="text" value="{{ event.share_link }}" class="share-text-input" readonly aria-label="Länk till händelsen">
+        <button type="button" class="js-copy button" title="Kopiera länken">
+          <span class="icon icon__copy" aria-hidden="true"></span>
+          <span class="visually-hidden">Kopiera länken</span>
+        </button>
+      </p>
+
+      {% if event.links.all %}
+      <h5>Mer information</h5>
+      {% for link in event.links.all %}
+        {% if link.link %}
+        <p><a href="{{ link.link }}" target="_blank" rel="noopener noreferrer">{{ link.link|url_alias }}</a></p>
+        {% endif %}
+      {% endfor %}
+      {% endif %}
+
+    </div>
+    {% endif %}
+
+  </div>
+
+  <div class="card__text{% if event_truncate %} card__text__truncate{% endif %}">
+
+    <div class="card__header">
+
+      <div class="card__date">
+        {% if display_time.start %}
+          <span{% if display_time.is_cancelled %} class="date-cancelled"{% endif %}>{{ display_time.start|tollered_interval_linebreak:display_time.end }}</span>
+        {% else %}
+          {% with event.times.last as last_occurrence %}
+            {% if last_occurrence.start %}
+              {{ last_occurrence.start|tollered_interval_linebreak:last_occurrence.end }}
+            {% else %}
+              <span class="muted">Ingen tid är satt än</span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        {% if display_all_times and event.times.future.count > 1 %}
+        <br>
+        {% for other_time in event.times.future|slice:"1:3" %}
+        <span class="card__date__not_next_but_upcoming{% if other_time.is_cancelled %} date-cancelled{% endif %}">+{{ other_time.start|tollered_interval:other_time.end }}</span>
+        {% if not forloop.last %}<br>{% endif %}
+        {% endfor %}
+        {% if event.times.future.count > 3 %}<br><span class="card__date__not_next_but_upcoming">+ fler tider…</span>{% endif %}
+        {% endif %}
+
+        {% for recurrence in event.recurrences.all %}
+        <br><span class="muted">Återkommer {{ recurrence.recurrence_name }}</span>
+        {% endfor %}
+      </div>
+
+      {% comment %} En samlingshändelse har ingen egen plats. get_display_venue faller
+         tillbaka på en engelsk platshållare, så varje fall skrivs ut i stället.
+         Arrangören står bara här i listläget — i helvyn har den en egen rad. {% endcomment %}
+      <div class="card__place card__link" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+        {% if not event.child_events.all %}
+          {% if event.location %}
+            <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
+          {% elif event.venue_name %}
+            {{ event.venue_name }}
+          {% elif event.location_tba %}
+            Plats meddelas senare
+          {% elif event.online %}
+            På nätet
+          {% elif event_truncate and event.host %}
+            <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host.name }}</a>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% event_category event as category %}
+      {% if category %}
+      <span class="badge-category badge-category--{{ category.css }}">{{ category.name }}</span>
+      {% endif %}
+
+    </div>
+
+    <h1 class="card__title{% if event.name|length < 25 or not event_truncate %} card__title__large{% elif event.name|length < 60 %} card__title__medium{% else %} card__title__small{% endif %}">
+      {{ event.name }}
+      {% if event_truncate and event.child_events.all %}
+      <span class="badge-info">se program <span class="icon icon__book-open" aria-hidden="true"></span></span>
+      {% endif %}
+      {% if event.is_cancelled %}
+      <span class="badge-error">inställd <span class="icon icon__cancel" aria-hidden="true"></span></span>
+      {% endif %}
+    </h1>
+
+    {% if event_truncate %}
+
+      <p>{{ event|event_blurb:180 }}</p>
+
+    {% else %}
+
+      {% if event.host %}
+      <p class="muted" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+        Arrangeras av <a href="{% url "calendar:group_detail" pk=event.host.id %}">{{ event.host.name }}</a>
+      </p>
+      {% elif event.owner_user and event.display_owner_user and event.owner_user.nick %}
+      <p class="muted">Upplagd av {{ event.owner_user.get_display_name }}</p>
+      {% endif %}
+
+      {% if event.parent_event %}
+      <p class="muted" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+        Del av <a href="{% url "calendar:event_detail" slug=event.parent_event.slug pk=event.parent_event.id %}">{{ event.parent_event.name }}</a>
+      </p>
+      {% endif %}
+
+      {% with selected_time.description|default:event.description as description %}
+        {% if description %}
+          {{ description|markdownify|linebreaksbr }}
+        {% else %}
+          {{ event.short_description|default:"Ingen beskrivning är skriven."|linebreaks }}
+        {% endif %}
+      {% endwith %}
+
+      {% with event.times.future as future_times %}
+      {% if future_times.count > 1 or future_times.0.start != next_occurrence.start %}
+      <h2>Fler tider</h2>
+      <ul hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+        {% for time in future_times|slice:10 %}
+          {% if time.start %}
+          <li><a href="{% url "calendar:event_detail" pk=event.pk time_pk=time.pk %}"{% if time.is_cancelled %} class="date-cancelled"{% endif %}>{{ time.start|tollered_interval:time.end }}</a></li>
+          {% endif %}
+        {% empty %}
+          <li class="muted">Inga fler tider är inlagda.</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
+
+      {# En samlingshändelse har ingen egen plats — den ligger på delarna. #}
+      {% if not event.child_events.all %}
+      <h2>Plats</h2>
+
+      {% if event.location %}
+        <p hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+          <a href="{% url "calendar:location_detail" pk=event.location.pk %}"><strong>{{ event.location.name }}</strong></a><br>
+          {% include "calendar/includes/address_lines.html" with street=event.street zip_code=event.zip_code city=event.city %}
+        </p>
+      {% elif event.location_tba %}
+        <p>Platsen är inte bestämd än — den läggs upp här när den är klar.</p>
+      {% elif event.venue_name %}
+        <p>
+          <strong>{{ event.venue_name }}</strong><br>
+          {% include "calendar/includes/address_lines.html" with street=event.street zip_code=event.zip_code city=event.city %}
+        </p>
+      {% elif not event.online %}
+        <p class="muted">Ingen plats är angiven.</p>
+      {% endif %}
+
+      {% if event.online %}
+      <p><span class="icon icon__monitor" aria-hidden="true"></span> Det här händer på nätet.</p>
+      {% endif %}
+      {% endif %}
+
+      {% if event.get_is_parent_or_child %}
+        {% include "calendar/includes/event_program.html" with event=event.get_main_event %}
+      {% endif %}
+
+      {% if display_time.start %}
+        {% include "calendar/includes/add_to_calendar.html" with event=event event_time=display_time %}
+      {% endif %}
+
+    {% endif %}
+
+    {% if show_user_panel and event|event_can_edit:request.user %}
+    <h2>Åtgärder</h2>
+    {% include "calendar/includes/event_owner_buttons.html" with event=event %}
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% endwith %}
+{% endwith %}

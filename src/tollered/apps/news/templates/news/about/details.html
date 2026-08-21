@@ -1,0 +1,74 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Mer om kalendern{% endblock %}
+{% block og_title %}Mer om Tollereds kalender{% endblock %}
+{% block meta_description %}Vilka som sköter Tollereds kalender, vad den kostar och hur du får tag på oss.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Mer om kalendern<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Vilka som sköter den, vad den kostar och hur du får tag på oss.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Mer om kalendern</h1>
+
+        <h2 id="intro">Vad kalendern är</h2>
+
+        <p>
+          Tollereds kalender samlar det som händer i Tollered och Skallsjö på ett
+          ställe. Den är öppen för alla att läsa och för alla i byn att lägga upp
+          något i.
+        </p>
+
+        <p>
+          Du kan prenumerera på kalendern i din egen kalenderapp, eller följa den
+          som RSS-flöde. Länkarna finns längst ner på varje sida.
+        </p>
+
+        <h2 id="vilka">Vilka som sköter den</h2>
+
+        <p>
+          Några frivilliga i byn. Ingen får betalt och ingen äger kalendern — det är
+          byns kalender. Vi läser igenom det som läggs upp innan det publiceras, mest
+          för att fånga uppenbara fel och sådant som hamnat fel.
+        </p>
+
+        <p>
+          Vill du hjälpa till med genomläsningen, eller kan du något om webbsidor?
+          Hör gärna av dig.
+        </p>
+
+        <h2 id="kostnad">Vad det kostar</h2>
+
+        <p>
+          Ingenting. Det är gratis att lägga upp något och gratis att läsa. Sidan
+          bygger på fri programvara och driften kostar nästan inget. Vi säljer inga
+          annonser, och din e-postadress används bara för att logga in och för att vi
+          ska kunna höra av oss om ditt eget inlägg.
+        </p>
+
+        <h2 id="contact">Kontakt</h2>
+
+        <p>
+          Har du en fråga, en rättelse, eller något som ska tas bort ur kalendern?
+          Hör av dig, så fixar vi det.
+        </p>
+
+        <p>E-post: <em>adress fylls i här</em></p>
+
+        <p>
+          Det går lika bra att säga till någon av oss i byn — vi är inte svåra att
+          hitta.
+        </p>
+
+        {% include "news/includes/about_menu.html" with selected="details" %}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

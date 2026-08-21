@@ -1,0 +1,102 @@
+{% extends base_template_name|default:"base.html" %}
+{% load calendar_tags %}
+
+{% block page_title %}{{ group.name }}{% endblock %}
+{% block nav_groups %} mainnav__link--active{% endblock %}
+
+{% comment %} Hjältetexten ligger utanför #main och byts därför inte av htmx. Den hålls
+   allmän med flit — gruppens eget namn står i rubriken nedan, som swappas. {% endcomment %}
+{% block hero_title %}Grupper i byn{% endblock %}
+{% block hero_lead %}Föreningar, lag och lösa gäng. Här ser du vilka de är och vad de har på gång.{% endblock %}
+
+{% block content %}
+
+<h1 class="card__title">
+  {{ group.name }}
+  {% if group|group_can_edit:request.user %}
+  <a class="headline-action" href="{% url "calendar:group_update" pk=group.pk %}" title="Ändra gruppens uppgifter">Ändra <span class="icon icon__tool" aria-hidden="true"></span></a>
+  {% endif %}
+</h1>
+
+<div class="prose">
+  {% if group.description %}
+    {{ group.description|linebreaks }}
+  {% else %}
+    <p class="muted">Gruppen har inte skrivit någon presentation än.</p>
+  {% endif %}
+</div>
+
+<div class="detailmeta">
+
+  <div class="panel">
+    <div class="panel__label">HÅLLER TILL</div>
+    <div class="panel__items">
+      {% if group.street or group.city %}
+      <div>
+        <div class="panel__item-title">{{ group.name }}</div>
+        <div class="panel__item-meta">
+          {% include "calendar/includes/address_lines.html" with street=group.street zip_code=group.zip_code city=group.city %}
+        </div>
+      </div>
+      {% else %}
+      <p class="panel__empty">Ingen fast adress — se respektive händelse.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__label">LÄNKAR</div>
+    <div class="panel__items">
+      {% for link in group.links.all %}
+        {% if link.link %}
+        {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+        <div class="panel__item-title">
+          <a href="{{ link.link }}" target="_blank" rel="noopener noreferrer">{{ link.link|url_alias }}</a>
+        </div>
+        {% endif %}
+      {% empty %}
+      <p class="panel__empty">Gruppen har inte lagt in några länkar.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+{% get_event_times from_date=future host=group hide_child_events=False as future_events %}
+
+<div class="rangehead">
+  <h2 class="rangehead__title">Kommande händelser</h2>
+  <span class="rangehead__count">
+    {% if future_events|length == 1 %}1 händelse{% else %}{{ future_events|length }} händelser{% endif %} framöver
+  </span>
+</div>
+
+<div class="table" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+
+  {% for event_time in future_events %}
+  <div class="table__day{% if event_time.is_cancelled or event_time.event.is_cancelled %} table__day__cancelled{% endif %}">
+
+    {% ifchanged event_time.start.date %}
+    <div class="table__header">{{ event_time.start.date|tollered_date }}</div>
+    {% endifchanged %}
+
+    <a class="table__event" href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}">
+      <div class="table__time">{{ event_time.start|time:"H:i" }}</div>
+      <div class="table__title">{{ event_time.event.name }}</div>
+      <div class="table__place">
+        {% if event_time.event.venue_name or event_time.event.location %}{{ event_time.event.get_display_venue }}{% elif event_time.event.online %}På nätet{% elif event_time.event.location_tba %}Plats meddelas senare{% endif %}
+      </div>
+    </a>
+
+  </div>
+  {% empty %}
+  <p>{{ group.name }} har inget inlagt framöver just nu.</p>
+  {% endfor %}
+
+</div>
+
+<div class="sidenote">
+  <p>Är du med i gruppen? Då kan du lägga upp gruppens händelser här. <a href="{% url "calendar:event_create" %}">Lägg upp något</a>.</p>
+</div>
+
+{% endblock %}

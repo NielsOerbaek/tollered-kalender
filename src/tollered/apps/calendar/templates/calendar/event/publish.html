@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags static %}
+
+{% block page_title %}{% if event.published %}Avpublicera{% else %}Publicera{% endif %} {{ event.name }}{% endblock %}
+
+{% block masthead_extra %}
+<div class="pagehead pagehead--compact">
+  <a class="pagehead__back" href="{{ event.get_absolute_url }}">&larr; Tillbaka till händelsen</a>
+  <p class="pagehead__eyebrow">SYNLIGHET</p>
+  <h1 class="pagehead__title">{{ event.name }}</h1>
+</div>
+{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="pagebody">
+<div class="pagegutter">
+
+  <section class="confirmpanel">
+
+    <p class="confirmpanel__state">
+      Just nu är händelsen
+      {% if event.published %}
+        <strong class="confirmpanel__state-value confirmpanel__state-value--live">publicerad</strong>
+      {% else %}
+        <strong class="confirmpanel__state-value confirmpanel__state-value--draft">opublicerad</strong>
+      {% endif %}
+    </p>
+
+    {% if event.published %}
+    <h2 class="confirmpanel__title">Avpublicera händelsen?</h2>
+    <p class="confirmpanel__lead">
+      Den försvinner ur kalendern och ur sökningen, men allt du skrivit finns
+      kvar. Du kan publicera den igen när som helst. Blir händelsen inte av är
+      det oftast bättre att
+      <a href="{% url "calendar:event_cancel" pk=event.pk %}">ställa in den</a>,
+      så att alla som tänkt komma får veta.
+    </p>
+    {% else %}
+    <h2 class="confirmpanel__title">Publicera händelsen?</h2>
+    <p class="confirmpanel__lead">
+      Då syns den i kalendern och går att hitta via sökningen. Du kan avpublicera
+      den igen när som helst.
+    </p>
+    {% endif %}
+
+    <form method="POST" action="" class="confirmpanel__form">
+      {% csrf_token %}
+
+      <div class="confirmpanel__actions">
+        {% if event.published %}
+        <button type="submit" class="button-big" name="{{ form.change_unpublished.html_name }}" value="yes">Avpublicera</button>
+        {% else %}
+        <button type="submit" class="button-big" name="{{ form.change_published.html_name }}" value="yes">Publicera</button>
+        {% endif %}
+        <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
+      </div>
+    </form>
+
+  </section>
+
+</div>
+</main>
+
+{% endblock %}

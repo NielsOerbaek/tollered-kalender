@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load tollered_utils %}
+
+{% block page_title %}Sista steget{% endblock %}
+
+{% block hero_title %}Sista steget{% endblock %}
+{% block hero_lead %}Fyll i engångskoden från mejlet, så är du inne.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  {% if TOLLERED_TOKEN_ALLOW_REDIRECT %}
+  <p>Är din adress registrerad har du fått en engångskod på mejl nu. Den gäller en gång.</p>
+  {% endif %}
+
+  <form method="post" autocomplete="off">
+
+    {% tollered_form form %}
+
+    <div class="submit-row">
+      <input type="submit" class="button-big" value="Logga in">
+    </div>
+
+    <input type="hidden" name="next" value="{{ next }}">
+  </form>
+
+  <div class="sidenote">
+    <p>Ingen kod i inkorgen? Kolla skräpposten innan du beställer en ny.</p>
+  </div>
+
+  <div class="authpage__links">
+    <a href="{% url 'users:login' %}?steg=in">Beställ en ny engångskod</a>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load tollered_utils %}
+
+{% block page_title %}Logga in{% endblock %}
+
+{% block hero_title %}Logga in<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Skriv in din e-postadress, så skickar vi en inloggningslänk. Inget lösenord behövs.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  {% if next and user.is_authenticated %}
+  <div class="alert alert-warning" role="alert">
+    Ditt konto har inte tillgång till den sidan. Logga in med ett konto som har det.
+  </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'users:login' %}">
+
+    {% tollered_form form %}
+
+    <div class="submit-row">
+      <input type="submit" class="button-big" value="Skicka inloggningslänk">
+    </div>
+
+    <input type="hidden" name="next" value="{{ next }}">
+  </form>
+
+  <p class="authpage__note">Länken gäller en gång och en kort stund. Får du inget mejl — titta i skräpposten.</p>
+
+  <div class="authpage__section">
+
+    <h2 class="title">Logga in med lösenord</h2>
+
+    <p>Har du satt ett lösenord på din profil kan du använda det här. Annars tar du inloggningslänken ovan.</p>
+
+    <form method="post" action="{% url 'users:login_password' %}">
+
+      {% tollered_form password_form %}
+
+      <div class="submit-row">
+        <input type="submit" class="button" value="Logga in">
+      </div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+
+  </div>
+
+  {% comment %}
+  The signup form used to sit on this page as a third stacked form, which is
+  what made people fail: three forms, no signposting, and the one most visitors
+  needed was the middle one. Signup now lives on its own page behind the
+  chooser at ?steg=val.
+  {% endcomment %}
+  <div class="authpage__links">
+    <p>
+      Ny här? <a href="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Skapa ett konto</a>
+      — det behövs för att lägga upp något i kalendern.
+    </p>
+    {% if not has_account_cookie %}
+    <p><a href="?steg=val{% if next %}&next={{ next|urlencode }}{% endif %}">Tillbaka till valet</a></p>
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}

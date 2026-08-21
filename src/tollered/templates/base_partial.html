@@ -1,0 +1,18 @@
+{% comment %}
+  htmx partial target. Must mirror the #main / content_wrapper structure of
+  base.html exactly, so a boosted navigation swaps in the same markup a full
+  page load would have produced.
+{% endcomment %}
+<div id="main">
+{% block content_wrapper %}
+<main>
+<div class="card card--static">
+  <div class="card__text">
+    {% block content %}
+
+    {% endblock %}
+  </div>
+</div>
+</main>
+{% endblock %}
+</div>

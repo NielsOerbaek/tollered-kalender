@@ -1,0 +1,33 @@
+{% extends "users/mail/base.html" %}
+
+{% block subject %}Din händelse är inte publicerad än{% endblock %}
+{% block preheader %}"{{ event.name }}" ligger kvar som opublicerad i Tollereds kalender.{% endblock %}
+
+{% block heading %}
+<h1 style="margin:0 0 18px; color:#1C201C; font-family:Georgia,'Times New Roman',serif; font-weight:normal; font-size:26px; line-height:1.2; letter-spacing:-0.5px;">Glömde du publicera?</h1>
+{% endblock %}
+
+{% block content %}
+{% url 'calendar:event_publish' pk=event.id as event_publish_url %}
+{% url 'calendar:event_delete' pk=event.id as event_delete_url %}
+<p style="margin:0 0 18px;">
+  Din händelse <strong style="color:#1C201C;">{{ event.name }}</strong> ligger kvar som opublicerad,
+  så ingen annan kan se den än.
+</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;">
+<tr>
+  <td style="background:#8E3B2A; border-radius:3px;">
+    <a href="{{ protocol }}://{{ domain }}{{ event_publish_url }}"
+       style="display:inline-block; padding:13px 24px; color:#F4F1EA; font-family:Helvetica,Arial,sans-serif; font-size:15px; font-weight:bold; text-decoration:none;">Publicera händelsen</a>
+  </td>
+</tr>
+</table>
+
+<p style="margin:0 0 14px; color:#4E5349; font-size:14px;">
+  Var det ett misstag? Då kan du
+  <a href="{{ protocol }}://{{ domain }}{{ event_delete_url }}" style="color:#8E3B2A;">ta bort den i stället</a>.
+</p>
+
+<p style="margin:0; color:#6E7269; font-size:13px;">Opublicerade händelser rensas bort automatiskt efter en tid.</p>
+{% endblock %}

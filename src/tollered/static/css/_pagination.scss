@@ -1,0 +1,85 @@
+// ---------------------------------------------------------------------------
+// Pagination — either a page drop-down or a row of link buttons.
+// Both selectors are element-qualified, which is also how the templates
+// render them.
+// ---------------------------------------------------------------------------
+
+// Drop-down form, used when there are more than ten pages.
+form.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+
+  label {
+    font-family: $font-sans;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: $ink-muted;
+  }
+
+  select {
+    width: auto;
+    min-width: 72px;
+    max-width: 120px;
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+}
+
+// Row of link buttons: page numbers, or previous/next week on the event list.
+ul.pagination {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: none;
+  margin: 28px 0;
+  padding: 0;
+
+  li {
+    display: inline-flex;
+    font-size: 13px;
+    color: $ink-muted;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 1px solid $line-input;
+    border-radius: $radius;
+    font-family: $font-sans;
+    font-size: 13px;
+    color: $ink-2;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: $green-dark;
+      color: $ink;
+      background: $paper-raised;
+      text-decoration: none;
+    }
+  }
+
+  // The template marks the current page with an inline bold style; give it a
+  // filled ground to match.
+  a[style*="bold"] {
+    background: $green-dark;
+    border-color: $green-dark;
+    color: $on-dark;
+
+    &:hover {
+      background: $green-dark;
+      border-color: $green-dark;
+      color: $on-dark;
+    }
+  }
+}

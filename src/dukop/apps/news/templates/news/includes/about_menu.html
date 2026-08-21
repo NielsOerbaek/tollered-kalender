@@ -1,6 +1,0 @@
-{% load i18n %}
-<ul hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
-  <li><a href="{% url "news:about_guidelines" %}">{% trans "Content guidelines" %}</a>{% if selected == "guidelines" %} ⬅️ {% trans "you are here" %}{% endif %}</li>
-  <li><a href="{% url "news:about_tips" %}">{% trans "Tips for a great event" %}</a>{% if selected == "tips" %} ⬅️ {% trans "you are here" %}{% endif %}</li>
-  <li><a href="{% url "news:about_details" %}">{% trans "More about Duk Op" %}</a>{% if selected == "details" %} ⬅️ {% trans "you are here" %}{% endif %}</li>
-</ul>

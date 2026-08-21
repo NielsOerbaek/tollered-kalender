@@ -5,8 +5,8 @@ from django.db.models import Q
 from django.shortcuts import resolve_url
 from django.urls.base import reverse
 from django_nyt.models import Subscription
-from dukop.apps.calendar import notifications
-from dukop.apps.users import models
+from tollered.apps.calendar import notifications
+from tollered.apps.users import models
 
 
 @pytest.mark.django_db()

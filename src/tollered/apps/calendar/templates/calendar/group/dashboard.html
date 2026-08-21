@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block page_title %}Grupper och platser{% endblock %}
+
+{% block hero_title %}Grupper och platser{% endblock %}
+{% block hero_lead %}De grupper och platser du har hand om. Är du med i en grupp kan du lägga upp gruppens händelser.{% endblock %}
+
+{% block content %}
+
+<div class="prose">
+  <p>
+    En <strong>grupp</strong> är en förening, ett lag eller ett gäng som lägger upp
+    händelser tillsammans. En grupp som också är ett fysiskt ställe — en lokal, en
+    plan, en gård — räknas dessutom som en <strong>plats</strong>, och då kan andra
+    lägga upp sina händelser där.
+  </p>
+  <p>
+    Nya grupper och platser skapas när du lägger upp en händelse: skriv in namnet i
+    formuläret, så blir du ägare till den och kan fylla på med beskrivning, adress
+    och länkar efteråt.
+  </p>
+</div>
+
+{% with own_groups=groups.groups_only own_locations=groups.locations %}
+
+<div class="rangehead">
+  <h2 class="rangehead__title">Grupper</h2>
+  <span class="rangehead__count">
+    {% if own_groups|length == 1 %}1 grupp{% else %}{{ own_groups|length }} grupper{% endif %}
+  </span>
+</div>
+
+{% if own_groups %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Namn</th>
+      <th>Nästa händelse</th>
+      <th class="right">Ändra</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for group in own_groups %}
+    <tr>
+      <td>
+        <a href="{% url "calendar:group_detail" pk=group.id %}">{{ group.name }}</a><br>
+        <span class="muted">{{ group.events.all.count }} händelser totalt</span>
+      </td>
+      <td>
+        {% with group.events.all.future.first as next_event %}
+          {% if next_event %}
+            <a href="{% url "calendar:event_detail" pk=next_event.id %}">{{ next_event.name }}</a>
+          {% else %}
+            <span class="muted">Inget inlagt framöver</span>
+          {% endif %}
+        {% endwith %}
+      </td>
+      <td class="right nowrap">
+        <a class="button" href="{% url "calendar:group_update" pk=group.pk %}" title="Ändra {{ group.name }}">Ändra <span class="icon icon__tool" aria-hidden="true"></span></a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="emptystate">Du är inte med i någon grupp än. Lägg upp en händelse och skriv in gruppens namn, så skapas den.</p>
+{% endif %}
+
+<div class="rangehead">
+  <h2 class="rangehead__title">Platser</h2>
+  <span class="rangehead__count">
+    {% if own_locations|length == 1 %}1 plats{% else %}{{ own_locations|length }} platser{% endif %}
+  </span>
+</div>
+
+{% if own_locations %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Namn</th>
+      <th>Nästa händelse</th>
+      <th class="right">Ändra</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for place in own_locations %}
+    <tr>
+      <td>
+        <a href="{% url "calendar:location_detail" pk=place.id %}">{{ place.name }}</a><br>
+        <span class="muted">{{ place.location.events_here.all.count }} händelser totalt</span>
+      </td>
+      <td>
+        {% with place.location.events_here.all.future.first as next_event %}
+          {% if next_event %}
+            <a href="{% url "calendar:event_detail" pk=next_event.id %}">{{ next_event.name }}</a>
+          {% else %}
+            <span class="muted">Inget inlagt framöver</span>
+          {% endif %}
+        {% endwith %}
+      </td>
+      <td class="right nowrap">
+        <a class="button" href="{% url "calendar:location_update" pk=place.pk %}" title="Ändra {{ place.name }}">Ändra <span class="icon icon__tool" aria-hidden="true"></span></a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="emptystate">Du har ingen plats att sköta än.</p>
+{% endif %}
+
+{% endwith %}
+
+<div class="sidenote">
+  <p>Att bjuda in fler personer till en grupp går inte att göra själv än. Behöver ni vara flera som sköter en grupp eller en plats — hör av er, så ordnar vi det.</p>
+</div>
+
+<div class="submit-row">
+  <a class="button-big" href="{% url "calendar:event_create" %}">Lägg upp något</a>
+  <a class="button" href="{% url "calendar:event_dashboard" %}">Mina händelser</a>
+</div>
+
+{% endblock %}

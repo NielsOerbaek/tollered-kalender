@@ -1,0 +1,48 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Om kalendern{% endblock %}
+{% block og_title %}Om Tollereds kalender{% endblock %}
+{% block meta_description %}Tollereds kalender är en öppen kalender för Tollered och Skallsjö, skött av frivilliga i byn.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Om kalendern<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Vad det här är, vilka som sköter det och vad som får läggas upp.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Byns egen kalender</h1>
+
+        <p>
+          Tollereds kalender samlar det som händer i Tollered, Skallsjö och trakten
+          omkring: möten, matcher, arbetsdagar, loppis, konserter, kurser och allt
+          annat man vill bjuda in till. Tanken är enkel — man ska kunna titta på en
+          sida och se vad som är på gång, utan att först behöva vara med i rätt grupp
+          på nätet.
+        </p>
+
+        <p>
+          Alla i byn får lägga upp något. Du behöver bara en e-postadress: vi skickar
+          en inloggningslänk, och sedan skriver du in ditt arrangemang själv. Vi läser
+          igenom och publicerar oftast inom ett dygn.
+        </p>
+
+        <p>
+          Kalendern sköts av frivilliga i byn på fritiden. Den kostar inget att använda,
+          visar inga annonser och samlar inte in något om dig.
+        </p>
+
+        <div class="sidenote">
+          <p>Har du något på gång? <a href="{% url "calendar:event_create" %}">Lägg upp det</a> — det tar ett par minuter.</p>
+        </div>
+
+        {% include "news/includes/about_menu.html" with selected="about" %}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

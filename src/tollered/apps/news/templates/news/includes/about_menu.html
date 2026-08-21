@@ -1,0 +1,23 @@
+{# Cross-links between the four "Om kalendern" pages. Rendered as the pill row #}
+{# from the front page filter bar (.filterbar__tag), with the current page as  #}
+{# the active pill. Pass `selected` as about | guidelines | tips | details.    #}
+<hr>
+<nav class="filterbar__tags" aria-label="Om kalendern"
+     hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+  <span class="filterbar__label">LÄS MER</span>
+  <a class="filterbar__tag{% if selected == "about" %} filterbar__tag--active{% endif %}"
+     {% if selected == "about" %}aria-current="page"{% endif %}
+     href="{% url "news:about" %}">Om kalendern</a>
+  <a class="filterbar__tag{% if selected == "guidelines" %} filterbar__tag--active{% endif %}"
+     {% if selected == "guidelines" %}aria-current="page"{% endif %}
+     href="{% url "news:about_guidelines" %}">Regler för inlägg</a>
+  <a class="filterbar__tag{% if selected == "tips" %} filterbar__tag--active{% endif %}"
+     {% if selected == "tips" %}aria-current="page"{% endif %}
+     href="{% url "news:about_tips" %}">Tips för ett bra inlägg</a>
+  <a class="filterbar__tag{% if selected == "details" %} filterbar__tag--active{% endif %}"
+     {% if selected == "details" %}aria-current="page"{% endif %}
+     href="{% url "news:about_details" %}">Mer om kalendern</a>
+  <a class="filterbar__tag{% if selected == "cookies" %} filterbar__tag--active{% endif %}"
+     {% if selected == "cookies" %}aria-current="page"{% endif %}
+     href="{% url "news:about_cookies" %}">Om kakor</a>
+</nav>

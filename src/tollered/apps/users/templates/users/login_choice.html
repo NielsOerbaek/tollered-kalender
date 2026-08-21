@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block page_title %}Logga in{% endblock %}
+
+{% block hero_title %}Logga in<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}För att lägga upp något i kalendern behöver du ett konto. Det tar en halv minut och kräver bara en e-postadress.{% endblock %}
+
+{% block content %}
+
+<div class="authpage authpage--choice">
+
+  <div class="authchoice">
+
+    <div class="authchoice__card">
+      <h2 class="authchoice__title">Jag är ny här</h2>
+      <p class="authchoice__text">
+        Skapa ett konto med din e-postadress. Inget lösenord — vi skickar en
+        länk du klickar på.
+      </p>
+      <a class="authchoice__button authchoice__button--primary"
+         href="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Skapa konto</a>
+    </div>
+
+    <div class="authchoice__card">
+      <h2 class="authchoice__title">Jag har konto</h2>
+      <p class="authchoice__text">
+        Skriv in din e-postadress så skickar vi en inloggningslänk. Har du satt
+        ett lösenord kan du använda det i stället.
+      </p>
+      <a class="authchoice__button"
+         href="?steg=in{% if next %}&next={{ next|urlencode }}{% endif %}">Logga in</a>
+    </div>
+
+  </div>
+
+  {% comment %}
+  Accurate to SignupView.form_valid: an address that already has an account is
+  sent a login link instead of a confirmation, and the on-screen response is
+  identical either way — so nobody can use signup to test whether an address is
+  registered. Don't reword this into "we'll tell you", because we deliberately
+  don't.
+  {% endcomment %}
+  <p class="authpage__note">
+    Osäker? Välj <strong>Jag är ny här</strong>. Finns adressen redan får du en
+    inloggningslänk i stället — inget dubbelkonto skapas.
+  </p>
+
+</div>
+
+{% endblock %}

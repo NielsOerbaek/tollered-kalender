@@ -1,0 +1,7 @@
+{% load i18n calendar_tags %}{% autoescape off %}{% linebreakless %}
+{% trans "Tollereds kalender:" %}
+{% if notifications|length == 1 %}
+ {{ notifications.0.message|safe }}
+{% else %}
+ {% trans "Several moderation actions required" %}
+{% endif %}{% endlinebreakless %}{% endautoescape %}

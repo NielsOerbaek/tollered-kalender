@@ -1,0 +1,47 @@
+{% comment %}
+Sidnavigering för listor som är paginerade av Django (t.ex. sökresultaten).
+
+Två varianter, båda styrda av _pagination.scss:
+  fler än tio sidor  →  <form class="pagination"> med en <select id="paginator">
+                        som calendar.js hoppar med
+  annars             →  <ul class="pagination"> med en länk per sida
+
+Den aktuella sidan märks ut med inline-fetstil, vilket _pagination.scss läser
+av (`a[style*="bold"]`) för att ge den en fylld bakgrund. aria-current står
+bredvid för skärmläsare.
+{% endcomment %}
+{% if paginator and paginator.num_pages > 1 %}
+<nav aria-label="Sidnavigering">
+
+  {% if paginator.page_range|length > 10 %}
+
+  <form class="pagination">
+    <label for="paginator">SIDA</label>
+    <select id="paginator">
+      {% for page in paginator.page_range %}
+      <option value="?page={{ page }}"{% if page == page_obj.number %} selected{% endif %}>{{ page }}</option>
+      {% endfor %}
+    </select>
+    <span class="muted">av {{ paginator.num_pages }}</span>
+  </form>
+
+  {% else %}
+
+  <ul class="pagination" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+    {% if page_obj.has_previous %}
+    <li><a href="?page={{ page_obj.previous_page_number }}" rel="prev">« Föregående</a></li>
+    {% endif %}
+    {% for page in paginator.page_range %}
+    <li>
+      <a href="?page={{ page }}"{% if page == page_obj.number %} style="font-weight: bold;" aria-current="page"{% endif %}>{{ page }}</a>
+    </li>
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <li><a href="?page={{ page_obj.next_page_number }}" rel="next">Nästa »</a></li>
+    {% endif %}
+  </ul>
+
+  {% endif %}
+
+</nav>
+{% endif %}

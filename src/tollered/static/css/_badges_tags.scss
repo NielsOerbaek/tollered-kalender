@@ -1,0 +1,77 @@
+// ---------------------------------------------------------------------------
+// Badges — small status markers on event cards and form headings.
+//
+// Tinted chips on paper, matching the alert panels. Selectors are qualified
+// with the element the templates actually use (`span`) so that a badge keeps
+// its own colour instead of being flattened by a generic single-class rule
+// later in the cascade.
+// ---------------------------------------------------------------------------
+
+// Same category tints as the alerts in _message.scss (see $categories in
+// _tokens.scss). Repeated here because this partial is imported first.
+$badge-neutral-bg: #e1e2dc; // "moten" tint
+$badge-info-bg: #dde6e7; // "musik-kultur" tint
+$badge-info-ink: #2f5f6b; // 5.6:1
+$badge-error-bg: #f0dcd5; // "loppis" tint
+
+span.badge-info,
+span.badge-error,
+span.badge-secondary,
+span.badge-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: $font-sans;
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: $radius;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  // The badge sits on a light tint, so the inverted (white) icon variant used
+  // in the templates would disappear. Let the glyph keep its own dark ink.
+  .icon {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: 0 0 16px;
+  }
+
+  .icon__white {
+    filter: none;
+  }
+}
+
+// "See programme" and similar informational markers.
+span.badge-info {
+  background: $badge-info-bg;
+  color: $badge-info-ink;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 5px;
+}
+
+// "Cancelled".
+span.badge-error {
+  background: $badge-error-bg;
+  color: $rust-dark; // 6.9:1
+}
+
+// Quiet meta label, e.g. "auto-created".
+span.badge-secondary {
+  background: $badge-neutral-bg;
+  color: $ink-3; // 6.1:1
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 5px;
+}
+
+// A count next to a heading — solid, so it reads as a number chip.
+span.badge-counter {
+  background: $green-dark;
+  color: $on-dark; // 11:1
+  margin-left: 6px;
+}

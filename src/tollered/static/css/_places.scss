@@ -1,0 +1,62 @@
+// ---------------------------------------------------------------------------
+// Places (and the group pages built from the same templates).
+//
+// The upstream `.places__*` rules styled a dropdown that lived in the old site
+// header. base.html no longer renders it — nothing in the templates emits
+// `.places`, `.places__title`, `.places__dropdown`, `.places__content`,
+// `.places__place` or `.places__image`, so those rules are gone.
+//
+// What the templates do render:
+//   calendar/location/list.html, calendar/group/list.html
+//       a directory of chips (`.panel__chips` / `.panel__chip`, owned by
+//       _calendar-index.scss) with an event count inside each chip
+//   calendar/location/detail.html, calendar/group/detail.html
+//       an `.headline-action` edit link tucked into the page title
+// ---------------------------------------------------------------------------
+
+// The event count inside a directory chip. `.muted` is $ink-muted, which only
+// manages 3.8:1 on the chip's $paper-raised ground — below AA for 13px text.
+// $ink-3 on the same ground is 6.1:1.
+.panel__chip .muted {
+  color: $ink-3;
+  font-variant-numeric: tabular-nums;
+}
+
+// "Uppdatera" next to the name of a place or a group. It sits inside an
+// `h1.card__title`, so it has to shake off the serif display face and size.
+.headline-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  margin-left: 14px;
+  font-family: $font-sans;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $rust; // 6.3:1 on $paper-page
+  text-decoration: none;
+
+  &:hover {
+    color: $rust-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    vertical-align: 0;
+  }
+
+  @include at-mobile {
+    // On a narrow column the action wraps onto its own line under the name.
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    margin: 8px 0 0;
+  }
+}

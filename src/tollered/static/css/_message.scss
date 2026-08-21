@@ -1,0 +1,196 @@
+// ---------------------------------------------------------------------------
+// Alerts, flash messages and form-validation output.
+//
+// Every variant is a tinted panel sitting on paper: a soft tint, a matching
+// darker ink, a 1px border and $radius-lg. Nothing here paints light text on a
+// pale ground, and nothing wraps an alert in a dark band.
+// ---------------------------------------------------------------------------
+
+// Tints. Backgrounds and inks are the category tints already sanctioned in
+// _tokens.scss ($categories); borders are the same tint darkened to a
+// hairline. Contrast of ink-on-tint is noted per variant (AA needs 4.5:1).
+$alert-neutral-bg: #e1e2dc; // "moten" tint
+$alert-neutral-ink: $ink-2; //  8.3:1
+$alert-info-bg: #dde6e7; // "musik-kultur" tint
+$alert-info-ink: #2f5f6b; //  5.6:1
+$alert-success-bg: #dce6dc; // "idrott-friluft" tint
+$alert-success-ink: $green-soft; //  7.7:1
+$alert-warning-bg: #ede3cb; // "arbetsdag" tint
+$alert-warning-ink: #6b5518; //  5.6:1 (arbetsdag ink, a shade darker)
+$alert-danger-bg: #f0dcd5; // "loppis" / "barn-familj" tint
+$alert-danger-ink: $rust-dark; //  6.9:1
+
+// Shared panel shape, used by .alert, .message and ul.errorlist alike.
+@mixin alert-panel($bg, $ink) {
+  background: $bg;
+  border-color: darken($bg, 12%);
+  color: $ink;
+}
+
+// --- Container --------------------------------------------------------------
+// Banners and flash messages are emitted between the masthead and <main>, so
+// they need the page gutter themselves.
+
+.card-messages {
+  padding: 0 $page-pad;
+  margin: 16px 0;
+
+  @include at-mobile {
+    padding: 0 $page-pad-mobile;
+  }
+}
+
+// --- Alert ------------------------------------------------------------------
+// The descendant selector is carried along so the component keeps its shape
+// wherever generic `.alert` rules are also in play.
+
+.alert,
+.card-messages .alert {
+  position: relative;
+  padding: 13px 52px 13px 16px;
+  border: 1px solid transparent;
+  border-radius: $radius-lg;
+  font-family: $font-sans;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+
+  @include alert-panel($alert-neutral-bg, $alert-neutral-ink);
+
+  // Links inherit the variant ink, so they can never fall below the contrast
+  // the panel was designed for. The underline carries the affordance.
+  a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  // Variants are doubled up (.alert.alert-info) so they always beat a bare
+  // single-class variant rule further down the cascade.
+  &.alert-info {
+    @include alert-panel($alert-info-bg, $alert-info-ink);
+  }
+
+  &.alert-success {
+    @include alert-panel($alert-success-bg, $alert-success-ink);
+  }
+
+  &.alert-warning {
+    @include alert-panel($alert-warning-bg, $alert-warning-ink);
+  }
+
+  &.alert-danger,
+  &.alert-error {
+    @include alert-panel($alert-danger-bg, $alert-danger-ink);
+  }
+
+  &.alert-default {
+    @include alert-panel($alert-neutral-bg, $alert-neutral-ink);
+  }
+}
+
+// Dismiss control. A real 34px target rather than a floated times character.
+// Element-qualified so it stays ahead of generic `.alert .close` rules.
+.alert .close,
+.alert a.close,
+.alert button.close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $radius;
+  background: transparent;
+  color: inherit;
+  opacity: 0.8; // >=3.7:1 against every tint at 20px
+  font-family: $font-sans;
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+    background: rgba($ink, 0.08);
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+// --- Standalone messages ----------------------------------------------------
+// `.message` is used for inline notes inside forms and content pages;
+// `.message__error` is the non-field form error.
+
+.message {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border: 1px solid transparent;
+  border-radius: $radius-lg;
+  font-size: 14px;
+  line-height: 1.5;
+
+  @include alert-panel($alert-neutral-bg, $alert-neutral-ink);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.message__error {
+  @include alert-panel($alert-danger-bg, $alert-danger-ink);
+}
+
+// Title above a block of non-field errors.
+.alert-heading {
+  font-family: $font-sans;
+  font-size: 15px;
+  font-weight: 500;
+  color: $alert-danger-ink;
+  margin: 0 0 8px;
+}
+
+// --- Form validation --------------------------------------------------------
+// Django's own <ul class="errorlist">, emitted by {{ field.errors }} and by the
+// raw error calls in the password templates. It must read as an error rather
+// than as the white box it used to be. Kept deliberately quiet and boxless so
+// it matches the field-level error treatment that _forms.scss applies to the
+// same element inside `main`.
+
+ul.errorlist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: $font-sans;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: $rust;
+
+  li {
+    margin: 2px 0;
+    padding: 0;
+  }
+}

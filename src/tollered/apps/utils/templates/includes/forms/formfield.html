@@ -1,0 +1,54 @@
+{% load tollered_utils %}
+{% comment %}
+  One field of a form. Rendered by {% tollered_form %} for every non-table form
+  on the site, so the structure here is the site-wide form contract:
+
+    .form-group.row              wrapper (+ .has-danger when invalid)
+      .col-md-4                  label column
+        label.form-label.form-control-label
+          span.form-required     the "*" on required fields
+      .col-md-8                  control column
+        <widget class="form-control">   (+ .form-control-danger when invalid)
+        .form-errors > p.form-error.text-danger
+        p.form-help.text-muted
+
+  The .col-md-* / .form-control-label / .text-danger / .text-muted names are
+  kept as aliases so the existing rules in _forms.scss keep matching; the
+  .form-* names are the ones to write new CSS against.
+{% endcomment %}
+{% if field.is_hidden %}
+  {{ field }}
+{% else %}
+
+<div id="fieldset_{{ field.auto_id }}" class="form-group row{% if field.errors %} has-danger{% endif %}">
+
+  <div class="col-md-4">
+    {% if field.label %}
+      <label class="form-label form-control-label" for="{{ field.id_for_label }}">{{ field.label|safe }}{% if field.field.required %} <span class="form-required" aria-hidden="true">*</span>{% endif %}</label>
+    {% endif %}
+  </div>
+
+  <div class="col-md-8">
+
+    {% if field.errors %}
+      {{ field|tollered_render_field:'form-control-danger' }}
+    {% else %}
+      {{ field|tollered_render_field:'' }}
+    {% endif %}
+
+    {% if field.errors %}
+      <div class="form-errors">
+        {% for error in field.errors %}
+          <p class="form-error text-danger" id="error_{{ forloop.counter }}_{{ field.auto_id }}">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if field.help_text %}
+      <p class="form-help text-muted" id="help_{{ field.auto_id }}">{{ field.help_text|safe }}</p>
+    {% endif %}
+
+  </div>
+
+</div>
+{% endif %}

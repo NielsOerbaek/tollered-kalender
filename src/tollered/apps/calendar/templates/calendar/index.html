@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load calendar_tags tollered_tags sekizai_tags static %}
+{% load i18n l10n cache %}
+
+{% block page_title %}Kalender{% endblock %}
+{% block nav_calendar %} mainnav__link--active{% endblock %}
+
+{% block content_wrapper %}
+
+<main class="calendar-body" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
+
+{% now "H" as current_hour %}
+
+{% cache 300 tollered_index latest_event_modified event_recurrences_cache_key SPHERE current_hour request.LANGUAGE_CODE user.id view_mode active_tag week_offset month_offset %}
+
+<div class="filterbar">
+
+  <div class="filterbar__modes" role="group" aria-label="Visningsläge">
+    <a class="filterbar__mode{% if view_mode == 'week' %} filterbar__mode--active{% endif %}"
+       href="?v=week{{ tag_qs }}">Denna vecka</a>
+    <a class="filterbar__mode{% if view_mode == 'month' %} filterbar__mode--active{% endif %}"
+       href="?v=month{{ tag_qs }}">Hela månaden</a>
+  </div>
+
+  <div class="filterbar__tags">
+    <span class="filterbar__label">VISA</span>
+    <a class="filterbar__tag{% if not active_tag %} filterbar__tag--active{% endif %}"
+       href="?v={{ view_mode }}">Allt</a>
+    {% category_list active=active_tag as categories %}
+    {% for category in categories %}
+    <a class="filterbar__tag{% if category.active %} filterbar__tag--active{% endif %}"
+       href="?v={{ view_mode }}&tag={{ category.slug }}">{{ category.name }}</a>
+    {% endfor %}
+  </div>
+
+</div>
+
+<div class="calendar-columns" hx-boost="true">
+
+  <div class="calendar-main">
+
+  {% if view_mode == "week" %}
+
+    {% week_days sphere=SPHERE tag=active_tag week_offset=week_offset as week %}
+
+    <div class="rangehead">
+      <h2 class="rangehead__title">{% week_range_label week %}</h2>
+      <span class="rangehead__count">
+        {% if week.count == 1 %}1 händelse denna vecka{% else %}{{ week.count }} händelser denna vecka{% endif %}
+      </span>
+    </div>
+
+    {% for day in week.days %}
+    <section class="daygroup">
+      <div class="daygroup__date">
+        <div class="daygroup__number">{{ day.day_number }}</div>
+        <div class="daygroup__weekday">{{ day.weekday }} {{ day.month_short }}</div>
+      </div>
+      <div class="daygroup__events">
+        {% for event_time in day.events %}
+        {% with event=event_time.event %}
+        <a class="eventrow{% if event_time.is_cancelled or event.is_cancelled %} eventrow--cancelled{% endif %}"
+           href="{% url "calendar:event_detail" pk=event.pk slug=event.slug %}">
+          <div class="eventrow__time">{{ event_time.start|time:"H:i" }}</div>
+          <div>
+            <div class="eventrow__title">{{ event.name }}</div>
+            <div class="eventrow__meta">
+              {{ event.get_display_venue }}{% if event.host %} · {{ event.host.name }}{% endif %}
+            </div>
+            {% with blurb=event|event_blurb:180 %}
+            {% if blurb %}<p class="eventrow__text">{{ blurb }}</p>{% endif %}
+            {% endwith %}
+          </div>
+          {% event_category event as category %}
+          {% if category %}
+          <span class="eventrow__badge badge-category badge-category--{{ category.css }}">{{ category.name }}</span>
+          {% endif %}
+        </a>
+        {% endwith %}
+        {% endfor %}
+      </div>
+    </section>
+    {% empty %}
+    <p class="emptystate">
+      Inget är inlagt för resten av veckan än. Har du något på gång?
+      <a href="{% url "calendar:event_create" %}">Lägg upp det</a>.
+    </p>
+    {% endfor %}
+
+    {% later_this_month week sphere=SPHERE tag=active_tag max_count=6 as later %}
+    {% if later.events %}
+    <div class="laterlist">
+      <div class="laterlist__label">SENARE I {{ later.label }}</div>
+      <div class="laterlist__items">
+        {% for event_time in later.events %}
+        {% with event=event_time.event %}
+        <a class="laterlist__row" href="{% url "calendar:event_detail" pk=event.pk slug=event.slug %}">
+          <div class="laterlist__when">{{ event_time.start|date:"D j M"|lower }} {{ event_time.start|time:"H:i" }}</div>
+          <div class="laterlist__title">{{ event.name }}</div>
+          <span class="laterlist__host">{% if event.host %}{{ event.host.name }}{% else %}{{ event.get_display_venue }}{% endif %}</span>
+        </a>
+        {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  {% else %}
+
+    {% month_grid sphere=SPHERE tag=active_tag month_offset=month_offset as month %}
+
+    <div class="monthhead">
+      <h2 class="monthhead__title">{{ month.label }}</h2>
+      <div class="monthhead__nav">
+        <a class="monthhead__step" href="?v=month&m={{ month.prev_offset }}{{ tag_qs }}">{{ month.prev_label }}</a>
+        <a class="monthhead__step" href="?v=month&m={{ month.next_offset }}{{ tag_qs }}">{{ month.next_label }}</a>
+      </div>
+    </div>
+
+    <div class="monthgrid-scroll">
+      <div class="monthgrid">
+        {% for name in month.weekday_names %}
+        <div class="monthgrid__weekday">{{ name }}</div>
+        {% endfor %}
+
+        {% for week_row in month.weeks %}
+          {% for cell in week_row %}
+          <div class="monthgrid__cell{% if cell.outside %} monthgrid__cell--outside{% endif %}">
+            {% if cell.today %}
+              <span class="monthgrid__today">{{ cell.day }}</span>
+            {% else %}
+              <span>{{ cell.day }}</span>
+            {% endif %}
+            {% for event_time in cell.events %}
+            {% event_category event_time.event as category %}
+            <a class="monthgrid__event monthgrid__event--{% if category %}{{ category.css }}{% else %}default{% endif %}"
+               href="{% url "calendar:event_detail" pk=event_time.event.pk slug=event_time.event.slug %}"
+               title="{{ event_time.event.name }}">{{ event_time.start|time:"H:i" }} {{ event_time.event.name|truncatechars:18 }}</a>
+            {% endfor %}
+            {% if cell.more %}<span class="monthgrid__more">+{{ cell.more }} till</span>{% endif %}
+          </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
+  {% endif %}
+
+  </div>
+
+  <aside class="calendar-aside">
+
+    <div class="promo">
+      <div class="promo__title">Har du något på gång?</div>
+      {% comment %} The artboard says "du behöver inget konto", but upstream django-dukop puts
+         @login_required on event creation. The flow is email-only — you get a
+         login link, no password — so the copy says that instead of promising
+         something the site does not do. {% endcomment %}
+      <p>Lägg upp det själv. Du behöver bara en e-postadress, så skickar vi en inloggningslänk. Vi läser igenom och publicerar oftast inom ett dygn.</p>
+      <a class="promo__button" href="{% url "calendar:event_create" %}">Lägg upp något</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel__label">ÅTERKOMMANDE</div>
+      <div class="panel__items">
+        {% for recurrence in event_recurrences %}
+        {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+        <div>
+          <div class="panel__item-title">
+            <a href="{% url "calendar:event_detail" pk=recurrence.event__pk time_pk=recurrence.next_time %}">{{ recurrence.event__name }}</a>
+          </div>
+          <div class="panel__item-meta">
+            {% recurrence_label recurrence %} {{ recurrence.next__start|time:"H:i" }}{% if recurrence.event__venue_name %} · {{ recurrence.event__venue_name }}{% endif %}
+          </div>
+        </div>
+        {% empty %}
+        <p class="panel__empty">Inget återkommande är inlagt just nu.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if groups %}
+    <div class="panel">
+      <div class="panel__label">GRUPPER I BYN</div>
+      <div class="panel__chips">
+        {% for group in groups %}
+        <a class="panel__chip" href="{% url "calendar:group_detail" pk=group.pk %}">{{ group.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="sidenote">
+      <p>Kalendern sköts av frivilliga i byn och bygger på fri programvara. Den är ingen annonsplats. Kostar något pengar ska priset stå i texten.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<div class="overlay" id="js-overlay"></div>
+
+{% endcache %}
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_title %}Något gick fel{% endblock %}
+{% block og_title %}Något gick fel{% endblock %}
+
+{% block hero_title %}Något gick fel<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Det är ett fel hos oss, inte hos dig. Felet är loggat och vi tittar på det.{% endblock %}
+
+{% block content %}
+
+<p class="emptystate">
+  Prova att ladda om sidan om en liten stund. Höll du på att lägga upp något kan
+  texten ha gått förlorad — kopiera den gärna innan du försöker igen.
+</p>
+
+<p><a class="button-big" href="{% url "calendar:index" %}">Till kalendern</a></p>
+
+<p>
+  Fortsätter det, <a href="{% url "news:about_details" %}#contact">hör av dig till oss som sköter kalendern</a>.
+</p>
+
+{% endblock %}

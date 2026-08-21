@@ -1,0 +1,88 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Om kakor{% endblock %}
+{% block og_title %}Om kakor i Tollereds kalender{% endblock %}
+{% block meta_description %}Tollereds kalender använder bara de kakor som behövs för att logga in och skicka formulär. Ingen spårning, inga annonser.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Om kakor<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Vi använder bara det som behövs för att kalendern ska fungera. Ingen spårning, inga annonser, inget som delas vidare.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Om kakor</h1>
+
+        <p>
+          En kaka är en liten textfil som sparas i din webbläsare. Vi använder
+          inga kakor för att mäta besök, känna igen dig mellan besök eller
+          visa annonser. Det finns ingen besöksstatistik, ingen tredje part
+          och inget som lämnar den här servern.
+        </p>
+
+        <p>
+          <strong>Läser du bara kalendern sätts ingen kaka alls.</strong>
+          Först när du gör något — loggar in eller skickar ett formulär —
+          behövs de här:
+        </p>
+
+        <h2>Kakor vi använder</h2>
+
+        <table class="table-condensed">
+          <thead>
+            <tr>
+              <th scope="col">Namn</th>
+              <th scope="col">Vad den gör</th>
+              <th scope="col">Hur länge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sessionid</code></td>
+              <td>Håller dig inloggad och kommer ihåg meddelanden mellan sidor.</td>
+              <td>14 dagar</td>
+            </tr>
+            <tr>
+              <td><code>csrftoken</code></td>
+              <td>Skyddar formulär mot att skickas in från andra webbplatser.</td>
+              <td>1 år</td>
+            </tr>
+            <tr>
+              <td><code>tollered_konto</code></td>
+              <td>Kommer ihåg att den här webbläsaren har ett konto, så du slipper välja mellan &quot;ny&quot; och &quot;logga in&quot; varje gång. Innehåller inget om dig.</td>
+              <td>1 år</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Alla tre är nödvändiga för att kalendern ska fungera. Därför frågar
+          vi inte om lov — det finns inget att välja bort utan att inloggningen
+          slutar fungera. Du kan alltid rensa kakor i din webbläsare.
+        </p>
+
+        <h2>Vad vi inte gör</h2>
+
+        <ul>
+          <li>Ingen besöksstatistik och inga analysverktyg.</li>
+          <li>Inga kakor från andra företag.</li>
+          <li>Inga annonser och ingen profilering.</li>
+          <li>Vi säljer eller lämnar inte vidare någonting.</li>
+        </ul>
+
+        <p>
+          Typsnitten på sidan ligger på vår egen server, så inte heller de
+          skickar något om dig vidare. Kalendern bygger på fri programvara —
+          du kan läsa koden själv.
+        </p>
+
+        {% include "news/includes/about_menu.html" with selected="cookies" %}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

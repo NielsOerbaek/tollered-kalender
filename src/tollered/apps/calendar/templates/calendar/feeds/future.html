@@ -1,0 +1,17 @@
+{% load calendar_tags %}{% comment %}
+Beskrivningen av en enskild händelse i RSS-flödet (feeds.py:RssFeed).
+
+Ingen sid-CSS når hit — läsaren sätter sitt eget typsnitt — så håll det till
+enkel HTML. Namnet står redan i flödets item_title och upprepas inte här.
+{% endcomment %}
+<p><strong>När:</strong> {% if obj.start %}{{ obj.start|tollered_interval:obj.end }}{% else %}ingen tid är satt än{% endif %}</p>
+
+{% if obj.event.get_display_venue %}
+<p><strong>Var:</strong> {{ obj.event.get_display_venue }}</p>
+{% endif %}
+
+{% if obj.is_cancelled or obj.event.is_cancelled %}
+<p><strong>Den här gången är inställd.</strong></p>
+{% endif %}
+
+{{ obj.event.short_description|default:obj.event.description|linebreaks }}

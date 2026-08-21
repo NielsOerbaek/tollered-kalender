@@ -1,148 +1,116 @@
-# dukop.dk
+# Tollereds kalender
 
-[![Build Status](https://circleci.com/gh/dukop/django-dukop/tree/main.svg?style=shield)](https://circleci.com/gh/dukop/django-dukop/tree/main)
+An open calendar for Tollered and Skallsjö, in Lerum municipality, Sweden.
+Anyone in the village can post an event; volunteers read it over before it is
+published. Live at **https://tollered.raakode.dk**.
 
-Collaborate calendar for local *spheres*, such as "DukOp Copenhagen" or "DukOp Århus".
+---
 
-## Development (Docker)
+## This is a fork of django-dukop
 
-If you don't have Docker, skip to the next section.
+This project began as a fork of **[django-dukop](https://codeberg.org/dukop/django-dukop)**,
+the software behind [dukop.dk](https://dukop.dk) — a collaborative calendar
+built by and for activists in Copenhagen, Aarhus and elsewhere. All the hard
+parts — the event model, recurrence handling, the moderation flow, iCal and RSS
+feeds, passwordless email login — are their work, and the debt is a large one.
 
-```console
-# Create the database
-docker compose run app /app/manage.py migrate
+**Licence: GPL-3.0**, inherited from upstream and unchanged. See `LICENSE`.
 
-# Create your own superuser
-docker compose run app /app/manage.py createsuperuser
+### What diverged, and why
 
-# Create some events (re-run this later if you need more!)
-docker compose run app /app/manage.py calendar_fixtures
+The fork is deliberate and permanent — it is **not** kept mergeable with
+upstream. The Python package was renamed `dukop` → `tollered` throughout, so
+merging upstream changes is no longer practical. That was a considered choice:
+this instance serves one village, and carrying a multi-city platform's
+abstractions had a real cost in confusion.
 
-# Run the server, now go to http://127.0.0.1:8000
-docker compose up
+Substantive changes:
+
+- **Restyled** to the "Tollereds kalender" design — a new design system
+  (`src/tollered/static/css/_tokens.scss`) drives every surface. Self-hosted
+  fonts, no CDN, no tracking.
+- **Swedish only.** `LANGUAGE_CODE = "sv"`, a single-language URL scheme (no
+  `/sv/` prefix), and a Swedish message catalogue. The Danish and Faroese
+  catalogues were removed.
+- **Single sphere.** Upstream's "spheres" (federated city calendars) are
+  reduced to one. The concept still exists in the data model, but the UI never
+  asks about it — `EventForm` fills it in when only one sphere exists.
+- **Analytics removed.** Upstream's visit counter forced a session cookie on
+  every anonymous reader. Reading the calendar now sets no cookies at all; see
+  `/news/about/kakor/`.
+- **Categories** (`TOLLERED_CATEGORIES` in settings) drive the front-page
+  filter chips, backed by taggit tags.
+- **Add-to-calendar** links for Google, Apple, Outlook, Office 365, Yahoo and
+  plain `.ics`.
+- **HTML email** for login codes and reminders, with the plain-text part kept.
+
+### Bugs found in upstream
+
+Worth reporting back to django-dukop if anyone has the appetite:
+
+1. `CsrfViewMiddleware` is missing from `MIDDLEWARE`, so **no POST is ever
+   CSRF-validated**. Every form already renders `{% csrf_token %}`; only the
+   checking half is absent.
+2. `EventForm.__init__` calls `self.fields["tags"].choices.append(tag, tag)` —
+   `list.append()` takes one argument. Any logged-in user opening the edit form
+   for an event with an unfeatured tag gets a `TypeError`.
+3. `Sphere.delete()` is overridden without calling `super().delete()`, so
+   deleting a sphere silently does nothing and returns `None`.
+
+---
+
+## Running it
+
+Production is Docker Compose behind a shared Caddy reverse proxy.
+
+```sh
+docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-## Development requirements (no Docker)
+The source is baked into the image, so **code changes need a rebuild**.
 
-What you are now looking at is a Python package, structured as a
-[Django](https://www.djangoproject.com/) project. The various other Python
-packages that it depends on will be installed while you install the package
-itself.
+### First run
 
-These are the system requirements necessary for running the below Quickstart:
-
-* Python 3.10+ (is already on your system)
-* Postgres (**only** for deployment, not needed for development)
-
-Other requirements are specified as Python packages in the *Quickstart* below
-and will be installed in a *virtual environment*.
-
-### Quickstart
-
-Install the project and the development dependencies into a
-[virtual environment](https://docs.python.org/3.7/tutorial/venv.html):
-
-From a commandline, run:
-
-```console
-# Create the virtual environment
-python3 -m venv .venv
-
-# Activate the virtual environment
-source .venv/bin/activate
-
-# Upgrade to the latest Python dist tools (pip etc)
-python3 -m pip install --upgrade pip setuptools wheel
-
-# Install the package in development mode, meaning that you can keep editing
-# the sources and not have to re-install.
-python3 -m pip install --editable ".[dev]"
-
-# Run the migration script to create the database
-python3 manage.py migrate
-
-# Create a superuser account so you can also log in for the first time.
-python3 manage.py createsuperuser
-
-# Generate some random event data
-python3 manage.py calendar_fixtures
+```sh
+docker compose -f docker-compose.prod.yml exec web python manage.py tollered_seed
 ```
 
-The development environment is now ready with an empty database and a single
-admin user. To run the server and access it from your browser, use the
-`runserver` command:
+Creates the sphere, points `django.contrib.sites` at the domain, creates the
+category tags, and removes any unused spheres left over from upstream's data
+migrations.
 
-```console
-./manage.py runserver
+### Demo content
+
+```sh
+docker compose -f docker-compose.prod.yml exec web python manage.py tollered_demo
+docker compose -f docker-compose.prod.yml exec web python manage.py tollered_demo --clear
 ```
 
-After running the server for the first time, consider logging in on
-http://127.0.0.1:8080/admin/ to create some data for development.
+Preview scaffolding only — clear it before real use.
 
+### Configuration
 
-## Updating from git
+| Where | What |
+|---|---|
+| `.env` | Secrets: `RESEND_API_KEY`, `DJANGO_FROM_EMAIL`. Gitignored, mode 600, read by compose at container start. |
+| `src/tollered/settings/local.py` | Non-secret deployment settings. Gitignored; see `local.py.example`. |
+| `/opt/tollered/data` | SQLite database and uploaded media — the only state worth backing up. |
 
-Once in a while, you will probably pull the latest master. In this case, you
-could need to run the migration script in order to update your local development
-database:
+Email goes through Resend over SMTP. Without `RESEND_API_KEY` the console
+backend is used, and login codes appear in `docker logs`.
 
-```console
-./manage.py migrate
+### Layout
+
+```
+src/tollered/
+  apps/calendar/     events, times, recurrence, spheres, feeds
+  apps/users/        passwordless login, groups, locations, API tokens
+  apps/news/         about pages and news banners
+  apps/utils/        form rendering helpers
+  static/css/        _tokens.scss is the design system; application.scss the entrypoint
+  templates/         site chrome (base.html)
 ```
 
-
-## Running tests
-
-More details to come, but for now, just open a PR and wait for Travis or run
-this:
-
-```console
-pytest
-```
-
-## Starting a New App
-
-First create a new directory in the `apps` directory:
-
-```console
-mkdir src/dukop/apps/name
-```
-
-Then pass the path to the new directory to the
-[startapp](https://docs.djangoproject.com/en/2.1/ref/django-admin/#django-admin-startapp)
-command:
-
-```console
-mkdir src/dukop/apps/<name>
-python manage.py startapp name src/dukop/apps/<name>
-```
-
-## API
-
-On `https://dukop.dk/api/v1/`, you'll find Duk Op's API endpoints.
-It's very basic and needs requests from users of the API to improve.
-
-You can access API docs here:
-
-https://dukop.dk/api/v1/docs
-
-**In order to test the API, please always create unpublished events**.
-
-All endpoints are private, so you need to generate a user token to access them.
-
-Tokens are created on `/users/tokens/`.
-
-The API is intended for *creating* events.
-
-* Create an event with times
-* Upload an image to an event
-* Edit an event (but not the times)
-
-**It is strongly suggested that users go to the website, check all auto-created events and publish them manually**.
-
-We can probably add more, but it's pretty minimal for now.
-
-* Edit event times
-* Create/edit recurring series
-
-However, these are pretty advanced uses, which are probably better for users to do manually on the site.
+App *labels* are unchanged from upstream (`calendar`, `users`, `news`,
+`utils`), so database tables and migration history are untouched by the
+package rename.

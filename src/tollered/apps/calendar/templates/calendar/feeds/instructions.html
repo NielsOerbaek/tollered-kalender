@@ -1,0 +1,100 @@
+{% extends "htmx_base.html" %}
+{% load calendar_tags %}
+
+{% block page_title %}Prenumerera på kalendern{% endblock %}
+
+{% block hero_title %}Ha byn i din egen kalender{% endblock %}
+{% block hero_lead %}Prenumerera på Tollereds kalender, så dyker allt som händer upp direkt i telefonens eller datorns kalender.{% endblock %}
+
+{% block content %}
+
+<h1 class="card__title">Prenumerera på kalendern</h1>
+
+<div class="prose">
+
+  <p>
+    Du behöver inte gå in på den här sidan varje vecka. Kalendern går att
+    <strong>prenumerera</strong> på: du klistrar in en adress i din vanliga
+    kalenderapp en gång, och sedan sköter den sig själv.
+  </p>
+
+  <p>
+    Det som läggs upp här dyker upp hos dig som ett eget lager, som du kan tända
+    och släcka precis som en jobbkalender eller en helgdagskalender. Ändras något
+    — tid, plats eller beskrivning — ändras det hos dig också.
+  </p>
+
+  <h2>Så gör du</h2>
+
+  <ol>
+    <li>Kopiera adressen till kalendern längre ner på sidan. Klicka i rutan, så markeras hela adressen.</li>
+    <li>Öppna din kalenderapp. Leta upp <em>Prenumerera på kalender</em>, <em>Lägg till från URL</em> eller <em>Importera via länk</em> — det heter lite olika i Google Kalender, Apple Kalender och Outlook.</li>
+    <li>Klistra in adressen och spara.</li>
+  </ol>
+
+  <p>
+    Vill du bara ha en enstaka händelse i kalendern, i stället för allt, finns
+    en nedladdningsknapp på varje händelses egen sida.
+  </p>
+
+  <h2>Adresser att prenumerera på</h2>
+
+  <p>
+    <strong>ICS/iCal</strong> är den du vill ha till en kalenderapp.
+    <strong>RSS</strong> är för den som läser nyhetsflöden i en läsare i stället.
+  </p>
+
+</div>
+
+<div class="panelstack">
+{% for sphere in spheres %}
+<div class="panel">
+  <div class="panel__label">{{ sphere.name|upper }}</div>
+  <div class="panel__items">
+
+    <div>
+      <div class="panel__item-title">Kalender (ICS/iCal)</div>
+      <div class="panel__item-meta">Kommande händelser, för Google Kalender, Apple Kalender och Outlook.</div>
+      <input type="text" class="share-text-input feed-link-input" readonly
+             aria-label="ICS-adress för {{ sphere.name }}"
+             value="{% feed_link 'calendar:feed_ical' sphere_id=sphere.pk %}">
+    </div>
+
+    <div class="panel__divider"></div>
+
+    <div>
+      <div class="panel__item-title">RSS — kommande händelser</div>
+      <div class="panel__item-meta">Det som ligger närmast i tiden, i kronologisk ordning.</div>
+      <input type="text" class="share-text-input feed-link-input" readonly
+             aria-label="RSS-adress för kommande händelser i {{ sphere.name }}"
+             value="{% feed_link 'calendar:feed_rss' sphere_id=sphere.pk %}">
+    </div>
+
+    <div class="panel__divider"></div>
+
+    <div>
+      <div class="panel__item-title">RSS — senast upplagda</div>
+      <div class="panel__item-meta">Det som är nytt i kalendern, oavsett när det äger rum.</div>
+      <input type="text" class="share-text-input feed-link-input" readonly
+             aria-label="RSS-adress för senast upplagda händelser i {{ sphere.name }}"
+             value="{% feed_link 'calendar:feed_latest_rss' sphere_id=sphere.pk %}">
+    </div>
+
+  </div>
+</div>
+{% endfor %}
+</div>
+
+<div class="prose">
+  <h2>Hur ofta ska den hämta?</h2>
+  <p>
+    Ett par gånger om dygnet räcker gott. Kalendern i byn ändrar sig inte minut
+    för minut, och både din telefon och vår lilla server mår bättre av att slippa.
+  </p>
+</div>
+
+<div class="sidenote">
+  <p>Krånglar det? Hör av dig, så hjälps vi åt. <a href="{% url "news:about_details" %}#contact">Kontaktuppgifter finns här</a>.</p>
+</div>
+
+{% endblock %}

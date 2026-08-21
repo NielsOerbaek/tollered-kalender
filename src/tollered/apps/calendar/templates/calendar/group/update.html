@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load sekizai_tags static %}
+
+{% block page_title %}Ändra {{ group.name }}{% endblock %}
+{% block nav_groups %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Ändra gruppen{% endblock %}
+{% block hero_lead %}Namn, presentation och länkar. Det du skriver här syns på gruppens egen sida.{% endblock %}
+
+{% block content %}
+
+{% addtoblock "js" %}
+    <script type="text/javascript" src="{% url "calendar:javascript-catalog" %}"></script>
+    <script type="text/javascript" src="{% static 'calendar/js/form_processing.js' %}"></script>
+{% endaddtoblock %}
+
+<div class="create-event">
+
+  <h1 class="card__title">{{ group.name }}</h1>
+
+  <form method="POST" action="" class="tollered-table-form">
+    {% csrf_token %}
+
+    <table>
+      {% include "includes/forms/formfield_tr.html" with field=form.name %}
+      {% include "includes/forms/formfield_tr.html" with field=form.description %}
+      {% include "includes/forms/formfield_tr.html" with field=form.owner_email %}
+    </table>
+
+    <h2>Länkar</h2>
+    <div class="prose">
+      <p>Har gruppen en hemsida, en Facebooksida eller en anmälningssida? Lägg in adressen här, så syns den på gruppens sida.</p>
+    </div>
+
+    {{ links.management_form }}
+    {% if links.non_form_errors %}{{ links.non_form_errors }}{% endif %}
+
+    <div>
+      {% for link in links %}
+      <div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
+        {{ link.id }}
+        <table>
+          {% include "includes/forms/formfield_tr.html" with field=link.link %}
+          {% if link.instance.pk %}
+            {% include "includes/forms/formfield_tr.html" with field=link.DELETE %}
+          {% endif %}
+        </table>
+
+        <div class="formset-add-remove-buttons">
+          {% if not forloop.last %}
+          <button type="button" class="formset-add-link">Lägg till en till…</button>
+          {% endif %}
+          {% if not forloop.first %}
+          <button type="button" class="formset-remove-link">Ta bort den sista…</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="button-big">Spara ändringarna</button>
+      <a class="button" href="{% url "calendar:group_detail" pk=group.pk %}">Avbryt</a>
+    </div>
+
+  </form>
+
+  <div class="sidenote">
+    <p>Att bjuda in fler personer som får sköta gruppen går inte att göra själv än. Hör av er så ordnar vi det.</p>
+  </div>
+
+</div>
+
+{% endblock %}

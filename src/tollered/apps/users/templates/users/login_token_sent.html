@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block page_title %}Kolla din inkorg{% endblock %}
+
+{% block hero_title %}Kolla din inkorg{% endblock %}
+{% block hero_lead %}Är adressen registrerad hos oss ligger en inloggningslänk på väg dit nu.{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  <div class="panel">
+    <div class="panel__label">SKICKAT TILL</div>
+    <div class="panel__items">
+      <div>
+        <div class="panel__item-title">{{ email_token }}</div>
+      </div>
+    </div>
+  </div>
+
+  <p>Öppna mejlet och följ länken. Den gäller en gång och en kort stund.</p>
+
+  <div class="sidenote">
+    <p>Kom inget fram? Titta i skräpposten innan du försöker igen — filtren tar ofta den här sortens mejl.</p>
+  </div>
+
+  <div class="authpage__links">
+    <p><a href="{% url 'users:login' %}?steg=in">Skicka en ny kod</a> — om den gamla hann gå ut eller du tappade fliken.</p>
+    <p><a href="{% url 'users:login' %}?steg=in">Skicka till en annan adress</a></p>
+  </div>
+
+</div>
+
+{% endblock %}

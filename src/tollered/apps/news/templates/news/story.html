@@ -1,0 +1,29 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}{{ story.headline }}{% endblock %}
+{% block og_title %}{{ story.headline }}{% endblock %}
+
+{% block hero_title %}Nytt från kalendern<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Meddelanden från oss som sköter Tollereds kalender.{% endblock %}
+
+{% block content_wrapper %}
+{# Same article shape as the event detail page: .card__layout is what gives #}
+{# the body copy its serif setting and readable measure (see _card.scss).   #}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <div class="card__header">
+          <span class="card__date">{{ story.created|date:"j F Y" }}</span>
+        </div>
+
+        <h1 class="card__title card__title__large">{{ story.headline }}</h1>
+
+        {{ story.text_rendered|safe }}
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

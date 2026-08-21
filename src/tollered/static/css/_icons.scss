@@ -1,0 +1,92 @@
+// ---------------------------------------------------------------------------
+// Icons
+//
+// Our subset of https://github.com/Remix-Design/remixicon (Apache licensed).
+// One class per icon we actually use — the full set lives in the repo, so add
+// an entry to $icons below when a template needs another glyph.
+//
+// The glyph is painted as a CSS mask rather than a background image, so it
+// takes its colour from `currentColor`. That means one sprite works on paper
+// and on the dark green ground without inverting anything.
+// ---------------------------------------------------------------------------
+
+$base-url: "/static/img/remixicons";
+
+// class suffix -> file name (a few names differ from the file they point at)
+$icons: (
+  // Brand marks for the "add to calendar" shortcuts. Also from Remix Icon
+  // (Apache 2.0), and masked like every other glyph — so they take the
+  // surrounding text colour rather than each brand's own.
+  "apple": "apple",
+  "google": "google",
+  "windows": "windows",
+
+  "book-open": "book-open",
+  "calendar": "calendar",
+  "cancel": "x-circle",
+  "download": "download",
+  "check-circle": "check-circle",
+  "chevron-down": "chevron-down",
+  "chevron-up": "chevron-up",
+  "circle": "circle",
+  "copy": "copy",
+  "database": "database",
+  "delete": "delete",
+  "duplicate": "copy",
+  "eye": "eye",
+  "eye-off": "eye-off",
+  "image": "image",
+  "maximize2": "maximize-2",
+  "menu": "menu",
+  "monitor": "monitor",
+  "tool": "tool",
+);
+
+.icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 0 2px;
+  vertical-align: -0.2em;
+
+  // The glyph. `currentColor` is the whole point — do not repaint this.
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+
+  &__small {
+    width: 16px;
+    height: 16px;
+  }
+
+  // Kept because a handful of templates still say `icon__white`. It is now a
+  // no-op on purpose: the glyph already follows the text colour, and forcing
+  // it light would make the icons in .badge-info and .badge-error invisible
+  // on their pale tints.
+  &__white {
+    background-color: currentColor;
+  }
+
+  @each $name, $file in $icons {
+    &__#{$name} {
+      -webkit-mask-image: url($base-url + "/" + $file + ".svg");
+      mask-image: url($base-url + "/" + $file + ".svg");
+    }
+  }
+}
+
+// Inside a button the icon either trails the label on the same line, or sits
+// on its own line under it (`Update<br><div class="icon">`) — centred there.
+.button .icon {
+  margin: 0 0 0 6px;
+}
+
+.button div.icon {
+  display: block;
+  margin: 5px auto 0;
+}
