@@ -70,8 +70,10 @@
           </div>
 
           <div class="pendinginvite__actions">
-            {# Copy needs no server round-trip; the button degrades to a plain
-               link when JavaScript is unavailable. #}
+            {% comment %}
+            Copy needs no server round-trip; the button degrades to a plain
+            link when JavaScript is unavailable.
+            {% endcomment %}
             <a class="button js-copy-link" href="{{ invitation.share_url }}"
                data-copy="{{ invitation.share_url }}"
                data-copied="Kopierad!">Kopiera länk</a>
