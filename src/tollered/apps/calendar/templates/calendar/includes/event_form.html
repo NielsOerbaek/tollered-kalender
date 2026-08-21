@@ -250,7 +250,12 @@ only the arrangement changed.
     </div>
   </div>
 
-  {{ form.online }}
+  {% comment %}
+  `online` is not rendered: it is decided by the "På nätet" radio above, and
+  EventForm.save() sets it from location_choice. A ModelForm BooleanField that
+  is absent from the POST reads as False, which is exactly right for every
+  other choice.
+  {% endcomment %}
 </section>
 
 {# ----------------------------------------------------------------- who --- #}

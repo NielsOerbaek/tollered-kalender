@@ -2768,3 +2768,11 @@ msgstr "Den del av en webbadress som visas i /sphere/&lt;slug&gt;/"
 #. Re-added: English source string was rebranded, orphaning the original entry.
 msgid "The part of a URL that is displayed in /event/<slug>/"
 msgstr "Den del av en webbadress som visas i /event/<slug>/"
+
+#: apps/calendar/models.py
+msgid "link"
+msgstr "länk"
+
+#: apps/calendar/forms.py
+msgid "Interval type"
+msgstr "Hur ofta"

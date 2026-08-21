@@ -439,8 +439,18 @@ class EventTimeForm(forms.ModelForm):
         kwargs["initial"] = initial
         super().__init__(*args, **kwargs)
 
-    start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
-    end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
+    # Declared form fields take their label from the attribute name, not from
+    # the model's verbose_name, so the catalogue never sees them — hence the
+    # explicit Swedish here.
+    start = forms.SplitDateTimeField(
+        widget=widgets.SplitDateTimeWidget(), label="Börjar"
+    )
+    end = forms.SplitDateTimeField(
+        widget=widgets.SplitDateTimeWidget(),
+        required=False,
+        label="Slutar",
+        help_text="Lämna tomt om du inte vet när det slutar.",
+    )
 
     def clean_start(self):
         start = self.cleaned_data.get("start")
@@ -530,9 +540,15 @@ class EventRecurrenceForm(forms.ModelForm):
     interval_type = forms.ChoiceField(
         choices=[("", "----")] + models.EventRecurrence.RECURRENCE_TYPES,
         required=True,
+        label="Hur ofta",
     )
 
-    end = forms.DateField(required=False, widget=widgets.DateWidget())
+    end = forms.DateField(
+        required=False,
+        widget=widgets.DateWidget(),
+        label="Upprepa till och med",
+        help_text="Lämna tomt om det fortsätter tills vidare.",
+    )
 
     def save(self, commit=True):
         recurrence = super().save(commit=commit)
@@ -568,8 +584,12 @@ class EventRecurrenceUpdateForm(EventRecurrenceForm):
 
 
 class EventRecurrenceTimesForm(forms.ModelForm):
-    start = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget())
-    end = forms.SplitDateTimeField(widget=widgets.SplitDateTimeWidget(), required=False)
+    start = forms.SplitDateTimeField(
+        widget=widgets.SplitDateTimeWidget(), label="Börjar"
+    )
+    end = forms.SplitDateTimeField(
+        widget=widgets.SplitDateTimeWidget(), required=False, label="Slutar"
+    )
     description = forms.CharField(
         required=False,
         label=_("Unique description"),
@@ -609,6 +629,7 @@ class OpeningHoursForm(forms.ModelForm):
         choices=[("", "----")] + models.Recurrence.RECURRENCE_TYPES,
         required=True,
         initial=models.Recurrence.RECURRENCE_TYPES[0][0],
+        label="Hur ofta",
     )
 
     def save(self, commit=True):

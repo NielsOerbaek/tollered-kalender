@@ -981,6 +981,7 @@ class EventLink(models.Model):
         blank=False,
         null=False,
         max_length=2048,
+        verbose_name=_("link"),
         help_text=_("Must begin with 'https://' or 'http://'"),
     )
     priority = models.PositiveSmallIntegerField(
