@@ -14,11 +14,19 @@ from tollered.apps.calendar.widgets import ImageInput
 from tollered.apps.users.models import Group
 from tollered.apps.users.models import Location
 
+from taggit.models import Tag
+
 from . import models
+from .templatetags import tollered_tags
 
 
 class EventForm(forms.ModelForm):
     (LOCATION_EXISTING, LOCATION_NEW, LOCATION_TBA, LOCATION_ONLINE_ONLY) = range(4)
+    # Upstream defined these on CreateEventForm only, so an event's group could
+    # be set when it was created and never changed afterwards. They live here
+    # now; event_form.html already guards on `{% if form.host_choice %}`, so
+    # the block simply appears on the update page too.
+    HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
 
     def __init__(self, *args, **kwargs):  # noqa: max-complexity=13
         self.user = kwargs.pop("user", None)
@@ -44,26 +52,52 @@ class EventForm(forms.ModelForm):
 
         kwargs["initial"] = initial
         super().__init__(*args, **kwargs)
-        tag_properties = models.TagProperty.objects.filter(
-            enabled=True, locale=translation.get_language()
-        )
-        tags = []
-        tag_labels = {}
-        for item in tag_properties:
-            tags_of_property = list(item.tags.all())
-            tags += tags_of_property
-            for tag in tags_of_property:
-                tag_labels[tag] = item.feature_headline
-        self.fields["tags"].choices = [(t, tag_labels[t]) for t in set(tags)]
+
+        # Categories. Upstream drove this field from TagProperty ("featured
+        # tags"), a curation mechanism this instance does not use — with no
+        # TagProperty rows the field rendered empty, so an event created
+        # through the UI could never be given a category and therefore never
+        # appeared under any of the front page's filter chips.
+        #
+        # The choices are the configured TOLLERED_CATEGORIES instead. Values
+        # are tag *names*, because taggit's .set() matches on name; passing
+        # slugs would silently create a second tag with a suffixed slug.
+        if self.user:
+            if self.user.is_superuser:
+                self.fields["host"].queryset = Group.objects.filter(
+                    deactivated=False, location=None
+                )
+            else:
+                self.fields["host"].queryset = Group.objects.filter(
+                    members=self.user, deactivated=False
+                )
+
+        # Preselect the radio that matches how the event is already hosted, so
+        # opening the update page does not silently default to "no group".
+        if self.instance and self.instance.pk and "host_choice" not in self.initial:
+            if self.instance.host_id:
+                self.initial["host_choice"] = self.HOST_EXISTING
+                self.initial["host"] = self.instance.host_id
+            elif self.instance.display_owner_user:
+                self.initial["host_choice"] = self.HOST_USER
+            else:
+                self.initial["host_choice"] = self.HOST_NONE
+
+        category_slugs = [slug for slug, _name in tollered_tags.get_categories()]
+        by_slug = {t.slug: t for t in Tag.objects.filter(slug__in=category_slugs)}
+        tags = [by_slug[slug] for slug in category_slugs if slug in by_slug]
+        self.fields["tags"].choices = [(t.name, t.name) for t in tags]
         if self.instance and self.instance.pk:
             # Ensure that previously chosen tags are not removed if somehow the featured tag isnt available
             # anymore.
             previous_tags = self.instance.tags.all()
             self.fields["tags"].initial = []
             for tag in previous_tags:
+                # A tag that is no longer a configured category still has to be
+                # offered, or saving the form would quietly strip it.
                 if tag not in tags:
-                    self.fields["tags"].choices.append((tag, tag))
-                self.fields["tags"].initial.append(tag)
+                    self.fields["tags"].choices.append((tag.name, tag.name))
+                self.fields["tags"].initial.append(tag.name)
 
             # Always allow previously used parent event, so we don't truncate the value in subsequent updates
             if instance.parent_event:
@@ -158,11 +192,38 @@ class EventForm(forms.ModelForm):
         initial=False,
     )
 
+    host_choice = forms.TypedChoiceField(
+        choices=[
+            (HOST_USER, "user"),
+            (HOST_EXISTING, "existing"),
+            (HOST_NEW, "new"),
+            (HOST_NONE, "unspecified"),
+        ],
+        coerce=lambda val: int(val),
+        widget=forms.RadioSelect(),
+        required=False,
+    )
+
+    host = forms.ModelChoiceField(
+        queryset=Group.objects.none(),
+        required=False,
+        label=_("Host group"),
+        help_text=_("Choose one of your existing groups or create a new one"),
+    )
+
+    new_host = forms.CharField(
+        label=_("New group"),
+        help_text=_(
+            "Name of the new group, for instance 'Marxist Book Reading Circle'"
+        ),
+        required=False,
+    )
+
     tags = forms.TypedMultipleChoiceField(
         choices=[],
         required=False,
-        label=_("Tags"),
-        help_text=_("Choose among featured tags"),
+        label="Kategori",
+        help_text="Välj det som passar bäst. Kategorin styr färgen på etiketten och filtren på förstasidan.",
         coerce=lambda val: str(val),
         widget=forms.CheckboxSelectMultiple(),
     )
@@ -200,7 +261,15 @@ class EventForm(forms.ModelForm):
             "spheres",
             "location_choice",
             "parent_event",
+            "host",
+            "new_host",
+            "host_choice",
         )
+        help_texts = {
+            "host": _(
+                "A group may host an event and be displayed as the author of the event text. You can only choose an existing group if you have been allowed membership of that group."
+            )
+        }
 
     def save(self, commit=True):
         """
@@ -250,6 +319,22 @@ class EventForm(forms.ModelForm):
             instance.city = None
             instance.online = True
 
+        host_choice = cleaned_data.get("host_choice")
+        if host_choice == self.HOST_USER:
+            instance.display_owner_user = True
+            instance.host = None
+        elif host_choice == self.HOST_NEW and cleaned_data.get("new_host"):
+            host = Group.objects.create(name=cleaned_data["new_host"])
+            if self.user:
+                host.members.add(self.user)
+            instance.host = host
+            instance.display_owner_user = False
+        elif host_choice == self.HOST_EXISTING:
+            instance.display_owner_user = False
+        elif host_choice == self.HOST_NONE:
+            instance.host = None
+            instance.display_owner_user = False
+
         if commit:
             instance.save()
             instance.tags.set(self.cleaned_data["tags"], clear=True)
@@ -258,46 +343,6 @@ class EventForm(forms.ModelForm):
 
 
 class CreateEventForm(EventForm):
-    HOST_USER, HOST_EXISTING, HOST_NEW, HOST_NONE = range(4)
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        if self.user:
-            if self.user.is_superuser:
-                self.fields["host"].queryset = Group.objects.filter(
-                    deactivated=False, location=None
-                )
-            else:
-                self.fields["host"].queryset = Group.objects.filter(
-                    members=self.user, deactivated=False
-                )
-
-    host_choice = forms.TypedChoiceField(
-        choices=[
-            (HOST_USER, "user"),
-            (HOST_EXISTING, "existing"),
-            (HOST_NEW, "new"),
-            (HOST_NONE, "unspecified"),
-        ],
-        coerce=lambda val: int(val),
-        widget=forms.RadioSelect(),
-        required=False,
-    )
-
-    host = forms.ModelChoiceField(
-        queryset=Group.objects.none(),
-        required=False,
-        label=_("Host group"),
-        help_text=_("Choose one of your existing groups or create a new one"),
-    )
-
-    new_host = forms.CharField(
-        label=_("New group"),
-        help_text=_(
-            "Name of the new group, for instance 'Marxist Book Reading Circle'"
-        ),
-        required=False,
-    )
 
     class Meta(EventForm.Meta):
         fields = (
@@ -323,27 +368,13 @@ class CreateEventForm(EventForm):
         }
 
     def save(self, commit=True):
-        cleaned_data = self.cleaned_data
+        # Host handling now lives on EventForm; the only thing special about
+        # creation is that a new event starts unpublished.
         instance = super().save(commit=False)
-
-        # We have default published=False for new instances
         instance.published = False
-
-        host_choice = cleaned_data["host_choice"]
-
-        if host_choice == self.HOST_USER:
-            instance.display_owner_user = True
-        elif host_choice == self.HOST_NEW:
-            host = Group.objects.create(name=cleaned_data["new_host"])
-            host.members.add(self.user)
-            instance.host = host
-        elif host_choice == self.HOST_NONE:
-            instance.host = None
-
         if commit:
             instance.save()
             instance.tags.set(self.cleaned_data["tags"], clear=True)
-
         return instance
 
 

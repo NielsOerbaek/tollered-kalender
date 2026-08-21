@@ -1,163 +1,57 @@
 import datetime
-import re
 
-from django.conf import settings
 from django.forms.utils import to_current_timezone
 from django.forms.widgets import ClearableFileInput
 from django.forms.widgets import DateInput
+from django.forms.widgets import TimeInput
 from django.forms.widgets import MultiWidget
-from django.forms.widgets import Select
-from django.forms.widgets import Widget
-from django.utils.formats import get_format
-from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 
 class DateWidget(DateInput):
+    """
+    Native date picker.
+
+    The value MUST be rendered as ISO 8601 — that is what the HTML spec
+    requires of <input type="date">, regardless of the locale the browser
+    displays it in. Upstream formatted it with the active locale's last
+    DATE_INPUT_FORMAT, which under sv produced a value the browser silently
+    refused, so editing an event showed an empty date field.
+    """
+
     input_type = "date"
-    template_name = "django/forms/widgets/text.html"
+    template_name = "django/forms/widgets/input.html"
 
     def __init__(self, *args, **kwargs):
-        locale_format = get_format("DATE_INPUT_FORMATS", lang=get_language())[-1]
-        kwargs.setdefault("format", locale_format)
+        kwargs.setdefault("format", "%Y-%m-%d")
         super().__init__(*args, **kwargs)
 
 
-class SelectTimeWidget(Widget):
+class TimeWidget(TimeInput):
     """
-    A widget that splits time input into 2 <select> boxes.
+    Native time picker.
 
-    This also serves as an example of a Widget that has more than one HTML
-    element and hence implements value_from_datadict.
+    Replaces upstream's SelectTimeWidget, which rendered two <select> boxes —
+    25 hour options and *60* minute options — for every start and end time on
+    the form. <input type="time"> gives phones their native wheel and desktop
+    a proper spinner, needs no JavaScript, and posts a single value Django
+    parses without help.
+
+    As with dates, the value attribute must be 24-hour HH:MM whatever the
+    browser chooses to display.
     """
 
-    none_value = ("", "---")
-    hour_field = "%s_hour"
-    minute_field = "%s_minute"
-    template_name = "calendar/forms/widgets/select_time.html"
-    input_type = "select"
-    select_widget = Select
-    time_re = re.compile(r"(\d\d?):(\d\d?)$")
+    input_type = "time"
+    template_name = "django/forms/widgets/input.html"
 
-    def __init__(self, attrs=None, hours=None, minutes=None, empty_label=None):
-        self.attrs = attrs or {}
-
-        # Optional list or tuple of years to use in the "year" select box.
-        if hours:
-            self.hours = hours
-        else:
-            self.hours = range(0, 25)
-
-        # Optional dict of minutes to use in the "month" select box.
-        if minutes:
-            self.minutes = minutes
-        else:
-            self.minutes = range(0, 60)
-
-        # Optional string, list, or tuple to use as empty_label.
-        if isinstance(empty_label, (list, tuple)):
-            if not len(empty_label) == 2:
-                raise ValueError("empty_label list/tuple must have 2 elements.")
-
-            self.hour_none_value = ("", empty_label[0])
-            self.minute_none_value = ("", empty_label[1])
-        else:
-            if empty_label is not None:
-                self.none_value = ("", empty_label)
-
-            self.hour_none_value = self.none_value
-            self.minute_none_value = self.none_value
-
-    def get_context(self, name, value, attrs):
-        context = super().get_context(name, value, attrs)
-        time_context = {}
-        hour_choices = [(i, "{:02d}".format(i)) for i in self.hours]
-        if not self.is_required:
-            hour_choices.insert(0, self.hour_none_value)
-        hour_name = self.hour_field % name
-        time_context["hour"] = self.select_widget(
-            attrs, choices=hour_choices
-        ).get_context(
-            name=hour_name,
-            value=context["widget"]["value"]["hour"],
-            attrs={**context["widget"]["attrs"], "id": "id_%s" % hour_name},
-        )
-        minute_choices = [(i, "{:02d}".format(i)) for i in self.minutes]
-        if not self.is_required:
-            minute_choices.insert(0, self.minute_none_value)
-        minute_name = self.minute_field % name
-        time_context["minute"] = self.select_widget(
-            attrs, choices=minute_choices
-        ).get_context(
-            name=minute_name,
-            value=context["widget"]["value"]["minute"],
-            attrs={**context["widget"]["attrs"], "id": "id_%s" % minute_name},
-        )
-        subwidgets = context["widget"].get("subwidgets", [])
-        for field in self._parse_time_fmt():
-            subwidgets.append(time_context[field]["widget"])
-        context["widget"]["subwidgets"] = subwidgets
-        return context
-
-    def format_value(self, value):
-        """
-        Return a dict containing the year, month, and day of the current value.
-        Use dict instead of a datetime to allow invalid dates such as February
-        31 to display correctly.
-        """
-        hour, minute = None, None
-        if isinstance(value, (datetime.time, datetime.datetime)):
-            hour, minute = value.hour, value.minute
-        elif isinstance(value, str):
-            match = self.time_re.match(value)
-            if match:
-                # Convert any zeros in the date to empty strings to match the
-                # empty option value.
-                hour, minute = [int(val) or "" for val in match.groups()]
-            elif settings.USE_L10N:
-                input_format = get_format("TIME_INPUT_FORMATS")[0]
-                try:
-                    d = datetime.datetime.strptime(value, input_format)
-                except ValueError:
-                    pass
-                else:
-                    hour, minute = d.hour, d.minute
-        return {"hour": hour, "minute": minute}
-
-    @staticmethod
-    def _parse_time_fmt():
-        """
-        This method is proposed and implemented in SelectDateWidget such
-        that django's settings.DATE_FORMAT can define the order of the widgets,
-        however it's not implemented here, we just hard-code the order.
-        """
-        return ("hour", "minute")
-
-    def id_for_label(self, id_):
-        for first_select in self._parse_time_fmt():
-            return "%s_%s" % (id_, first_select)
-        return "%s_minute" % id_
-
-    def value_from_datadict(self, data, files, name):
-        h = data.get(self.hour_field % name)
-        m = data.get(self.minute_field % name)
-        if h == m == "":
-            return None
-        if h is not None and m is not None:
-            if settings.USE_L10N:
-                try:
-                    return datetime.time(int(h), int(m))
-                except ValueError:
-                    pass
-            # Return pseudo-ISO times with zeros for any unselected values,
-            # e.g. '0:30'.
-            return "%s:%s" % (h or 0, m or 0)
-        return data.get(name)
-
-    def value_omitted_from_data(self, data, files, name):
-        return not any(
-            ("{}_{}".format(name, interval) in data) for interval in ("hour", "minute")
-        )
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("format", "%H:%M")
+        attrs = kwargs.pop("attrs", None) or {}
+        # Five-minute granularity: village events do not start at 19:07, and a
+        # coarse step makes the native spinner far quicker to use.
+        attrs.setdefault("step", 300)
+        kwargs["attrs"] = attrs
+        super().__init__(*args, **kwargs)
 
 
 class SplitDateTimeWidget(MultiWidget):
@@ -171,7 +65,7 @@ class SplitDateTimeWidget(MultiWidget):
     def __init__(self, attrs=None, time_format=None, date_attrs=None, time_attrs=None):
         widgets = (
             DateWidget(),
-            SelectTimeWidget(),
+            TimeWidget(),
         )
         super().__init__(widgets)
 

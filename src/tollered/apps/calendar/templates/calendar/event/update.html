@@ -33,12 +33,12 @@
       <a href="{% url "calendar:event_cancel" pk=event.pk %}">ställ in händelsen</a>.
     </p>
 
-    <form action="" method="POST" class="tollered-table-form event__form formpage__form" enctype="multipart/form-data">
+    <form action="" method="POST" class="event__form formpage__form" enctype="multipart/form-data">
       {% csrf_token %}
 
       {% include "calendar/includes/event_form.html" %}
 
-      <div class="formpage__actions">
+      <div class="formpage__actions formactions">
         <button type="submit" class="button-big">Spara ändringarna</button>
         <a class="button-quiet" href="{{ event.get_absolute_url }}">Avbryt</a>
       </div>

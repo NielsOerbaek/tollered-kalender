@@ -1,370 +1,358 @@
-{% load i18n thumbnail calendar_tags tollered_utils %}
+{% load i18n tollered_utils calendar_tags tollered_tags %}{% comment %}
+The event form, shared by create.html and update.html.
 
-<table>
+Structure: one page, five plainly-titled sections in the order someone
+actually thinks about an event — what, when, where, who, and links. Upstream
+nested everything in collapsible bars, which hid required fields behind
+chevrons and made the page read as one undifferentiated wall.
 
-  {% include "includes/forms/formfield_tr.html" with field=form.name %}
-  {% include "includes/forms/formfield_tr.html" with field=form.description %}
+Two mechanics are kept from upstream because they earn their place:
 
-  {% if form.single_sphere %}{{ form.origin_sphere }}{% else %}{% include "includes/forms/formfield_tr.html" with field=form.origin_sphere %}{% endif %}
+  .radiocard  — a radio whose panel of extra fields reveals itself when it is
+                selected. This is CSS-only (no JS, nothing for the CSP to
+                block) and it is disclosure driven by the user's own choice,
+                not by arbitrary hiding.
+  .formset    — repeatable rows (times, recurrence rules, links) with the
+                add/remove buttons calendar.js already wires up.
 
-  {% include "includes/forms/formfield_tr.html" with field=form.online %}
+Every field, management_form and formset hook from the original is still here;
+only the arrangement changed.
+{% endcomment %}
 
-</table>
+{% include "includes/forms/formerrors.html" with form=form %}
 
+{# origin_sphere/spheres are hidden on a single-sphere install; emit them so they still post. #}
+{% if form.single_sphere %}{{ form.origin_sphere }}{{ form.spheres }}{% endif %}
 
-<h2>{% trans "Location" %}</h2>
+{# ---------------------------------------------------------------- what --- #}
+<section class="formsection">
+  <h2 class="formsection__title">Vad händer?</h2>
 
-<div>
+  {% include "includes/forms/formfield.html" with field=form.name %}
+  {% include "includes/forms/formfield.html" with field=form.description %}
 
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.location_choice.field.choices.0.0 }}" name="{{ form.location_choice.html_name }}" id="id_{{ form.location_choice.html_name }}_0"{% if form.location_choice.value|equals_string:form.location_choice.field.choices.0.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.location_choice.html_name }}_0">
-      {% trans "Existing location" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "includes/forms/formfield_tr.html" with field=form.location %}
-    <th></th>
-    <td>
-      {% if form.instance.pk and form.instance.location|location_can_edit:user %}
-        {% blocktrans with location=form.instance.location.name %}You can edit {{ location }}{% endblocktrans %} <a href="{% url "calendar:location_detail" pk=form.instance.location.id %}">{% trans "here »" %}</a>
-    {% endif %}
-    </td>
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.location_choice.field.choices.1.0 }}" name="{{ form.location_choice.html_name }}" id="id_{{ form.location_choice.html_name }}_1"{% if form.location_choice.value|equals_string:form.location_choice.field.choices.1.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.location_choice.html_name }}_1">
-      {% trans "New location" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "includes/forms/formfield_tr.html" with field=form.venue_name %}
-    {% include "includes/forms/formfield_tr.html" with field=form.street %}
-    {% include "includes/forms/formfield_tr.html" with field=form.zip_code %}
-    {% include "includes/forms/formfield_tr.html" with field=form.city %}
-    {% include "includes/forms/formfield_tr.html" with field=form.location_new %}
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.location_choice.field.choices.2.0 }}" name="{{ form.location_choice.html_name }}" id="id_{{ form.location_choice.html_name }}_2"{% if form.location_choice.value|equals_string:form.location_choice.field.choices.2.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.location_choice.html_name }}_2">
-    {% trans "TBA (To Be Announced)" %}
-  </label>
-  <div class="collapsible-content">
-    <p>{% trans "Your event will appear as TBA - you can edit the event later and add a location." %}</p>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.location_choice.field.choices.3.0 }}" name="{{ form.location_choice.html_name }}" id="id_{{ form.location_choice.html_name }}_3"{% if form.location_choice.value|equals_string:form.location_choice.field.choices.3.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.location_choice.html_name }}_3">
-      {% trans "Online only / no location" %}
-  </label>
-  <div class="collapsible-content">
-    <p>{% trans "You can write details about joining in the description and add links further down in the Links section." %}</p>
-  </div>
-</div>
-
-</div>
-
-{% if form.host_choice %}
-
-<h2>{% trans "Host" %}</h2>
-
-<p>{% trans "Tell people about the group that hosts an event - the group may also host other events. You can add details about the group later. They can have their own listing of events. You can even invite other people to the group." %}</p>
-
-<div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.0.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_0"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.0.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_0">
-      {% trans "Display my user as host" %}
-  </label>
-  {% if not user.nick %}
-  <div class="collapsible-content">
-  <p>{% trans "You have not set a nick name on your profile, you should do that if you want someone to see who created the event." %} <a href="{% url "users:update" %}" target="_blank">{% trans "Update profile" %} »</a></p>
-  </div>
+  {% if not form.single_sphere %}
+    {% include "includes/forms/formfield.html" with field=form.origin_sphere %}
   {% endif %}
-</div>
 
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_1"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_1">
-      {% trans "Existing group" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "includes/forms/formfield_tr.html" with field=form.host %}
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_2"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_2">
-      {% trans "New group" %}
-  </label>
-  <div class="collapsible-content">
-  <table>
-    {% include "includes/forms/formfield_tr.html" with field=form.new_host %}
-  </table>
-  </div>
-</div>
-
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="{{ form.host_choice.field.choices.3.0 }}" name="{{ form.host_choice.html_name }}" id="id_{{ form.host_choice.html_name }}_3"{% if form.host_choice.value|equals_string:form.host_choice.field.choices.3.0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.host_choice.html_name }}_3">
-      {% trans "Unspecified or anonymous" %}
-  </label>
-</div>
-
-</div>
-
-{% endif %}
-
-
-<h2>{% trans "Date and times" %}</h2>
-<p>
-  {% trans "Most events just had a single start and finish time. But if your event spans several days, you can add additional start and finish times." %}
-  {% trans "If this event recurs on a regular basis, you can indicate this further down this page." %}
-</p>
-
-{{ times.management_form }}
-
-{% if times.non_form_errors %}
-  {{ times.non_form_errors }}
-{% endif %}
-
-<div>
-{% for time in times %}
-<div class="formset--element {% if not time.errors and not forloop.first and not time.instance.pk %}hide{% endif %}">
-{% if time.instance.pk and time.instance.recurrence_anchors.all.exists %}
-<p><strong><em>{% trans "This date and time is set to be repeated. If you change it, any automatically generated repetitions will also be changed accordingly." %}</em></strong></p>
-{% endif %}
-{{ time.id }}
-    <table>
-
-        {% include "includes/forms/formfield_tr.html" with field=time.start special_tr_field_class="event_form_datetime" %}
-        {% include "includes/forms/formfield_tr.html" with field=time.end special_tr_field_class="event_form_datetime" %}
-
-        {% if time.instance.pk %}
-            {% include "includes/forms/formfield_tr.html" with field=time.is_cancelled %}
-            {% include "includes/forms/formfield_tr.html" with field=time.DELETE %}
-        {% endif %}
-
-    </table>
-
-    <div class="formset-add-remove-buttons">
-        {% if not forloop.last %}
-        <button type="button" class="formset-add-link">
-          {% trans "Add one more..." %}
-        </button>
-        {% endif %}
-        {% if not forloop.first %}
-        <button type="button" class="formset-remove-link">
-          {% trans "Show one less..." %}
-        </button>
-        {% endif %}
+  <div class="form-group row">
+    <div class="col-md-4">
+      <label class="form-label form-control-label">Kategori</label>
     </div>
+    <div class="col-md-8">
+      <div class="chipset">{{ form.tags }}</div>
+      <p class="form-help text-muted">
+        Välj det som passar bäst. Kategorin styr etikettens färg och gör att
+        händelsen går att filtrera fram på förstasidan.
+      </p>
+    </div>
+  </div>
+</section>
 
-</div>
-
-{% endfor %}
-</div>
-
-{% with recurrences.get_queryset.count as repetitions %}
-
-  <h2>{% trans "Repeat automatically" %} {% if repetitions > 0 %}<span class="badge-counter">{{ repetitions }} {{ repetitions|pluralize:_("rule,rules") }}</span>{% endif %}</h2>
-  <p>
-    {% trans "If you want your event to recur automatically with an interval, you can set it here instead of adding individual timeslots manually." %}
-    {% if repetitions > 0 %}
-    <p>{% trans "Existing recurrence rules can be changed below." %}</p>
-    {% endif %}
+{# ---------------------------------------------------------------- when --- #}
+<section class="formsection">
+  <h2 class="formsection__title">När?</h2>
+  <p class="formsection__lead">
+    De flesta händelser har en start- och sluttid. Håller den på över flera
+    dagar, eller vid flera tillfällen, kan du lägga till fler tider.
   </p>
 
-<div>
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="false" name="{{ form.recurrence_choice.html_name }}" id="id_{{ form.recurrence_choice.html_name }}_0"{% if form.recurrence_choice.value|equals_string:"false" %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.recurrence_choice.html_name }}_0">
-    {% trans "No" %} {{ form.recurrence_choice.field.choices }}
-  </label>
-  {% if recurrences_times|length > 0 %}
-  <div class="collapsible-content">
-    <p>{% trans "Existing recurrences will be deleted permanently." %}</p>
-  </div>
+  {{ times.management_form }}
+  {% if times.non_form_errors %}
+    <div class="form-errors" role="alert">{{ times.non_form_errors }}</div>
   {% endif %}
-</div>
 
-<div class="collapsible-bar collapsible-bar-show-input">
-  <input type="radio" value="true" name="{{ form.recurrence_choice.html_name }}" id="id_{{ form.recurrence_choice.html_name }}_1"{% if form.recurrence_choice.value|equals_string:"true" or repetitions > 0 %} checked="true"{% endif %}>
-  <label class="collapsible-title" for="id_{{ form.recurrence_choice.html_name }}_1">
-    {% trans "Yes" %}
-  </label>
-  <div class="collapsible-content">
+  <div class="formset">
+    {% for time in times %}
+    <div class="formset__row formset--element {% if not time.errors and not forloop.first and not time.instance.pk %}hide{% endif %}">
+      {{ time.id }}
 
-    {{ recurrences.management_form }}
-
-    {% if recurrences.non_form_errors %}
-      {{ recurrences.non_form_errors }}
-    {% endif %}
-
-    <div>
-    {% for recurrence in recurrences %}
-    <div class="formset--element {% if not recurrence.errors and not forloop.first and not recurrence.instance.pk %}hide{% endif %}">
-    {{ recurrence.id }}
-    <table>
-      {% include "includes/forms/formfield_tr.html" with field=recurrence.interval_type %}
-      {% include "includes/forms/formfield_tr.html" with field=recurrence.end special_tr_field_class="event_form_datetime" %}
-      {% if recurrence.event_time_anchor %}
-      {% include "includes/forms/formfield_tr.html" with field=recurrence.event_time_anchor %}
+      {% if time.instance.pk and time.instance.recurrence_anchors.all.exists %}
+      <p class="form-help text-muted">
+        {% trans "This date and time is set to be repeated. If you change it, any automatically generated repetitions will also be changed accordingly." %}
+      </p>
       {% endif %}
-      {% if recurrence.instance.pk %}
-        {% include "includes/forms/formfield_tr.html" with field=recurrence.DELETE %}
-      {% endif %}
-    </table>
 
-    <div class="formset-add-remove-buttons">
+      {% include "includes/forms/formfield.html" with field=time.start %}
+      {% include "includes/forms/formfield.html" with field=time.end %}
+
+      {% if time.instance.pk %}
+        {% include "includes/forms/formfield.html" with field=time.is_cancelled %}
+        {% include "includes/forms/formfield.html" with field=time.DELETE %}
+      {% endif %}
+
+      <div class="formset__actions formset-add-remove-buttons">
         {% if not forloop.last %}
-        <button type="button" class="formset-add-link">
-          {% trans "Add one more..." %}
-        </button>
+        <button type="button" class="button formset-add-link">Lägg till en tid till</button>
         {% endif %}
         {% if not forloop.first %}
-        <button type="button" class="formset-remove-link">
-          {% trans "Show one less..." %}
-        </button>
+        <button type="button" class="button formset-remove-link">Ta bort den här tiden</button>
         {% endif %}
-    </div>
-
+      </div>
     </div>
     {% endfor %}
+  </div>
+
+  {% with recurrences.get_queryset.count as repetitions %}
+  <div class="formsection__sub">
+    <h3 class="formsection__subtitle">
+      Upprepas regelbundet?
+      {% if repetitions > 0 %}<span class="badge-counter">{{ repetitions }}</span>{% endif %}
+    </h3>
+    <p class="form-help text-muted">
+      Händer det varje vecka eller varje månad kan du sätta en regel i stället
+      för att lägga in varje tillfälle för hand.
+    </p>
+
+    <div class="radiocard-group">
+      <div class="radiocard">
+        <input type="radio" value="false" name="{{ form.recurrence_choice.html_name }}"
+               id="id_{{ form.recurrence_choice.html_name }}_0"
+               {% if form.recurrence_choice.value|equals_string:"false" %}checked="checked"{% endif %}>
+        <label class="radiocard__label" for="id_{{ form.recurrence_choice.html_name }}_0">Nej, bara de tider jag angett</label>
+        {% if recurrences_times|length > 0 %}
+        <div class="radiocard__panel">
+          <p class="form-help text-muted">{% trans "Existing recurrences will be deleted permanently." %}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="radiocard">
+        <input type="radio" value="true" name="{{ form.recurrence_choice.html_name }}"
+               id="id_{{ form.recurrence_choice.html_name }}_1"
+               {% if form.recurrence_choice.value|equals_string:"true" or repetitions > 0 %}checked="checked"{% endif %}>
+        <label class="radiocard__label" for="id_{{ form.recurrence_choice.html_name }}_1">Ja, den upprepas</label>
+        <div class="radiocard__panel">
+          {{ recurrences.management_form }}
+          {% if recurrences.non_form_errors %}
+            <div class="form-errors" role="alert">{{ recurrences.non_form_errors }}</div>
+          {% endif %}
+
+          <div class="formset">
+          {% for recurrence in recurrences %}
+            <div class="formset__row formset--element {% if not recurrence.errors and not forloop.first and not recurrence.instance.pk %}hide{% endif %}">
+              {{ recurrence.id }}
+              {% include "includes/forms/formfield.html" with field=recurrence.interval_type %}
+              {% include "includes/forms/formfield.html" with field=recurrence.end %}
+              {% if recurrence.event_time_anchor %}
+                {% include "includes/forms/formfield.html" with field=recurrence.event_time_anchor %}
+              {% endif %}
+              {% if recurrence.instance.pk %}
+                {% include "includes/forms/formfield.html" with field=recurrence.DELETE %}
+              {% endif %}
+
+              <div class="formset__actions formset-add-remove-buttons">
+                {% if not forloop.last %}
+                <button type="button" class="button formset-add-link">Lägg till en regel till</button>
+                {% endif %}
+                {% if not forloop.first %}
+                <button type="button" class="button formset-remove-link">Ta bort regeln</button>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+  {% endwith %}
 
-</div>
-{% endwith %}
+  {% with recurrences_times|length as recurrences_cnt %}
+  {% if recurrences_cnt > 0 %}
+  <div class="formsection__sub">
+    <h3 class="formsection__subtitle">Enskilda tillfällen <span class="badge-counter">{{ recurrences_cnt }}</span></h3>
+    <p class="form-help text-muted">
+      {% trans "You can change individual repetitions. This will remove them from the automatically-handled series." %}
+    </p>
 
-{% with recurrences_times|length as recurrences_cnt %}
-{% if recurrences_cnt > 0 %}
-<h2>{% trans "Repetitions" %} <span class="badge-counter">{{ recurrences_cnt }}</span></h2>
-<p>
-  {% trans "You can change individual repetitions. This will remove them from the automatically-handled series." %}
-</p>
-
-{{ recurrences_times.management_form }}
-
-{% if recurrences_times.non_form_errors %}
-  {{ recurrences_times.non_form_errors }}
-{% endif %}
-
-{% for event_time in recurrences_times %}
-{{ event_time.id }}
-<div class="collapsible-bar">
-<input type="checkbox" id="blah{{ event_time.instance.pk }}">
-<label class="collapsible-title" for="blah{{ event_time.instance.pk }}">
-    {{ event_time.instance.start|tollered_interval:event_time.instance.end }}
-    {% if event_time.instance.recurrence_auto %}
-        <span class="badge-secondary">auto-created</span>
-    {% else %}
-        <span class="badge-secondary">auto-created</span>
+    {{ recurrences_times.management_form }}
+    {% if recurrences_times.non_form_errors %}
+      <div class="form-errors" role="alert">{{ recurrences_times.non_form_errors }}</div>
     {% endif %}
-</label>
-<div class="collapsible-content">
-<table>
-  {% include "includes/forms/formfield_tr.html" with field=event_time.start special_tr_field_class="event_form_datetime" %}
-  {% include "includes/forms/formfield_tr.html" with field=event_time.end special_tr_field_class="event_form_datetime" %}
-  {% include "includes/forms/formfield_tr.html" with field=event_time.description %}
-  {% include "includes/forms/formfield_tr.html" with field=event_time.is_cancelled %}
-  {% if not event_time.instance.recurrence_auto and event_time.instance.pk %}
-      {% include "includes/forms/formfield_tr.html" with field=event_time.DELETE %}
+
+    {% for event_time in recurrences_times %}
+      {{ event_time.id }}
+      <details class="occurrence">
+        <summary class="occurrence__summary">
+          {{ event_time.instance.start|tollered_interval:event_time.instance.end }}
+          {% if event_time.instance.recurrence_auto %}<span class="badge-secondary">automatisk</span>{% endif %}
+        </summary>
+        <div class="occurrence__body">
+          {% include "includes/forms/formfield.html" with field=event_time.start %}
+          {% include "includes/forms/formfield.html" with field=event_time.end %}
+          {% include "includes/forms/formfield.html" with field=event_time.description %}
+          {% include "includes/forms/formfield.html" with field=event_time.is_cancelled %}
+          {% if not event_time.instance.recurrence_auto and event_time.instance.pk %}
+            {% include "includes/forms/formfield.html" with field=event_time.DELETE %}
+          {% endif %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
   {% endif %}
-</table>
-</div>
-</div>
+  {% endwith %}
+</section>
 
-{% endfor %}
+{# --------------------------------------------------------------- where --- #}
+<section class="formsection">
+  <h2 class="formsection__title">Var?</h2>
+
+  <div class="radiocard-group">
+    <div class="radiocard">
+      <input type="radio" value="{{ form.location_choice.field.choices.0.0 }}" name="{{ form.location_choice.html_name }}"
+             id="id_{{ form.location_choice.html_name }}_0"
+             {% if form.location_choice.value|equals_string:form.location_choice.field.choices.0.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.location_choice.html_name }}_0">En plats som redan finns</label>
+      <div class="radiocard__panel">
+        {% include "includes/forms/formfield.html" with field=form.location %}
+        {% if form.instance.pk and form.instance.location|location_can_edit:user %}
+        <p class="form-help text-muted">
+          {% blocktrans with location=form.instance.location.name %}You can edit {{ location }}{% endblocktrans %}
+          <a href="{% url "calendar:location_detail" pk=form.instance.location.id %}">{% trans "here »" %}</a>
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.location_choice.field.choices.1.0 }}" name="{{ form.location_choice.html_name }}"
+             id="id_{{ form.location_choice.html_name }}_1"
+             {% if form.location_choice.value|equals_string:form.location_choice.field.choices.1.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.location_choice.html_name }}_1">En ny plats</label>
+      <div class="radiocard__panel">
+        {% include "includes/forms/formfield.html" with field=form.venue_name %}
+        {% include "includes/forms/formfield.html" with field=form.street %}
+        {% include "includes/forms/formfield.html" with field=form.zip_code %}
+        {% include "includes/forms/formfield.html" with field=form.city %}
+        {% include "includes/forms/formfield.html" with field=form.location_new %}
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.location_choice.field.choices.2.0 }}" name="{{ form.location_choice.html_name }}"
+             id="id_{{ form.location_choice.html_name }}_2"
+             {% if form.location_choice.value|equals_string:form.location_choice.field.choices.2.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.location_choice.html_name }}_2">Inte bestämt än</label>
+      <div class="radiocard__panel">
+        <p class="form-help text-muted">Händelsen visas som "plats meddelas senare". Du kan fylla i den när du vet.</p>
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.location_choice.field.choices.3.0 }}" name="{{ form.location_choice.html_name }}"
+             id="id_{{ form.location_choice.html_name }}_3"
+             {% if form.location_choice.value|equals_string:form.location_choice.field.choices.3.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.location_choice.html_name }}_3">På nätet</label>
+      <div class="radiocard__panel">
+        <p class="form-help text-muted">Skriv hur man deltar i beskrivningen, och lägg länken under Länkar längre ned.</p>
+      </div>
+    </div>
+  </div>
+
+  {{ form.online }}
+</section>
+
+{# ----------------------------------------------------------------- who --- #}
+{% if form.host_choice %}
+<section class="formsection">
+  <h2 class="formsection__title">Vem arrangerar?</h2>
+  <p class="formsection__lead">
+    En grupp kan stå som arrangör och får då en egen sida med sina händelser.
+  </p>
+
+  <div class="radiocard-group">
+    <div class="radiocard">
+      <input type="radio" value="{{ form.host_choice.field.choices.1.0 }}" name="{{ form.host_choice.html_name }}"
+             id="id_{{ form.host_choice.html_name }}_1"
+             {% if form.host_choice.value|equals_string:form.host_choice.field.choices.1.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.host_choice.html_name }}_1">En grupp som redan finns</label>
+      <div class="radiocard__panel">
+        {% include "includes/forms/formfield.html" with field=form.host %}
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.host_choice.field.choices.2.0 }}" name="{{ form.host_choice.html_name }}"
+             id="id_{{ form.host_choice.html_name }}_2"
+             {% if form.host_choice.value|equals_string:form.host_choice.field.choices.2.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.host_choice.html_name }}_2">En ny grupp</label>
+      <div class="radiocard__panel">
+        {% include "includes/forms/formfield.html" with field=form.new_host %}
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.host_choice.field.choices.0.0 }}" name="{{ form.host_choice.html_name }}"
+             id="id_{{ form.host_choice.html_name }}_0"
+             {% if form.host_choice.value|equals_string:form.host_choice.field.choices.0.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.host_choice.html_name }}_0">Jag själv</label>
+      <div class="radiocard__panel">
+        {% if not user.nick %}
+        <p class="form-help text-muted">
+          {% trans "You have not set a nick name on your profile, you should do that if you want someone to see who created the event." %}
+          <a href="{% url "users:update" %}">{% trans "Update profile" %}</a>
+        </p>
+        {% else %}
+        <p class="form-help text-muted">Visas som <strong>{{ user.nick }}</strong>.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="radiocard">
+      <input type="radio" value="{{ form.host_choice.field.choices.3.0 }}" name="{{ form.host_choice.html_name }}"
+             id="id_{{ form.host_choice.html_name }}_3"
+             {% if form.host_choice.value|equals_string:form.host_choice.field.choices.3.0 %}checked="checked"{% endif %}>
+      <label class="radiocard__label" for="id_{{ form.host_choice.html_name }}_3">Ingen särskild arrangör</label>
+    </div>
+  </div>
+</section>
 {% endif %}
-{% endwith %}
 
-<h2>{% trans "Listing options" %}</h2>
+{# --------------------------------------------------------------- links --- #}
+<section class="formsection">
+  <h2 class="formsection__title">Länkar</h2>
+  <p class="formsection__lead">
+    {% trans "You can add links (URLs) to other pages, if for instance you have a website or a signup page." %}
+  </p>
 
-<div class="collapsible-bar">
-<input type="checkbox" id="tags" checked="checked">
-<label class="collapsible-title" for="tags">
-    {% trans "Featured event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
-</label>
-<div class="collapsible-content">
-    <p>{% trans "You may add your event to the following special feature(s), if applicable. These features can appear on the calendar's front page." %}</p>
-    {{ form.tags }}
-</div>
-</div>
+  {{ links.management_form }}
+  {% if links.non_form_errors %}
+    <div class="form-errors" role="alert">{{ links.non_form_errors }}</div>
+  {% endif %}
 
-<div class="collapsible-bar">
-<input type="checkbox" id="advanced">
-<label class="collapsible-title" for="advanced" checked="checked">
-    {% trans "This is part of another event" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
-</label>
-<div class="collapsible-content">
-    {% include "includes/forms/formfield.html" with field=form.parent_event %}
-</div>
-</div>
+  <div class="formset">
+    {% for link in links %}
+    <div class="formset__row formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
+      {{ link.id }}
+      {% include "includes/forms/formfield.html" with field=link.link %}
+      {% if link.instance.pk %}
+        {% include "includes/forms/formfield.html" with field=link.DELETE %}
+      {% endif %}
 
+      <div class="formset__actions formset-add-remove-buttons">
+        {% if not forloop.last %}
+        <button type="button" class="button formset-add-link">Lägg till en länk till</button>
+        {% endif %}
+        {% if not forloop.first %}
+        <button type="button" class="button formset-remove-link">Ta bort länken</button>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
-{% if form.single_sphere %}{{ form.spheres }}{% else %}
-<div class="collapsible-bar">
-<input type="checkbox" id="other_calendars" checked="checked">
-<label class="collapsible-title" for="other_calendars">
-    {% trans "Show in other calendars/spheres" %} <span class="icon icon__white icon__chevron-down maximize"></span><span class="icon icon__white icon__chevron-up minimize"></span>
-</label>
-<div class="collapsible-content">
+{# ------------------------------------------------------------ more ----- #}
+<section class="formsection">
+  <h2 class="formsection__title">Hör den ihop med något annat?</h2>
+  <p class="formsection__lead">
+    Är det här en programpunkt i en större händelse — en festival eller en
+    temavecka — kan du koppla den dit.
+  </p>
+  {% include "includes/forms/formfield.html" with field=form.parent_event %}
+
+  {% if not form.single_sphere %}
     {% include "includes/forms/formfield.html" with field=form.spheres %}
-</div>
-</div>
-{% endif %}
-
-
-
-<h2>{% trans "Links" %}</h2>
-<p>
-  {% trans "You can add links (URLs) to other pages, if for instance you have a website or a signup page." %}
-</p>
-{{ links.management_form }}
-{% if links.non_form_errors %}
-  {{ links.non_form_errors }}
-{% endif %}
-
-<div>
-{% for link in links %}
-<div class="formset--element {% if not link.errors and not forloop.first and not link.instance.pk %}hide{% endif %}">
-{{ link.id }}
-<table>
-
-  {% include "includes/forms/formfield_tr.html" with field=link.link %}
-  {% if link.instance.pk %}
-    {% include "includes/forms/formfield_tr.html" with field=link.DELETE %}
   {% endif %}
-
-</table>
-
-<div class="formset-add-remove-buttons">
-    {% if not forloop.last %}
-    <button type="button" class="formset-add-link">
-      {% trans "Add one more..." %}
-    </button>
-    {% endif %}
-    {% if not forloop.first %}
-    <button type="button" class="formset-remove-link">
-      {% trans "Show one less..." %}
-    </button>
-    {% endif %}
-</div>
-
-</div>
-{% endfor %}
-</div>
+</section>

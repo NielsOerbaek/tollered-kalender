@@ -34,14 +34,14 @@
       passar här och hur en bra beskrivning ser ut.
     </p>
 
-    <form action="" method="POST" class="tollered-table-form event__form formpage__form" enctype="multipart/form-data">
+    <form action="" method="POST" class="event__form formpage__form" enctype="multipart/form-data">
       {% csrf_token %}
 
       {% include "calendar/includes/event_form.html" %}
 
-      <div class="formpage__actions">
+      <div class="formpage__actions formactions">
         <button type="submit" class="button-big">Spara och gå vidare &raquo;</button>
-        <p class="formpage__hint">
+        <p class="formpage__hint formactions__note">
           Nästa steg är bilder. Därefter publicerar du händelsen själv.
         </p>
       </div>
