@@ -10,6 +10,7 @@ Spec:
   - Reading the calendar sets no cookies at all.
   - Unpublished events never appear.
 """
+
 import pytest
 from django.urls import reverse
 
@@ -117,9 +118,7 @@ def test_unpublished_events_are_not_listed(
 
 
 @pytest.mark.django_db
-def test_published_event_is_listed(
-    client, default_sphere, event_factory, categories
-):
+def test_published_event_is_listed(client, default_sphere, event_factory, categories):
     event_factory(name="Bymarknaden", days=1)
     response = client.get("/")
     assert "Bymarknaden" in response.content.decode()

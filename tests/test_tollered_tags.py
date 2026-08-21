@@ -20,13 +20,11 @@ Spec:
   add_to_calendar_links
     - UTC timestamps, a two-hour default when no end time, .ics for Apple
 """
+
 from datetime import timedelta
 
 import pytest
-from django.template import Context
-from django.template import Template
 from django.test import RequestFactory
-from django.utils import timezone
 from tollered.apps.calendar import utils
 from tollered.apps.calendar.models import Event
 from tollered.apps.calendar.models import EventTime
@@ -151,12 +149,13 @@ def test_later_this_month_does_not_repeat_the_week(
 
 
 @pytest.mark.django_db
-def test_later_this_month_respects_max_count(
-    default_sphere, event_factory, categories
-):
+def test_later_this_month_respects_max_count(default_sphere, event_factory, categories):
     week = tags.week_days(ctx(), sphere=default_sphere)
     for i in range(8):
-        event_factory(name="Senare {}".format(i), days=(week["last"] - utils.get_now().date()).days + 2 + i)
+        event_factory(
+            name="Senare {}".format(i),
+            days=(week["last"] - utils.get_now().date()).days + 2 + i,
+        )
 
     later = tags.later_this_month(ctx(), week, sphere=default_sphere, max_count=3)
 
@@ -199,9 +198,7 @@ def test_month_grid_caps_events_per_day_and_reports_the_rest(
     month = tags.month_grid(ctx(), sphere=default_sphere, max_per_day=3)
 
     target = (utils.get_now() + timedelta(days=1)).date()
-    cell = next(
-        c for week in month["weeks"] for c in week if c["date"] == target
-    )
+    cell = next(c for week in month["weeks"] for c in week if c["date"] == target)
     assert len(cell["events"]) == 3
     assert cell["more"] == 2
 
@@ -309,7 +306,9 @@ def test_add_to_calendar_links_cover_the_services(
     assert "Google" in names and "Apple" in names and "Outlook" in names
     google = next(link for link in links if link["name"] == "Google")
     assert google["url"].startswith("https://calendar.google.com/")
-    assert "Bymarknad" in google["url"] or "Bymarknad".replace(" ", "+") in google["url"]
+    assert (
+        "Bymarknad" in google["url"] or "Bymarknad".replace(" ", "+") in google["url"]
+    )
 
     apple = next(link for link in links if link["name"] == "Apple")
     assert apple["download"] is True
@@ -317,9 +316,7 @@ def test_add_to_calendar_links_cover_the_services(
 
 
 @pytest.mark.django_db
-def test_add_to_calendar_uses_utc_timestamps(
-    default_sphere, event_factory, categories
-):
+def test_add_to_calendar_uses_utc_timestamps(default_sphere, event_factory, categories):
     event = event_factory(name="Tidtest", days=1, hour=18)
     request = RequestFactory().get("/")
     links = tags.add_to_calendar_links(ctx(request=request), event)

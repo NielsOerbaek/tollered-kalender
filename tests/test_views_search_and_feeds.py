@@ -13,6 +13,7 @@ Spec:
   static pages
     - Every about page, including the cookie page, renders.
 """
+
 import pytest
 from django.urls import reverse
 
@@ -50,17 +51,13 @@ def test_search_matches_the_venue(client, default_sphere, event_factory, categor
 
 
 @pytest.mark.django_db
-def test_search_is_case_insensitive(
-    client, default_sphere, event_factory, categories
-):
+def test_search_is_case_insensitive(client, default_sphere, event_factory, categories):
     event_factory(name="Loppis i kvarnen", days=2)
     assert "Loppis" in search(client, "LOPPIS").content.decode()
 
 
 @pytest.mark.django_db
-def test_search_excludes_unpublished(
-    client, default_sphere, event_factory, categories
-):
+def test_search_excludes_unpublished(client, default_sphere, event_factory, categories):
     event_factory(name="Hemligt utkast", days=2, published=False)
     assert "Hemligt utkast" not in search(client, "hemligt").content.decode()
 
@@ -91,9 +88,7 @@ def test_search_does_not_break_on_odd_input(
 
 
 @pytest.mark.django_db
-def test_ical_feed_carries_the_event(
-    client, default_sphere, event_factory, categories
-):
+def test_ical_feed_carries_the_event(client, default_sphere, event_factory, categories):
     event_factory(name="Kalenderhändelse", days=3)
     response = client.get(reverse("calendar:feed_ical"))
 
@@ -119,9 +114,7 @@ def test_rss_feed_renders(client, default_sphere, event_factory, categories):
 
 
 @pytest.mark.django_db
-def test_single_event_ics_download(
-    client, default_sphere, event_factory, categories
-):
+def test_single_event_ics_download(client, default_sphere, event_factory, categories):
     event = event_factory(name="En enda", days=3)
     response = client.get(
         reverse("calendar:feed_event_ical", kwargs={"event_id": event.pk})

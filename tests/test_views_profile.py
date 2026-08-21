@@ -9,6 +9,7 @@ Spec:
   - The welcome variant renders when arriving from email verification.
   - The bio appears on an event page when the person is shown as its host.
 """
+
 import pytest
 from django.urls import reverse
 
@@ -48,9 +49,7 @@ def test_bio_is_optional(client, default_sphere, single_user):
 
 
 @pytest.mark.django_db
-def test_an_overlong_bio_is_rejected_not_truncated(
-    client, default_sphere, single_user
-):
+def test_an_overlong_bio_is_rejected_not_truncated(client, default_sphere, single_user):
     client.force_login(single_user)
 
     response = client.post(
@@ -84,9 +83,7 @@ def test_welcome_variant_renders(client, default_sphere, single_user):
 
 
 @pytest.mark.django_db
-def test_normal_variant_is_not_the_welcome_one(
-    client, default_sphere, single_user
-):
+def test_normal_variant_is_not_the_welcome_one(client, default_sphere, single_user):
     client.force_login(single_user)
     response = client.get(reverse("users:update"))
     assert response.context["is_welcome"] is False
@@ -104,9 +101,7 @@ def test_bio_shows_on_an_event_page(
     event.display_owner_user = True
     event.save()
 
-    response = client.get(
-        reverse("calendar:event_detail", kwargs={"pk": event.pk})
-    )
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": event.pk}))
 
     body = response.content.decode()
     assert "Nils" in body
@@ -125,7 +120,5 @@ def test_no_bio_means_no_empty_block(
     event.display_owner_user = True
     event.save()
 
-    response = client.get(
-        reverse("calendar:event_detail", kwargs={"pk": event.pk})
-    )
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": event.pk}))
     assert "organiser-bio" not in response.content.decode()

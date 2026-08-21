@@ -14,6 +14,7 @@ Spec:
   - ?next survives signup, the code page and the welcome prompt, and a hostile
     next is refused.
 """
+
 import pytest
 from django.core import mail
 from django.urls import reverse
@@ -59,9 +60,7 @@ def test_login_does_not_reveal_whether_an_address_exists(
     """
     known = client.post(reverse("users:login"), {"email": single_user.email})
     mail.outbox = []
-    unknown = client.post(
-        reverse("users:login"), {"email": "nobody@example.invalid"}
-    )
+    unknown = client.post(reverse("users:login"), {"email": "nobody@example.invalid"})
 
     assert known.status_code == unknown.status_code == 302
     # Both land on the code-entry page; the token differs but the shape does not.

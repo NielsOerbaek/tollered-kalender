@@ -17,6 +17,7 @@ Spec:
     would be silently rejected by <input type="date">.
   - Loading an event and posting it straight back changes nothing.
 """
+
 import re
 
 import pytest
@@ -202,7 +203,10 @@ def test_loading_and_resaving_an_event_changes_nothing(
     silently strip an event's category on an untouched save.
     """
     event = event_factory(
-        name="Bymarknad", days=5, category="loppis", host=group,
+        name="Bymarknad",
+        days=5,
+        category="loppis",
+        host=group,
         owner_user=single_user,
     )
     client.force_login(single_user)
@@ -261,7 +265,9 @@ def test_a_new_event_can_be_given_a_category(
     )
     response = client.post(url, data)
 
-    assert response.status_code == 302, response.context["form"].errors if response.context else None
+    assert response.status_code == 302, (
+        response.context["form"].errors if response.context else None
+    )
     from tollered.apps.calendar.models import Event
 
     event = Event.objects.get(name="Alldeles ny")

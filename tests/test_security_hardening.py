@@ -13,6 +13,7 @@ Spec:
   - The event form's tag field offers the real categories, so saving cannot
     silently strip an event's category.
 """
+
 import pytest
 from django.conf import settings
 from django.test import Client
@@ -33,9 +34,7 @@ def test_csrf_middleware_is_installed():
 def test_post_without_a_csrf_token_is_rejected(default_sphere):
     """The default test client disables CSRF checks, so ask for them."""
     client = Client(enforce_csrf_checks=True)
-    response = client.post(
-        reverse("users:login"), {"email": "someone@example.org"}
-    )
+    response = client.post(reverse("users:login"), {"email": "someone@example.org"})
     assert response.status_code == 403
 
 
@@ -146,9 +145,7 @@ def test_an_existing_tag_is_preserved_as_a_choice(
 
 @pytest.mark.django_db
 def test_a_missing_event_is_a_404_not_a_500(client, default_sphere):
-    response = client.get(
-        reverse("calendar:event_detail", kwargs={"pk": 999999})
-    )
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": 999999}))
     assert response.status_code == 404
 
 
@@ -157,8 +154,6 @@ def test_unpublished_event_is_hidden_from_strangers(
     client, default_sphere, event_factory
 ):
     event = event_factory(name="Utkast", published=False)
-    response = client.get(
-        reverse("calendar:event_detail", kwargs={"pk": event.pk})
-    )
+    response = client.get(reverse("calendar:event_detail", kwargs={"pk": event.pk}))
     assert response.status_code == 404
     assert Event.objects.filter(pk=event.pk).exists(), "hidden, not deleted"

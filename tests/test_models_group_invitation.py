@@ -15,13 +15,13 @@ Spec:
   - Only one *open* invitation may exist per (group, email); accepted ones do
     not block a fresh invitation.
 """
+
 from datetime import timedelta
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.db.utils import IntegrityError
 from django.utils import timezone
-from tollered.apps.users.models import Group
 from tollered.apps.users.models import GroupInvitation
 from tollered.apps.users.models import User
 
@@ -50,9 +50,7 @@ def test_a_fresh_invitation_is_open(invite):
 
 @pytest.mark.django_db
 def test_invitation_expires(invite):
-    invite.created = timezone.now() - timedelta(
-        days=GroupInvitation.EXPIRY_DAYS + 1
-    )
+    invite.created = timezone.now() - timedelta(days=GroupInvitation.EXPIRY_DAYS + 1)
     invite.save(update_fields=["created"])
 
     assert invite.is_expired
@@ -123,9 +121,7 @@ def test_accepting_frees_the_address_to_be_invited_again(group, invite):
 
 @pytest.mark.django_db
 def test_the_same_address_can_be_invited_to_two_groups(group, other_group, invite):
-    second = GroupInvitation.objects.create(
-        group=other_group, email="ny@example.org"
-    )
+    second = GroupInvitation.objects.create(group=other_group, email="ny@example.org")
     assert second.is_open
 
 
@@ -135,9 +131,7 @@ def test_open_queryset_excludes_expired_and_accepted(group, invite):
     accepted.accept(User.objects.create(email="a@example.org"))
 
     expired = GroupInvitation.objects.create(group=group, email="b@example.org")
-    expired.created = timezone.now() - timedelta(
-        days=GroupInvitation.EXPIRY_DAYS + 1
-    )
+    expired.created = timezone.now() - timedelta(days=GroupInvitation.EXPIRY_DAYS + 1)
     expired.save(update_fields=["created"])
 
     open_ids = set(GroupInvitation.objects.open().values_list("pk", flat=True))

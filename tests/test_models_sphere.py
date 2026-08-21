@@ -12,6 +12,7 @@ Spec:
   - Deleting the *last* sphere is allowed — there is no other to promote.
   - get_by_id_or_default_cached falls back to the default for an unknown id.
 """
+
 import pytest
 from django.db.models import ProtectedError
 from tollered.apps.calendar.models import Sphere

@@ -18,10 +18,10 @@ Spec:
     requires the invited address, and is single use.
   - "Mina grupper" lists only the viewer's own groups.
 """
+
 import pytest
 from django.core import mail
 from django.urls import reverse
-from tollered.apps.users.models import Group
 from tollered.apps.users.models import GroupInvitation
 from tollered.apps.users.models import User
 
@@ -31,9 +31,7 @@ def members_url(group):
 
 
 def accept_url(invitation):
-    return reverse(
-        "calendar:group_invite_accept", kwargs={"token": invitation.token}
-    )
+    return reverse("calendar:group_invite_accept", kwargs={"token": invitation.token})
 
 
 # --- access -----------------------------------------------------------------
@@ -47,9 +45,7 @@ def test_member_list_requires_login(client, default_sphere, group):
 
 
 @pytest.mark.django_db
-def test_non_member_gets_404_not_403(
-    client, default_sphere, group, other_user
-):
+def test_non_member_gets_404_not_403(client, default_sphere, group, other_user):
     """403 would confirm the group exists and that you are not in it."""
     client.force_login(other_user)
     assert client.get(members_url(group)).status_code == 404
@@ -83,9 +79,7 @@ def test_member_can_invite(client, default_sphere, group, single_user):
 
 
 @pytest.mark.django_db
-def test_cannot_invite_an_existing_member(
-    client, default_sphere, group, single_user
-):
+def test_cannot_invite_an_existing_member(client, default_sphere, group, single_user):
     client.force_login(single_user)
     response = client.post(members_url(group), {"email": single_user.email})
     assert response.status_code == 200
@@ -129,9 +123,7 @@ def test_resend_rotates_the_token_and_restarts_the_clock(
 
 
 @pytest.mark.django_db
-def test_cancel_deletes_the_invitation(
-    client, default_sphere, group, single_user
-):
+def test_cancel_deletes_the_invitation(client, default_sphere, group, single_user):
     client.force_login(single_user)
     client.post(members_url(group), {"email": "ny@example.org"})
     invitation = GroupInvitation.objects.get(group=group)
@@ -229,9 +221,7 @@ def test_a_token_cannot_be_reused(
 
 
 @pytest.mark.django_db
-def test_an_unknown_token_renders_a_page_rather_than_500ing(
-    client, default_sphere
-):
+def test_an_unknown_token_renders_a_page_rather_than_500ing(client, default_sphere):
     url = reverse(
         "calendar:group_invite_accept",
         kwargs={"token": "00000000-0000-0000-0000-000000000000"},
@@ -262,17 +252,13 @@ def test_my_groups_lists_only_your_own(
 
 
 @pytest.mark.django_db
-def test_my_groups_is_empty_when_signed_out(
-    client, default_sphere, group
-):
+def test_my_groups_is_empty_when_signed_out(client, default_sphere, group):
     response = client.get(reverse("calendar:group_list"))
     assert list(response.context["my_groups"]) == []
 
 
 @pytest.mark.django_db
-def test_invitation_subject_is_swedish(
-    client, default_sphere, group, single_user
-):
+def test_invitation_subject_is_swedish(client, default_sphere, group, single_user):
     """A new gettext string with no catalogue entry goes out in English."""
     client.force_login(single_user)
     mail.outbox = []
