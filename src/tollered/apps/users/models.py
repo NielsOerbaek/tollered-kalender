@@ -262,3 +262,108 @@ class UserApiToken(models.Model):
         default=False,
         help_text="A token should be viewed once by the user. Then it will be impossible to view it again.",
     )
+
+
+class GroupInvitationQuerySet(models.QuerySet):
+    def open(self):
+        """Invitations that can still be accepted."""
+        cutoff = timezone.now() - timedelta(days=GroupInvitation.EXPIRY_DAYS)
+        return self.filter(accepted=None, created__gte=cutoff)
+
+
+class GroupInvitation(models.Model):
+    """
+    An invitation for an email address to join a Group.
+
+    Membership is the site's only permission concept: being in Group.members
+    is what lets someone edit the group and post events as it. So an
+    invitation is effectively a grant of those rights, and is treated
+    accordingly — single use, time limited, and only acceptable while signed
+    in as the address that was invited.
+
+    Upstream's group dashboard promised "Invites coming soon"; this is it.
+    """
+
+    EXPIRY_DAYS = 14
+
+    group = models.ForeignKey(
+        "users.Group", on_delete=models.CASCADE, related_name="invitations"
+    )
+    # Stored lowercased to match how User.email is normalised, so the
+    # accept-time comparison is a plain equality check.
+    email = models.EmailField(verbose_name=_("e-postadress"))
+    token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+
+    invited_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="sent_group_invitations",
+    )
+    created = models.DateTimeField(auto_now_add=True)
+
+    accepted = models.DateTimeField(null=True, blank=True)
+    accepted_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="accepted_group_invitations",
+    )
+
+    objects = GroupInvitationQuerySet.as_manager()
+
+    class Meta:
+        ordering = ("-created",)
+        verbose_name = _("gruppinbjudan")
+        verbose_name_plural = _("gruppinbjudningar")
+        constraints = [
+            # One live invitation per address per group. Re-inviting deletes
+            # the old row first rather than piling up tokens that all work.
+            models.UniqueConstraint(
+                fields=["group", "email"],
+                condition=models.Q(accepted=None),
+                name="unique_open_invitation_per_group_email",
+            )
+        ]
+
+    def __str__(self):
+        return "{} -> {}".format(self.email, self.group.name)
+
+    def save(self, *args, **kwargs):
+        if self.email:
+            self.email = self.email.strip().lower()
+        return super().save(*args, **kwargs)
+
+    @property
+    def expires(self):
+        return self.created + timedelta(days=self.EXPIRY_DAYS)
+
+    @property
+    def is_expired(self):
+        if not self.created:
+            return False
+        return timezone.now() > self.expires
+
+    @property
+    def is_open(self):
+        return self.accepted is None and not self.is_expired
+
+    def can_be_accepted_by(self, user):
+        """
+        The invited address must be the one signed in.
+
+        Deliberately strict: the link grants edit rights over a village
+        group's page and the ability to post events in its name, so holding
+        the link is not on its own enough.
+        """
+        if not user or not user.is_authenticated:
+            return False
+        return (user.email or "").strip().lower() == self.email
+
+    def accept(self, user):
+        self.group.members.add(user)
+        self.accepted = timezone.now()
+        self.accepted_by = user
+        self.save(update_fields=["accepted", "accepted_by"])

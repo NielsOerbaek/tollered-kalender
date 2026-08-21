@@ -1,0 +1,43 @@
+{% extends "users/mail/base.html" %}
+
+{% block subject %}Inbjudan till {{ group.name }}{% endblock %}
+{% block preheader %}Du har blivit inbjuden till gruppen {{ group.name }} i Tollereds kalender.{% endblock %}
+
+{% block heading %}
+<h1 style="margin:0 0 18px; color:#1C201C; font-family:Georgia,'Times New Roman',serif; font-weight:normal; font-size:26px; line-height:1.2; letter-spacing:-0.5px;">Inbjudan till {{ group.name }}</h1>
+{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 18px;">
+  {% if invited_by %}<strong style="color:#1C201C;">{{ invited_by.get_display_name }}</strong> har{% else %}Någon har{% endif %}
+  bjudit in dig till gruppen <strong style="color:#1C201C;">{{ group.name }}</strong> i Tollereds kalender.
+</p>
+
+<p style="margin:0 0 20px;">
+  Som medlem kan du ändra gruppens uppgifter och lägga upp händelser i gruppens namn.
+</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;">
+<tr>
+  <td style="background:#8E3B2A; border-radius:3px;">
+    <a href="{{ protocol }}://{{ domain }}{{ accept_url }}"
+       style="display:inline-block; padding:13px 24px; color:#F4F1EA; font-family:Helvetica,Arial,sans-serif; font-size:15px; font-weight:bold; text-decoration:none;">Gå med i gruppen</a>
+  </td>
+</tr>
+</table>
+
+<p style="margin:0 0 14px; color:#4E5349; font-size:14px;">
+  Länken gäller i {{ invitation.EXPIRY_DAYS }} dagar och kan bara användas en gång.
+  Du behöver vara inloggad med <strong>{{ invitation.email }}</strong> för att gå med —
+  har du inget konto skapar du ett med samma adress först.
+</p>
+
+<p style="margin:0 0 14px; color:#4E5349; font-size:14px;">
+  Fungerar inte knappen kan du klistra in adressen i webbläsaren:<br>
+  <a href="{{ protocol }}://{{ domain }}{{ accept_url }}" style="color:#8E3B2A; word-break:break-all;">{{ protocol }}://{{ domain }}{{ accept_url }}</a>
+</p>
+
+<p style="margin:0; color:#6E7269; font-size:13px;">
+  Känner du inte igen det här kan du strunta i mejlet — ingenting händer förrän du klickar.
+</p>
+{% endblock %}

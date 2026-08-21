@@ -8,16 +8,62 @@
 
 {% block content %}
 
-{% if groups %}
-<div class="panel__chips" style="margin-top: 32px;">
-  {% for group in groups %}
-  <a class="panel__chip" href="{% url "calendar:group_detail" pk=group.pk %}">
-    {{ group.name }}{% if group.event_count %} <span class="muted">{{ group.event_count }}</span>{% endif %}
-  </a>
-  {% endfor %}
+{% if my_groups %}
+<section class="formsection">
+  <h2 class="formsection__title">Mina grupper</h2>
+  <p class="formsection__lead">
+    Grupper du är med i. Du kan ändra deras uppgifter, lägga upp händelser i
+    deras namn och bjuda in fler.
+  </p>
+
+  <div class="panel">
+    <div class="panel__items">
+      {% for group in my_groups %}
+      {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+      <div class="mygroup">
+        <div>
+          <div class="panel__item-title">
+            <a href="{% url "calendar:group_detail" pk=group.pk %}">{{ group.name }}</a>
+          </div>
+          <div class="panel__item-meta">
+            {{ group.members.count }} medlem{{ group.members.count|pluralize:"mar" }}
+          </div>
+        </div>
+        <div class="mygroup__actions">
+          <a class="button" href="{% url "calendar:group_members" pk=group.pk %}">Medlemmar &amp; inbjudningar</a>
+          <a class="button" href="{% url "calendar:group_update" pk=group.pk %}">Ändra uppgifter</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="formsection">
+  {% if my_groups %}<h2 class="formsection__title">Alla grupper</h2>{% endif %}
+
+  {% if groups %}
+  <div class="panel__chips">
+    {% for group in groups %}
+    <a class="panel__chip" href="{% url "calendar:group_detail" pk=group.pk %}">
+      {{ group.name }}{% if group.event_count %} <span class="muted">{{ group.event_count }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="emptystate">Inga grupper har lagt upp något än.</p>
+  {% endif %}
+</section>
+
+{% if user.is_authenticated and not my_groups %}
+<div class="sidenote">
+  <p>
+    Du är inte med i någon grupp än. Grupper skapas när du lägger upp en
+    händelse och väljer <em>En ny grupp</em> som arrangör — sedan kan du bjuda
+    in fler.
+  </p>
 </div>
-{% else %}
-<p class="emptystate">Inga grupper har lagt upp något än.</p>
 {% endif %}
 
 {% endblock %}

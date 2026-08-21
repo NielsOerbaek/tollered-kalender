@@ -226,3 +226,27 @@ class UserTokenForm(forms.ModelForm):
         help_texts = {
             "comment": "It's a good idea to write a comment about where the token is used so it's easy to revoke later. For instance 'test token' or 'shared with devs'.",
         }
+
+
+class GroupInviteForm(forms.Form):
+    """Invite one email address into a group."""
+
+    email = forms.EmailField(
+        label="E-postadress",
+        help_text=(
+            "Personen får ett mejl med en länk. Hen behöver logga in med just "
+            "den här adressen för att gå med."
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        self.group = kwargs.pop("group")
+        super().__init__(*args, **kwargs)
+
+    def clean_email(self):
+        email = (self.cleaned_data["email"] or "").strip().lower()
+
+        if self.group.members.filter(email__iexact=email).exists():
+            raise forms.ValidationError("Den personen är redan med i gruppen.")
+
+        return email

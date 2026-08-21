@@ -1,0 +1,92 @@
+{% extends base_template_name|default:"base.html" %}
+{% load tollered_utils %}
+
+{% block page_title %}Medlemmar i {{ group.name }}{% endblock %}
+{% block nav_groups %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}{{ group.name }}<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Medlemmar kan ändra gruppens uppgifter och lägga upp händelser i gruppens namn.{% endblock %}
+
+{% block content %}
+
+<div class="authpage authpage--wide">
+
+  <div class="authpage__links" style="margin-top:0;">
+    <p>
+      <a href="{% url 'calendar:group_detail' pk=group.pk %}">Gruppens sida</a>
+      &nbsp;·&nbsp;
+      <a href="{% url 'calendar:group_update' pk=group.pk %}">Ändra uppgifter</a>
+    </p>
+  </div>
+
+  <section class="formsection">
+    <h2 class="formsection__title">Medlemmar</h2>
+
+    <div class="panel">
+      <div class="panel__items">
+        {% for member in members %}
+        {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+        <div>
+          <div class="panel__item-title">
+            {{ member.get_display_name }}{% if member == user %} <span class="badge-secondary">du</span>{% endif %}
+          </div>
+          <div class="panel__item-meta">{{ member.email }}</div>
+        </div>
+        {% empty %}
+        <p class="panel__empty">Gruppen har inga medlemmar än.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="formsection">
+    <h2 class="formsection__title">Bjud in någon</h2>
+    <p class="formsection__lead">
+      Alla medlemmar kan bjuda in fler. Den du bjuder in får ett mejl med en
+      länk och behöver logga in med samma adress för att gå med.
+    </p>
+
+    <form method="post" action="">
+      {% csrf_token %}
+      {% tollered_form invite_form %}
+      <div class="submit-row">
+        <button type="submit" class="button-big">Skicka inbjudan</button>
+      </div>
+    </form>
+
+    {% if invitations %}
+    <h3 class="formsection__subtitle">Väntar på svar</h3>
+    <div class="panel">
+      <div class="panel__items">
+        {% for invitation in invitations %}
+        {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+        <div>
+          <div class="panel__item-title">{{ invitation.email }}</div>
+          <div class="panel__item-meta">
+            Skickad {{ invitation.created|date:"j F" }}{% if invitation.invited_by %} av {{ invitation.invited_by.get_display_name }}{% endif %}
+            — gäller till {{ invitation.expires|date:"j F" }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if is_member %}
+  <section class="formsection">
+    <h2 class="formsection__title">Lämna gruppen</h2>
+    <p class="formsection__lead">
+      Du slutar kunna ändra gruppens uppgifter och lägga upp händelser i dess
+      namn. Händelser du redan lagt upp ligger kvar.
+    </p>
+    <form method="post" action="">
+      {% csrf_token %}
+      <button type="submit" name="leave" value="1" class="button">Lämna {{ group.name }}</button>
+    </form>
+  </section>
+  {% endif %}
+
+</div>
+
+{% endblock %}

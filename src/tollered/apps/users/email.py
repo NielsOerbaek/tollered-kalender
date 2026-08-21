@@ -5,6 +5,7 @@ from django.contrib.sites.shortcuts import get_current_site
 from django.core.mail.message import EmailMultiAlternatives
 from django.template import TemplateDoesNotExist
 from django.template import loader
+from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
@@ -164,3 +165,25 @@ class UserEventPublishReminder(BaseEmail):
 
     def __init__(self, *args, **kwargs):
         super().__init__(None, *args, **kwargs)
+
+
+class GroupInvite(BaseEmail):
+    """Invitation to join a group. Sent to an address, not to a User."""
+
+    template = "users/mail/group_invite.txt"
+    default_subject = _("Tollereds kalender: Invitation to a group")
+
+    def __init__(self, request, *args, **kwargs):
+        self.invitation = kwargs.pop("invitation")
+        kwargs.setdefault("to", [self.invitation.email])
+        super().__init__(request, *args, **kwargs)
+
+    def get_context_data(self):
+        c = super().get_context_data()
+        c["invitation"] = self.invitation
+        c["group"] = self.invitation.group
+        c["invited_by"] = self.invitation.invited_by
+        c["accept_url"] = reverse(
+            "calendar:group_invite_accept", kwargs={"token": self.invitation.token}
+        )
+        return c

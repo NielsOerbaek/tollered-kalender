@@ -771,3 +771,31 @@
     margin-top: 18px;
   }
 }
+
+// --- "Mina grupper" row -----------------------------------------------------
+// Name and member count on the left, the two things a member can actually do
+// on the right. Stacks on narrow screens.
+
+.mygroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .button {
+      font-size: 13px;
+      padding: 7px 13px;
+    }
+  }
+
+  @include at-mobile {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -30,6 +30,17 @@ urlpatterns = [
     path("locations/", views.LocationListView.as_view(), name="location_list"),
     path("search/", views.EventSearchView.as_view(), name="event_search_query"),
     path("group/<int:pk>/", views.GroupDetailView.as_view(), name="group_detail"),
+    # Group membership: the member list doubles as the invite form.
+    path(
+        "group/<int:pk>/medlemmar/",
+        views.GroupMembersView.as_view(),
+        name="group_members",
+    ),
+    path(
+        "group/inbjudan/<uuid:token>/",
+        views.GroupInvitationAcceptView.as_view(),
+        name="group_invite_accept",
+    ),
     path(
         "location/<int:pk>/", views.LocationDetailView.as_view(), name="location_detail"
     ),

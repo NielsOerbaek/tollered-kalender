@@ -1,0 +1,96 @@
+{% extends base_template_name|default:"base.html" %}
+
+{% block page_title %}Inbjudan{% endblock %}
+{% block nav_groups %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Inbjudan<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}{% if group %}Du har blivit inbjuden till {{ group.name }}.{% else %}Den här inbjudan gick inte att hitta.{% endif %}{% endblock %}
+
+{% block content %}
+
+<div class="authpage">
+
+  {% if not invitation %}
+    <div class="alert alert-warning" role="alert">
+      Vi hittar ingen inbjudan med den länken. Den kan ha använts redan, eller
+      så är adressen avkortad av mejlprogrammet.
+    </div>
+    <div class="authpage__links">
+      <p><a href="{% url 'calendar:group_list' %}">Se grupperna i byn</a></p>
+    </div>
+
+  {% elif already_member %}
+    <div class="alert alert-success" role="alert">
+      Du är redan med i {{ group.name }}.
+    </div>
+    <div class="authpage__links">
+      <p><a href="{% url 'calendar:group_members' pk=group.pk %}">Till gruppens medlemmar</a></p>
+    </div>
+
+  {% elif not invitation.is_open %}
+    <div class="alert alert-warning" role="alert">
+      {% if invitation.accepted %}
+        Den här inbjudan är redan använd.
+      {% else %}
+        Den här inbjudan har gått ut. Be någon i gruppen skicka en ny.
+      {% endif %}
+    </div>
+    <div class="authpage__links">
+      <p><a href="{% url 'calendar:group_list' %}">Se grupperna i byn</a></p>
+    </div>
+
+  {% else %}
+
+    <div class="panel">
+      <div class="panel__label">INBJUDAN</div>
+      <div class="panel__items">
+        <div>
+          <div class="panel__item-title">{{ group.name }}</div>
+          <div class="panel__item-meta">
+            {% if invitation.invited_by %}Inbjuden av {{ invitation.invited_by.get_display_name }}{% endif %}
+            — till {{ invitation.email }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      Går du med kan du ändra gruppens uppgifter och lägga upp händelser i
+      gruppens namn.
+    </p>
+
+    {% if can_accept %}
+      <form method="post" action="">
+        {% csrf_token %}
+        <div class="submit-row">
+          <button type="submit" class="button-big">Gå med i {{ group.name }}</button>
+        </div>
+      </form>
+
+    {% elif not user.is_authenticated %}
+      <div class="alert alert-info" role="alert">
+        Logga in med <strong>{{ invitation.email }}</strong> för att gå med.
+        Har du inget konto skapar du ett med samma adress.
+      </div>
+      <div class="authpage__links">
+        <p><a href="{% url 'users:login' %}?steg=in&next={{ request.path|urlencode }}">Logga in</a></p>
+        <p><a href="{% url 'users:signup' %}?next={{ request.path|urlencode }}">Skapa konto</a></p>
+      </div>
+
+    {% else %}
+      <div class="alert alert-warning" role="alert">
+        Inbjudan gäller <strong>{{ invitation.email }}</strong>, men du är
+        inloggad som <strong>{{ user.email }}</strong>. Logga in med den
+        inbjudna adressen, eller be någon i gruppen skicka en inbjudan till
+        den adress du använder.
+      </div>
+      <div class="authpage__links">
+        <p><a href="{% url 'users:logout' %}">Logga ut</a></p>
+      </div>
+    {% endif %}
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

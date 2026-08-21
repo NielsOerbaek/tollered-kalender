@@ -24,10 +24,13 @@ from django.views.generic.edit import CreateView
 from django.views.generic.edit import UpdateView
 from django.views.generic.list import ListView
 from tollered.apps.calendar.utils import get_now
+from tollered.apps.users import email as email_module
+from tollered.apps.users import forms as user_forms
 from tollered.apps.users.forms import GroupForm
 from tollered.apps.users.forms import GroupLinkFormSet
 from tollered.apps.users.forms import LocationForm
 from tollered.apps.users.models import Group
+from tollered.apps.users.models import GroupInvitation as UserGroupInvitation
 from tollered.apps.users.models import Location
 from ratelimit.decorators import ratelimit
 
@@ -224,6 +227,18 @@ class GroupListView(ListView):
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
+        # "Mina grupper": the ones the viewer can actually act on. Shown above
+        # the public list so a member lands on their own groups first.
+        if self.request.user.is_authenticated:
+            c["my_groups"] = (
+                Group.objects.filter(
+                    members=self.request.user, deactivated=False
+                )
+                .distinct()
+                .order_by("name")
+            )
+        else:
+            c["my_groups"] = Group.objects.none()
         if self.request.htmx:
             c["base_template_name"] = "base_partial.html"
         else:
@@ -1240,3 +1255,133 @@ class LocationUpdateView(GroupUpdateMixin, UpdateView):
         c = super().get_context_data(**kwargs)
         c["opening_hours"] = self.opening_hours_form
         return c
+
+
+class GroupMembersView(DetailView):
+    """
+    Members of a group, with the invite form.
+
+    Only members (and superusers) see this: membership is the site's
+    permission concept, so the member list is not public.
+    """
+
+    template_name = "calendar/group/members.html"
+    context_object_name = "group"
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self):
+        qs = Group.objects.filter(deactivated=False)
+        if not self.request.user.is_superuser:
+            qs = qs.filter(members=self.request.user)
+        return qs
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["members"] = self.object.members.all().order_by("nick", "email")
+        c["invitations"] = self.object.invitations.open().order_by("-created")
+        c["invite_form"] = kwargs.get("invite_form") or user_forms.GroupInviteForm(
+            group=self.object
+        )
+        c["is_member"] = self.object.members.filter(pk=self.request.user.pk).exists()
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
+        return c
+
+    @method_decorator(
+        ratelimit(group="tollered_invite", key="user", rate="20/d", method="POST", block=True)
+    )
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+
+        if "leave" in request.POST:
+            return self._leave(request)
+
+        form = user_forms.GroupInviteForm(request.POST, group=self.object)
+        if not form.is_valid():
+            context = self.get_context_data(object=self.object, invite_form=form)
+            return self.render_to_response(context)
+
+        email = form.cleaned_data["email"]
+        # Re-inviting replaces the old token rather than leaving two live
+        # links pointing at the same grant.
+        UserGroupInvitation.objects.filter(
+            group=self.object, email=email, accepted=None
+        ).delete()
+        invitation = UserGroupInvitation.objects.create(
+            group=self.object, email=email, invited_by=request.user
+        )
+        email_module.GroupInvite(
+            request, invitation=invitation
+        ).send_with_feedback(
+            success_msg="Inbjudan skickad till {}.".format(email)
+        )
+        return redirect("calendar:group_members", pk=self.object.pk)
+
+    def _leave(self, request):
+        group = self.object
+        if group.members.filter(pk=request.user.pk).exists():
+            group.members.remove(request.user)
+            messages.success(
+                request, "Du är inte längre med i {}.".format(group.name)
+            )
+        return redirect("calendar:group_list")
+
+
+class GroupInvitationAcceptView(TemplateView):
+    """
+    Landing page for an invitation link.
+
+    Renders what is being offered and by whom, then joins on POST. A GET never
+    changes anything — mail clients and link scanners routinely fetch URLs, and
+    a scanner should not be able to join someone to a group.
+    """
+
+    template_name = "calendar/group/invite_accept.html"
+
+    def get_invitation(self):
+        return UserGroupInvitation.objects.filter(
+            token=self.kwargs["token"]
+        ).select_related("group", "invited_by").first()
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        invitation = self.get_invitation()
+        c["invitation"] = invitation
+        c["group"] = invitation.group if invitation else None
+        c["can_accept"] = bool(
+            invitation
+            and invitation.is_open
+            and invitation.can_be_accepted_by(self.request.user)
+        )
+        c["already_member"] = bool(
+            invitation
+            and self.request.user.is_authenticated
+            and invitation.group.members.filter(pk=self.request.user.pk).exists()
+        )
+        c["base_template_name"] = "base.html"
+        return c
+
+    def post(self, request, *args, **kwargs):
+        invitation = self.get_invitation()
+        if not invitation or not invitation.is_open:
+            messages.error(request, "Inbjudan gäller inte längre.")
+            return redirect("calendar:group_list")
+        if not invitation.can_be_accepted_by(request.user):
+            messages.error(
+                request,
+                "Inbjudan gäller adressen {}. Logga in med den adressen för att gå med.".format(
+                    invitation.email
+                ),
+            )
+            return redirect("calendar:group_invite_accept", token=invitation.token)
+
+        invitation.accept(request.user)
+        messages.success(
+            request, "Du är nu med i {}.".format(invitation.group.name)
+        )
+        return redirect("calendar:group_members", pk=invitation.group.pk)

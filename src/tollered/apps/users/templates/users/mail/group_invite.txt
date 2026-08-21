@@ -1,0 +1,15 @@
+{% extends "users/mail/base.txt" %}
+
+{% block greeting %}Hej,{% endblock %}
+
+{% block content %}{% if invited_by %}{{ invited_by.get_display_name }} har{% else %}Någon har{% endif %} bjudit in dig till gruppen "{{ group.name }}" i Tollereds kalender.
+
+Som medlem kan du ändra gruppens uppgifter och lägga upp händelser i gruppens namn.
+
+Gå med här:
+
+{{ protocol }}://{{ domain }}{{ accept_url }}
+
+Länken gäller i {{ invitation.EXPIRY_DAYS }} dagar. Du behöver logga in med just den här adressen ({{ invitation.email }}) för att kunna gå med. Har du inget konto skapar du ett med samma adress först.
+
+Känner du inte igen det här kan du strunta i mejlet — ingenting händer förrän du klickar.{% endblock %}
