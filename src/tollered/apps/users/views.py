@@ -1,4 +1,5 @@
 import uuid
+from urllib.parse import quote
 
 from django.conf import settings
 from django.contrib import messages
@@ -235,6 +236,20 @@ class LoginTokenView(FormView, RedirectURLMixin):
         # Find a suitable backend.
         form.user.use_token()
         login(self.request, form.user, backend=settings.AUTHENTICATION_BACKENDS[0])
+
+        # A freshly confirmed account has no name yet, and a name is what shows
+        # on everything they post. Ask once, here, rather than letting the
+        # first event go out signed "Namnlös användare". Only for accounts that
+        # just came through signup — an existing user who has never set a nick
+        # should not be diverted every time they log in.
+        pending_id = self.request.session.pop("user_confirm_pending_id", None)
+        if pending_id == form.user.pk and not form.user.nick:
+            url = reverse("users:update") + "?valkommen=1"
+            next_url = self.get_redirect_url()
+            if next_url:
+                url += "&next=" + quote(next_url)
+            return remember_account(HttpResponseRedirect(url))
+
         return remember_account(HttpResponseRedirect(self.get_success_url()))
 
     def get_success_url(self):
@@ -307,9 +322,13 @@ class SignupView(FormView):
         # Redirect straight to a valid token login page or a dummy one in case
         # we allow for this...
         if getattr(settings, "TOLLERED_TOKEN_ALLOW_REDIRECT", False):
-            return redirect(
-                "users:login_token", token=user.token_uuid if user else uuid.uuid4()
+            url = reverse(
+                "users:login_token",
+                kwargs={"token": user.token_uuid if user else uuid.uuid4()},
             )
+            if next_url:
+                url += "?next=" + quote(next_url)
+            return redirect(url)
         else:
             return redirect("users:signup_confirm")
 
@@ -364,7 +383,21 @@ class UserUpdate(UpdateView):
             self.request,
             _("Your profile updates were saved."),
         )
+        # Came here from the welcome prompt with somewhere to be? Carry on.
+        next_url = self.request.POST.get("next") or ""
+        if next_url and url_has_allowed_host_and_scheme(
+            url=next_url,
+            allowed_hosts={self.request.get_host()},
+            require_https=self.request.is_secure(),
+        ):
+            return redirect(next_url)
         return redirect("users:update")
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        c["is_welcome"] = self.request.GET.get("valkommen") == "1"
+        c["next"] = self.request.GET.get("next", "")
+        return c
 
 
 class TokenListView(ListView):

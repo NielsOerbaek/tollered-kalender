@@ -71,7 +71,7 @@ comment is single-line only, so a multi-line one leaves the tags inside it live.
           <a class="mainnav__link{% block nav_places %}{% endblock %}" href="{% url "calendar:location_list" %}">Platser</a>
           <a class="mainnav__link{% block nav_about %}{% endblock %}" href="{% url "news:about" %}">Om kalendern</a>
           {% if user.is_authenticated %}
-            <a class="mainnav__link" href="{% url "calendar:event_dashboard" %}">Mina händelser</a>
+            <a class="mainnav__link{% block nav_profile %}{% endblock %}" href="{% url "users:update" %}">Min profil</a>
             <a class="mainnav__link" href="{% url "users:logout" %}">Logga ut</a>
           {% else %}
             <a class="mainnav__link" href="{% url "users:login" %}">Logga in</a>
@@ -93,11 +93,11 @@ comment is single-line only, so a multi-line one leaves the tags inside it live.
               <li><a href="{% url "news:about" %}">Om kalendern</a></li>
               <li><a href="{% url "calendar:event_create" %}">Lägg upp något</a></li>
               {% if user.is_authenticated %}
+                <li><a href="{% url "users:update" %}">Min profil</a></li>
                 <li><a href="{% url "calendar:event_dashboard" %}">Mina händelser</a></li>
                 {% if user.is_superuser or user|has_locations %}
                 <li><a href="{% url "calendar:group_dashboard" %}">Grupper &amp; platser</a></li>
                 {% endif %}
-                <li><a href="{% url "users:update" %}">Profil</a></li>
                 <li><a href="{% url "users:logout" %}">Logga ut</a></li>
               {% else %}
                 <li><a href="{% url "users:login" %}">Logga in</a></li>

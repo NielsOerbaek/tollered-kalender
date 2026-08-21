@@ -71,6 +71,15 @@ class User(PermissionsMixin, AbstractBaseUser):
             "This name is displayed at events that you host or to other members of groups that you are in."
         ),
     )
+    bio = models.TextField(
+        blank=True,
+        max_length=400,
+        verbose_name="kort presentation",
+        help_text=(
+            "Några rader om dig eller vad du håller på med. Visas på händelser "
+            "där du står som arrangör. Frivilligt."
+        ),
+    )
     email = models.EmailField(
         unique=True,
         verbose_name=_("email"),

@@ -75,7 +75,8 @@
   // The radio itself sits in the label's ::before, but keep it reachable and
   // focusable rather than display:none, which would take it out of the tab
   // order and off screen readers.
-  > input[type="radio"] {
+  > input[type="radio"],
+  > input[type="checkbox"] {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -103,6 +104,11 @@
     }
   }
 
+  // A checkbox variant of the same card reads as a square.
+  & > input[type="checkbox"] + &__label::before {
+    border-radius: $radius;
+  }
+
   &__panel {
     display: none;
     padding: 4px 18px 20px;
@@ -117,22 +123,22 @@
   // with `>`, which is invalid CSS and silently dropped by every browser.
   // That is exactly how this shipped broken the first time: the cards
   // highlighted (that rule began with `&`) but no panel ever opened.
-  & > input[type="radio"]:checked ~ &__panel {
+  & > input:checked ~ &__panel {
     display: block;
   }
 
-  &:has(> input[type="radio"]:checked) {
+  &:has(> input:checked) {
     border-color: $green-dark;
     background: $paper-raised;
   }
 
-  & > input[type="radio"]:checked + &__label::before {
+  & > input:checked + &__label::before {
     border-color: $rust;
     box-shadow: inset 0 0 0 4px $rust;
   }
 
   // Keyboard focus has to be visible even though the input is transparent.
-  & > input[type="radio"]:focus-visible + &__label::before {
+  & > input:focus-visible + &__label::before {
     outline: 2px solid $rust;
     outline-offset: 2px;
   }
@@ -298,4 +304,18 @@
     color: $ink-muted;
     margin: 0;
   }
+}
+
+// --- Organiser bio ----------------------------------------------------------
+// Shown under "Upplagd av …" on an event page when the person has written one.
+
+.organiser-bio {
+  font-family: $font-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: $ink-3;
+  max-width: 58ch;
+  margin: 4px 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid $line;
 }

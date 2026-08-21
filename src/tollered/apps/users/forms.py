@@ -154,12 +154,35 @@ class UpdateForm(SetPasswordForm, forms.ModelForm):
             self.user.save()
         return self.user
 
+    def clean_bio(self):
+        # max_length on a TextField is not enforced by the database, only by
+        # the form — state the limit rather than truncating silently.
+        bio = (self.cleaned_data.get("bio") or "").strip()
+        if len(bio) > 400:
+            raise forms.ValidationError(
+                "Håll presentationen under 400 tecken (du har {}).".format(len(bio))
+            )
+        return bio
+
     class Meta:
         model = models.User
         fields = (
             "nick",
+            "bio",
             "language_code",
         )
+        labels = {
+            "nick": "Namn",
+        }
+        help_texts = {
+            "nick": (
+                "Visas på det du lägger upp. Ditt riktiga namn eller vad "
+                "grannarna kallar dig — inte din e-postadress."
+            ),
+        }
+        widgets = {
+            "bio": forms.Textarea(attrs={"rows": 4, "maxlength": 400}),
+        }
 
 
 class LocationForm(forms.ModelForm):

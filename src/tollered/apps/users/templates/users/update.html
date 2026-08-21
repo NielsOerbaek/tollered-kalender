@@ -1,69 +1,96 @@
 {% extends "base.html" %}
+{% load tollered_utils %}
 
-{% block page_title %}Din profil{% endblock %}
+{% block page_title %}Min profil{% endblock %}
+{% block nav_profile %} mainnav__link--active{% endblock %}
 
-{% block hero_title %}Din profil{% endblock %}
-{% block hero_lead %}Namnet som visas när du lägger upp något, vilket språk sidan ska vara på, och ett lösenord om du vill ha ett.{% endblock %}
+{% block hero_title %}{% if is_welcome %}Välkommen<span class="hero__accent">!</span>{% else %}Min profil<span class="hero__accent">.</span>{% endif %}{% endblock %}
+{% block hero_lead %}{% if is_welcome %}Kontot är klart. Berätta vad du heter, så vet grannarna vem som lagt upp något.{% else %}Namnet som visas när du lägger upp något, en kort presentation om du vill, och vilket språk sidan ska vara på.{% endif %}{% endblock %}
 
 {% block content %}
 
 <div class="authpage authpage--wide">
 
-  <div class="panel">
-    <div class="panel__label">E-POSTADRESS</div>
-    <div class="panel__items">
-      <div>
-        <div class="panel__item-title">{{ user.email }}</div>
-        <p class="authpage__note">Adressen går inte att ändra själv än. Hör av dig till oss om den behöver bytas.</p>
-      </div>
-    </div>
+  {% if is_welcome %}
+  <div class="alert alert-success" role="alert">
+    Din e-postadress är bekräftad. Fyll i ditt namn nedan — det tar tio sekunder
+    och är det enda vi behöver.
   </div>
+  {% endif %}
 
-  <form method="POST" action="" class="tollered-table-form">
+  <form method="POST" action="" class="profileform">
 
     {% include "includes/forms/formerrors.html" %}
-
-    {% if form.errors %}
-    <div class="message message__error">
-      Något blev fel. Titta igenom fälten nedan.
-    </div>
-    {% endif %}
-
     {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
 
-    <table>
-      {% include "includes/forms/formfield_tr.html" with field=form.nick %}
-      {% include "includes/forms/formfield_tr.html" with field=form.language_code %}
-    </table>
+    <section class="formsection">
+      <h2 class="formsection__title">Om dig</h2>
 
-    <div class="collapsible-bar collapsible-bar-show-input">
-      <input type="checkbox" value="true" name="{{ form.change_password.html_name }}" id="id_{{ form.change_password.html_name }}_0"{% if form.change_password.value %} checked="true"{% endif %}>
-      <label class="collapsible-title" for="id_{{ form.change_password.html_name }}_0">
-        Sätt eller byt lösenord
-      </label>
+      {% include "includes/forms/formfield.html" with field=form.nick %}
+      {% include "includes/forms/formfield.html" with field=form.bio %}
+    </section>
 
-      <div class="collapsible-content">
-        <table>
-          {% include "includes/forms/formfield_tr.html" with field=form.new_password1 %}
-          {% include "includes/forms/formfield_tr.html" with field=form.new_password2 %}
-        </table>
+    <section class="formsection">
+      <h2 class="formsection__title">Inställningar</h2>
+
+      {% include "includes/forms/formfield.html" with field=form.language_code %}
+
+      <div class="form-group row">
+        <div class="col-md-4">
+          <label class="form-label form-control-label">E-postadress</label>
+        </div>
+        <div class="col-md-8">
+          <p class="authpage__token">{{ user.email }}</p>
+          <p class="form-help text-muted">
+            Adressen går inte att ändra själv än. Hör av dig till oss om den
+            behöver bytas.
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="submit-row">
+    <section class="formsection">
+      <h2 class="formsection__title">Lösenord</h2>
+      <p class="formsection__lead">
+        Du behöver inget — inloggningslänken via e-post räcker. Vill du ändå ha
+        ett kan du sätta det här.
+      </p>
+
+      <div class="radiocard-group">
+        <div class="radiocard">
+          <input type="checkbox" value="true" name="{{ form.change_password.html_name }}"
+                 id="id_{{ form.change_password.html_name }}_0"
+                 {% if form.change_password.value %}checked="checked"{% endif %}>
+          <label class="radiocard__label" for="id_{{ form.change_password.html_name }}_0">
+            Sätt eller byt lösenord
+          </label>
+          <div class="radiocard__panel">
+            {% include "includes/forms/formfield.html" with field=form.new_password1 %}
+            {% include "includes/forms/formfield.html" with field=form.new_password2 %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="formactions">
       <button type="submit" class="button-big">Spara profilen</button>
+      {% if is_welcome %}
+      <p class="formactions__note">Du kan ändra det här när som helst.</p>
+      {% endif %}
     </div>
 
   </form>
 
-  <div class="authpage__section">
-    <h2 class="title">Mer</h2>
+  <section class="formsection">
+    <h2 class="formsection__title">Mer</h2>
     <div class="authpage__links">
-      <a href="{% url "calendar:event_dashboard" %}">Mina händelser</a>
-      <a href="{% url "users:token_list" %}">API-nycklar</a>
-      <a href="{% url "users:logout" %}">Logga ut</a>
+      <p><a href="{% url "calendar:event_dashboard" %}">Mina händelser</a></p>
+      <p><a href="{% url "calendar:group_list" %}">Mina grupper</a></p>
+      <p><a href="{% url "users:token_list" %}">API-nycklar</a></p>
+      <p><a href="{% url "users:logout" %}">Logga ut</a></p>
     </div>
-  </div>
+  </section>
 
 </div>
 

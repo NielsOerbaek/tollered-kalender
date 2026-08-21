@@ -166,6 +166,9 @@ flexbox — byt dem inte utan att ändra där också.
       </p>
       {% elif event.owner_user and event.display_owner_user and event.owner_user.nick %}
       <p class="muted">Upplagd av {{ event.owner_user.get_display_name }}</p>
+      {% if not event_truncate and event.owner_user.bio %}
+      <p class="organiser-bio">{{ event.owner_user.bio }}</p>
+      {% endif %}
       {% endif %}
 
       {% if event.parent_event %}
