@@ -2776,3 +2776,7 @@ msgstr "länk"
 #: apps/calendar/forms.py
 msgid "Interval type"
 msgstr "Hur ofta"
+
+#: apps/users/email.py
+msgid "Tollereds kalender: Invitation to a group"
+msgstr "Tollereds kalender: Inbjudan till en grupp"

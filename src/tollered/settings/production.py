@@ -1,6 +1,8 @@
 import os
 
 from .base import *  # noqa
+from .base import LOGGING  # noqa: F401
+from .base import MIDDLEWARE  # noqa: F401
 
 # Who receives Django's 500-error mail. Kept out of the source because this
 # repository is public and a bare address in a public repo is scraper food —
@@ -12,10 +14,10 @@ MANAGERS = ADMINS = [("Tollereds kalender", _admin_email)] if _admin_email else 
 # out about the first one — but gate it behind a boot window so a rebuild
 # cannot page anyone for a request that hit a half-warmed worker. Console
 # logging is untouched, so nothing disappears from `docker logs`.
-LOGGING["filters"]["skip_deploy_window"] = {  # noqa: F405
+LOGGING["filters"]["skip_deploy_window"] = {
     "()": "tollered.log_filters.SkipDeployWindow",
 }
-LOGGING["handlers"]["mail_admins"]["filters"] = [  # noqa: F405
+LOGGING["handlers"]["mail_admins"]["filters"] = [
     "require_debug_false",
     "skip_deploy_window",
 ]
@@ -44,9 +46,9 @@ CACHES = {
 # Static files are served by the app itself rather than by Caddy, so the
 # container stays the single unit of deployment. WhiteNoise must sit directly
 # after SecurityMiddleware.
-MIDDLEWARE = MIDDLEWARE[:1] + [  # noqa: F405
-    "whitenoise.middleware.WhiteNoiseMiddleware"
-] + MIDDLEWARE[1:]  # noqa: F405
+MIDDLEWARE = (
+    MIDDLEWARE[:1] + ["whitenoise.middleware.WhiteNoiseMiddleware"] + MIDDLEWARE[1:]
+)
 
 STORAGES = {
     "default": {

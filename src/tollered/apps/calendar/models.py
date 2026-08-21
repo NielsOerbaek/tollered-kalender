@@ -292,9 +292,7 @@ class Sphere(models.Model):
         null=True,
         blank=True,
         verbose_name=_("slug"),
-        help_text=_(
-            "The part of a URL that is displayed in /sphere/&lt;slug&gt;/"
-        ),
+        help_text=_("The part of a URL that is displayed in /sphere/&lt;slug&gt;/"),
     )
 
     default = models.BooleanField(default=False)

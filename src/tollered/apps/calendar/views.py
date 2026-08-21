@@ -11,7 +11,6 @@ from django.db.models import Min
 from django.db.models import Q
 from django.db.models.expressions import OuterRef
 from django.db.models.expressions import Subquery
-from django.db.utils import IntegrityError
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -232,9 +231,7 @@ class GroupListView(ListView):
         # the public list so a member lands on their own groups first.
         if self.request.user.is_authenticated:
             c["my_groups"] = (
-                Group.objects.filter(
-                    members=self.request.user, deactivated=False
-                )
+                Group.objects.filter(members=self.request.user, deactivated=False)
                 .distinct()
                 .order_by("name")
             )
@@ -1302,7 +1299,9 @@ class GroupMembersView(DetailView):
         return c
 
     @method_decorator(
-        ratelimit(group="tollered_invite", key="user", rate="20/d", method="POST", block=True)
+        ratelimit(
+            group="tollered_invite", key="user", rate="20/d", method="POST", block=True
+        )
     )
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
@@ -1328,9 +1327,7 @@ class GroupMembersView(DetailView):
         invitation = UserGroupInvitation.objects.create(
             group=self.object, email=email, invited_by=request.user
         )
-        email_module.GroupInvite(
-            request, invitation=invitation
-        ).send_with_feedback(
+        email_module.GroupInvite(request, invitation=invitation).send_with_feedback(
             success_msg="Inbjudan skickad till {}.".format(email)
         )
         return redirect("calendar:group_members", pk=self.object.pk)
@@ -1378,9 +1375,7 @@ class GroupMembersView(DetailView):
         group = self.object
         if group.members.filter(pk=request.user.pk).exists():
             group.members.remove(request.user)
-            messages.success(
-                request, "Du är inte längre med i {}.".format(group.name)
-            )
+            messages.success(request, "Du är inte längre med i {}.".format(group.name))
         return redirect("calendar:group_list")
 
 
@@ -1396,9 +1391,11 @@ class GroupInvitationAcceptView(TemplateView):
     template_name = "calendar/group/invite_accept.html"
 
     def get_invitation(self):
-        return UserGroupInvitation.objects.filter(
-            token=self.kwargs["token"]
-        ).select_related("group", "invited_by").first()
+        return (
+            UserGroupInvitation.objects.filter(token=self.kwargs["token"])
+            .select_related("group", "invited_by")
+            .first()
+        )
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
@@ -1433,7 +1430,5 @@ class GroupInvitationAcceptView(TemplateView):
             return redirect("calendar:group_invite_accept", token=invitation.token)
 
         invitation.accept(request.user)
-        messages.success(
-            request, "Du är nu med i {}.".format(invitation.group.name)
-        )
+        messages.success(request, "Du är nu med i {}.".format(invitation.group.name))
         return redirect("calendar:group_members", pk=invitation.group.pk)

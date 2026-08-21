@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  # A newer push supersedes an in-flight run on the same ref.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: setup.cfg
+
+      - name: System dependencies
+        # gettext for compilemessages; the cairo/pango stack for image handling.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gettext libcairo2 libpango-1.0-0 libpangocairo-1.0-0 \
+            libgdk-pixbuf2.0-0 shared-mime-info
+
+      - name: Install
+        run: pip install -e '.[dev,production]'
+
+      - name: Settings for the test run
+        # settings/default.py imports settings/local.py, which is gitignored
+        # because it holds deployment secrets. Tests read
+        # DJANGO_SETTINGS_MODULE=tollered.settings.test directly, but anything
+        # invoking manage.py without it would fail, so provide a stub.
+        run: cp src/tollered/settings/local.py.example src/tollered/settings/local.py
+
+      - name: Missing migrations
+        env:
+          DJANGO_SETTINGS_MODULE: tollered.settings.test
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Catalogue compiles
+        # A malformed .po fails here rather than at deploy time. The test suite
+        # compiles it too (see tests/conftest.py) so that translated strings
+        # are actually exercised.
+        run: django-admin compilemessages -l sv
+        working-directory: src/tollered
+
+      - name: Untranslated strings
+        # Reports only; a missing translation should not block a merge, but it
+        # should be visible in the log.
+        env:
+          DJANGO_SETTINGS_MODULE: tollered.settings.test
+        run: |
+          python - <<'PY'
+          import re, pathlib
+          po = pathlib.Path("src/tollered/locale/sv/LC_MESSAGES/django.po").read_text()
+          blocks = [b for b in po.split("\n\n") if b.startswith("msgid") or "\nmsgid" in b]
+          missing = [
+              b for b in blocks
+              if re.search(r'^msgid "(?!")', b, re.M)
+              and re.search(r'^msgstr ""\s*$', b, re.M)
+          ]
+          print(f"{len(missing)} untranslated entries")
+          for b in missing[:20]:
+              m = re.search(r'^msgid "(.*)"', b, re.M)
+              if m:
+                  print("  -", m.group(1)[:90])
+          PY
+
+      - name: Tests
+        run: pytest -q
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - run: pip install pre-commit
+      - run: pre-commit run --show-diff-on-failure --color=always --all-files
+
+  build:
+    name: Production image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings stub
+        run: cp src/tollered/settings/local.py.example src/tollered/settings/local.py
+      - name: Build
+        # The deployed image compiles the catalogue and installs the
+        # production extras; a break here means a failed deploy, so catch it
+        # in CI instead.
+        run: docker build -f Dockerfile.prod -t tollered-web:ci .

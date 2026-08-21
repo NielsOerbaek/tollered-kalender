@@ -6,6 +6,7 @@ real domain, and creates the category tags the front-page filter chips expect.
 
 Safe to run on every deploy.
 """
+
 from django.contrib.sites.models import Site
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
@@ -72,9 +73,7 @@ class Command(BaseCommand):
             self.stdout.write("  removed unused sphere: {}".format(name))
 
         for slug, name in get_categories():
-            tag, created = Tag.objects.get_or_create(
-                slug=slug, defaults={"name": name}
-            )
+            tag, created = Tag.objects.get_or_create(slug=slug, defaults={"name": name})
             # Keep the display name in sync if it was renamed in settings.
             if not created and tag.name != name:
                 tag.name = name

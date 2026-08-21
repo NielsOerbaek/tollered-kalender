@@ -4,20 +4,29 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0045_event_parent_event_alter_eventrecurrence_end'),
+        ("calendar", "0045_event_parent_event_alter_eventrecurrence_end"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='event',
-            name='slug',
-            field=models.SlugField(blank=True, help_text='The part of a URL that is displayed in /event/<slug>/', null=True, verbose_name='slug'),
+            model_name="event",
+            name="slug",
+            field=models.SlugField(
+                blank=True,
+                help_text="The part of a URL that is displayed in /event/<slug>/",
+                null=True,
+                verbose_name="slug",
+            ),
         ),
         migrations.AlterField(
-            model_name='sphere',
-            name='slug',
-            field=models.SlugField(blank=True, help_text='The part of a URL that is displayed in /sphere/&lt;slug&gt;/', null=True, verbose_name='slug'),
+            model_name="sphere",
+            name="slug",
+            field=models.SlugField(
+                blank=True,
+                help_text="The part of a URL that is displayed in /sphere/&lt;slug&gt;/",
+                null=True,
+                verbose_name="slug",
+            ),
         ),
     ]

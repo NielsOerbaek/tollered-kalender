@@ -1,0 +1,26 @@
+# Test image: the production image plus the dev extras (pytest and friends).
+# Kept separate so the deployed image carries no test tooling.
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+  PYTHONDONTWRITEBYTECODE=1 \
+  PIP_NO_CACHE_DIR=off \
+  PIP_DISABLE_PIP_VERSION_CHECK=on \
+  PYTHONPATH=/app/src \
+  DJANGO_SETTINGS_MODULE=tollered.settings.test
+
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+     libpq-dev build-essential libcairo2 libpango-1.0-0 libpangocairo-1.0-0 \
+     libgdk-pixbuf2.0-0 libffi-dev shared-mime-info gettext && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY setup.py setup.cfg README.md ./
+COPY src/tollered/__init__.py src/tollered/__init__.py
+RUN pip install -e '.[dev,production]'
+
+COPY . .
+
+CMD ["pytest", "-q"]

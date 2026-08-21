@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0018_group_invitation'),
+        ("users", "0018_group_invitation"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='bio',
-            field=models.TextField(blank=True, help_text='Några rader om dig eller vad du håller på med. Visas på händelser där du står som arrangör. Frivilligt.', max_length=400, verbose_name='kort presentation'),
+            model_name="user",
+            name="bio",
+            field=models.TextField(
+                blank=True,
+                help_text="Några rader om dig eller vad du håller på med. Visas på händelser där du står som arrangör. Frivilligt.",
+                max_length=400,
+                verbose_name="kort presentation",
+            ),
         ),
     ]

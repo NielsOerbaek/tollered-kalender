@@ -11,6 +11,7 @@ below, so ``--clear`` can remove it again without touching real events.
 This is preview scaffolding, not fixtures — delete it before the calendar goes
 into real use.
 """
+
 from datetime import timedelta
 
 from django.core.management.base import BaseCommand
@@ -28,63 +29,129 @@ MARKER = "[demo]"
 # (day offset from today, HH, MM, duration hours, name, venue, group, tag, text)
 DEMO_EVENTS = [
     (
-        0, 17, 30, 4, "Öppen bastu vid Sävelången",
-        "Sävelångens badplats", "Tollereds byalag", "idrott-friluft",
+        0,
+        17,
+        30,
+        4,
+        "Öppen bastu vid Sävelången",
+        "Sävelångens badplats",
+        "Tollereds byalag",
+        "idrott-friluft",
         "Vedbastun är varm från 17.30 till mörkret faller. Ta med handduk. "
         "Barn gratis, vuxna 20 kr i lådan.",
     ),
     (
-        0, 19, 0, 2, "Byalagets månadsmöte",
-        "Tollereds bygdegård", "Tollereds byalag", "moten",
+        0,
+        19,
+        0,
+        2,
+        "Byalagets månadsmöte",
+        "Tollereds bygdegård",
+        "Tollereds byalag",
+        "moten",
         "På dagordningen: hastigheten genom byn, höstens arbetsdagar och "
         "bidraget till lekplatsen. Alla är välkomna, även utan medlemskap.",
     ),
     (
-        1, 18, 0, 3, "Fredagsfika och loppis i kvarnen",
-        "Hillefors grynkvarn", "Kvarnens vänner", "loppis",
+        1,
+        18,
+        0,
+        3,
+        "Fredagsfika och loppis i kvarnen",
+        "Hillefors grynkvarn",
+        "Kvarnens vänner",
+        "loppis",
         "Kaffe, bulle och bord med gammalt husgeråd. Ta med eget om du vill "
         "sälja, ett bord kostar 30 kr.",
     ),
     (
-        2, 9, 0, 4, "Arbetsdag: stigen mot Nääs röjs",
-        "Samling vid bygdegården", "Tollereds byalag", "arbetsdag",
+        2,
+        9,
+        0,
+        4,
+        "Arbetsdag: stigen mot Nääs röjs",
+        "Samling vid bygdegården",
+        "Tollereds byalag",
+        "arbetsdag",
         "Ta med sekatör, handskar och gärna en röjsåg. Vi bjuder på korv vid "
         "elva. Slutar senast 13.",
     ),
     (
-        2, 14, 0, 2, "Tollereds IF – Floda BoIF",
-        "Kvarnvallen", "Tollereds IF", "idrott-friluft",
+        2,
+        14,
+        0,
+        2,
+        "Tollereds IF – Floda BoIF",
+        "Kvarnvallen",
+        "Tollereds IF",
+        "idrott-friluft",
         "Herrar division 5. Kaffe och kaka i kiosken, fri entré.",
     ),
     (
-        2, 19, 30, 2, "Kammarmusik i Teaterladan",
-        "Nääs Fabriker", "Nääs kammarmusikförening", "musik-kultur",
+        2,
+        19,
+        30,
+        2,
+        "Kammarmusik i Teaterladan",
+        "Nääs Fabriker",
+        "Nääs kammarmusikförening",
+        "musik-kultur",
         "Stråkkvartett från Göteborg spelar Grieg och Sibelius. 180 kr, "
         "ungdom under 20 gratis.",
     ),
     (
-        3, 9, 0, 1, "Söndagsrunda runt Sävelången",
-        "Start Kvarnvallen", "Tollereds IF", "idrott-friluft",
+        3,
+        9,
+        0,
+        1,
+        "Söndagsrunda runt Sävelången",
+        "Start Kvarnvallen",
+        "Tollereds IF",
+        "idrott-friluft",
         "",
     ),
     (
-        3, 15, 0, 1, "Barnteater: Sagan om vargen",
-        "Nääs Fabriker, Teaterladan", "Lerums kulturskola", "barn-familj",
+        3,
+        15,
+        0,
+        1,
+        "Barnteater: Sagan om vargen",
+        "Nääs Fabriker, Teaterladan",
+        "Lerums kulturskola",
+        "barn-familj",
         "Från 4 år, 40 minuter utan paus. Biljetter i dörren.",
     ),
     (
-        5, 18, 30, 2, "Studiecirkel: Sävelångens historia",
-        "Tollereds bygdegård", "Hembygdsföreningen", "moten",
+        5,
+        18,
+        30,
+        2,
+        "Studiecirkel: Sävelångens historia",
+        "Tollereds bygdegård",
+        "Hembygdsföreningen",
+        "moten",
         "Vi går igenom gamla kartor och fotografier från sjöns stränder.",
     ),
     (
-        6, 17, 0, 2, "Odlingsträff i byträdgården",
-        "Byträdgården", "Odlarna", "arbetsdag",
+        6,
+        17,
+        0,
+        2,
+        "Odlingsträff i byträdgården",
+        "Byträdgården",
+        "Odlarna",
+        "arbetsdag",
         "Vi skördar, rensar och planerar hösten. Ta med egen kaffekopp.",
     ),
     (
-        9, 10, 0, 5, "Bymarknad vid bygdegården",
-        "Tollereds bygdegård", "Tollereds byalag", "loppis",
+        9,
+        10,
+        0,
+        5,
+        "Bymarknad vid bygdegården",
+        "Tollereds bygdegård",
+        "Tollereds byalag",
+        "loppis",
         "Hantverk, grönsaker, kakor och fika. Anmäl bord senast dagen innan.",
     ),
 ]
@@ -114,8 +181,15 @@ class Command(BaseCommand):
         created = 0
 
         for (
-            day_offset, hour, minute, duration,
-            name, venue, group_name, tag, text,
+            day_offset,
+            hour,
+            minute,
+            duration,
+            name,
+            venue,
+            group_name,
+            tag,
+            text,
         ) in DEMO_EVENTS:
             if Event.objects.filter(name=name, short_description=MARKER).exists():
                 continue

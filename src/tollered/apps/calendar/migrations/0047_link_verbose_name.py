@@ -4,15 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('calendar', '0046_rebrand_slug_help_text'),
+        ("calendar", "0046_rebrand_slug_help_text"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='eventlink',
-            name='link',
-            field=models.URLField(help_text="Must begin with 'https://' or 'http://'", max_length=2048, verbose_name='link'),
+            model_name="eventlink",
+            name="link",
+            field=models.URLField(
+                help_text="Must begin with 'https://' or 'http://'",
+                max_length=2048,
+                verbose_name="link",
+            ),
         ),
     ]

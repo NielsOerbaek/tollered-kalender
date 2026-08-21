@@ -249,3 +249,8 @@ tags
 # Runtime state for the Docker deployment: SQLite database, uploaded media and
 # manual snapshots. `media/*` above only matches the repo root, not data/media.
 /data/
+
+# Compiled message catalogues. Production builds them into the image and the
+# test suite compiles them on demand (tests/conftest.py), so they should not
+# be committed.
+*.mo

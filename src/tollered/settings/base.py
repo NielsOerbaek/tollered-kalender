@@ -165,7 +165,6 @@ SITE_ID = 1
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 
 
-
 # This is an annoying setting for django-markdownfield
 # Would be ideal if it could be replaced with something using django.contrib.sites
 # Avoid using it elsewhere.
@@ -257,7 +256,9 @@ TOLLERED_GLOBAL_MODERATION = "open"
 
 # We need to overwrite the backend because of a bug
 # See: https://github.com/jazzband/sorl-thumbnail/issues/564
-THUMBNAIL_BACKEND = "tollered.apps.utils.sorl_thumbnail_backend.TolleredThumbnailBackend"
+THUMBNAIL_BACKEND = (
+    "tollered.apps.utils.sorl_thumbnail_backend.TolleredThumbnailBackend"
+)
 
 NYT_EMAIL_TEMPLATE_DEFAULT = "notifications/emails/default.txt"
 NYT_EMAIL_SUBJECT_TEMPLATE_DEFAULT = "notifications/emails/default_subject.txt"

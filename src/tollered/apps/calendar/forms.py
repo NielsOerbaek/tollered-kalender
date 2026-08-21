@@ -5,7 +5,6 @@ from django.db.models import Q
 from django.forms.models import BaseInlineFormSet
 from django.forms.models import inlineformset_factory
 from django.utils import timezone
-from django.utils import translation
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from tollered.apps.calendar import widgets
@@ -343,7 +342,6 @@ class EventForm(forms.ModelForm):
 
 
 class CreateEventForm(EventForm):
-
     class Meta(EventForm.Meta):
         fields = (
             "name",

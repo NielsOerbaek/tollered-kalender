@@ -7,6 +7,7 @@ week, a compact list of what comes later in the month, and a month grid.
 Kept separate from ``calendar_tags`` so that merges from upstream django-dukop
 stay easy.
 """
+
 import calendar as pycalendar
 from datetime import date as date_cls
 from datetime import datetime
@@ -297,8 +298,9 @@ def month_grid(context, sphere=None, tag=None, month_offset=0, max_per_day=3):
         # abbreviates Thursday as "tors", which makes that column wider than
         # the rest.
         "weekday_names": [
-            date_format(date_cls(2024, 1, 1) + timedelta(days=i), format="D")
-            .upper()[:3]
+            date_format(date_cls(2024, 1, 1) + timedelta(days=i), format="D").upper()[
+                :3
+            ]
             for i in range(7)
         ],
     }

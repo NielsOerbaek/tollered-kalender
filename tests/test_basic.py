@@ -4,15 +4,15 @@ from django.core.management import call_command
 
 @pytest.mark.django_db()
 def test_landing_page(client, default_sphere):
-    response = client.get("/en/")
-    assert response.status_code == 200
-    response = client.get("/", follow=True)
+    # No language prefix: the site ships one language and urls.py sets
+    # prefix_default_language=False, so /en/ is gone.
+    response = client.get("/")
     assert response.status_code == 200
 
 
 @pytest.mark.django_db()
 def test_about_page(client):
-    response = client.get("/en/news/about/")
+    response = client.get("/news/about/")
     assert response.status_code == 200
 
 

@@ -81,7 +81,9 @@ class LoginView(FormView, RedirectURLMixin):
         )
     )
     @method_decorator(
-        ratelimit(group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True)
+        ratelimit(
+            group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True
+        )
     )
     def dispatch(self, request, *args, **kwargs):
         if request.GET.get("next", "") and request.method == "GET":
@@ -158,7 +160,9 @@ class LoginPasswordView(FormView, RedirectURLMixin):
         )
     )
     @method_decorator(
-        ratelimit(group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True)
+        ratelimit(
+            group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True
+        )
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
@@ -212,7 +216,9 @@ class LoginTokenView(FormView, RedirectURLMixin):
         )
     )
     @method_decorator(
-        ratelimit(group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True)
+        ratelimit(
+            group="tollered_noauth", key="ip", rate="8/h", method="POST", block=True
+        )
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
@@ -280,7 +286,9 @@ class SignupView(FormView):
         )
     )
     @method_decorator(
-        ratelimit(group="tollered_noauth", key="ip", rate="5/h", method="POST", block=True)
+        ratelimit(
+            group="tollered_noauth", key="ip", rate="5/h", method="POST", block=True
+        )
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
@@ -423,7 +431,9 @@ class TokenCreateView(CreateView):
         )
     )
     @method_decorator(
-        ratelimit(group="tollered_noauth", key="ip", rate="5/h", method="POST", block=True)
+        ratelimit(
+            group="tollered_noauth", key="ip", rate="5/h", method="POST", block=True
+        )
     )
     @method_decorator(login_required)
     def dispatch(self, request, *args, **kwargs):

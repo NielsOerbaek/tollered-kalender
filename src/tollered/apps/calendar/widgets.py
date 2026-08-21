@@ -1,5 +1,3 @@
-import datetime
-
 from django.forms.utils import to_current_timezone
 from django.forms.widgets import ClearableFileInput
 from django.forms.widgets import DateInput

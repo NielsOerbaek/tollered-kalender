@@ -1,6 +1,7 @@
 """
 Logging filters for the Tollered instance.
 """
+
 import logging
 import time
 

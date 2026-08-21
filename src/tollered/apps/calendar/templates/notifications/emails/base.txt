@@ -1,9 +1,9 @@
-{% load i18n %}{% block greeting %}{% blocktrans with user=user.nick|default:_("user") %}Dear {{ user }},{% endblocktrans %}{% endblock %}
+{% block greeting %}Hej{% if user.nick %} {{ user.nick }}{% endif %},{% endblock %}
 
 {% block content %}{% endblock %}
 
 
-Regards,
+Hälsningar,
 Tollereds kalender
 
 {{ http_scheme }}://{{ domain }}

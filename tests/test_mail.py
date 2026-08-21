@@ -45,7 +45,7 @@ def test_simple_event(
     call_command("reminder_publish")
 
     first_message = mail.outbox[0]
-    assert first_message.subject == "Duk Op: Remember to publish"
+    assert first_message.subject == "Tollereds kalender: Kom ihåg att publicera"
 
     mail.outbox = []
 
@@ -60,7 +60,7 @@ def test_simple_event(
     call_command("notifymail", "--cron", "--no-sys-exit")
 
     first_message = mail.outbox[0]
-    assert first_message.subject == "Duk Op: Event published: Test event"
+    assert first_message.subject == "Tollereds kalender: Event published: Test event"
 
     mail.outbox = []
     call_command("reminder_publish")
@@ -100,28 +100,28 @@ def test_unlisted(default_sphere, single_user, default_sphere_notifications):  #
 
     call_command("notifymail", "--cron", "--no-sys-exit")
     first_message = mail.outbox[0]
-    assert first_message.subject == "Duk Op: Event unlisted: Test event"
+    assert first_message.subject == "Tollereds kalender: Event unlisted: Test event"
 
     assert (
         reverse("calendar:event_detail", kwargs={"pk": event.id}) in first_message.body
     )
 
-    expected_email = f"""Dear user,
+    expected_email = f"""Hej,
 
-A new event has been published.
+En ny händelse har publicerats.
 
-View:
-https://example.com/en/event/{event.id}/
+Visa:
+https://example.com/event/{event.id}/
 
-Title: {event.name}
-Created: (.+)
+Rubrik: {event.name}
+Upplagd: (.+)
 
-Occurences:
+Tider:
 \\* (.+)
 
 
-Regards,
-Duk Op
+Hälsningar,
+Tollereds kalender
 
 https://example.com
 """

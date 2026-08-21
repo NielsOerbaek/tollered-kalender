@@ -230,7 +230,9 @@ class RssFeed(CachedFeed):
             return _("The latest {items_max} events in Tollered").format(
                 items_max=self.items_max
             )
-        return _("The next {items_max} events in Tollered").format(items_max=self.items_max)
+        return _("The next {items_max} events in Tollered").format(
+            items_max=self.items_max
+        )
 
     def description(self, obj):
         """
