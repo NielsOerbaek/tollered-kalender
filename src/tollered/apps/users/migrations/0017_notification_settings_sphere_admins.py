@@ -30,6 +30,10 @@ class Migration(migrations.Migration):
     dependencies = [
         ("users", "0016_userapitoken"),
         ("django_nyt", "0009_alter_notification_subscription_and_more"),
+        # create_user_settings() reads calendar.Sphere and its "admins"
+        # field, so those must exist in the migration state before this
+        # runs. Without this the ordering is left to chance.
+        ("calendar", "0017_alter_sphere_admins"),
     ]
 
     operations = [

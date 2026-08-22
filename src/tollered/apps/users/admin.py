@@ -1,5 +1,5 @@
 from django.contrib import admin, messages
-from django.db.models import Count, Q
+from django.db.models import Count, Exists, OuterRef, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -18,7 +18,13 @@ class OpeningHoursInline(admin.TabularInline):
 
 @admin.register(models.Group)
 class GroupAdmin(admin.ModelAdmin):
-    list_display = ("name", "event_count", "deactivated", "is_restricted")
+    list_display = (
+        "name",
+        "group_type",
+        "event_count",
+        "deactivated",
+        "is_restricted",
+    )
     list_filter = (
         "is_restricted",
         "deactivated",
@@ -43,6 +49,11 @@ class GroupAdmin(admin.ModelAdmin):
         qs = super().get_queryset(request)
         now = timezone.now()
         qs = qs.annotate(
+            # A Location is a Group with a child row, so both kinds appear
+            # in this changelist. Label them rather than hide the locations:
+            # EventAdmin autocompletes "host" and "owner_group" through this
+            # queryset, and a location is allowed to host events.
+            is_location=Exists(models.Location.objects.filter(pk=OuterRef("pk"))),
             active_hosts=Count(
                 "events",
                 filter=Q(events__published=True)
@@ -78,6 +89,10 @@ class GroupAdmin(admin.ModelAdmin):
             + instance.active_locations
             + instance.group_owned_events
         )
+
+    @admin.display(description=_("Type"), ordering="is_location")
+    def group_type(self, instance):
+        return _("Location") if instance.is_location else _("Group")
 
 
 @admin.register(models.Location)

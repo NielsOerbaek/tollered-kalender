@@ -541,7 +541,7 @@ class Event(models.Model):
         "users.Group",
         null=True,
         blank=True,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         related_name="events",
         help_text=_(
             "A group may host an event and be displayed as the author of the event text."
@@ -552,7 +552,7 @@ class Event(models.Model):
         "users.Location",
         null=True,
         blank=True,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         related_name="events_here",
         help_text=_("The location (venue) of the event."),
     )
