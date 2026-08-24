@@ -135,6 +135,19 @@ def test_month_view_renders_with_events(
 
 
 @pytest.mark.django_db
+def test_month_view_mutes_days_that_have_passed(client, default_sphere, categories):
+    """
+    Asserted a whole month either side of today, because the current month has
+    no past cells at all when the 1st happens to fall on a Monday.
+    """
+    behind = client.get("/?v=month&m=-1").content.decode()
+    ahead = client.get("/?v=month&m=1").content.decode()
+
+    assert "monthgrid__cell--past" in behind
+    assert "monthgrid__cell--past" not in ahead
+
+
+@pytest.mark.django_db
 def test_groups_and_locations_pages_render(client, default_sphere, categories):
     assert client.get(reverse("calendar:group_list")).status_code == 200
     assert client.get(reverse("calendar:location_list")).status_code == 200

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends base_template_name|default:"base.html" %}
 {% load calendar_tags tollered_tags sekizai_tags static %}
 {% load i18n l10n cache %}
 
@@ -83,7 +83,7 @@
     {% empty %}
     <p class="emptystate">
       Inget är inlagt för resten av veckan än. Har du något på gång?
-      <a href="{% url "calendar:event_create" %}">Lägg upp det</a>.
+      <a hx-boost="false" href="{% url "calendar:event_create" %}">Lägg upp det</a>.
     </p>
     {% endfor %}
 
@@ -125,7 +125,7 @@
 
         {% for week_row in month.weeks %}
           {% for cell in week_row %}
-          <div class="monthgrid__cell{% if cell.outside %} monthgrid__cell--outside{% endif %}">
+          <div class="monthgrid__cell{% if cell.past %} monthgrid__cell--past{% endif %}{% if cell.outside %} monthgrid__cell--outside{% endif %}">
             {% if cell.today %}
               <span class="monthgrid__today">{{ cell.day }}</span>
             {% else %}
@@ -157,7 +157,11 @@
          login link, no password — so the copy says that instead of promising
          something the site does not do. {% endcomment %}
       <p>Lägg upp det själv. Du behöver bara en e-postadress, så skickar vi en inloggningslänk. Vi läser igenom och publicerar oftast inom ett dygn.</p>
-      <a class="promo__button" href="{% url "calendar:event_create" %}">Lägg upp något</a>
+      {% comment %} hx-boost="false", the same call event_owner_buttons.html makes: the
+         create form adds its own "js" block through sekizai, and
+         base_partial.html has no render_block to put it in. Swapped into
+         #main, the form would arrive without its script. {% endcomment %}
+      <a class="promo__button" hx-boost="false" href="{% url "calendar:event_create" %}">Lägg upp något</a>
     </div>
 
     <div class="panel">

@@ -399,12 +399,41 @@ class UserUpdate(UpdateView):
             require_https=self.request.is_secure(),
         ):
             return redirect(next_url)
+        # Filling in the profile is the last step of signing up, and a name in
+        # a form field explains nothing about what this place is. Someone who
+        # got here from the welcome prompt, with nowhere particular to be, is
+        # sent on to the walkthrough rather than back to the form they just
+        # submitted.
+        if self.request.POST.get("valkommen") == "1":
+            return redirect("users:welcome")
         return redirect("users:update")
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)
         c["is_welcome"] = self.request.GET.get("valkommen") == "1"
         c["next"] = self.request.GET.get("next", "")
+        return c
+
+
+class WelcomeView(TemplateView):
+    """
+    The walkthrough a new account lands on once its profile is saved: what the
+    calendar is, how to put something in it, and what groups and places are
+    for. Reachable on its own afterwards, from the profile page.
+    """
+
+    template_name = "users/welcome.html"
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        c = super().get_context_data(**kwargs)
+        if self.request.htmx:
+            c["base_template_name"] = "base_partial.html"
+        else:
+            c["base_template_name"] = "base.html"
         return c
 
 

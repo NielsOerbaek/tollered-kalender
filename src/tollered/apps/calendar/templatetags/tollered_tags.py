@@ -242,7 +242,8 @@ def later_this_month(context, week, sphere=None, tag=None, max_count=6):
 def month_grid(context, sphere=None, tag=None, month_offset=0, max_per_day=3):
     """
     A Monday-first month matrix. Each cell carries its date, whether it belongs
-    to the displayed month, and the events starting that day.
+    to the displayed month, whether it is today or already behind us, and the
+    events starting that day.
     """
     month_offset = int(month_offset or 0)
     today = get_now().date()
@@ -274,6 +275,7 @@ def month_grid(context, sphere=None, tag=None, month_offset=0, max_per_day=3):
                     "day": d.day,
                     "outside": d.month != anchor.month,
                     "today": d == today,
+                    "past": d < today,
                     "events": events[: int(max_per_day)],
                     "more": max(0, len(events) - int(max_per_day)),
                 }

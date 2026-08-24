@@ -1,0 +1,103 @@
+{% extends "htmx_base.html" %}
+
+{% block page_title %}Kom igång{% endblock %}
+{% block nav_profile %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Så funkar kalendern<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Profilen är sparad. Här är det korta om vad det här är och hur du lägger upp något.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Kom igång</h1>
+
+        <p>
+          Tollereds kalender samlar det som händer i Tollered, Skallsjö och
+          trakten omkring: möten, matcher, arbetsdagar, loppis, konserter och
+          allt annat man vill bjuda in till. Alla i byn får lägga upp något —
+          du behöver inte vara med i någon förening, och det kostar inget.
+          Kalendern sköts av frivilliga på fritiden.
+        </p>
+
+        <h2 class="formsection__title">Lägga upp en händelse</h2>
+
+        <p>
+          Klicka på <strong>Lägg upp något</strong> uppe till höger, så får du
+          ett formulär i fyra delar:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Vad?</strong> Rubrik, en beskrivning och gärna en bild.
+            Skriv det man undrar innan man bestämmer sig för att gå — pris,
+            om det går bra att ta med barnen, om man behöver anmäla sig.
+          </li>
+          <li>
+            <strong>När?</strong> Datum och tid. Händer det varje vecka eller
+            en gång i månaden kan du sätta det som återkommande i stället för
+            att lägga upp det om och om igen.
+          </li>
+          <li>
+            <strong>Var?</strong> Välj en plats som redan finns, eller skriv
+            in en ny.
+          </li>
+          <li>
+            <strong>Vem?</strong> Dig själv, en grupp som redan finns, eller
+            en ny grupp.
+          </li>
+        </ul>
+
+        <p>
+          När du sparar hamnar händelsen hos oss för genomläsning. Vi läser
+          igenom och publicerar oftast inom ett dygn — det är för att hålla
+          reklam och strunt borta, inte för att vi ska tycka till om ditt
+          arrangemang. Under tiden ligger den under
+          <a href="{% url "calendar:event_dashboard" %}">Mina händelser</a>,
+          där du också ändrar eller ställer in den senare.
+        </p>
+
+        <h2 class="formsection__title">Grupper</h2>
+
+        <p>
+          En grupp är en förening, ett lag eller ett löst gäng — det som står
+          som arrangör på händelsen. Grupper skapas när du lägger upp något
+          och väljer <em>En ny grupp</em> som arrangör. Sedan kan du bjuda in
+          fler, och alla i gruppen kan lägga upp och ändra i gruppens namn.
+          Det är också så en förening slipper hänga på ett enda konto.
+          <a href="{% url "calendar:group_list" %}">Se grupperna i byn</a>.
+        </p>
+
+        <h2 class="formsection__title">Platser</h2>
+
+        <p>
+          En plats är ett ställe där något händer: bygdegården, kvarnen,
+          Kvarnvallen. Väljer du en plats som redan finns slipper du skriva in
+          adressen igen, och alla händelser där samlas på samma sida — så kan
+          man se allt som är på gång i bygdegården i stället för att leta
+          igenom kalendern.
+          <a href="{% url "calendar:location_list" %}">Se platserna</a>.
+        </p>
+
+        <div class="sidenote">
+          <p>
+            Har du något på gång redan?
+            <a href="{% url "calendar:event_create" %}">Lägg upp det</a> — det
+            tar ett par minuter. Annars är
+            <a href="{% url "calendar:index" %}">kalendern</a> en bra början.
+          </p>
+        </div>
+
+        <p>
+          Mer läsning: <a href="{% url "news:about_guidelines" %}">regler för
+          inlägg</a> och <a href="{% url "news:about_tips" %}">tips för ett
+          bra inlägg</a>.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

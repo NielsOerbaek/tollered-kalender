@@ -525,6 +525,18 @@
     flex-direction: column;
     gap: 4px;
 
+    // Days that have already been and gone read quieter than the days ahead.
+    // Kept above --outside so a leading day that is both stays the fainter of
+    // the two.
+    &--past {
+      color: $ink-muted;
+
+      .monthgrid__event,
+      .monthgrid__more {
+        opacity: 0.6;
+      }
+    }
+
     &--outside {
       background: $paper-dim;
       color: $ink-faint;

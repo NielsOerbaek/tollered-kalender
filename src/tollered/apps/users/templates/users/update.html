@@ -23,6 +23,7 @@
     {% include "includes/forms/formerrors.html" %}
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
+    {% if is_welcome %}<input type="hidden" name="valkommen" value="1">{% endif %}
 
     <section class="formsection">
       <h2 class="formsection__title">Om dig</h2>
@@ -85,6 +86,7 @@
   <section class="formsection">
     <h2 class="formsection__title">Mer</h2>
     <div class="authpage__links">
+      <p><a href="{% url "users:welcome" %}">Så funkar kalendern</a></p>
       <p><a href="{% url "calendar:event_dashboard" %}">Mina händelser</a></p>
       <p><a href="{% url "calendar:group_list" %}">Mina grupper</a></p>
       <p><a href="{% url "users:token_list" %}">API-nycklar</a></p>

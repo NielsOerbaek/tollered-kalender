@@ -15,6 +15,7 @@ Spec:
     - falls forward a month when the current one is nearly over
   month_grid
     - Monday-first, always whole weeks, marks today and out-of-month days
+    - marks the days already behind us, so the template can mute them
     - caps events per cell and reports the overflow
   event_category / category_list / recurrence_label / event_blurb
   add_to_calendar_links
@@ -186,6 +187,29 @@ def test_month_grid_marks_today_and_neighbouring_months(default_sphere, categori
 
     assert any(c["outside"] for c in cells), "leading/trailing days must be marked"
     assert all(not c["outside"] for c in cells if c["date"].month == today.month)
+
+
+@pytest.mark.django_db
+def test_month_grid_marks_the_days_already_behind_us(default_sphere, categories):
+    today = utils.get_now().date()
+    month = tags.month_grid(ctx(), sphere=default_sphere)
+
+    cells = [c for week in month["weeks"] for c in week]
+    assert all(c["past"] == (c["date"] < today) for c in cells)
+
+    todays_cell = next(c for c in cells if c["today"])
+    assert not todays_cell["past"], "today has not been and gone yet"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("offset,expected", [(2, False), (-2, True)])
+def test_month_grid_past_follows_the_offset(
+    default_sphere, categories, offset, expected
+):
+    """A month ahead holds nothing past; a month behind holds nothing else."""
+    month = tags.month_grid(ctx(), sphere=default_sphere, month_offset=offset)
+    cells = [c for week in month["weeks"] for c in week]
+    assert all(c["past"] is expected for c in cells)
 
 
 @pytest.mark.django_db
