@@ -5,22 +5,58 @@
     <meta name="viewport" content="width=device-width, minimum-scale=1.0,initial-scale=1.0" />
     <meta name="description" content="{% block meta_description %}Öppen kalender för Tollered och Skallsjö. Möten, matcher, arbetsdagar, loppis och konserter — alla i byn kan lägga upp något.{% endblock %}">
 
+    {% comment %}
+    TODO: Google optimisation. Asked for by the client at the meeting on
+    2026-11-20 (Nils R-D) -- "om man kan googleoptimere på en eller anden
+    måde". Nothing is decided; this records the question, not a plan.
+
+    What the site already has: the meta description above, the Open Graph
+    block below, and an RSS feed. robots.txt blocks the AI crawler list but
+    not Googlebot, so ordinary indexing is allowed today.
+
+    What it has not got: a sitemap (django.contrib.sitemaps is not in
+    INSTALLED_APPS), per-event structured data (schema.org/Event JSON-LD,
+    which is what puts a date and a place into a Google result), and
+    canonical links. Those three are the obvious levers if we say yes.
+    {% endcomment %}
+
     <link rel="shortcut icon" href="{% static 'img/favicon.svg' %}">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
 
     {# Open Graph #}
     <meta property="og:url"         content="https://{{ request.site.domain }}{% block og_url %}{{ request.path }}{% endblock %}" />
-    <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="{% block og_title %}Vad händer i Tollered?{% endblock %} · Tollereds kalender" />
+    <meta property="og:type"        content="{% block og_type %}website{% endblock %}" />
+    {# No " · Tollereds kalender" suffix here: og:site_name below already      #}
+    {# carries it, and every renderer draws the two on separate lines, so the  #}
+    {# suffix only ate title space and read as a stutter.                      #}
+    <meta property="og:title"       content="{% block og_title %}Vad händer i Tollered?{% endblock %}" />
     <meta property="og:description" content="{% block og_description %}Öppen kalender för Tollered och Skallsjö. Möten, matcher, arbetsdagar, loppis och konserter. Alla i byn kan lägga upp något.{% endblock %}" />
     <meta property="og:image"       content="https://{{ request.site.domain }}{% block og_image %}{% static "img/social_media.jpg" %}{% endblock %}" />
     <meta property="og:image:width"  content="{% block og_image_width %}1200{% endblock %}" />
     <meta property="og:image:height" content="{% block og_image_height %}630{% endblock %}" />
+    <meta property="og:image:alt"   content="{% block og_image_alt %}Tollereds kalender{% endblock %}" />
     <meta property="og:site_name" content="Tollereds kalender">
     <meta property="og:locale" content="{{ request.LANGUAGE_CODE }}">
 
+    {# X/Twitter reads og: for the content but needs twitter:card to decide the #}
+    {# format; without it a link renders as a bare URL or a thumbnail-sized     #}
+    {# box. summary_large_image is the 1200x630 layout the og:image is already  #}
+    {# cut for. The text tags are deliberately absent -- X falls back to og:    #}
+    {# title/description, so duplicating them is two more things to keep        #}
+    {# in sync. (detail.html used to override twitter_* blocks that base.html   #}
+    {# never defined, so none of this was emitted at all.)                      #}
+    <meta name="twitter:card" content="summary_large_image">
+
     <meta itemprop="url" content="https://{{ request.site.domain }}{{ request.path }}" />
+
+    {% comment %}
+    One address per page. The calendar answers on four domains (three 301 to
+    this one) and most listings are reachable with and without a query string,
+    so without this a crawler can treat the same event as several competing
+    pages. request.path excludes the query string on purpose.
+    {% endcomment %}
+    <link rel="canonical" href="https://{{ request.site.domain }}{% block canonical_path %}{{ request.path }}{% endblock %}" />
 
     <meta name="htmx-config" content='{"scrollBehavior":"smooth"}'>
 
@@ -28,6 +64,8 @@
         <link rel="stylesheet" type="text/x-scss" href="{% static 'css/application.scss' %}">
     {% endcompress %}
     {% htmx_script %}
+    {% block structured_data %}{% endblock %}
+
     <link rel="alternate" type="application/rss+xml" title="Kommande händelser i Tollered" href="{% feed_link 'calendar:feed_rss' %}" />
 
 </head>

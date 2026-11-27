@@ -4,21 +4,79 @@
 {% load calendar_tags tollered_tags sorl_thumbnail %}
 {% load l10n %}
 
-{% block title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% comment %}
+  base.html names these blocks page_title / meta_description / og_* -- six
+  overrides here used names it never defines (title, description,
+  google_image, twitter_title, twitter_description, twitter_image), and
+  Django drops a child block the parent does not declare without a word.
+
+  The expensive one was "description": every event page shipped base.html's
+  generic site-wide meta description instead of the event's own text, so in a
+  search result all 16 events read identically. Renamed to meta_description.
+
+  The twitter_* and google_image ones are gone rather than wired up: X, Slack,
+  Signal, Facebook and iMessage all fall back to the og: tags below, which
+  have been correct all along, so a twitter:card set adds nothing to maintain.
+{% endcomment %}
 {% block og_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
-{% block twitter_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image_alt %}{{ event.name }}{% endblock %}
 
-{% block description %}{{ event|event_description:100|striptags }}{% endblock %}
-{% block twitter_description %}{{ event|event_description:100|striptags }}{% endblock %}
-{% block og_description %}{{ event|event_description:100|striptags }}{% endblock %}
+{# 100 characters cut most of these mid-word ("Stamningsfull lyktvand..."). #}
+{# Facebook, Slack and X all show roughly 160-200 before they trim, so 200  #}
+{# fills the card instead of leaving two-thirds of it blank.                #}
+{% block meta_description %}{{ event|event_description:200|striptags }}{% endblock %}
+{% block og_description %}{{ event|event_description:200|striptags }}{% endblock %}
 
-{% block google_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x627" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
-{% block twitter_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x628" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 {% block og_image %}{% with event.images.first as feature_image %}{% if feature_image %}{% thumbnail feature_image.image "1200x630" crop="center" as event_thumbnail %}{{ event_thumbnail.url }}{% endthumbnail %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 
 {% block og_image_width %}{% with event.images.first as feature_image %}{% if feature_image %}1200{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 {% block og_image_height %}{% with event.images.first as feature_image %}{% if feature_image %}630{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 
+
+{% comment %}
+  schema.org/Event, which is what lets a search result carry the date, the
+  venue and a "cancelled" badge instead of a bare blue link. Asked for by the
+  client 2026-11-20.
+
+  Only the first upcoming occurrence is emitted. A recurring event is many
+  EventTime rows against one page, and Google wants one Event object per URL,
+  so listing all of them would describe the same page several times over.
+  Dates go out via the "c" (ISO 8601) filter, unlocalised -- Schema.org
+  requires ISO 8601 and Swedish locale formatting would silently break it.
+{% endcomment %}
+{% block structured_data %}{% with t=event.times.all.future.first|default:event.times.all.first %}{% if t %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ event.name|json_script_value }},
+  "startDate": "{{ t.start|date:"c" }}",{% if t.end %}
+  "endDate": "{{ t.end|date:"c" }}",{% endif %}
+  "eventStatus": "https://schema.org/Event{% if event.is_cancelled or t.is_cancelled %}Cancelled{% else %}Scheduled{% endif %}",
+  "eventAttendanceMode": "https://schema.org/{% if event.online %}Online{% else %}Offline{% endif %}EventAttendanceMode",
+  "url": "https://{{ request.site.domain }}{{ event.get_absolute_url }}",
+  "description": {{ event|event_description:300|striptags|json_script_value }},{% with img=event.images.first %}{% if img %}
+  "image": ["https://{{ request.site.domain }}{{ img.image.url }}"],{% endif %}{% endwith %}
+  "location": {
+    {% if event.online %}"@type": "VirtualLocation",
+    "url": "https://{{ request.site.domain }}{{ event.get_absolute_url }}"{% else %}"@type": "Place",
+    "name": {{ event.get_display_venue|json_script_value }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ event.street|default:""|json_script_value }},
+      "postalCode": {{ event.zip_code|default:""|json_script_value }},
+      "addressLocality": {{ event.city|default:"Tollered"|json_script_value }},
+      "addressCountry": "SE"
+    }{% endif %}
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": {{ event.get_display_host|json_script_value }}
+  }
+}
+</script>
+{% endif %}{% endwith %}{% endblock %}
 
 {% block page_title %}{{ event.name }} - {{ event.get_display_venue }}{% endblock %}
 

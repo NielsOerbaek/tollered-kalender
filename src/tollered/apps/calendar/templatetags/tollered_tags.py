@@ -9,6 +9,7 @@ stay easy.
 """
 
 import calendar as pycalendar
+import json
 from datetime import date as date_cls
 from datetime import datetime
 from datetime import time as time_cls
@@ -17,6 +18,7 @@ from datetime import timezone as dt_timezone
 from urllib.parse import urlencode
 
 from django import template
+from django.utils.safestring import mark_safe
 from django.conf import settings
 from django.db.models import Q
 from django.urls import NoReverseMatch
@@ -526,3 +528,36 @@ def category_list(active=None):
         {"slug": slug, "name": name, "active": slug == active}
         for slug, name in get_categories()
     ]
+
+
+@register.filter
+def json_script_value(value):
+    """
+    Render ``value`` as a JSON string literal, safe to drop inside a <script>.
+
+    For the schema.org/Event block on the event detail page. Everything that
+    goes through here -- an event's name, its description, a venue name, a
+    street -- is typed by a villager, so this is an injection boundary, not
+    formatting.
+
+    ``json.dumps`` alone is not enough. It escapes quotes and newlines but
+    leaves ``<`` and ``>`` as they are, and an HTML parser ends a <script>
+    element at the first ``</script`` it sees regardless of JSON quoting: a
+    description containing ``</script><img src=x onerror=...>`` would break
+    out of the block entirely. Escaping ``<``, ``>`` and ``&`` to their \\u
+    forms keeps the value a valid JSON string while making that impossible.
+    U+2028/U+2029 are escaped too -- legal in JSON, fatal in JavaScript.
+
+    This is the same escape set Django's own ``json_script`` applies; it is
+    not reused directly because that one emits a whole wrapping <script> tag
+    with an id, and here the value sits inside a larger hand-written object.
+    """
+    text = "" if value is None else str(value)
+    return mark_safe(  # noqa: S308 - every unsafe character is escaped below
+        json.dumps(text, ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
