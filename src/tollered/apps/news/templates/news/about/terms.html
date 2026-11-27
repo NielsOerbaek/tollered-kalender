@@ -1,0 +1,82 @@
+{% extends "htmx_base.html" %}
+
+{% comment %}
+  Användarvillkor. Drafted 2026-11-27 from the wording the client sent on
+  2026-11-20. NOT reviewed by a lawyer, and not linked from the footer until
+  someone has decided it says what the volunteers actually do -- see the note
+  at the foot of this file.
+{% endcomment %}
+
+{% block page_title %}Användarvillkor{% endblock %}
+{% block og_title %}Användarvillkor för Tollereds kalender{% endblock %}
+{% block meta_description %}Du ansvarar för det du lägger upp i Tollereds kalender. Vi kan ta bort innehåll som bryter mot lagen eller mot kalenderns regler.{% endblock %}
+{% block og_description %}Du ansvarar för det du lägger upp i Tollereds kalender. Vi kan ta bort innehåll som bryter mot lagen eller mot kalenderns regler.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Användarvillkor<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Korta regler för vad du får lägga upp, och vad vi kan ta bort.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Användarvillkor</h1>
+
+        <p>
+          Tollereds kalender är en öppen anslagstavla för byn. Alla som bor
+          här får lägga upp något. Med det följer ett ansvar, och det är kort
+          beskrivet så här.
+        </p>
+
+        <h2>Ditt ansvar för det du lägger upp</h2>
+
+        <p>
+          Användare ansvarar själva för det innehåll som de publicerar, laddar
+          upp eller på annat sätt gör tillgängligt på plattformen och ansvarar
+          för att innehållet inte strider mot lag, tredje mans rättigheter
+          eller plattformens regler.
+        </p>
+
+        <p>
+          Med <em>tredje mans rättigheter</em> menas framför allt bilder och
+          text som någon annan har gjort. Lägg inte upp en affisch eller ett
+          foto som du inte har tagit eller fått lov att använda.
+        </p>
+
+        <h2>Vad vi kan ta bort</h2>
+
+        <p>
+          Plattformen förbehåller sig rätten att, utan föregående meddelande,
+          ta bort eller begränsa åtkomsten till innehåll som bedöms strida mot
+          lag, dessa villkor eller plattformens regler.
+        </p>
+
+        <p>
+          I praktiken läser frivilliga i byn igenom det som läggs upp innan
+          det publiceras. Hittar vi något som inte hör hemma här hör vi oftast
+          av oss först — formuleringen ovan finns för de fall där det inte går
+          att vänta.
+        </p>
+
+        <h2>Reglerna i övrigt</h2>
+
+        <p>
+          Vad som hör hemma i kalendern står på
+          <a href="{% url "news:about_guidelines" %}">Regler för inlägg</a>.
+          Hur vi hanterar kakor och personuppgifter står på
+          <a href="{% url "news:about_cookies" %}">Om kakor</a>.
+        </p>
+
+        <p>
+          Har du sett något som inte borde ligga uppe? Hör av dig, så tittar
+          vi på det.
+        </p>
+
+      </div>
+    </div>
+    {% include "news/includes/about_menu.html" with selected="terms" %}
+  </div>
+</main>
+{% endblock %}

@@ -71,6 +71,7 @@ class StaticViewSitemap(Sitemap):
             ("news:about_guidelines", 0.4),
             ("news:about_tips", 0.3),
             ("news:about_details", 0.3),
+            ("news:about_terms", 0.3),
             ("news:about_cookies", 0.2),
         ]
 
