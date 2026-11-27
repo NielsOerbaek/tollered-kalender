@@ -21,10 +21,13 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
 from django.urls import include
 from django.urls import path
+from django.views.generic import TemplateView
 from tollered.apps.api.views import api
 from tollered.apps.calendar import views as calendar_views
+from tollered.apps.calendar.sitemaps import sitemaps
 from tollered.apps.sync_old.views import RedirectOld
 
 urlpatterns = [
@@ -35,6 +38,23 @@ urlpatterns = [
     ),
     path("events/<int:pk>", RedirectOld.as_view()),
     path("api/v1/", api.urls),
+    # Outside i18n_patterns on purpose: a crawler asks for exactly /robots.txt
+    # and /sitemap.xml, and prefix_default_language=False would still leave
+    # these inside the localised block, where a future second language would
+    # move them.
+    path(
+        "robots.txt",
+        TemplateView.as_view(
+            template_name="robots.txt", content_type="text/plain; charset=utf-8"
+        ),
+        name="robots_txt",
+    ),
+    path(
+        "sitemap.xml",
+        sitemap,
+        {"sitemaps": sitemaps},
+        name="django.contrib.sitemaps.views.sitemap",
+    ),
 ] + i18n_patterns(
     path("admin/", admin.site.urls),
     path("news/", include("tollered.apps.news.urls")),

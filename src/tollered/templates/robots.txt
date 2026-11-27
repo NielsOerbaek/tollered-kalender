@@ -1,7 +1,14 @@
-# Manually added
-User-agent: BLEXBot
+# Served at /robots.txt by a URL pattern in tollered/urls.py.
+#
+# It used to live in static/ only, which meant it answered on
+# /static/robots.txt and 404'd on /robots.txt -- the path every crawler
+# actually asks for. The whole list below had never applied to anyone.
+#
+# Googlebot is deliberately absent: the calendar is meant to be findable.
 
 # https://github.com/ai-robots-txt/ai.robots.txt
+# Plus BLEXBot, added by hand.
+User-agent: BLEXBot
 User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
 User-agent: aiHitBot
@@ -83,3 +90,5 @@ User-agent: YandexAdditional
 User-agent: YandexAdditionalBot
 User-agent: YouBot
 Disallow: /
+
+Sitemap: https://tollered.nu/sitemap.xml
