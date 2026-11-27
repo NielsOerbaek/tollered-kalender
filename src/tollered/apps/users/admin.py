@@ -2,6 +2,7 @@ from django import forms
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from django.core.cache import cache
 from django.db.models import Count, Exists, OuterRef, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -109,6 +110,57 @@ class GroupAdmin(admin.ModelAdmin):
 
 @admin.register(models.Location)
 class LocationAdmin(admin.ModelAdmin):
+    actions = ["remove_address"]
+
+    @admin.action(description=_("Remove address details and hide (privacy request)"))
+    def remove_address(self, request, queryset):
+        """
+        Take a place off the calendar because its address should not be here.
+
+        The case: someone puts on an event at their own house, ticks "save
+        this place", and later wants the address gone. Deleting the event
+        does not do it -- the place keeps a public page of its own at
+        /location/<pk>/ and stays in the Places list, and the event carries
+        its own denormalised copy of the address besides.
+
+        So this does all three parts at once: clears the address off the
+        place, clears it off every event pointing at the place, and hides
+        the place. Hidden rather than deleted -- deleting a Location takes
+        the Group row underneath it with it, including anyone who was a
+        member, and that is not what was asked for.
+
+        What it cannot undo: anyone subscribed to the iCal feed already has
+        a copy in their own calendar, and a search engine may have the old
+        page cached. Say so rather than imply the address is now unfindable.
+        """
+        from tollered.apps.calendar.admin import scrub_event_address
+
+        places = 0
+        events = 0
+        for place in queryset:
+            for event in list(place.events_here.all()):
+                scrub_event_address(event)
+                events += 1
+            place.street = None
+            place.zip_code = None
+            place.city = None
+            place.deactivated = True
+            place.save(update_fields=["street", "zip_code", "city", "deactivated"])
+            places += 1
+
+        # Feeds are cache_page'd for 15 minutes and the front page caches a
+        # fragment; without this the address is still served after removal.
+        cache.clear()
+        messages.success(
+            request,
+            _(
+                "Address removed from %(places)s place(s) and %(events)s event(s), "
+                "and the place(s) hidden. Note that iCal subscribers already hold "
+                "a copy, and a search engine may still have the old page cached."
+            )
+            % {"places": places, "events": events},
+        )
+
     list_display = ("name", "event_count", "deactivated", "is_restricted")
     list_filter = (
         "is_restricted",
