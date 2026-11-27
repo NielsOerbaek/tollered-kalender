@@ -19,6 +19,30 @@ from . import models
 from .templatetags import tollered_tags
 
 
+def _find_by_name(queryset, typed):
+    """
+    First row in ``queryset`` whose name matches ``typed``, ignoring case and
+    surrounding whitespace.
+
+    Folded in Python rather than with __iexact, which does not do what it
+    looks like here. SQLite's case-insensitive comparison is ASCII-only
+    unless built with ICU, so "BYGDEGÅRDEN" does not match "Bygdegården" and
+    "Nääs" matches nothing but itself -- which would have let through exactly
+    the duplicates this is meant to stop, in a Swedish village where most
+    names carry å, ä or ö. str.casefold() folds the whole alphabet.
+
+    Iterating is fine at this size: one sphere, a dozen groups and a handful
+    of venues, and only on the path where someone is typing a new name.
+    """
+    needle = (typed or "").strip().casefold()
+    if not needle:
+        return None
+    for row in queryset:
+        if (row.name or "").strip().casefold() == needle:
+            return row
+    return None
+
+
 class EventForm(forms.ModelForm):
     (LOCATION_EXISTING, LOCATION_NEW, LOCATION_TBA, LOCATION_ONLINE_ONLY) = range(4)
     # Upstream defined these on CreateEventForm only, so an event's group could
@@ -242,6 +266,41 @@ class EventForm(forms.ModelForm):
         location_choice = self.cleaned_data.get("location_choice", None)
         if location_choice == self.LOCATION_NEW and not venue_name:
             self.add_error("venue_name", _("You should supply a name of the location"))
+
+        # Both "new group" and "new location" were free text that went straight
+        # to objects.create(), so "Tollereds byalag" and "Tollereds Byalag"
+        # became two groups with the same members' events split between them.
+        # That had already happened in production once.
+        #
+        # Matching is case-insensitive and whitespace-trimmed, which is how a
+        # person reads a name. Deactivated rows are excluded: an admin hid
+        # those on purpose and reviving one by name-collision would undo that.
+        new_host = (self.cleaned_data.get("new_host") or "").strip()
+        host_choice = self.cleaned_data.get("host_choice", None)
+        if host_choice == self.HOST_NEW and new_host:
+            clash = _find_by_name(
+                Group.objects.filter(deactivated=False).groups_only(), new_host
+            )
+            # A member may reuse their own group -- that is just a duplicate
+            # avoided, and save() does it. Anyone else must not: the "existing
+            # group" dropdown is deliberately limited to groups you belong to,
+            # so letting a non-member attach an event to a group by typing its
+            # name would be a way around that.
+            if (
+                clash
+                and self.user
+                and not self.user.is_superuser
+                and not clash.members.filter(pk=self.user.pk).exists()
+            ):
+                self.add_error(
+                    "new_host",
+                    _(
+                        "There is already a group called \u201c%(name)s\u201d. If that is "
+                        "your group, ask someone in it to invite you, and it will "
+                        "show up in the list above. Otherwise, pick another name."
+                    )
+                    % {"name": clash.name},
+                )
         return cleaned_data
 
     class Meta:
@@ -293,14 +352,29 @@ class EventForm(forms.ModelForm):
 
         elif location_choice == self.LOCATION_NEW:
             if cleaned_data["location_new"]:
-                location = Location.objects.create(
-                    name=instance.venue_name,
-                    street=instance.street,
-                    zip_code=instance.zip_code,
-                    city=instance.city,
+                # Reuse a venue of the same name rather than add a second row
+                # for it -- venues are shared, and the "existing location"
+                # dropdown already offers every non-restricted one to
+                # everybody, so this grants nothing new.
+                #
+                # No members.add() on the reuse path: whoever created the
+                # venue keeps it. Being added here would hand edit rights over
+                # someone else's venue to anyone who retypes its name.
+                existing = _find_by_name(
+                    Location.objects.filter(deactivated=False, is_restricted=False),
+                    instance.venue_name,
                 )
-                location.members.add(self.user)
-                instance.location = location
+                if existing:
+                    instance.location = existing
+                else:
+                    location = Location.objects.create(
+                        name=instance.venue_name,
+                        street=instance.street,
+                        zip_code=instance.zip_code,
+                        city=instance.city,
+                    )
+                    location.members.add(self.user)
+                    instance.location = location
 
         elif location_choice == self.LOCATION_TBA:
             instance.location = None
@@ -323,9 +397,16 @@ class EventForm(forms.ModelForm):
             instance.display_owner_user = True
             instance.host = None
         elif host_choice == self.HOST_NEW and cleaned_data.get("new_host"):
-            host = Group.objects.create(name=cleaned_data["new_host"])
-            if self.user:
-                host.members.add(self.user)
+            # clean() has already rejected a name belonging to a group this
+            # user is not in, so anything found here is their own group.
+            name = cleaned_data["new_host"].strip()
+            host = _find_by_name(
+                Group.objects.filter(deactivated=False).groups_only(), name
+            )
+            if host is None:
+                host = Group.objects.create(name=name)
+                if self.user:
+                    host.members.add(self.user)
             instance.host = host
             instance.display_owner_user = False
         elif host_choice == self.HOST_EXISTING:

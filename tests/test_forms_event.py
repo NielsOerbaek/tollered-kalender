@@ -273,3 +273,145 @@ def test_a_new_event_can_be_given_a_category(
     event = Event.objects.get(name="Alldeles ny")
     assert [t.slug for t in event.tags.all()] == ["loppis"]
     assert EventTime.objects.filter(event=event).count() == 1
+
+
+# --- duplicate groups and locations -----------------------------------------
+#
+# Both "new group" and "new location" were free text handed straight to
+# objects.create(), with no check for a name already in use. Production ended
+# up with "Tollereds byalag" and "Tollereds Byalag" as two groups, the same
+# people's events split between them.
+#
+# The two halves do not get the same treatment, because their permission
+# models differ. The "existing group" dropdown is deliberately limited to
+# groups you belong to, so quietly attaching an event to a matched group would
+# be a way around that; a name belonging to someone else's group is refused
+# instead. Venues are already offered to everyone in their dropdown, so
+# reusing one grants nothing -- but the person typing the name does not become
+# a member, or retyping a venue's name would hand them edit rights over it.
+
+
+def _new_event_data(sphere, **over):
+    data = {
+        "name": "Testhändelse",
+        "description": "x",
+        "origin_sphere": str(sphere.pk),
+        "spheres": [str(sphere.pk)],
+        "host_choice": str(EventForm.HOST_NONE),
+        "location_choice": str(EventForm.LOCATION_ONLINE_ONLY),
+    }
+    data.update(over)
+    return data
+
+
+@pytest.mark.django_db
+def test_new_group_name_belonging_to_someone_else_is_refused(
+    default_sphere, group, single_user, other_user
+):
+    """other_user is not in `group`, so they may not claim its name."""
+    form = EventForm(
+        data=_new_event_data(
+            default_sphere,
+            host_choice=str(EventForm.HOST_NEW),
+            new_host=group.name.upper(),
+        ),
+        user=other_user,
+    )
+    form.is_valid()
+    assert "new_host" in form.errors
+
+
+@pytest.mark.django_db
+def test_member_retyping_their_own_group_name_reuses_it(
+    default_sphere, group, single_user
+):
+    from tollered.apps.users.models import Group
+
+    before = Group.objects.count()
+    form = EventForm(
+        data=_new_event_data(
+            default_sphere,
+            host_choice=str(EventForm.HOST_NEW),
+            new_host=group.name.lower(),
+        ),
+        user=single_user,
+    )
+    assert form.is_valid(), form.errors
+    event = form.save(commit=False)
+    assert event.host_id == group.pk
+    assert Group.objects.count() == before
+
+
+@pytest.mark.django_db
+def test_name_matching_folds_swedish_letters(default_sphere, single_user):
+    """
+    Regression: the first version of this used __iexact, and SQLite folds
+    only ASCII, so "BYGDEGÅRDEN" did not match "Bygdegården" -- useless in a
+    village where most names carry å, ä or ö.
+    """
+    from tollered.apps.users.models import Group
+
+    mine = Group.objects.create(name="Nääs kammarmusikförening")
+    mine.members.add(single_user)
+    before = Group.objects.count()
+
+    form = EventForm(
+        data=_new_event_data(
+            default_sphere,
+            host_choice=str(EventForm.HOST_NEW),
+            new_host="NÄÄS KAMMARMUSIKFÖRENING",
+        ),
+        user=single_user,
+    )
+    assert form.is_valid(), form.errors
+    event = form.save(commit=False)
+    assert event.host_id == mine.pk
+    assert Group.objects.count() == before
+
+
+@pytest.mark.django_db
+def test_a_genuinely_new_group_name_is_still_created(
+    default_sphere, group, single_user
+):
+    form = EventForm(
+        data=_new_event_data(
+            default_sphere,
+            host_choice=str(EventForm.HOST_NEW),
+            new_host="Helt ny förening",
+        ),
+        user=single_user,
+    )
+    assert form.is_valid(), form.errors
+    event = form.save(commit=False)
+    assert event.host.name == "Helt ny förening"
+    assert event.host.pk != group.pk
+
+
+@pytest.mark.django_db
+def test_matching_venue_name_reuses_it_without_granting_membership(
+    default_sphere, single_user, other_user
+):
+    from tollered.apps.users.models import Location
+
+    venue = Location.objects.create(name="Bygdegården")
+    venue.members.add(other_user)
+    before = Location.objects.count()
+
+    form = EventForm(
+        data=_new_event_data(
+            default_sphere,
+            location_choice=str(EventForm.LOCATION_NEW),
+            venue_name="BYGDEGÅRDEN",
+            location_new="on",
+            street="",
+            zip_code="",
+            city="",
+        ),
+        user=single_user,
+    )
+    assert form.is_valid(), form.errors
+    event = form.save(commit=False)
+
+    assert event.location_id == venue.pk
+    assert Location.objects.count() == before
+    assert not venue.members.filter(pk=single_user.pk).exists()
