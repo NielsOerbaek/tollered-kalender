@@ -16,7 +16,11 @@ Spec:
     so a member of one group cannot touch another group's invitations.
   - Accepting is POST-only (a link scanner must not be able to join someone),
     requires the invited address, and is single use.
-  - "Mina grupper" lists only the viewer's own groups.
+  - "Mina grupper" lists only the viewer's own groups, and never the
+    viewer's places -- a Location is a Group subclass, so an unfiltered
+    members= lookup returns both.
+  - Leaving is immediate while others remain. The last member is asked once,
+    and on confirming, the group is deactivated rather than left ownerless.
 """
 
 import pytest
@@ -233,10 +237,63 @@ def test_an_unknown_token_renders_a_page_rather_than_500ing(client, default_sphe
 
 
 @pytest.mark.django_db
-def test_member_can_leave(client, default_sphere, group, single_user):
+def test_member_can_leave(client, default_sphere, group, single_user, other_user):
+    """One of several members leaves straight away, and the group stays up."""
+    group.members.add(other_user)
     client.force_login(single_user)
     client.post(members_url(group), {"leave": "1"})
+    group.refresh_from_db()
     assert not group.members.filter(pk=single_user.pk).exists()
+    assert group.members.filter(pk=other_user.pk).exists()
+    assert not group.deactivated
+
+
+@pytest.mark.django_db
+def test_last_member_is_warned_before_leaving(
+    client, default_sphere, group, single_user
+):
+    """
+    The first click only asks.
+
+    Leaving as the last member used to succeed silently and strand the group:
+    still listed, still credited on its events, editable by nobody, and
+    un-rescuable because inviting requires membership.
+    """
+    client.force_login(single_user)
+    response = client.post(members_url(group), {"leave": "1"})
+
+    assert response.status_code == 200
+    assert "leave_confirm" in response.content.decode()
+    group.refresh_from_db()
+    assert group.members.filter(pk=single_user.pk).exists()
+    assert not group.deactivated
+
+
+@pytest.mark.django_db
+def test_last_member_leaving_deactivates_the_group(
+    client, default_sphere, group, single_user
+):
+    """Confirmed, the group is hidden rather than left ownerless."""
+    client.force_login(single_user)
+    client.post(members_url(group), {"leave": "1", "leave_confirm": "1"})
+
+    group.refresh_from_db()
+    assert not group.members.exists()
+    assert group.deactivated
+
+
+@pytest.mark.django_db
+def test_deactivated_group_drops_out_of_the_listing(
+    client, default_sphere, group, single_user
+):
+    client.force_login(single_user)
+    client.post(members_url(group), {"leave": "1", "leave_confirm": "1"})
+
+    response = client.get(reverse("calendar:group_list"))
+    assert group.pk not in [g.pk for g in response.context["my_groups"]]
+    assert client.get(
+        reverse("calendar:group_detail", kwargs={"pk": group.pk})
+    ).status_code == 404
 
 
 @pytest.mark.django_db

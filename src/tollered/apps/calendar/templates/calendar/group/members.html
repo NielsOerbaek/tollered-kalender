@@ -97,17 +97,61 @@
   </section>
 
   {% if is_member %}
+  {% with kind=is_location|yesno:"platsen,gruppen" %}
   <section class="formsection">
-    <h2 class="formsection__title">Lämna gruppen</h2>
+    <h2 class="formsection__title">Lämna {{ kind }}</h2>
+
+    {% if confirm_last_leave %}
+    {% comment %} Shown only after the first click, when the view has worked out
+       that this is the last member. The plain button below posts "leave"; this
+       one posts "leave_confirm" as well, which is what the view acts on. {% endcomment %}
+    <div class="sidenote">
+      <p>
+        <strong>Du är den sista medlemmen i {{ group.name }}.</strong>
+      </p>
+      <p>
+        Lämnar du nu blir {{ kind }} dold från kalendern — den går inte att
+        ändra eller lägga upp händelser i, och ingen kan bjudas in till den,
+        eftersom det kräver att man redan är medlem.
+      </p>
+      <p>
+        {% if group.events.exists %}
+        De {{ group.events.count }} händelser som redan ligger uppe står kvar,
+        med {{ group.name }} som arrangör.
+        {% else %}
+        Inga händelser ligger uppe i {{ kind }}s namn.
+        {% endif %}
+        Det går att ta tillbaka — hör av dig, så kan en administratör öppna
+        {{ kind }} igen.
+      </p>
+      <p>
+        Vill ni fortsätta i {{ kind }}? Bjud in någon annan först, här ovanför,
+        så kan du lämna utan att den försvinner.
+      </p>
+    </div>
+    <form method="post" action="">
+      {% csrf_token %}
+      <button type="submit" name="leave" value="1" class="button">Avbryt</button>
+      <button type="submit" name="leave_confirm" value="1" class="button-big">
+        Ja, lämna och dölj {{ group.name }}
+      </button>
+    </form>
+
+    {% else %}
     <p class="formsection__lead">
-      Du slutar kunna ändra gruppens uppgifter och lägga upp händelser i dess
+      Du slutar kunna ändra {{ kind }}s uppgifter och lägga upp händelser i dess
       namn. Händelser du redan lagt upp ligger kvar.
+      {% if is_last_member %}
+      Du är den enda medlemmen, så vi frågar en gång till innan något händer.
+      {% endif %}
     </p>
     <form method="post" action="">
       {% csrf_token %}
       <button type="submit" name="leave" value="1" class="button">Lämna {{ group.name }}</button>
     </form>
+    {% endif %}
   </section>
+  {% endwith %}
   {% endif %}
 
 </div>

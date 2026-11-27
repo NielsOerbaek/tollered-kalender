@@ -1,3 +1,6 @@
+{% comment %} Arrangör och plats står som ren text när gruppen eller platsen är
+   avaktiverad: detaljsidorna filtrerar bort deaktiverade rader, så länken skulle
+   ge 404. Namnet står kvar — händelsen arrangerades ju faktiskt av dem. {% endcomment %}
 {% load calendar_tags tollered_tags sorl_thumbnail %}{% comment %}
 Ett kort för en händelse. Samma mall i två lägen:
 
@@ -124,7 +127,7 @@ flexbox — byt dem inte utan att ändra där också.
       <div class="card__place card__link" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
         {% if not event.child_events.all %}
           {% if event.location %}
-            <a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>
+            {% if event.location.deactivated %}{{ event.get_display_venue }}{% else %}<a href="{% url "calendar:location_detail" pk=event.location.pk %}">{{ event.get_display_venue }}</a>{% endif %}
           {% elif event.venue_name %}
             {{ event.venue_name }}
           {% elif event.location_tba %}
@@ -132,7 +135,7 @@ flexbox — byt dem inte utan att ändra där också.
           {% elif event.online %}
             På nätet
           {% elif event_truncate and event.host %}
-            <a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host.name }}</a>
+            {% if event.host.deactivated %}{{ event.host.name }}{% else %}<a href="{% url "calendar:group_detail" pk=event.host.pk %}">{{ event.host.name }}</a>{% endif %}
           {% endif %}
         {% endif %}
       </div>
@@ -162,7 +165,7 @@ flexbox — byt dem inte utan att ändra där också.
 
       {% if event.host %}
       <p class="muted" hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
-        Arrangeras av <a href="{% url "calendar:group_detail" pk=event.host.id %}">{{ event.host.name }}</a>
+        Arrangeras av {% if event.host.deactivated %}{{ event.host.name }}{% else %}<a href="{% url "calendar:group_detail" pk=event.host.id %}">{{ event.host.name }}</a>{% endif %}
       </p>
       {% elif event.owner_user and event.display_owner_user and event.owner_user.nick %}
       <p class="muted">Upplagd av {{ event.owner_user.get_display_name }}</p>
@@ -206,7 +209,7 @@ flexbox — byt dem inte utan att ändra där också.
 
       {% if event.location %}
         <p hx-boost="true" hx-target="#main" hx-swap="outerHTML show:window:top" hx-push-url="true">
-          <a href="{% url "calendar:location_detail" pk=event.location.pk %}"><strong>{{ event.location.name }}</strong></a><br>
+          {% if event.location.deactivated %}<strong>{{ event.location.name }}</strong>{% else %}<a href="{% url "calendar:location_detail" pk=event.location.pk %}"><strong>{{ event.location.name }}</strong></a>{% endif %}<br>
           {% include "calendar/includes/address_lines.html" with street=event.street zip_code=event.zip_code city=event.city %}
         </p>
       {% elif event.location_tba %}

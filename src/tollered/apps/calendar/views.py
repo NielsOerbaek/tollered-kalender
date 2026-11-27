@@ -1323,6 +1323,10 @@ class GroupMembersView(DetailView):
             group=self.object
         )
         c["is_member"] = self.object.members.filter(pk=self.request.user.pk).exists()
+        # A Location is a Group, and this page serves both, so the wording has
+        # to follow the row rather than the URL it was reached through.
+        c["is_location"] = Location.objects.filter(pk=self.object.pk).exists()
+        c["is_last_member"] = c["is_member"] and self.object.members.count() == 1
         if self.request.htmx:
             c["base_template_name"] = "base_partial.html"
         else:
@@ -1404,8 +1408,38 @@ class GroupMembersView(DetailView):
 
     def _leave(self, request):
         group = self.object
-        if group.members.filter(pk=request.user.pk).exists():
-            group.members.remove(request.user)
+        if not group.members.filter(pk=request.user.pk).exists():
+            return redirect("calendar:group_list")
+
+        is_last = group.members.count() == 1
+
+        # Leaving as the last member used to succeed silently, and left the
+        # group ownerless: still listed, still named as the organiser of its
+        # events, but editable by nobody. The members page is members-only, so
+        # it could not even be rescued by inviting someone -- only an admin
+        # could touch it again. Seven such rows exist from seeded data.
+        #
+        # So: ask first, and if they go ahead, take the group out of
+        # circulation rather than leave it stranded. Deactivating is
+        # reversible from the admin; deleting would not be, and would take the
+        # name off events that really were arranged by them.
+        if is_last and "leave_confirm" not in request.POST:
+            context = self.get_context_data(object=group)
+            context["confirm_last_leave"] = True
+            return self.render_to_response(context)
+
+        group.members.remove(request.user)
+        if is_last:
+            group.deactivated = True
+            group.save(update_fields=["deactivated"])
+            messages.success(
+                request,
+                "Du var den sista medlemmen, så {} är nu dold från kalendern. "
+                "Händelserna ligger kvar. Hör av dig om den ska tillbaka.".format(
+                    group.name
+                ),
+            )
+        else:
             messages.success(request, "Du är inte längre med i {}.".format(group.name))
         return redirect("calendar:group_list")
 
