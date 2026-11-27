@@ -168,7 +168,7 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 # This is an annoying setting for django-markdownfield
 # Would be ideal if it could be replaced with something using django.contrib.sites
 # Avoid using it elsewhere.
-SITE_URL = "https://tollered.raakode.dk"
+SITE_URL = "https://tollered.nu"
 
 LOGGING = {
     "version": 1,
