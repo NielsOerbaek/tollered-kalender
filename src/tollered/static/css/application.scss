@@ -39,6 +39,7 @@
 
 // Inner-page shell + page components introduced by the template rewrite -------
 @import "pages";
+@import "manual";
 
 // Print last: @media print adds no specificity, so it must come after everything
 // it overrides.

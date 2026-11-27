@@ -1,0 +1,142 @@
+{% extends "htmx_base.html" %}
+{% load static %}
+
+{% comment %}
+  Användarhandbok, del 2 av 2: grupper, platser och prenumeration.
+  Skärmbilderna kommer från demoinstansen, inte från kalendern själv.
+{% endcomment %}
+
+{% block page_title %}Handbok: grupper och platser{% endblock %}
+{% block og_title %}Grupper och platser i Tollereds kalender{% endblock %}
+{% block meta_description %}Så fungerar grupper och platser: skapa, bjuda in, lämna — och hur du prenumererar på kalendern i din telefon.{% endblock %}
+{% block og_description %}Så fungerar grupper och platser: skapa, bjuda in, lämna — och hur du prenumererar på kalendern i din telefon.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Grupper och platser<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Andra delen av handboken: att lägga upp saker tillsammans, och att få kalendern i telefonen.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Grupper och platser</h1>
+
+        <p>
+          En <strong>grupp</strong> är en förening, ett lag eller ett gäng som
+          lägger upp händelser tillsammans. En <strong>plats</strong> är ett
+          fysiskt ställe — en lokal, en plan, en gård — som andra kan lägga sina
+          händelser i.
+        </p>
+
+        <p>
+          Skillnaden är värd en mening till: en plats kan också vara en grupp.
+          Bygdegårdsföreningen är en grupp som lägger upp sina egna möten, och
+          bygdegården är en plats där andra håller loppis. Är det samma sak hos
+          er blir det både och, och då syns det på båda ställena.
+        </p>
+
+        <h2>Skapa en grupp</h2>
+
+        <p>
+          Du skapar inte grupper för sig. När du lägger upp en händelse väljer du
+          <em>En ny grupp</em> som arrangör och skriver namnet — då blir gruppen
+          till, och du blir medlem i den.
+        </p>
+
+        <p>
+          Finns namnet redan får du veta det. Är det er grupp, be någon som är
+          med i den att bjuda in dig; då dyker den upp i listan nästa gång. Det
+          är därför det inte går att skriva sig in i en grupp bara genom att
+          veta vad den heter.
+        </p>
+
+        <figure class="manual__figure">
+          <img src="{% static 'img/manual/grupper.jpg' %}" alt="Sidan Grupper med Mina grupper överst" loading="lazy" width="1280" height="1045">
+          <figcaption>
+            Under <strong>Grupper</strong> ligger dina egna överst, med knappar
+            för att ändra uppgifter och bjuda in. Längre ned finns alla grupper
+            som lagt upp något.
+          </figcaption>
+        </figure>
+
+        <h2>Bjuda in fler</h2>
+
+        <p>
+          Klicka <strong>Medlemmar &amp; inbjudningar</strong> på din grupp och
+          skriv personens e-postadress. De får ett mejl med en länk. Inbjudan
+          gäller den adress den skickades till, och kan bara användas en gång.
+        </p>
+
+        <p>
+          Alla medlemmar är jämlikar: vem som helst i gruppen kan ändra
+          uppgifterna, lägga upp händelser i gruppens namn och bjuda in fler.
+          Det finns ingen ägare som står över de andra.
+        </p>
+
+        <h2>Lämna en grupp</h2>
+
+        <p>
+          Samma sida har en knapp för att lämna. Är ni flera händer det direkt.
+        </p>
+
+        <p>
+          <strong>Är du den sista medlemmen frågar vi en gång till.</strong>
+          Lämnar du då blir gruppen dold: ingen kan längre ändra den eller lägga
+          upp något i dess namn, och ingen kan bjudas in, eftersom det kräver att
+          man redan är medlem. Händelser som redan ligger uppe står kvar med
+          gruppens namn på sig. Vill ni fortsätta — bjud in någon först, så kan
+          du lämna utan att gruppen försvinner. Och ångrar ni er går det att
+          öppna igen, hör bara av er.
+        </p>
+
+        <h2>Platser</h2>
+
+        <figure class="manual__figure">
+          <img src="{% static 'img/manual/platser.jpg' %}" alt="Sidan Platser" loading="lazy" width="1280" height="900">
+          <figcaption>
+            Under <strong>Platser</strong> ligger ställen som har haft något på
+            gång, med adress och kommande händelser.
+          </figcaption>
+        </figure>
+
+        <p>
+          En ny plats skapas på samma sätt som en grupp: när du lägger upp en
+          händelse, skriver adressen och kryssar i att platsen ska sparas. Gör
+          det bara om stället kommer användas igen — en enstaka adress behöver
+          ingen egen sida.
+        </p>
+
+        <p>
+          <strong>Spara inte en privat bostad som plats.</strong> Håller du något
+          hemma hos dig själv, skriv adressen på händelsen utan att spara den.
+          Annars får adressen en egen sida som ligger kvar långt efter att
+          händelsen är över. Har det redan blivit fel — hör av dig, så tar vi
+          bort den.
+        </p>
+
+        <h2>Få kalendern i telefonen</h2>
+
+        <p>
+          Längst ned på varje sida finns <strong>Prenumerera (iCal)</strong>.
+          Lägger du in den adressen i din kalenderapp dyker byns händelser upp
+          bredvid dina egna, och uppdateras av sig själva. Det finns också ett
+          <strong>RSS</strong>-flöde för den som läser nyheter så.
+        </p>
+
+        <p>
+          På en enskild händelse finns knappar för att lägga just den i Google,
+          Apple, Outlook eller som en <code>.ics</code>-fil.
+        </p>
+
+        <p class="muted">
+          Första delen: <a href="{% url "news:about_manual" %}">komma igång och lägga upp något</a>.
+        </p>
+
+      </div>
+    </div>
+    {% include "news/includes/about_menu.html" with selected="manual" %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,37 @@
+// ---------------------------------------------------------------------------
+// Handbok
+//
+// Screenshots inside the prose of the two manual pages. They are wide images
+// in a text column, so the job here is to stop them shouting: a hairline and
+// the page ground around them, and a caption that reads as a caption rather
+// than as another paragraph.
+// ---------------------------------------------------------------------------
+
+.manual__figure {
+  margin: 2rem 0 2.25rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $line;
+    border-radius: 3px;
+    background: $paper-page;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: $ink-muted;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  // A full-page screenshot can be several times taller than it is wide, which
+  // leaves the reader scrolling through a picture to get back to the text.
+  // Cap it and let the top of the page stand for the whole.
+  &--tall img {
+    max-height: 32rem;
+    object-fit: cover;
+    object-position: top;
+  }
+}

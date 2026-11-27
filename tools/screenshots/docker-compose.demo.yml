@@ -1,0 +1,28 @@
+# Throwaway instance for documentation screenshots.
+#
+# Runs the SAME image as production but against its own empty database in
+# ./data, so nothing here can reach real villagers' events. Bound to
+# 127.0.0.1 only -- it is not on the proxy network and has no Caddy entry, so
+# it is not reachable from outside this machine.
+#
+#   docker compose -f docker-compose.demo.yml up -d
+#   docker exec tollered-demo python manage.py tollered_seed
+#   docker exec tollered-demo python manage.py tollered_demo
+#
+# "localhost" and "127.0.0.1" are already in ALLOWED_HOSTS, so the site
+# answers on http://127.0.0.1:8001/ without a settings change.
+services:
+  web:
+    image: tollered-web:latest
+    container_name: tollered-demo
+    restart: unless-stopped
+    environment:
+      DJANGO_SETTINGS_MODULE: tollered.settings.default
+      # No RESEND key on purpose: login codes print to the container log
+      # instead of mailing anyone.
+      RESEND_API_KEY: ""
+      DJANGO_ADMIN_EMAIL: ""
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./data:/data

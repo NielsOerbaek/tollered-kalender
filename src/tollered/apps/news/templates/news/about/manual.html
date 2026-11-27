@@ -1,0 +1,119 @@
+{% extends "htmx_base.html" %}
+{% load static %}
+
+{% comment %}
+  Användarhandbok, del 1 av 2: komma igång och lägga upp något.
+
+  Skärmbilderna är tagna mot en separat demoinstans med påhittade händelser
+  (se /opt/tollered-demo), aldrig mot kalendern själv -- en handbok ska inte
+  råka visa vem som bjudit in vem till vilken grupp.
+{% endcomment %}
+
+{% block page_title %}Handbok{% endblock %}
+{% block og_title %}Handbok för Tollereds kalender{% endblock %}
+{% block meta_description %}Så gör du: skapa konto, lägg upp en händelse, lägg till bild och återkommande tider i Tollereds kalender.{% endblock %}
+{% block og_description %}Så gör du: skapa konto, lägg upp en händelse, lägg till bild och återkommande tider i Tollereds kalender.{% endblock %}
+{% block nav_about %} mainnav__link--active{% endblock %}
+
+{% block hero_title %}Handbok<span class="hero__accent">.</span>{% endblock %}
+{% block hero_lead %}Hur du kommer igång och lägger upp något. Det tar ett par minuter, och du behöver inget lösenord.{% endblock %}
+
+{% block content_wrapper %}
+<main>
+  <div class="card card--static">
+    <div class="card__layout">
+      <div class="card__text">
+
+        <h1 class="card__title card__title__large">Komma igång</h1>
+
+        <p>
+          Kalendern är öppen för alla som bor i Tollered och Skallsjö. Du
+          behöver ett konto bara för att lägga upp något — att läsa kalendern
+          kräver ingenting.
+        </p>
+
+        <h2>Så ser kalendern ut</h2>
+
+        <figure class="manual__figure manual__figure--tall">
+          <img src="{% static 'img/manual/start.jpg' %}" alt="Startsidan med veckans händelser" loading="lazy" width="1280" height="2033">
+          <figcaption>
+            Startsidan visar det som är på gång, närmast i tiden först. Knapparna
+            högst upp filtrerar på kategori — loppis, idrott, möten och så vidare.
+          </figcaption>
+        </figure>
+
+        <h2>Logga in — utan lösenord</h2>
+
+        <p>
+          Du skriver din e-postadress, får ett mejl med en inloggningslänk och
+          klickar på den. Det finns inget lösenord att komma ihåg eller tappa
+          bort. Länken gäller i en timme och kan bara användas en gång.
+        </p>
+
+        <figure class="manual__figure">
+          <img src="{% static 'img/manual/logga-in.jpg' %}" alt="Inloggningssidan med fält för e-postadress" loading="lazy" width="1280" height="999">
+          <figcaption>
+            Första gången du skriver in din adress skapas kontot. Det är samma
+            ruta för att logga in och för att bli medlem.
+          </figcaption>
+        </figure>
+
+        <h2>Lägg upp en händelse</h2>
+
+        <p>
+          Klicka <strong>Lägg upp något</strong> uppe till höger. Det enda som
+          måste fyllas i är rubrik, tid och plats. Allt annat kan du lägga till
+          senare.
+        </p>
+
+        <ol>
+          <li><strong>Vad händer?</strong> Rubriken syns i listan, så skriv den som du skulle sagt det: <em>Loppis i bygdegården</em>, inte <em>Evenemang 3/4</em>.</li>
+          <li><strong>När?</strong> Datum och klockslag. Håller det på flera dagar lägger du till fler tider.</li>
+          <li><strong>Var?</strong> Välj en plats som redan finns, eller skriv en ny adress.</li>
+          <li><strong>Vem står bakom?</strong> Du själv, eller en grupp du är med i.</li>
+          <li><strong>Beskrivning och bild.</strong> Frivilligt, men en bild gör stor skillnad i listan och när någon delar länken.</li>
+        </ol>
+
+        <figure class="manual__figure manual__figure--tall">
+          <img src="{% static 'img/manual/lagg-upp.jpg' %}" alt="Formuläret för att lägga upp en händelse" loading="lazy" width="1280" height="3609">
+          <figcaption>
+            Formuläret i sin helhet. Det mesta är frivilligt — fyll i det du vet
+            nu och komplettera sedan.
+          </figcaption>
+        </figure>
+
+        <h2>Innan det syns</h2>
+
+        <p>
+          Frivilliga i byn läser igenom det som läggs upp innan det publiceras.
+          Det brukar gå fort. Hittar vi något som behöver ändras hör vi av oss
+          istället för att bara ta bort det. Vad som hör hemma här står på
+          <a href="{% url "news:about_guidelines" %}">Regler för inlägg</a>.
+        </p>
+
+        <h2>Dina egna händelser</h2>
+
+        <figure class="manual__figure manual__figure--tall">
+          <img src="{% static 'img/manual/mina-handelser.jpg' %}" alt="Listan över egna händelser" loading="lazy" width="1280" height="1510">
+          <figcaption>
+            Under <strong>Min profil → Mina händelser</strong> ligger allt du lagt
+            upp. Därifrån kan du ändra, ställa in eller ta bort.
+          </figcaption>
+        </figure>
+
+        <p>
+          Blir något inställt — <strong>ställ in</strong> hellre än ta bort.
+          Då står händelsen kvar med en tydlig markering, så att den som redan
+          planerat att komma ser varför det inte blir något.
+        </p>
+
+        <p class="muted">
+          Nästa del: <a href="{% url "news:about_manual_groups" %}">grupper, platser och prenumeration</a>.
+        </p>
+
+      </div>
+    </div>
+    {% include "news/includes/about_menu.html" with selected="manual" %}
+  </div>
+</main>
+{% endblock %}

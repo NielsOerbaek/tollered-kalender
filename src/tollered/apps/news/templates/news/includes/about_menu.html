@@ -18,6 +18,9 @@
   <a class="filterbar__tag{% if selected == "details" %} filterbar__tag--active{% endif %}"
      {% if selected == "details" %}aria-current="page"{% endif %}
      href="{% url "news:about_details" %}">Mer om kalendern</a>
+  <a class="filterbar__tag{% if selected == "manual" %} filterbar__tag--active{% endif %}"
+     {% if selected == "manual" %}aria-current="page"{% endif %}
+     href="{% url "news:about_manual" %}">Handbok</a>
   <a class="filterbar__tag{% if selected == "terms" %} filterbar__tag--active{% endif %}"
      {% if selected == "terms" %}aria-current="page"{% endif %}
      href="{% url "news:about_terms" %}">Användarvillkor</a>

@@ -68,6 +68,8 @@ class StaticViewSitemap(Sitemap):
             ("calendar:group_list", 0.5),
             ("calendar:location_list", 0.5),
             ("news:about", 0.4),
+            ("news:about_manual", 0.5),
+            ("news:about_manual_groups", 0.4),
             ("news:about_guidelines", 0.4),
             ("news:about_tips", 0.3),
             ("news:about_details", 0.3),

@@ -31,6 +31,20 @@ urlpatterns = [
         views.NewsTemplateView.as_view(template_name="news/about/cookies.html"),
         name="about_cookies",
     ),
+    # Two pages rather than one long one, so each sits the same size as the
+    # other about-pages and the pill row stays the way around them.
+    path(
+        "about/handbok/",
+        views.NewsTemplateView.as_view(template_name="news/about/manual.html"),
+        name="about_manual",
+    ),
+    path(
+        "about/handbok/grupper/",
+        views.NewsTemplateView.as_view(
+            template_name="news/about/manual_groups.html"
+        ),
+        name="about_manual_groups",
+    ),
     # Wording supplied by the client 2026-11-20, published 2026-11-27. Sits
     # beside about/guidelines/, which states the same house rules in plain
     # Swedish; this is the formal half.
