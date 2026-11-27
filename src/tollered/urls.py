@@ -25,6 +25,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include
 from django.urls import path
 from django.views.generic import TemplateView
+from tollered.admin_login import admin_login
 from tollered.apps.api.views import api
 from tollered.apps.calendar import views as calendar_views
 from tollered.apps.calendar.sitemaps import sitemaps
@@ -38,6 +39,10 @@ urlpatterns = [
     ),
     path("events/<int:pk>", RedirectOld.as_view()),
     path("api/v1/", api.urls),
+    # Must precede the admin include below: Django takes the first match, and
+    # this replaces the admin's own password form with the site's email-code
+    # login. See tollered/admin_login.py for why.
+    path("admin/login/", admin_login, name="admin_login"),
     # Outside i18n_patterns on purpose: a crawler asks for exactly /robots.txt
     # and /sitemap.xml, and prefix_default_language=False would still leave
     # these inside the localised block, where a future second language would

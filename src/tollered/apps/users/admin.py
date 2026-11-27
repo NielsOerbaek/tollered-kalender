@@ -1,4 +1,7 @@
+from django import forms
 from django.contrib import admin, messages
+from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
+from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.db.models import Count, Exists, OuterRef, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -157,18 +160,102 @@ class UserApiTokenInline(admin.TabularInline):
     readonly_fields = ["api_token"]
 
 
+class UserChangeForm(forms.ModelForm):
+    """
+    Change form for the admin, with the password shown as a hash.
+
+    The field matters more than it looks. This admin used to be a plain
+    ModelAdmin, which renders User.password as an ordinary CharField: whatever
+    an admin typed into it was written to the column verbatim, unhashed. That
+    is a cleartext password in the database, and it also would not work --
+    check_password() hashes the input before comparing, so the account it was
+    "set" on could no longer log in.
+
+    ReadOnlyPasswordHashField displays the stored hash and never writes to it;
+    setting a password goes through the admin's own change-password form,
+    which calls set_password().
+    """
+
+    password = ReadOnlyPasswordHashField(
+        label=_("Password"),
+        help_text=_(
+            "Passwords are not stored in readable form, so there is nothing to "
+            "see here. Use the change-password form to set a new one. Note that "
+            "signing in to the calendar normally needs no password at all -- it "
+            "sends a one-time code by email."
+        ),
+    )
+
+    class Meta:
+        model = models.User
+        fields = "__all__"
+
+
+class UserCreationForm(forms.ModelForm):
+    """
+    Add form. Deliberately asks for no password.
+
+    Accounts here sign in with a one-time emailed code, so a new user needs no
+    password and gets an unusable one, exactly as the public signup flow does
+    via UserManager.create_user().
+    """
+
+    class Meta:
+        model = models.User
+        fields = ("email", "nick")
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = user.email.lower()
+        user.set_unusable_password()
+        if commit:
+            user.save()
+        return user
+
+
 @admin.register(models.User)
-class UserAdmin(admin.ModelAdmin):
-    search_fields = (
-        "email",
-        "nick",
-    )
-    list_display = (
-        "get_display_name",
-        "email",
-    )
-    list_filter = (
-        "is_staff",
-        "is_superuser",
-    )
+class UserAdmin(DjangoUserAdmin):
+    """
+    Built on django.contrib.auth's UserAdmin rather than a plain ModelAdmin,
+    for the password handling above. Its fieldsets are respelled here because
+    the stock ones name username/first_name/last_name/date_joined, and this
+    User model has none of those -- it is email-first.
+    """
+
+    form = UserChangeForm
+    add_form = UserCreationForm
+
+    search_fields = ("email", "nick")
+    ordering = ("email",)
+    list_display = ("get_display_name", "email", "is_staff", "is_superuser")
+    list_filter = ("is_staff", "is_superuser", "is_active")
+    filter_horizontal = ("groups", "user_permissions")
     inlines = [UserApiTokenInline]
+
+    fieldsets = (
+        (None, {"fields": ("email", "password")}),
+        (_("Profile"), {"fields": ("nick", "bio", "language_code")}),
+        (
+            _("Permissions"),
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions",
+                ),
+                "description": _(
+                    "Tick both <em>staff status</em> and <em>superuser status</em> "
+                    "to give someone full access to this admin, including the "
+                    "ability to promote others."
+                ),
+            },
+        ),
+        (_("Dates"), {"fields": ("last_login",)}),
+    )
+    readonly_fields = ("last_login",)
+
+    add_fieldsets = (
+        (None, {"classes": ("wide",), "fields": ("email", "nick")}),
+    )

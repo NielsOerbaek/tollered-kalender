@@ -23,6 +23,11 @@ media/*
 !media/.gitkeep
 staticfiles/
 src/tollered/settings/local.py
+# ...and every staging/rollback copy of it. The file carries a literal
+# SECRET_KEY fallback and this repository is public, so a bare filename
+# rule is not enough: local.py.new and local.py.bak-<stamp> were both
+# untracked-but-committable during the tollered.nu cutover.
+src/tollered/settings/local.py.*
 
 ### Git ###
 # Created by git for backups. To disable backups in Git:
