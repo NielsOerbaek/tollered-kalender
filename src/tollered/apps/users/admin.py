@@ -53,6 +53,15 @@ class GroupAdmin(admin.ModelAdmin):
             # in this changelist. Label them rather than hide the locations:
             # EventAdmin autocompletes "host" and "owner_group" through this
             # queryset, and a location is allowed to host events.
+            #
+            # TODO: still reads as odd to the client -- Nils R-D, 2026-11-20:
+            # "det är märkligt att 'platser' havner under 'grupper' når man har
+            # oprettet et nyt sted". So the Typ column (group_type below) made
+            # this changelist readable without making it obvious, and #6 is not
+            # really closed. Note the front end does split the two properly, in
+            # calendar/group/dashboard.html via GroupQuerySet.groups_only() and
+            # .locations() -- worth checking which of the two surfaces he meant
+            # before changing anything here.
             is_location=Exists(models.Location.objects.filter(pk=OuterRef("pk"))),
             active_hosts=Count(
                 "events",

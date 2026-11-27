@@ -229,14 +229,27 @@ class GroupListView(ListView):
         c = super().get_context_data(**kwargs)
         # "Mina grupper": the ones the viewer can actually act on. Shown above
         # the public list so a member lands on their own groups first.
+        #
+        # A Location is a Group subclass sharing the users_group table, so a
+        # bare members= filter returns the viewer's venues too and every new
+        # "plats" surfaced under the heading "Mina grupper" -- reported by the
+        # client 2026-11-20. Split them the way the group dashboard already
+        # does, so each kind sits under its own heading and links to its own
+        # edit view.
+        #
+        # Deliberately NOT applied to the "Alla grupper" queryset above: that
+        # one lists whoever has *organised* something, and a venue is allowed
+        # to organise. Filtering it would drop a hosting venue from both this
+        # page and /locations/, which lists by events held *at* a place.
         if self.request.user.is_authenticated:
-            c["my_groups"] = (
-                Group.objects.filter(members=self.request.user, deactivated=False)
-                .distinct()
-                .order_by("name")
-            )
+            mine = Group.objects.filter(
+                members=self.request.user, deactivated=False
+            ).distinct()
+            c["my_groups"] = mine.groups_only().order_by("name")
+            c["my_locations"] = mine.locations().order_by("name")
         else:
             c["my_groups"] = Group.objects.none()
+            c["my_locations"] = Group.objects.none()
         if self.request.htmx:
             c["base_template_name"] = "base_partial.html"
         else:
@@ -1085,6 +1098,24 @@ def set_sphere_session(request, pk):
 
 class GroupDetailView(DetailView):
     template_name = "calendar/group/detail.html"
+
+    def get(self, request, *args, **kwargs):
+        # A Location shares its primary key with the Group row underneath it,
+        # so every venue answered on /group/<pk>/ as well as /location/<pk>/ --
+        # two URLs, two templates, one object, with the group template
+        # describing a venue as though it were a club.
+        #
+        # Redirect rather than 404: the "Alla grupper" chips on /groups/ link
+        # here for anyone who has *organised* something, venues included, and
+        # those links should keep working. 301 so the duplicate drops out of
+        # the index instead of competing with the real page.
+        self.object = self.get_object()
+        if Location.objects.filter(pk=self.object.pk).exists():
+            return redirect(
+                "calendar:location_detail", pk=self.object.pk, permanent=True
+            )
+        context = self.get_context_data(object=self.object)
+        return self.render_to_response(context)
 
     def get_context_data(self, **kwargs):
         c = super().get_context_data(**kwargs)

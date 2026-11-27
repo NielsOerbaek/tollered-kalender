@@ -40,6 +40,38 @@
 </section>
 {% endif %}
 
+{% if my_locations %}
+<section class="formsection">
+  <h2 class="formsection__title">Mina platser</h2>
+  <p class="formsection__lead">
+    Ställen du har hand om. En plats är en grupp som också är ett fysiskt
+    ställe, så andra kan lägga upp sina händelser där.
+  </p>
+
+  <div class="panel">
+    <div class="panel__items">
+      {% for place in my_locations %}
+      {% if not forloop.first %}<div class="panel__divider"></div>{% endif %}
+      <div class="mygroup">
+        <div>
+          <div class="panel__item-title">
+            <a href="{% url "calendar:location_detail" pk=place.pk %}">{{ place.name }}</a>
+          </div>
+          <div class="panel__item-meta">
+            {{ place.members.count }} medlem{{ place.members.count|pluralize:"mar" }}
+          </div>
+        </div>
+        <div class="mygroup__actions">
+          <a class="button" href="{% url "calendar:group_members" pk=place.pk %}">Medlemmar &amp; inbjudningar</a>
+          <a class="button" href="{% url "calendar:location_update" pk=place.pk %}">Ändra uppgifter</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="formsection">
   {% if my_groups %}<h2 class="formsection__title">Alla grupper</h2>{% endif %}
 
@@ -56,7 +88,7 @@
   {% endif %}
 </section>
 
-{% if user.is_authenticated and not my_groups %}
+{% if user.is_authenticated and not my_groups and not my_locations %}
 <div class="sidenote">
   <p>
     Du är inte med i någon grupp än. Grupper skapas när du lägger upp en
