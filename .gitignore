@@ -259,3 +259,9 @@ tags
 # test suite compiles them on demand (tests/conftest.py), so they should not
 # be committed.
 *.mo
+
+# Nightly database snapshots (scripts/backup-db.sh). These are copies of the
+# live database: real villagers' email addresses, their events, their group
+# memberships. This repository is public, so they must never be committable.
+backups/
+*.sqlite

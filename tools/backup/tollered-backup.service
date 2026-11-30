@@ -1,0 +1,12 @@
+[Unit]
+Description=Tollered SQLite snapshot
+Documentation=file:/opt/tollered/scripts/backup-db.sh
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/tollered/scripts/backup-db.sh
+# Runs as root: it drives docker, and the snapshots are deliberately owned by
+# root so the application user cannot rewrite its own backups.
+User=root

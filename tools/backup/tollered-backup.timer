@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly Tollered backup
+
+[Timer]
+# 03:10, ahead of the tjans job at 03:40 so the two are not writing at once.
+OnCalendar=*-*-* 03:10:00
+# Catches up after a reboot or a host that was down overnight, rather than
+# silently skipping a night.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
